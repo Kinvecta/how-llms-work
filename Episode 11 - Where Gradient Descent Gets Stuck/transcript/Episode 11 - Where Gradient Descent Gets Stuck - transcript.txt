@@ -1,0 +1,132 @@
+How Large Language Models Work: From Math to Transformers
+Episode 11: Where Gradient Descent Gets Stuck
+Narrated by Mark (AI voice clone of his own voice). Transcript.
+
+[0:00 Is this training finished?]
+Here's a loss curve from a toy problem we'll build in a minute. Loss is the number that says how wrong a model is, so lower is better. It starts at about one. It falls fast. By step four it's within a hundredth of zero. And then it just sits there, flat, step after step, all the way to step eleven. Nothing is moving. So here's my question. Has training finished? Are we at the bottom? Take a guess.
+
+[0:38 It was balanced on a ridge]
+No. Watch the rest of the curve. A few steps later it starts to bend. And by step eighteen, it has dropped right through the floor. It was never at the bottom. It was balanced almost exactly on a ridge, with a drop on either side, and for eight whole steps the loss curve couldn't tell the difference. If you guessed finished, you're in good company. The curve gave you no reason to think otherwise.
+
+[1:03 A second puzzle: two hikers]
+And here's a second puzzle. Two hikers start close together, one on each side of a small hilltop. Same rule. Same step size. Each one walks downhill until the ground is level. One finishes with a loss of zero. The other finishes with a loss of twenty-seven, and stays there for good. Neither made a mistake. So what happened? Today we'll work out both puzzles by hand.
+
+[1:26 Episode 11: where gradient descent gets stuck]
+This is How Large Language Models Work, from math to transformers. I'm Mark, and this is episode eleven: where gradient descent gets stuck. Three parts today. Part one: the saddle and the flat stretch, two places that look finished and aren't. Part two: two valleys, and why your starting point decides where you end. Part three: what noise does about it, and one myth. One honest note. Last time I promised momentum today as well. When I worked it out by hand, it needed room, so momentum gets the next episode all to itself. Keep a pencil nearby. Every number is in the companion notebook, linked in the description.
+
+[2:04 Three words: loss, slope, eta]
+Three words we'll lean on today. Loss: how wrong the model is. Picture it as your height on a landscape. Slope, from episode five: nudge a knob a little, and how fast does the loss change? A positive slope means uphill in that direction. And eta, the learning rate, also called the step size: how big a step we take. Episode six put them together. The new position is the old position, minus eta times the slope. Step downhill, and repeat. That rule, repeated, is gradient descent. And episode nine found something handy. In a simple valley, every step multiplies your distance from the bottom by the same number. We called it the factor. Watch for it today.
+
+[2:46 Part 1: the saddle]
+Part one: the saddle. Here's a landscape with two knobs, z one and z two. The loss is z one squared, minus z two squared. Z one squared is a valley, like episode nine's. Minus z two squared is that same valley flipped upside down. A hill. So this ground curves up in one direction and down in the other. It's the shape of a potato chip, or a horse's saddle, and that's what it's called: a saddle. Right in the middle, where the rider sits, the ground is level in every direction. And the line where z two is zero runs along the top of the hill. That's the ridge.
+
+[3:24 The slopes, one per knob]
+Now the slopes, one for each knob. From episode five, the slope of z squared is two z. So for z one, the slope is two times z one. For z two, the minus sign comes along for the ride: minus two times z two. Eta, the learning rate, is zero point two five. One quarter. So each step, z one becomes z one, minus a quarter of two z one. That takes away half of it. Z one gets halved. For z two, we subtract a quarter of minus two z two. Subtracting a negative adds, so we add half of it. Z two gets multiplied by one and a half.
+
+[4:05 One shrinks, one grows]
+One knob shrinks. One knob grows. Two factors: a half, and one and a half. But notice the difference from episode nine. There, a factor bigger than one meant the step was too big, and a smaller eta fixed it. Not here. This factor is one, plus two eta. For any eta above zero, that's bigger than one. On a hill, no step size is small enough. A smaller eta only makes the escape slower.
+
+[4:32 One step, by hand]
+Let's take one step by hand. We start with z one at one, and z two at one thousandth. Almost exactly on the ridge, but not quite. The loss there is just about one. Z one first. Its slope is two times one: two. A quarter of two is a half. One, minus a half, is a half. Now z two. Its slope is minus two, times one thousandth: minus two thousandths. A quarter of that is minus half a thousandth. Subtract it, and one thousandth becomes one and a half thousandths. The new loss: a half squared is zero point two five, and z two is far too small to matter. From one, down to a quarter.
+
+[5:16 Your turn: step two]
+Step two is yours. Z one is at one half. Z two is at one and a half thousandths. Remember the pattern: z one gets halved, and z two gets multiplied by one and a half. Where do we land? Try it.
+
+[5:34 Step two: where we land]
+Half of a half is a quarter. And one and a half thousandths, times one and a half, is two and a quarter thousandths. The loss: a quarter squared is one sixteenth, about zero point zero six. Still falling nicely. But look at z two. It went from one thousandth, to one and a half, to two and a quarter. It's tiny. It's also growing, every single step.
+
+[5:57 Guess: how many steps?]
+So here's a prediction for you. Z two starts at one thousandth, and each step multiplies it by one and a half. Will it ever matter? And if it will, about how many steps until z two passes one? About ten? About twenty? About two hundred? Take a guess.
+
+[6:19 Why it takes 18 steps]
+Eighteen. So, about twenty. Here's why. One and a half, six times over, is about eleven. Call it ten. So every six steps, z two gains a zero. One thousandth needs three zeros to reach one. Three lots of six: eighteen. And at step eighteen, z two is about one point four eight.
+
+[6:41 The loss column, and one caution]
+Now look at the loss column. From step four to step eleven, it stays within one hundredth of zero. That's the flat part of the curve from the cold open. Then z two takes over, and by step eighteen the number is about minus two point two. One caution. That number went below zero. A real loss can't do that. Squared errors and surprisal never go negative. This toy is a made-up landscape with no floor, so read it as height, and stop the table here. In a real loss, there's a valley further down.
+
+[7:13 Start exactly on the ridge]
+Now change one thing. Start exactly on the ridge. Z one is still one, but z two is exactly zero. No thousandth. What happens this time? Does it escape later, or never?
+
+[7:29 Never: slope zero is not a valley]
+Never. One and a half times zero is zero. Step after step, z two stays at zero, while z one keeps halving toward the middle of the saddle. At the middle, both slopes are zero, so the closer it gets, the smaller the step. The slope is zero, but this is not a valley. And a smaller nudge only delays things. Start at one millionth instead. That needs six zeros, about six lots of six, and the exact count is thirty-five steps. So any nudge at all gets you off this ridge. Only a perfect balance stays.
+
+[8:03 The easy mistake: flat is not finished]
+Remember episode nine's hikers in the fog? They only feel the ground under their boots. At the middle of a saddle, the ground feels level. At a valley floor, it feels level too. Through the fog, there's no telling them apart. So here's an easy mistake: seeing a loss curve go flat and deciding training is done. A flat curve tells you the steps have stopped helping. It doesn't tell you why. Look back at our table. While the loss sat flat, z two never stopped growing. So before you call it finished, check whether the knobs are still moving.
+
+[8:34 The flat stretch: your turn]
+There's a second way to look finished, and it's even simpler. A long, nearly flat stretch of ground. Say the slope is one thousandth, everywhere. Eta is zero point one. How far does one step move? And how many steps to travel a distance of one? Work it out.
+
+[8:54 10,000 steps]
+One step is eta times the slope. Zero point one, times one thousandth, is one ten-thousandth. So a distance of one takes ten thousand steps. And notice the difference from the saddle. There, z two grew by a factor every step, so eighteen steps were enough. Here nothing grows. Every step is the same tiny size. Remember episode nine's myth: a smaller learning rate is always safer. Here it is again, with a number on it. Halve eta, and ten thousand steps become twenty thousand.
+
+[9:28 Check 1]
+Quick check on part one. Same saddle: z one squared, minus z two squared. But now eta is zero point five, and we start with z one at one, and z two at one hundredth. One: what does each step multiply z one by, and z two by? Two: where is z one after one step? Three: what is z two after three steps? The questions are on screen. Pause here and try them.
+
+[9:58 Check 1: the answer]
+Here's the answer. For z one, we take away eta times two z one. Zero point five times two is one, so we take away all of it. The factor is zero. For z two, we add all of it, so the factor is two. So z one lands on zero in a single step. And z two doubles: one hundredth, two hundredths, four hundredths, eight hundredths. Zero point zero eight, after three steps. With eta at a quarter, those three steps would reach only about zero point zero three. So here, the bigger step left the saddle faster. Don't push it, though. At eta equals one, episode nine's valley bounces forever. If that surprised you, that's a good moment to subscribe, or follow wherever you're watching.
+
+[10:42 Part 2: two valleys]
+Part two: two valleys. One knob this time, z. The loss is on screen: three z to the fourth, plus four z cubed, minus twelve z squared, plus thirty-two. It looks worse than it is. We need its slope. Episode five proved that the slope of z squared is two z. The same proof gives a pattern: bring the power down to the front, and lower the power by one. So z cubed has slope three z squared. That was your homework in episode five. And z to the fourth has slope four z cubed.
+
+[11:16 The slope, piece by piece]
+Now piece by piece. A number out front comes along for the ride. Three, times four z cubed: twelve z cubed. Four, times three z squared: twelve z squared. Minus twelve, times two z: minus twenty-four z. And the thirty-two never changes, so its slope is zero. Every piece has a twelve and a z, so pull twelve z out front. What's left is z squared, plus z, minus two. And that is z minus one, times z plus two. Multiply it out on paper and check. So the slope is twelve z, times z minus one, times z plus two. Three pieces, multiplied together.
+
+[11:58 Where is the slope zero?]
+First question. Gradient descent stops moving wherever the slope is zero. And our slope is twelve z, times z minus one, times z plus two. So where is the slope zero? And are all of those places valleys? Take a moment.
+
+[12:18 Three level places]
+When things are multiplied together, the answer is zero as soon as any one piece is zero, and only then. Twelve z is zero when z is zero. Z minus one is zero when z is one. Z plus two is zero when z is minus two. So there are three level places: minus two, zero, and one. Are they all valleys? The slope at those exact spots can't tell us. It's zero at all three. So let's find their heights.
+
+[12:47 Their heights, by hand]
+Put z equals one into the loss. One to any power is one, so we get three, plus four, minus twelve, plus thirty-two. Three plus four is seven. Minus twelve is minus five. Plus thirty-two: twenty-seven. At z equals zero, every term with a z disappears, and we're left with thirty-two. Now z equals minus two. Minus two, to the fourth, is sixteen, and three sixteens are forty-eight. Minus two, cubed, is minus eight, and four of those is minus thirty-two. Minus two, squared, is four, and twelve fours are forty-eight, which we subtract. Forty-eight, minus thirty-two, is sixteen. Minus forty-eight is minus thirty-two. Plus thirty-two. Zero.
+
+[13:32 Deep valley, hilltop, shallow valley]
+So from left to right. A deep valley at minus two, with loss zero. A hilltop at zero, with loss thirty-two. And a shallow valley at one, with loss twenty-seven. Two valleys. One is as good as it gets. The other is stuck at twenty-seven.
+
+[13:50 Predict: which valley?]
+Now let's walk. Eta is zero point zero one, one hundredth. We start at z equals zero point five, just to the right of the hilltop. Predict before we compute. Which valley do we end in? And is it the better one?
+
+[14:08 The walk from 0.5]
+The shallow one, on the right. And no, it isn't the better one. Here's the first step. Twelve times zero point five is six. The next piece is zero point five minus one: minus zero point five. Six times that is minus three. The last piece is zero point five plus two: two point five. Minus three, times two point five, is minus seven point five. A negative slope means downhill is to the right. The step is one hundredth of the slope, so we move right by zero point zero seven five, to zero point five seven five. That's the only step we'll do by hand. The animation runs the rest. It settles at z equals one. Loss twenty-seven.
+
+[14:51 Your turn: the other side]
+Now you do the other side. Start at z equals minus zero point five. Same slope: twelve z, times z minus one, times z plus two. Same eta, one hundredth. What's the slope? Which way is downhill? And where does one step land? Try it.
+
+[15:11 The walk from -0.5]
+Twelve times minus zero point five is minus six. Z minus one is minus one point five, and minus six times that is plus nine. Z plus two is one point five. Nine times one point five is thirteen point five. A positive slope, so downhill is to the left. One hundredth of it is zero point one three five. We land at minus zero point six three five. And the animation carries that one all the way to minus two. Loss zero. The deep valley. Notice that downhill pointed away from zero on both sides. That's what makes zero a hilltop.
+
+[15:47 Global minimum and local minimum]
+So there are our two hikers. Their starting points were a distance of one apart. One ended at loss twenty-seven. One ended at loss zero. Nothing in the rule knows the other valley exists. Each step only asks which way is down, right here. These places have names. The lowest point of all is the global minimum. A valley that's only the lowest in its own neighborhood is a local minimum. As 3Blue1Brown puts it, there's "no guarantee that the local minimum you land in will be the smallest possible."
+
+[16:19 Check 2]
+Check on part two. Same curve, same eta, one hundredth. This time start at z equals two, high up on the right-hand wall. One: what's the slope, and where does one step land? Two: which valley is that heading for, and what's the loss there? Three: what would have to change to reach loss zero? Pause here and try them.
+
+[16:46 Check 2: the answer]
+Here's the answer. Twelve times two is twenty-four. Z minus one is one. Z plus two is four. Twenty-four times four is ninety-six. One hundredth of ninety-six is zero point nine six, so we land at one point zero four. That's right beside the shallow valley, and that's where it settles. Loss twenty-seven. What would have to change? A different starting point. A bigger step could also jump the hilltop, but that's luck, not a plan. Or something that carries us over the hilltop instead of stopping at the first level place. Whether it carries us to the right valley is another question. Hold that thought.
+
+[17:25 Part 3: what noise does]
+Part three: what noise does. Go back to the ridge, where a perfect balance stayed stuck forever, and any nudge at all got us off. Where would a nudge come from? Episode ten. A mini-batch is a small random handful of the data, and its slope is usually a little off, in a random direction. Even at the very bottom, things jiggled. On our toy ridge, that jiggle is the nudge. A perfect balance doesn't last. It's a nudge, not a cure. Getting away from a real saddle can still be slow.
+
+[17:58 Noise: both sides]
+Ruder's survey gives both sides of that noise. The good side: the noise, he writes, "enables it to jump to new and potentially better local minima." A jiggle near a hilltop can tip you into the other valley. The better one, if you're lucky. The cost: the same noise "complicates convergence to the exact minimum." That's episode ten's jiggle at the bottom. Same noise, two effects. It can shake you off a ridge, and at a fixed step size, it keeps you from settling perfectly. It does nothing for the flat stretch, and it's no promise of the deep valley.
+
+[18:32 True or false?]
+One last question, and it's a true or false. "Gradient descent always reaches the best answer." True, or false? Take a guess.
+
+[18:46 The myth: the case for]
+False. But there's a real case for it. On a single bowl, with a small enough step, it does. Ruder writes that descent on the full batch, meaning all the data for every step, is "guaranteed to converge to the global minimum for convex error surfaces." Converge means settle. Convex is the math word for one bowl, no other dips. Every valley and bowl we walked before today was like that. So until today, the myth looked true.
+
+[19:16 The myth: the case against]
+The case against is this episode. A ridge and a shallow valley, where it stops short. A flat stretch, where it crawls. So how bad is it for real models? Ruder's survey reports that Dauphin and colleagues argue the difficulty comes "not from local minima but from saddle points." And Goodfellow and colleagues, in their twenty sixteen textbook, start from the worry: local minima "can be problematic if they have high cost in comparison to the global minimum." Like our twenty-seven against zero. Cost is their word for loss. Then they offer some comfort. Experts, they wrote, "now suspect" that in large enough networks, "most local minima have a low cost function value." Notice the word suspect. That isn't a proof.
+
+[20:01 No memory vs a rolling ball]
+One last picture. Every step today had no memory. The walker stops, feels the slope, steps, and forgets. That's why a level place stops it cold. Now picture a ball rolling down the same ground. A ball doesn't forget. It carries its speed from one moment into the next. What does that do on a flat stretch? On a saddle? At a small hilltop? That idea is called momentum. It gets the next episode to itself, and we'll work it out by hand.
+
+[20:31 Recap]
+Let's put it together. Gradient descent stops wherever the slope is zero, and that's not always the bottom. On a saddle, one direction shrinks while another grows, so the loss looks finished and then drops. On a flat stretch, every step is tiny, so progress crawls. With two valleys, the start decides the ending: twenty-seven or zero. And noise helps and hurts. It can nudge you off a ridge, and it stops you settling exactly.
+
+[21:00 Try this week]
+Here's what to try this week. One: in the notebook, run the saddle, then make the starting nudge smaller and watch the escape come later. Two: start the two-valley curve from a few places between minus three and two, and guess the ending before you run it. Three: by hand, take one step from z equals minus three, with eta one hundredth, and notice where it lands. The answer is in the notebook. The one mistake to avoid: reading a flat loss curve as finished.
+
+[21:29 Next: momentum, by hand]
+Next time, episode twelve: momentum, by hand. The rolling ball meets today's flat stretch, today's saddle, and today's two valleys. So tell me in the comments: in the cold open, did you think that flat curve was finished? Be honest. The notebook and every source are in the description. Subscribe or follow so you don't miss episode twelve, and I'll see you there.

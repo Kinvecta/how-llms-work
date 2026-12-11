@@ -186,6 +186,6 @@ The one mistake to avoid: reusing a learning rate without checking whether the l
 
 **Previous:** [Episode 9, The Learning Rate, by Hand](https://youtu.be/9H0EDfR4wFo) · [episode page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)
 
-**Next:** Episode 11, where gradient descent gets stuck. Saddles, shaped like a potato chip, valleys that aren't the deepest one, and momentum, the trick that helps a rolling ball get through. Coming next; the get-ahead notebook is ready: [Episode 11 - Gradient Descent](../notebooks/Episode%2011%20-%20Gradient%20Descent.ipynb).
+**Next:** [Episode 11, Where Gradient Descent Gets Stuck](https://youtu.be/eEh0VeqEbX4) · [episode page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/). Saddles, shaped like a potato chip, a flat stretch where every step is tiny, and valleys that aren't the deepest one. Momentum, the rolling ball this video promises for Episode 11, got an episode of its own: Episode 12, Momentum, by Hand.
 
 [← Back to the course](../README.md)

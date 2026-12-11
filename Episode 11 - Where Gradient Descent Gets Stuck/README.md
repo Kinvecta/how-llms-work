@@ -1,0 +1,213 @@
+# Episode 11 · Where Gradient Descent Gets Stuck
+
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt)
+
+<a href="https://youtu.be/eEh0VeqEbX4"><img src="thumbnail.png" width="560" alt="Watch Episode 11: Where Gradient Descent Gets Stuck"></a>
+
+**Length:** 21:52 · **Part II:** How Machines Learn · **Math:** slope zero is not always the bottom, the factors 1 − 2η and 1 + 2η on a saddle, where a factored slope is zero, local and global minimum · **Code:** NumPy and matplotlib, runs anywhere
+
+A loss curve starts at about 1, falls fast, and by step 4 it is within a hundredth of zero. Then it sits there, flat, all the way to step 11. Has training finished? No: a few steps later the curve bends, and by step 18 it has dropped right through the floor. It was never at the bottom. It was balanced almost exactly on a ridge, and for eight whole steps the loss curve couldn't tell the difference. That is the first puzzle of this episode. The second: two hikers start close together, one on each side of a small hilltop, with the same rule and the same step size. One finishes with a loss of 0. The other finishes with a loss of 27, and stays there for good. Neither made a mistake. This episode works both puzzles by hand, in three parts: the saddle and the flat stretch, two places that look finished and aren't; two valleys, and why the starting point decides where you end; and what noise does about it, with one myth.
+
+> **How this episode teaches.** This one is built for a pencil. Eleven times, the video asks a question, shows everything you need on screen, and pauses for a few seconds so you can predict the answer before it is revealed. Two longer checks, one after each of the first two parts, ask you to pause and work a full problem. The notebook marks the same moments with **Predict first**.
+
+> **Momentum moved.** Episode 10 promised momentum for this episode as well. Worked by hand it needed room, so it gets the next episode to itself: Episode 12, Momentum, by Hand.
+
+## What you'll learn
+
+- Why slope zero does not mean you are at the bottom
+- What a saddle is, why one knob shrinks while the other grows, and why a flat loss curve can fool you
+- Why no learning rate is small enough to keep you on a ridge: the factor is 1 + 2η, bigger than 1 for every η above zero
+- How to predict when the escape comes: 1.5 six times over is about 11, so z₂ gains a zero every six steps
+- Why a flat stretch crawls, and why halving η there doubles the wait
+- How to find where a curve is level from its factored slope, and tell valleys from a hilltop by their heights
+- What local minimum and global minimum mean, and why the starting point decides which one you reach
+- What mini-batch noise helps with (a nudge off a ridge) and what it does not (the flat stretch, the deep valley)
+
+## Key ideas
+
+- Gradient descent stops wherever the slope is zero, and that is not always the bottom. This episode shows three places that look finished and aren't: a saddle, a flat stretch, and a valley that is not the deepest.
+- The saddle is the loss z₁² − z₂². z₁² is a valley, like Episode 9's; −z₂² is that valley flipped upside down, a hill. The slopes are 2z₁ and −2z₂. Right in the middle the ground is level in every direction. The line where z₂ = 0 is the ridge.
+- With η = 0.25, each step halves z₁ and multiplies z₂ by 1.5. Two factors: ½ and 1.5. In Episode 9 a factor bigger than 1 meant the step was too big, and a smaller η fixed it. Not here: this factor is 1 + 2η, bigger than 1 for any η above zero. On a hill, no step size is small enough; a smaller η only makes the escape slower.
+- Start a thousandth off the ridge, at (1, 0.001). The loss falls from 1 and stays within 0.01 of zero from step 4 to step 11, while z₂ quietly grows. z₂ passes 1 at step 18, and the loss is about −2.2. Why 18: 1.5 six times over is about 11, so every six steps z₂ gains a zero, and 0.001 needs three zeros.
+- Start exactly on the ridge, z₂ = 0, and it never leaves: 1.5 × 0 = 0. The point slides to the middle, where both slopes are zero. The slope is zero, but this is not a valley. A smaller nudge only delays things: from one millionth the exact count is 35 steps. Any nudge at all gets you off; only a perfect balance stays.
+- An easy mistake: seeing a loss curve go flat and deciding training is done. A flat curve says the steps have stopped helping. It doesn't say why. While the loss sat flat, z₂ never stopped growing. Before you call it finished, check whether the knobs are still moving.
+- On a flat stretch, with slope 0.001 everywhere and η = 0.1, one step moves 0.0001, so a distance of 1 takes 10,000 steps. Nothing grows here; every step is the same tiny size. Halve η, and 10,000 steps become 20,000: Episode 9's myth, "a smaller learning rate is always safer", with a number on it.
+- The two-valley curve is 3z⁴ + 4z³ − 12z² + 32. Its slope factors into 12z (z − 1)(z + 2), which is zero as soon as any one piece is zero: at z = −2, 0 and 1. Their heights are 0, 32 and 27: a deep valley, a hilltop and a shallow valley.
+- With η = 0.01, a start at z = 0.5 steps to 0.575 and settles at z = 1, loss 27. A start at z = −0.5 steps to −0.635 and settles at z = −2, loss 0. The starts are a distance of 1 apart. Nothing in the rule knows the other valley exists: each step only asks which way is down, right here.
+- The lowest point of all is the global minimum. A valley that is only the lowest in its own neighborhood is a local minimum. 3Blue1Brown: there is "no guarantee that the local minimum you land in will be the smallest possible value for the cost function".
+- Mini-batch noise (Episode 10) is a nudge, not a cure. On the toy ridge the jiggle is the nudge, but getting away from a real saddle can still be slow. Ruder's survey gives both sides: the noise "enables it to jump to new and potentially better local minima", and the same noise "complicates convergence to the exact minimum". It does nothing for the flat stretch, and it is no promise of the deep valley.
+- The myth: "gradient descent always reaches the best answer." False, but there is a real case for it. Ruder: batch gradient descent is "guaranteed to converge to the global minimum for convex error surfaces". Converge means settle; convex means one bowl, no other dips. The case against is this episode.
+- How bad is it for real models? Ruder reports that Dauphin and colleagues argue the difficulty comes "not from local minima but from saddle points". Goodfellow, Bengio and Courville (2016) start from the worry, that local minima "can be problematic if they have high cost in comparison to the global minimum", and then offer some comfort: experts, they wrote, "now suspect" that for large enough networks "most local minima have a low cost function value". Suspect is not a proof.
+
+## Worked by hand
+
+**The saddle.** Loss z₁² − z₂², slopes 2z₁ and −2z₂, η = 0.25, start (1, 0.001).
+
+**Step 1.**
+
+| Knob | Slope | A quarter of it | New value |
+|:--:|:--:|:--:|:--:|
+| z₁ | 2 × 1 = 2 | 0.5 | 1 − 0.5 = **0.5** |
+| z₂ | −2 × 0.001 = −0.002 | −0.0005 | 0.001 − (−0.0005) = **0.0015** |
+
+The new loss is 0.5² = 0.25 (z₂ is far too small to matter): from 1, down to a quarter. Step 2: z₁ = 0.25, z₂ = 0.00225, loss 0.25² = 1/16 ≈ 0.06.
+
+**The whole run.** z₁ is halved and z₂ is multiplied by 1.5, every step.
+
+| Step | z₁ | z₂ | Loss |
+|:--:|:--:|:--:|:--:|
+| 0 | 1 | 0.001 | 1.000 |
+| 1 | 0.5 | 0.0015 | 0.250 |
+| 2 | 0.25 | 0.00225 | 0.062 |
+| 3 | 0.125 | 0.0034 | 0.016 |
+| 4 | 0.0625 | 0.0051 | 0.004 |
+| 6 | 0.016 | 0.011 | 0.000 |
+| 8 | 0.004 | 0.026 | −0.001 |
+| 11 | 0.000 | 0.086 | −0.007 |
+| 12 | 0.000 | 0.130 | −0.017 |
+| 16 | 0.000 | 0.657 | −0.431 |
+| 17 | 0.000 | 0.985 | −0.971 |
+| 18 | 0.000 | **1.48** | **−2.18** |
+
+From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look finished. One caution: a real loss can't go below zero (squared errors and surprisal never do). This toy landscape has no floor, so read the number as height and stop the table here.
+
+**Why 18.** 1.5 × 1.5 × 1.5 × 1.5 × 1.5 × 1.5 ≈ 11, call it 10: every 6 steps, z₂ gains a zero. 0.001 → 0.01 → 0.1 → 1 is three zeros, and 3 × 6 = 18.
+
+**The start decides the wait.**
+
+| Starting z₂ | Zeros to gain | Steps until z₂ passes 1 |
+|:--:|:--:|:--:|
+| 0.001 | 3 | 18 |
+| 0.000001 | 6 | 35 (about 6 × 6) |
+| 0 exactly | | never: 1.5 × 0 = 0 |
+
+**The flat stretch.** Slope 0.001 everywhere, η = 0.1: one step = 0.1 × 0.001 = 0.0001, so a distance of 1 takes **10,000** steps. With η = 0.05: **20,000**.
+
+**Check 1.** Same saddle, η = 0.5, start (1, 0.01). For z₁, take away η × 2z₁: 0.5 × 2 = 1, so all of it goes and the factor is 0. For z₂, all of it is added and the factor is 2. z₁ lands on 0 in a single step. z₂ doubles: 0.01, 0.02, 0.04, 0.08 after three steps. With η = 0.25, the same three steps reach only about 0.03. Here the bigger step left the saddle faster; don't push it, though: at η = 1, Episode 9's valley bounces forever.
+
+**Two valleys: the slope, piece by piece.** The loss is 3z⁴ + 4z³ − 12z² + 32. The pattern from Episode 5: bring the power down to the front, and lower the power by one.
+
+| Piece | Its slope |
+|:--:|:--:|
+| 3z⁴ | 3 × 4z³ = 12z³ |
+| 4z³ | 4 × 3z² = 12z² |
+| −12z² | −12 × 2z = −24z |
+| 32 | 0 |
+
+12z³ + 12z² − 24z = 12z (z² + z − 2) = **12z (z − 1)(z + 2)**. It is zero when z = 0, when z = 1, or when z = −2.
+
+**Their heights.**
+
+| z | Work | Loss | What it is |
+|:--:|---|:--:|---|
+| −2 | 3 × 16 = 48; 4 × (−8) = −32; 12 × 4 = 48 (subtract); 48 − 32 = 16; 16 − 48 = −32; −32 + 32 | **0** | deep valley (global minimum) |
+| 0 | every term with a z disappears | **32** | hilltop |
+| 1 | 3 + 4 = 7; 7 − 12 = −5; −5 + 32 | **27** | shallow valley (local minimum) |
+
+**The first step of each walk, η = 0.01.**
+
+| Start | 12z | × (z − 1) | × (z + 2) = slope | Downhill | Step | Lands at | Settles at |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| 0.5 | 6 | 6 × (−0.5) = −3 | −3 × 2.5 = **−7.5** | right | 0.075 | **0.575** | z = 1, loss 27 |
+| −0.5 | −6 | −6 × (−1.5) = 9 | 9 × 1.5 = **13.5** | left | 0.135 | **−0.635** | z = −2, loss 0 |
+
+Downhill points away from 0 on both sides. That is what makes 0 a hilltop.
+
+**Check 2.** Start at z = 2, η = 0.01. 12 × 2 = 24; z − 1 = 1; z + 2 = 4; 24 × 4 = 96. One hundredth of 96 is 0.96, so the step lands at 1.04, right beside the shallow valley, and that is where it settles: loss 27. To reach loss 0: a different starting point; a bigger step that happens to jump the hilltop (luck, not a plan); or something that carries us over the hilltop instead of stopping at the first level place. Whether it carries us to the right valley is another question.
+
+## Key terms
+
+| Term | Meaning |
+|---|---|
+| Loss | How wrong the model is. Picture it as your height on a landscape |
+| Slope | Nudge a knob a little: how fast does the loss change? Positive means uphill in that direction (Episode 5) |
+| Step size, η (eta) | The learning rate: how big a step we take (Episode 9) |
+| Factor | The number each step multiplies by (Episode 9) |
+| Saddle | Ground that curves up in one direction and down in another, like a potato chip. Level in the middle, but not a valley |
+| Ridge | The line along the top of the saddle's hill (z₂ = 0) |
+| Flat stretch | A long stretch of ground with a tiny slope, where every step is tiny |
+| Global minimum | The lowest point of all |
+| Local minimum | A valley that is only the lowest in its own neighborhood |
+| Converge | Settle |
+| Convex | The math word for one bowl, no other dips |
+| Cost | Another word for loss (Goodfellow, Bengio and Courville's word) |
+
+## Run the notebook
+
+The [companion notebook](notebook.ipynb) works every calculation the way the video does, prints each line of the worksheet with exact fractions, plots the loss curve that looks finished, the two-valley curve with both walks and the noisy runs off the ridge, and checks every value with an `assert`. Where the video pauses, the notebook says **Predict first**. It runs in seconds.
+
+| Part | What it shows | Matches the video |
+|:--:|---|---|
+| 1 | The saddle: the loss curve up to step 11 (plot), the slopes checked against a numerical nudge, the two factors and 1 + 2η for smaller and smaller η, steps one and two by hand, why 18, the whole table and the full curve (plots), and a start exactly on the ridge | ½ and 1.5 · 0.5, 0.0015 · 0.25, 0.00225 · 18 · 1.5⁶ ≈ 11 · steps 4 to 11 · −2.2 · never · 35 |
+| 2 | The flat stretch, walked one step at a time | 0.0001 · 10,000 · 20,000 |
+| 3 | Check 1: the same saddle with η = 0.5 | 0 and 2 · 0.08 · about 0.03 |
+| 4 | Two valleys: the slope piece by piece and its factored form, checked exactly and against a numerical nudge; the three level places; their heights by hand; the walk from each side of the hilltop (plot) | 12z (z − 1)(z + 2) · −2, 0, 1 · 0, 32, 27 · 0.5 → 0.575 · −0.5 → −0.635 · 1 and −2 |
+| 5 | Check 2: the walk from z = 2, and what a bigger step does from the same start | 96 · 1.04 · 27 |
+| 6 | Noise: a start exactly on the ridge with tiny random nudges, 200 seeded runs (plot); the flat stretch with the same kind of noise; and the myth: one bowl against two valleys from 51 starts | a nudge, not a cure |
+| 7 | Try it: a smaller nudge, starts between −3 and 2, and one step from z = −3 by hand, each with a self-check | your numbers · −1.56 |
+| Recap | The sections the get-ahead notebook carried: the learning rate (Episode 9), mean versus sum and mini-batches (Episode 10) | Episodes 9 and 10 |
+
+Or run it locally:
+
+```bash
+git clone https://github.com/Kinvecta/how-llms-work.git
+cd how-llms-work
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python tools/check_notebooks.py "Episode 11 - Where Gradient Descent Gets Stuck/notebook.ipynb"
+# PASS  Episode 11 - Where Gradient Descent Gets Stuck/notebook.ipynb
+```
+
+## Try it
+
+A pencil and a quarter of an hour.
+
+1. In the notebook, run the saddle, then make the starting nudge smaller and watch the escape come later (`my_nudge`, `my_guess_steps`).
+2. Start the two-valley curve from a few places between −3 and 2, and guess the ending before you run it (`my_starts`, `my_guesses`).
+3. By hand, take one step from z = −3 with η = 0.01, and notice where it lands (`my_slope`, `my_landing`). The answer is in the notebook.
+
+The one mistake to avoid: reading a flat loss curve as finished.
+
+## Check your understanding
+
+1. On the saddle z₁² − z₂² with η = 0.25, what does each step do to z₁ and to z₂? Why can't a smaller η fix the factor on z₂?
+2. From (1, 0.001), the loss stays within 0.01 of zero from step 4 to step 11. Was training finished? What would have told you?
+3. Why does z₂ pass 1 at about step 18? About how many steps from a start of one millionth?
+4. Start exactly on the ridge, z₂ = 0. What happens, and why is the middle of the saddle not a valley?
+5. On a flat stretch with slope 0.001 and η = 0.1, how many steps does a distance of 1 take? What happens if you halve η?
+6. Same saddle, but η = 0.5 and a start at (1, 0.01). What are the two factors, where is z₁ after one step, and what is z₂ after three?
+7. The slope of the two-valley curve is 12z (z − 1)(z + 2). Where is it zero, and how do you tell which of those places are valleys?
+8. With η = 0.01, where does one step land from z = 0.5, and from z = −0.5? Where does each walk end?
+9. From z = 2 with η = 0.01: what is the slope, where does one step land, and what would have to change to reach loss 0?
+10. "Gradient descent always reaches the best answer." True or false? What is the case for it, and what does mini-batch noise change?
+
+<details><summary>Answers</summary>
+
+1. z₁ is halved (it becomes z₁ − ¼ × 2z₁) and z₂ is multiplied by 1.5 (subtracting a quarter of −2z₂ adds half of it). The z₂ factor is 1 + 2η, which is bigger than 1 for any η above zero. On a hill, no step size is small enough; a smaller η only makes the escape slower.
+2. No. It was balanced almost exactly on a ridge, and by step 18 the loss had dropped to about −2.2. A flat curve says the steps have stopped helping, not why. The knobs would have told you: while the loss sat flat, z₂ never stopped growing.
+3. 1.5 six times over is about 11, call it 10, so every six steps z₂ gains a zero. From 0.001 it needs three zeros: 3 × 6 = 18. From one millionth it needs six zeros, about 6 × 6; the exact count is 35 steps.
+4. It never leaves: 1.5 × 0 = 0, step after step, while z₁ keeps halving toward the middle. At the middle both slopes are zero, but the ground falls away along z₂, so it is not a valley. Any nudge at all gets you off; only a perfect balance stays.
+5. One step is 0.1 × 0.001 = 0.0001, so a distance of 1 takes 10,000 steps. Nothing grows here, so every step is the same tiny size. Halve η and it takes 20,000.
+6. For z₁: 0.5 × 2 = 1, so all of it is taken away and the factor is 0. For z₂ all of it is added: the factor is 2. z₁ is 0 after one step. z₂ goes 0.01, 0.02, 0.04, 0.08. (With η = 0.25, three steps reach only about 0.03.)
+7. A product is zero as soon as any one piece is zero, and only then: 12z = 0 at z = 0, z − 1 = 0 at z = 1, z + 2 = 0 at z = −2. The slope is zero at all three, so it cannot tell them apart; their heights can. The loss is 0 at −2 (deep valley), 32 at 0 (hilltop) and 27 at 1 (shallow valley).
+8. From 0.5: 12 × 0.5 = 6; 6 × (−0.5) = −3; −3 × 2.5 = −7.5. A negative slope means downhill is to the right; the step is 0.075, to 0.575, and the walk settles at z = 1, loss 27. From −0.5: −6 × (−1.5) = 9; 9 × 1.5 = 13.5. Positive, so downhill is to the left; the step is 0.135, to −0.635, and the walk settles at z = −2, loss 0.
+9. 12 × 2 = 24; 24 × 1 × 4 = 96. One hundredth of 96 is 0.96, so it lands at 1.04 and settles in the shallow valley, loss 27. To reach 0: a different starting point; a bigger step that happens to jump the hilltop (luck, not a plan); or something that carries us over the hilltop, though whether it carries us to the right valley is another question.
+10. False. The case for it: on a single bowl, with a small enough step, it does. Ruder writes that batch gradient descent is "guaranteed to converge to the global minimum for convex error surfaces". The case against: a ridge and a shallow valley, where it stops short, and a flat stretch, where it crawls. Noise can nudge you off a ridge, and at a fixed step size it keeps you from settling exactly; it does nothing for the flat stretch and is no promise of the deep valley.
+
+</details>
+
+## Further reading
+
+- The [research brief](research-brief.md) for this episode, with every source
+- Ruder, "An overview of gradient descent optimization algorithms", arXiv:1609.04747 (2016), §2.1 (batch gradient descent), §2.2 (stochastic gradient descent) and §3 (challenges)
+- Dauphin et al., "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization", arXiv:1406.2572 (2014), as reported by Ruder
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §8.2.2 (local minima)
+- 3Blue1Brown, *Neural networks*, "Gradient descent, how neural networks learn"
+
+---
+
+**Previous:** [Episode 10, Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](https://youtu.be/775cpR2pelw) · [episode page](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)
+
+**Next:** Episode 12, Momentum, by Hand. A rolling ball doesn't forget: it carries its speed from one moment into the next. What that does on this episode's flat stretch, its saddle and its two valleys, worked by hand. Coming next; the get-ahead notebook is ready: [Episode 12 - Momentum](../notebooks/Episode%2012%20-%20Momentum.ipynb).
+
+[← Back to the course](../README.md)

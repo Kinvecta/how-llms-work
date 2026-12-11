@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://www.youtube.com/playlist?list=PLAw1yNagEJRM"><img src="docs/assets/banner.svg" alt="How Large Language Models Work: from math to transformers. A free 34-episode course by Kinvecta." width="100%"></a>
+  <a href="https://www.youtube.com/playlist?list=PLAw1yNagEJRM"><img src="docs/assets/banner.svg" alt="How Large Language Models Work: from math to transformers. A free 35-episode course by Kinvecta." width="100%"></a>
 </p>
 
 <p align="center">
-  <a href="#video-tutorials">videos</a> | <a href="#course">course</a> | <a href="#how-it-works">how it works</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#one-sentence-thirty-four-episodes">the running sentence</a> | <a href="#faq">FAQ</a>
+  <a href="#video-tutorials">videos</a> | <a href="#course">course</a> | <a href="#how-it-works">how it works</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#one-sentence-thirty-five-episodes">the running sentence</a> | <a href="#faq">FAQ</a>
 </p>
 
 <br>
@@ -20,15 +20,15 @@
 <p align="center">
   <a href="https://www.youtube.com/playlist?list=PLAw1yNagEJRM"><img alt="YouTube playlist" src="https://img.shields.io/badge/YouTube-playlist-red?logo=youtube&logoColor=white"></a>
   <a href="https://youtu.be/rXTCgq-qoJA"><img alt="Series trailer" src="https://img.shields.io/badge/watch-trailer-red?logo=youtube&logoColor=white"></a>
-  <a href="#course"><img alt="19 companion notebooks" src="https://img.shields.io/badge/notebooks-19-F9AB00?logo=jupyter&logoColor=white"></a>
-  <a href="course/"><img alt="34 episodes in 6 parts" src="https://img.shields.io/badge/course-34%20episodes%20%C2%B7%206%20parts-FFC400"></a>
+  <a href="#course"><img alt="20 companion notebooks" src="https://img.shields.io/badge/notebooks-20-F9AB00?logo=jupyter&logoColor=white"></a>
+  <a href="course/"><img alt="35 episodes in 6 parts" src="https://img.shields.io/badge/course-35%20episodes%20%C2%B7%206%20parts-FFC400"></a>
   <a href="docs/glossary.md"><img alt="Glossary and notation" src="https://img.shields.io/badge/glossary-%26%20notation-8FB4E8"></a>
   <a href="https://github.com/Kinvecta/ai-training"><img alt="See also: Kinvecta AI Training" src="https://img.shields.io/badge/see%20also-AI%20Training-0A1A2F"></a>
   <a href="https://github.com/Kinvecta/how-llms-work/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Kinvecta/how-llms-work?style=social"></a>
 </p>
 
 > [!NOTE]
-> **New episodes land here as they are released.** Episode 1 is out with its video, slides, transcript, research brief and notebook. Episodes 2 to 10 are out too, each with its page, slides, transcript, brief and notebook (Episode 10 premieres on 12 November). The notebooks for Episodes 11–19 are already here and run today; their videos are in production. Watch the repository (Custom → Releases) or [subscribe on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) to hear when the next one ships.
+> **New episodes land here as they are released.** Episode 1 is out with its video, slides, transcript, research brief and notebook. Episodes 2 to 11 are out too, each with its page, slides, transcript, brief and notebook (Episode 11 was released on 12 December 2026). The notebooks for Episodes 12–20 are already here and run today; their videos are in production. Watch the repository (Custom → Releases) or [subscribe on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) to hear when the next one ships.
 
 <details>
 <summary><b>Table of Contents</b></summary>
@@ -38,7 +38,7 @@
 - [course](#course)
 - [how it works](#how-it-works)
   - [the series at a glance](#the-series-at-a-glance)
-- [one sentence, thirty-four episodes](#one-sentence-thirty-four-episodes)
+- [one sentence, thirty-five episodes](#one-sentence-thirty-five-episodes)
 - [video tutorials](#video-tutorials)
 - [run the notebooks](#run-the-notebooks)
 - [teach it](#teach-it)
@@ -62,11 +62,11 @@
 
 *How Large Language Models Work: From Math to Transformers* is a free video course that opens the black box and builds a large language model up from the math, one idea at a time.
 
-- **34 episodes in six parts**, from "what is an LLM?" through vectors, probability and calculus, to neural networks, attention, a tiny GPT, and how real models are trained, scaled and evaluated
+- **35 episodes in six parts**, from "what is an LLM?" through vectors, probability and calculus, to neural networks, attention, a tiny GPT, and how real models are trained, scaled and evaluated
 - **Plain words first**, with a picture you already know; then a **Math Lab** with the full derivation for anyone who wants it
 - **A companion notebook for every episode** that reproduces every number on screen, with an `assert` on each one, and runs in Colab with no install
 - **A research brief with sources** for every claim, and a [glossary](docs/glossary.md) that fixes each symbol once for the whole series
-- **One running sentence**, "The cat sat on the mat because it was tired.", carried through all thirty-four episodes
+- **One running sentence**, "The cat sat on the mat because it was tired.", carried through all thirty-five episodes
 
 </td>
 <td width="56%" valign="top">
@@ -86,7 +86,7 @@
 
 Start with Episode 1, or the 4-minute trailer for the whole plan. New episodes are added to the same playlist.
 
-[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [Episode 2](https://youtu.be/onxRHQlY-TI) · [Episode 3](https://youtu.be/RwVAxe58lqE) · [Episode 4](https://youtu.be/WAzPH6pRwUc) · [Episode 5](https://youtu.be/gYxNFd3bLk8) · [Episode 6](https://youtu.be/5emurxC67Mw) · [Episode 7](https://youtu.be/ia7aFhn_20k) · [Episode 8](https://youtu.be/u1bSbpKfF6g) · [Episode 9](https://youtu.be/9H0EDfR4wFo) · [Episode 10](https://youtu.be/775cpR2pelw) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM)
+[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [Episode 2](https://youtu.be/onxRHQlY-TI) · [Episode 3](https://youtu.be/RwVAxe58lqE) · [Episode 4](https://youtu.be/WAzPH6pRwUc) · [Episode 5](https://youtu.be/gYxNFd3bLk8) · [Episode 6](https://youtu.be/5emurxC67Mw) · [Episode 7](https://youtu.be/ia7aFhn_20k) · [Episode 8](https://youtu.be/u1bSbpKfF6g) · [Episode 9](https://youtu.be/9H0EDfR4wFo) · [Episode 10](https://youtu.be/775cpR2pelw) · [Episode 11](https://youtu.be/eEh0VeqEbX4) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM)
 
 </td>
 <td width="33%" valign="top">
@@ -112,7 +112,7 @@ Each episode has slides as a PDF, the transcript, a research brief with every so
 
 ## course
 
-Episodes 1 to 10 are out, with their pages here (Episode 10 premieres on 12 November). The notebooks for Episodes 11–19 are ready ahead of their videos, and each episode's folder (slides, transcript, research brief, page) is added here when its video is released. The full plan is in the [syllabus](course/).
+Episodes 1 to 11 are out, with their pages here (Episode 11 was released on 12 December 2026). The notebooks for Episodes 12–20 are ready ahead of their videos, and each episode's folder (slides, transcript, research brief, page) is added here when its video is released. The full plan is in the [syllabus](course/).
 
 | **#** | **episode** | **watch** | **notebook** | **materials** |
 |:--:|---|---|---|---|
@@ -126,16 +126,17 @@ Episodes 1 to 10 are out, with their pages here (Episode 10 premieres on 12 Nove
 | **8** | **[What Learning Means, Part 2: Maximum Likelihood, by Hand](Episode%2008%20-%20Maximum%20Likelihood/)**<br><sub>Part II · 10:36 · Two roads to one number, the likelihood by the chain rule, the log and the four moves to the loss, and the bell curve behind squared error</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/u1bSbpKfF6g) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2008%20-%20Maximum%20Likelihood/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2008%20-%20Maximum%20Likelihood/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2008%20-%20Maximum%20Likelihood/transcript/Episode%2008%20-%20Maximum%20Likelihood%20-%20transcript.txt) |
 | **9** | **[Gradient Descent, Part 1: The Learning Rate, by Hand](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)**<br><sub>Part II · 16:44 · The update rule read piece by piece, the factor 1 − 2ηκ, six learning rates by hand, and why the steepest direction sets the speed limit</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/9H0EDfR4wFo) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/transcript/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201%20-%20transcript.txt) |
 | **10** | **[Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)**<br><sub>Part II · 17:47 · One step that is calm on the mean and explodes on the sum, the gradient one dot at a time, why adding makes the valley N times as steep, and mini-batches: right on average, with noise that falls like 1/batch size</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/775cpR2pelw) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) |
-| **11** | **Where Gradient Descent Gets Stuck**<br><sub>Part II · Saddles, valleys that aren't the deepest one, and momentum</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2011%20-%20Gradient%20Descent.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2011%20-%20Gradient%20Descent.ipynb) | |
-| **12** | **Generalization: Overfitting, Validation, Regularization**<br><sub>Part II · Practice score vs exam score; held-out data; keeping models honest</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2012%20-%20Generalization.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2012%20-%20Generalization.ipynb) | |
-| **13** | **Turning Text into Training Examples**<br><sub>Part II · How one page of text becomes many next-token questions</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2013%20-%20Training%20Examples.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2013%20-%20Training%20Examples.ipynb) | |
-| **14** | **Tokens and Embeddings**<br><sub>Part II · Byte-pair encoding and the embedding table</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2014%20-%20Tokens%20and%20Embeddings.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2014%20-%20Tokens%20and%20Embeddings.ipynb) | |
-| **15** | **The Artificial Neuron and Activation Functions**<br><sub>Part III · Weighted sums, biases and the bend (ReLU, GELU) that makes depth useful</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2015%20-%20Neuron%20and%20Activations.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2015%20-%20Neuron%20and%20Activations.ipynb) | |
-| **16** | **Deep Networks and Backpropagation**<br><sub>Part III · Layers, and how blame flows backward through them</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2016%20-%20Backpropagation.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2016%20-%20Backpropagation.ipynb) | |
-| **17** | **Training a Network End to End**<br><sub>Part III · Putting the pieces together: data, forward pass, loss, gradients, optimizer</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2017%20-%20Training%20End%20to%20End.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2017%20-%20Training%20End%20to%20End.ipynb) | |
-| **18** | **What Networks Learn: Representations**<br><sub>Part III · Probing what the hidden layers encode</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2018%20-%20Representations.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2018%20-%20Representations.ipynb) | |
-| **19** | **Before Transformers: Counting Words**<br><sub>Part IV · N-gram models, smoothing and what counting can and cannot do</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2019%20-%20Counting%20Words.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2019%20-%20Counting%20Words.ipynb) | |
-| **20–34** | **Parts IV–VI: the transformer, building and scaling, beyond the basics**<br><sub>Attention, the transformer block, a tiny GPT, pretraining, scaling laws, post-training, failure modes, evaluation</sub> | ![planned](https://img.shields.io/badge/video-planned-555) | with each episode | [syllabus](course/) |
+| **11** | **[Where Gradient Descent Gets Stuck](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)**<br><sub>Part II · 21:52 · A loss curve that looks finished for eight steps and isn't, the saddle where one knob shrinks while the other grows, the flat stretch that takes 10,000 steps, two valleys where the start decides the ending (27 or 0), what mini-batch noise does about it, and the myth that gradient descent always reaches the best answer</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) |
+| **12** | **Momentum, by Hand**<br><sub>Part II · A rolling ball that carries its speed, on the flat stretch, the saddle and the two valleys</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2012%20-%20Momentum.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2012%20-%20Momentum.ipynb) | |
+| **13** | **Generalization: Overfitting, Validation, Regularization**<br><sub>Part II · Practice score vs exam score; held-out data; keeping models honest</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2013%20-%20Generalization.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2013%20-%20Generalization.ipynb) | |
+| **14** | **Turning Text into Training Examples**<br><sub>Part II · How one page of text becomes many next-token questions</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2014%20-%20Training%20Examples.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2014%20-%20Training%20Examples.ipynb) | |
+| **15** | **Tokens and Embeddings**<br><sub>Part II · Byte-pair encoding and the embedding table</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) | |
+| **16** | **The Artificial Neuron and Activation Functions**<br><sub>Part III · Weighted sums, biases and the bend (ReLU, GELU) that makes depth useful</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2016%20-%20Neuron%20and%20Activations.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2016%20-%20Neuron%20and%20Activations.ipynb) | |
+| **17** | **Deep Networks and Backpropagation**<br><sub>Part III · Layers, and how blame flows backward through them</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2017%20-%20Backpropagation.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2017%20-%20Backpropagation.ipynb) | |
+| **18** | **Training a Network End to End**<br><sub>Part III · Putting the pieces together: data, forward pass, loss, gradients, optimizer</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2018%20-%20Training%20End%20to%20End.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2018%20-%20Training%20End%20to%20End.ipynb) | |
+| **19** | **What Networks Learn: Representations**<br><sub>Part III · Probing what the hidden layers encode</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2019%20-%20Representations.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2019%20-%20Representations.ipynb) | |
+| **20** | **Before Transformers: Counting Words**<br><sub>Part IV · N-gram models, smoothing and what counting can and cannot do</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2020%20-%20Counting%20Words.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2020%20-%20Counting%20Words.ipynb) | |
+| **21–35** | **Parts IV–VI: the transformer, building and scaling, beyond the basics**<br><sub>Attention, the transformer block, a tiny GPT, pretraining, scaling laws, post-training, failure modes, evaluation</sub> | ![planned](https://img.shields.io/badge/video-planned-555) | with each episode | [syllabus](course/) |
 
 ## how it works
 
@@ -199,17 +200,17 @@ flowchart LR
 | Part | Episodes | You will be able to | Status |
 |:--:|:--:|---|---|
 | **I** · Foundations | 1–6 | Say what an LLM computes, and use vectors, matrices, probability, derivatives and the gradient to describe it | Eps 1–6 out |
-| **II** · How machines learn | 7–14 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–10 out · notebooks ready |
-| **III** · Neural networks | 15–18 | Build a neuron, backpropagate through a deep network, train one end to end, and probe what it learned | notebooks ready |
-| **IV** · The transformer | 19–26 | Explain why counting words isn't enough, how attention works, and build a tiny GPT | notebook 19 ready |
-| **V** · Building and scaling | 27–30 | Describe pretraining, scaling laws, training at scale and post-training | planned |
-| **VI** · Beyond the basics | 31–34 | Weigh new architectures, LLM systems, failure modes, evaluation and governance | planned |
+| **II** · How machines learn | 7–15 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–11 out · notebooks ready |
+| **III** · Neural networks | 16–19 | Build a neuron, backpropagate through a deep network, train one end to end, and probe what it learned | notebooks ready |
+| **IV** · The transformer | 20–27 | Explain why counting words isn't enough, how attention works, and build a tiny GPT | notebook 20 ready |
+| **V** · Building and scaling | 28–31 | Describe pretraining, scaling laws, training at scale and post-training | planned |
+| **VI** · Beyond the basics | 32–35 | Weigh new architectures, LLM systems, failure modes, evaluation and governance | planned |
 
-## one sentence, thirty-four episodes
+## one sentence, thirty-five episodes
 
 > **"The cat sat on the mat because it was tired."**
 
-The same sentence runs through every episode. In Episode 1 it's eleven GPT-2 tokens and a probability for each one. Later it becomes vectors (Episode 2), training examples (Episode 13), embeddings (Episode 14), attention ("it" looking back at "cat"), and finally text a tiny GPT generates on its own. Here is what GPT-2 small does with it today:
+The same sentence runs through every episode. In Episode 1 it's eleven GPT-2 tokens and a probability for each one. Later it becomes vectors (Episode 2), training examples (Episode 14), embeddings (Episode 15), attention ("it" looking back at "cat"), and finally text a tiny GPT generates on its own. Here is what GPT-2 small does with it today:
 
 | prefix | next token | GPT-2 small | rank |
 |---|---|--:|:--:|
@@ -318,6 +319,15 @@ Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=P
 </td>
 </tr>
 <tr>
+<td width="40%"><a href="https://youtu.be/eEh0VeqEbX4"><img src="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/thumbnail.png" width="100%" alt="Watch Episode 11: Where Gradient Descent Gets Stuck"></a></td>
+<td valign="top">
+<b><a href="https://youtu.be/eEh0VeqEbX4">Episode 11 · Where Gradient Descent Gets Stuck</a></b><br>
+<sub><b>Length:</b> 21:52 · <b>Part II:</b> How Machines Learn · <a href="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/">Materials&nbsp;→</a></sub>
+<p>A loss curve falls from 1 to almost exactly zero and then sits flat for eight steps. Finished? No: by step 18 it has dropped through the floor. It was balanced on a ridge. We work three places where gradient descent looks finished and isn't. On the saddle z₁² − z₂², every step halves one knob and multiplies the other by 1.5, and no learning rate is small enough to stay on the ridge. On a flat stretch with slope 0.001, a distance of 1 takes 10,000 steps. On a curve with two valleys, level at −2, 0 and 1 with heights 0, 32 and 27, a start at 0.5 ends at loss 27 and a start at −0.5 ends at loss 0. Then what mini-batch noise does about it (a nudge, not a cure), and the myth that gradient descent always reaches the best answer. With eleven pauses to predict each answer first.</p>
+<p><b>The idea to keep:</b> <i>Gradient descent stops wherever the slope is zero, and that is not always the bottom. A flat loss curve says the steps have stopped helping, not why; and with two valleys, the start decides the ending.</i></p>
+</td>
+</tr>
+<tr>
 <td width="40%"><a href="https://youtu.be/rXTCgq-qoJA"><img src="docs/assets/trailer-thumbnail.png" width="100%" alt="Watch the series trailer"></a></td>
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/rXTCgq-qoJA">Series trailer · From Math to Transformers</a></b><br>
@@ -329,7 +339,7 @@ Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=P
 
 ## run the notebooks
 
-Every notebook runs in **Google Colab** with no install: open it from the [course table](#course) and choose *Runtime → Run all*. The notebooks for Episodes 2–13 use only `numpy` and `matplotlib`; the ones that measure a real model download GPT-2 small (about 500 MB) once. A CPU is enough for all of them.
+Every notebook runs in **Google Colab** with no install: open it from the [course table](#course) and choose *Runtime → Run all*. The notebooks for Episodes 2–14 use only `numpy` and `matplotlib`; the ones that measure a real model download GPT-2 small (about 500 MB) once. A CPU is enough for all of them.
 
 **Locally** (Python 3.12+, the same as Colab):
 
@@ -342,7 +352,7 @@ pip install -r requirements.txt
 python tools/check_notebooks.py --fast
 # PASS  Episode 02 - Numbers as Geometry Vectors/notebook.ipynb  (1 s)
 # ...
-# 12 passed, 0 failed, 7 skipped
+# 13 passed, 0 failed, 7 skipped
 python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipynb"
 # PASS  Episode 01 - What an LLM Really Is/notebook.ipynb
 ```
@@ -360,7 +370,8 @@ python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipy
 | Multiply three probabilities two ways, and run the grid search with your own τ | the try-it cell of the [Episode 8 notebook](Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) |
 | Pick your own κ, slide η across 1/κ, and race 0.278 against 1/3 | the try-it cell of the [Episode 9 notebook](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
 | Run the mean against the sum at your own η, draw mini-batches of one, two and eight, and work a variance by hand | the try-it cell of the [Episode 10 notebook](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
-| Get ahead: where gradient descent gets stuck (with recaps of the learning rate, mean vs sum and mini-batches) | [Episode 11 notebook](notebooks/Episode%2011%20-%20Gradient%20Descent.ipynb) |
+| Make the saddle's starting nudge smaller, start the two-valley curve anywhere between −3 and 2, and take one step from z = −3 by hand | the try-it cells of the [Episode 11 notebook](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
+| Get ahead: momentum, by hand (a rolling ball on Episode 11's flat stretch, saddle and two valleys) | [Episode 12 notebook](notebooks/Episode%2012%20-%20Momentum.ipynb) |
 
 ## teach it
 
@@ -396,7 +407,7 @@ Because it is open, small and well documented, so every number in the video can 
 <details>
 <summary><b>When do the next episodes come out?</b></summary>
 
-As they are finished. The notebooks for Episodes 11–19 are already here. Subscribe to the [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) or watch this repository's releases to hear about each one.
+As they are finished. The notebooks for Episodes 12–20 are already here. Subscribe to the [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) or watch this repository's releases to hear about each one.
 </details>
 
 <details>
@@ -436,8 +447,9 @@ Used the series in a class, a study group, or to build something? Share it in [D
 | [`Episode 08 - Maximum Likelihood`](Episode%2008%20-%20Maximum%20Likelihood/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) |
 | [`Episode 09 - Gradient Descent, Part 1`](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
 | [`Episode 10 - Gradient Descent, Part 2`](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
-| [`notebooks/`](notebooks/) | Companion notebooks for Episodes 11–19, ready ahead of their videos |
-| [`course/`](course/) | Syllabus: all 34 episodes, six parts, outcomes |
+| [`Episode 11 - Where Gradient Descent Gets Stuck`](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
+| [`notebooks/`](notebooks/) | Companion notebooks for Episodes 12–20, ready ahead of their videos |
+| [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
 | [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) and the README's images |
 | [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts |
 | [`requirements.txt`](requirements.txt) | Pinned versions of everything the notebooks import |
