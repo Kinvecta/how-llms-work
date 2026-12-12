@@ -10,9 +10,9 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
-**Play with it:** [open the Episode 9 playground](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html): three scenes, *The valley*, *Two knobs* and *The stretched bowl*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+**Play with it:** [open the Episode 9 playground](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html): four scenes, *The valley*, *Two knobs*, *The stretched bowl* and *Four walkers*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
-<a href="https://kinvecta.github.io/how-llms-work/episodes/09/playground.html"><img src="playground.jpg" width="560" alt="The Episode 9 playground: The valley · Two knobs · The stretched bowl"></a>
+<a href="https://kinvecta.github.io/how-llms-work/episodes/09/playground.html"><img src="playground.jpg" width="560" alt="The Episode 9 playground: The valley · Two knobs · The stretched bowl · Four walkers"></a>
 
 ## What you'll learn
 

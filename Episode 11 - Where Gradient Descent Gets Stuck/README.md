@@ -14,9 +14,9 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
-**Play with it:** [open the Episode 11 playground](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html): three scenes, *The saddle*, *Two valleys* and *The flat stretch*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+**Play with it:** [open the Episode 11 playground](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html): four scenes, *The saddle*, *Two valleys*, *The flat stretch* and *Which valley?*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
-<a href="https://kinvecta.github.io/how-llms-work/episodes/11/playground.html"><img src="playground.jpg" width="560" alt="The Episode 11 playground: The saddle · Two valleys · The flat stretch"></a>
+<a href="https://kinvecta.github.io/how-llms-work/episodes/11/playground.html"><img src="playground.jpg" width="560" alt="The Episode 11 playground: The saddle · Two valleys · The flat stretch · Which valley?"></a>
 
 ## What you'll learn
 

@@ -33,16 +33,34 @@ def topo() -> str:
            "<path d='" + " ".join(paths) + "' fill='none' stroke='%238FB4E8' stroke-opacity='.07' stroke-width='1.2'/></svg>")
     return 'url("data:image/svg+xml,' + svg.replace('"', "'").replace("<", "%3C").replace(">", "%3E").replace("#", "%23") + '")'
 
+def strip(js: str) -> str:
+    """Drop indentation and comments (except the leading doc block) from the inlined kit; kit.js itself stays readable."""
+    head, sep, body = js.partition("'use strict';")
+    body = re.sub(r"^[ \t]+", "", body, flags=re.MULTILINE)
+    body = re.sub(r"^//.*\n", "", body, flags=re.MULTILINE)
+    body = re.sub(r"[ \t]*/\*[^\n]*?\*/", "", body)
+    body = re.sub(r"\n\s*\n", "\n", body)
+    return head + sep + body
+
 def kit():
     css = (KIT / "kit.css").read_text().replace(":root{", ":root{--topo:" + topo() + ";", 1)
     logo = (KIT / "logo.svg").read_text().strip().replace("\\", "\\\\").replace("'", "\\'")
     js = (KIT / "kit.js").read_text().replace("__LOGO_SVG__", logo)
-    return css, js
+    return css, strip(js)
 
 def pages():
-    return sorted(ROOT.glob("Episode */playground.html")) + [p for p in [ROOT / "docs/interactive/index.html"] if p.exists()]
+    found = sorted(ROOT.glob("Episode */playground.html")) + sorted(ROOT.glob("docs/interactive/*.html"))
+    if "--only" in sys.argv:  # --only PATH [PATH ...]: refresh just these pages
+        only = {(ROOT / a).resolve() for a in sys.argv[sys.argv.index("--only") + 1:] if not a.startswith("--")}
+        found = [p for p in found if p.resolve() in only]
+    return found
 
 def main():
+    known = {"--check", "--only"}
+    flags = [a for a in sys.argv[1:] if a.startswith("-")]
+    if any(f not in known for f in flags):
+        print("usage: sync_playground_kit.py [--check] [--only PATH ...]")
+        sys.exit(0 if {"-h", "--help"} & set(flags) else 2)
     css, js = kit()
     stale = []
     for p in pages():

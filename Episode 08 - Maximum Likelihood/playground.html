@@ -23,20 +23,36 @@ a{color:var(--steel)}
 .pg-hero h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.1;margin:.1em 0 .25em;letter-spacing:-.01em}
 .pg-hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFC400,#FF4D3D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pg-hero p{margin:0;color:#d5dfee;max-width:74ch}
+.pg-lm{display:none}
+.pg-introw{position:relative;margin:0 0 10px}
+.pg-intro{margin:0;color:#d5dfee;max-width:74ch}
+.pg-more{display:none}
 .pg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .pg-tab{font:inherit;font-size:.92rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cfdbec;cursor:pointer}
 .pg-tab[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
 .pg-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}}
+@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}.pg-stage+.pg-ctlcard{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.pg-ctlcard>*{grid-column:1/-1}.pg-ctlcard>.pg-ctl:has(>.pg-rng){grid-column:auto}}
 .pg-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
 .pg-card+.pg-card{margin-top:14px}
+.pg-ctlcard:has(>h2:only-child){display:none}
 .pg-card h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
 .pg-stage{padding:10px;position:relative}
 .pg-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,rgba(20,44,74,.9),rgba(2,10,22,.95))}
 .pg-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 .pg-canvas-wrap.drag canvas{cursor:grab}
 .pg-canvas-wrap.dragging canvas{cursor:grabbing}
+.pg-stagehead{display:flex;gap:8px;align-items:flex-start}
+.pg-stagehead .pg-hud{flex:1 1 auto;min-width:0}
 .pg-hud{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 10px;min-height:28px}
+.pg-hud span,.pg-math,.v,.pg-ctl output,.pg-stars,.pg-step{font-variant-numeric:tabular-nums}
+.pg-tools{position:relative;display:flex;flex:none;margin:-3px -3px 0 0}
+.pg-tool{width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.pg-tool:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pg-tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pg-toast{position:absolute;right:0;top:100%;margin-top:2px;z-index:6;background:var(--mint);color:var(--navy);font:700 .78rem/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pg-toast.on{opacity:1;transform:none}
+.pg-kb{position:absolute;left:0;top:0;width:0;height:0}
+.pg-kbh{position:absolute;left:0;top:0;width:32px;height:32px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;pointer-events:none;outline:none}
 .pg-hud span{font:600 .8rem/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(0,8,20,.72);border:1px solid var(--line);color:#e6eefb}
 .pg-hud span.g{color:var(--gold);border-color:rgba(255,196,0,.45)}
 .pg-hud span.r{color:var(--flame);border-color:rgba(255,77,61,.5)}
@@ -61,15 +77,20 @@ a{color:var(--steel)}
 .pg-ctl output{font:700 .95rem var(--mono);color:var(--gold);white-space:nowrap}
 .pg-ctl small{display:block;color:var(--mut);font-size:.8rem;line-height:1.3;margin-top:-2px}
 .pg-ctl.c-steel output{color:var(--steel)}.pg-ctl.c-mint output{color:var(--mint)}.pg-ctl.c-flame output{color:var(--flame)}.pg-ctl.c-violet output{color:var(--violet)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0;touch-action:pan-y;--fill:50%;--c:var(--gold)}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.18) var(--fill) 100%)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--c);margin-top:-11px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
-input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--c)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.pg-rng{position:relative}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;margin:0;touch-action:pan-y;--f:.5;--c:var(--gold);--fill:calc(14px + (100% - 28px) * var(--f));--thumb:radial-gradient(circle,#fff 0 4.5px,var(--c) 5.5px 8px,transparent 8.5px)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.2) var(--fill) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--thumb);filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.2) var(--fill) 100%)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--thumb);filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+input[type=range]:focus-visible{outline:none;--thumb:radial-gradient(circle,#fff 0 4.5px,var(--c) 5.5px 8px,transparent 8.5px 11px,var(--gold) 11.5px 13.5px,transparent 14px)}
+.pg-ticks{position:absolute;left:0;right:0;top:22px;height:0;pointer-events:none}
+.pg-ticks i{position:absolute;left:calc(14px + (100% - 28px) * var(--p));top:-6px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.5)}
+.pg-ticks i.p{top:-4px;height:8px;background:rgba(143,180,232,.85)}
 .pg-presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
 .pg-presets .pg-btn{min-height:36px;padding:3px 11px;font:600 .85rem var(--mono);border-radius:999px}
-.pg-presets .pg-btn[aria-pressed=true]{background:rgba(255,196,0,.18);border-color:var(--gold);color:var(--gold)}
+.pg-presets .pg-btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 0 0 3px rgba(255,196,0,.25)}
+.pg-presets .pg-btn[aria-pressed=true]::before{content:"✓";font-weight:800}
 .pg-toggle{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-size:.95rem}
 .pg-toggle input{width:22px;height:22px;accent-color:var(--gold)}
 .pg-mission{border-color:rgba(255,196,0,.5);background:linear-gradient(180deg,rgba(255,196,0,.09),rgba(13,30,52,.82) 40%)}
@@ -80,6 +101,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .pg-dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font:700 .8rem var(--mono);cursor:pointer;padding:0}
 .pg-dots button.on{border-color:var(--gold);color:var(--gold)}
 .pg-dots button.won{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.pg-dots button.half{background:transparent;color:var(--gold)}
+.pg-conf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;font-size:.82rem;color:var(--mut)}
+.pg-cf{font:inherit;font-size:.82rem;min-height:34px;padding:2px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#cfdbec;cursor:pointer;touch-action:manipulation}
+.pg-cf[aria-pressed=true]{background:rgba(143,180,232,.2);border-color:var(--steel);color:#fff}
+.pg-hints{margin-top:4px}
+.pg-hint1{margin:4px 0;padding:6px 10px;border-left:3px solid var(--steel);background:rgba(143,180,232,.08);border-radius:0 8px 8px 0;font-size:.9rem;color:#dbe5f3}
+.pg-hint1 b{color:var(--steel);margin-right:4px}
+.pg-why,.pg-diag,.pg-sure{margin-top:4px;font-size:.92rem}
+.pg-why{color:#ffd9d4}.pg-diag{color:#cfe0f7}.pg-sure{color:var(--gold);font-weight:600}
 .pg-mtitle{font-size:1.12rem;font-weight:700;margin:0 0 4px;line-height:1.25}
 .pg-mtext{margin:0 0 10px;color:#e3eaf6}
 .pg-mtext b,.pg-explain b{color:var(--gold)}
@@ -116,469 +146,840 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @keyframes pgpop{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
 .pg,.pg-grid>*{min-width:0}
 @media(max-width:560px){.pg{padding:10px 12px 32px}.pg-crumb{flex:1 1 100%;font-size:.84rem}.pg-links{margin-left:0;width:100%}.pg-card{padding:12px}.pg-hud span{font-size:.72rem;padding:5px 7px}}
+@media(max-width:700px){
+.pg{padding:8px 12px 28px}
+.pg-top{flex-wrap:wrap;gap:4px 10px;padding:2px 0 6px}
+.pg-logo svg{height:22px}
+.pg-crumb{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
+.pg-crumb b{display:none}
+.pg-links{display:none;margin:0;flex:1 1 100%;gap:6px}
+.pg-chip{min-height:34px;font-size:.84rem;padding:3px 10px}
+.pg.more .pg-links{display:flex}
+.pg-hero{margin:0 0 8px}
+.pg-hero h1{font-size:1.4rem;margin:0 0 .15em}
+.pg-hero p{font-size:.93rem;line-height:1.4}
+.pg-l2{display:none}
+.pg.more .pg-l2{display:inline}
+.pg-lm{display:inline;font:inherit;font-weight:600;color:var(--gold);background:none;border:0;padding:6px 6px;margin:-6px 0;cursor:pointer}
+.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 8px;padding:0 12px;-webkit-overflow-scrolling:touch}
+.pg-tabs::-webkit-scrollbar{display:none}
+.pg-tab{flex:none;min-height:38px;padding:4px 13px;font-size:.88rem}
+.pg-introw:not(.open) .pg-intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.4}
+.pg-introw{margin-bottom:8px}
+.pg-more{position:absolute;right:0;bottom:0;display:block;font:600 .88rem/1.4 inherit;color:var(--gold);background:linear-gradient(90deg,rgba(8,20,36,0),#08162a 38%);border:0;padding:0 2px 0 26px;cursor:pointer}
+.pg-more[hidden]{display:none}
+.pg-introw.open .pg-more{position:static;display:block;margin:0 0 0 auto;background:none;padding:4px 0}
+.pg-stage{padding:8px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
 </head><body>
 <noscript>This playground needs JavaScript. The same ideas are worked by hand in the Episode 8 video and worksheet.</noscript>
 <script id="pg-kit">
-/* Kinvecta playground kit: shared chrome, controls, missions, math panel and drawing helpers.
-   Kept in tools/playground-kit/ and copied into every playground by tools/sync_playground_kit.py.
-   Everything runs in the browser; nothing is sent anywhere. */
+/* Kinvecta playground kit v2: shared chrome, controls, missions, math panel and drawing helpers (copied into every playground by tools/sync_playground_kit.py).
+   Store (localStorage "kinvecta.pg.v2", use PG.progress): {v:2, eps:{"<ep>":{stars:{scene:{missionIdx:1|0.5}}, counts:{scene:n}, allDone:ms,
+     cards:{"scene:idx":{ep,scene,m,q,a,conf:"guess|think|sure|null",ok,revealed,hinted,n,t, box,due (review page owns these two: Leitner box, due ms)}}}},
+   seen:{drag:1}, migrated:{"<old pg:epNN:scene key>":1}}.  Share links: #sceneId&key=value&...&m=<mission, 1-based>; "#sceneId" alone still works. */
 'use strict';
 const PG = (() => {
-  const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
-    mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
-  const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
-  const nf = new Intl.NumberFormat('en-US');
-
-  /* ---------- small helpers ---------- */
-  function fmt(v, d = 4) {
-    if (v === null || v === undefined) return '–';
-    if (typeof v === 'string') return v;
-    if (v === 0 || Object.is(v, -0)) return '0';
-    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
-    const a = Math.abs(v);
-    let s;
-    if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
-    else s = String(Number(v.toPrecision(d)));
-    return s.replace(/^-/, '−');
-  }
-  const fint = n => nf.format(n);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t * t * (3 - 2 * t);
-  function el(tag, attrs, kids) {
-    const e = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      const v = attrs[k];
-      if (v === undefined || v === null || v === false) continue;
-      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
-      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
-    }
-    (kids || []).forEach(c => c != null && e.append(c));
-    return e;
-  }
-  /* coloured value for the math panel: v(3.2,'gold') */
-  const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
-  const store = {
-    get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
-    set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { /* storage off: fine */ } }
-  };
-
-  /* ---------- drawing ---------- */
-  function view(box, x0, x1, y0, y1) {
-    const V = { box, x0, x1, y0, y1 };
-    V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
-    V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
-    V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
-    V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
-    V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
-    return V;
-  }
-  function niceStep(span, target) {
-    const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
-    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
-  }
-  function grid(g, V, o = {}) {
-    const b = V.box, fs = o.size || 12;
-    const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
-    g.save(); g.lineWidth = 1;
-    for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
-      g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
-      if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
-    }
-    for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
-      g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
-      if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
-    }
-    if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
-    if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
-    g.restore();
-  }
-  function path(g, pts, o = {}) {
-    if (pts.length < 2) return;
-    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-    if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
-    if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
-    g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
-    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
-    g.restore();
-  }
-  function curve(g, V, f, o = {}) {
-    const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
-    for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
-    if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
-    path(g, pts, o);
-  }
-  function dot(g, x, y, r, color, o = {}) {
-    g.save();
-    if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
-    g.fillStyle = color; g.beginPath();
-    if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill(); g.shadowBlur = 0;
-    if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
-    if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
-    g.restore();
-  }
-  function text(g, s, x, y, o = {}) {
-    g.save(); g.font = `${o.weight || 500} ${o.size || 13}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
-    g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
-    if (o.bg) {
-      const m = g.measureText(s), w = m.width, h = (o.size || 13) * 1.25, px = 6;
-      const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
-      g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
-    }
-    g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
-  }
-  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function arrow(g, x1, y1, x2, y2, o = {}) {
-    const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
-    if (L < 1) return;
-    g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
-    if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
-    g.setLineDash(o.dash || []);
-    const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
-    g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
-    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
-    g.restore();
-  }
-  /* height colour ramp: deep navy -> steel -> mint -> gold -> flame */
-  const RAMP = [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]];
-  function ramp(t, a = 1) {
-    t = clamp(t, 0, 1); let i = 0; while (i < RAMP.length - 2 && t > RAMP[i + 1][0]) i++;
-    const [t0, c0] = RAMP[i], [t1, c1] = RAMP[i + 1], u = (t - t0) / (t1 - t0);
-    return `rgba(${Math.round(lerp(c0[0], c1[0], u))},${Math.round(lerp(c0[1], c1[1], u))},${Math.round(lerp(c0[2], c1[2], u))},${a})`;
-  }
-  /* filled contour-style heat map of f over a view (coarse cells, smooth enough) */
-  function heat(g, V, f, o = {}) {
-    const b = V.box, cell = o.cell || 6, zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin));
-    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
-      const z = f(V.ix(px + cell / 2), V.iy(py + cell / 2)); g.fillStyle = ramp(Math.sqrt(clamp(tf(z), 0, 1)), o.alpha || .55); g.fillRect(px, py, cell + .5, cell + .5);
-    }
-    if (o.levels) {
-      g.save(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
-      o.levels.forEach(L => { marching(g, V, f, L, cell); });
-      g.restore();
-    }
-  }
-  function marching(g, V, f, L, cell) {
-    const b = V.box; g.beginPath();
-    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
-      const x0 = V.ix(px), x1 = V.ix(px + cell), y0 = V.iy(py), y1 = V.iy(py + cell);
-      const a = f(x0, y0) - L, bb = f(x1, y0) - L, c = f(x1, y1) - L, d = f(x0, y1) - L, pts = [];
-      const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
-      e(a, bb, [px, py], [px + cell, py]); e(bb, c, [px + cell, py], [px + cell, py + cell]); e(c, d, [px + cell, py + cell], [px, py + cell]); e(d, a, [px, py + cell], [px, py]);
-      if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); } }
-    }
-    g.stroke();
-  }
-
-  /* ---------- 3D surface (orbit by dragging empty space) ---------- */
-  function surface(o) {
-    const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1 };
-    S.project = (x, y, z, w, h) => {
-      const sx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), sy = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]);
-      const sz = (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
-      const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy;
-      const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch), Yr = Y * cp - sz * sp, Zr = Y * sp + sz * cp;
-      const s = Math.min(w, h * 1.45) * 0.78;
-      return [w / 2 + X * s, h * 0.56 - Zr * s, Yr];
-    };
-    S.draw = (g, w, h, extra = {}) => {
-      const n = S.n, P = [], quads = [];
-      for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y); P[j][i] = { p: S.project(x, y, z, w, h), z }; } }
-      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-        const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
-        quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: (b.z - a.z) - (d.z - a.z) });
-      }
-      quads.sort((q1, q2) => q2.depth - q1.depth);
-      const zspan = S.zr[1] - S.zr[0];
-      for (const q of quads) {
-        const t = (q.z - S.zr[0]) / zspan, lit = clamp(.78 + q.sh / zspan * 3, .45, 1.15);
-        g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
-        g.fillStyle = ramp(Math.sqrt(clamp(t, 0, 1)) * lit, .92); g.fill();
-        g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1; g.stroke();
-      }
-      (extra.paths || []).forEach(pp => {
-        const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
-        path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
-        if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
-      });
-      (extra.balls || []).forEach(bl => { const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); dot(g, p[0], p[1], bl.r || 9, bl.color, { square: bl.square }); });
-    };
-    S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
-    return S;
-  }
-
-  /* ---------- confetti ---------- */
-  function confetti() {
-    if (RM.matches) return;
-    const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
-    const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
-    const cols = [C.gold, C.flame, C.mint, C.steel, '#fff'], ps = [];
-    for (let i = 0; i < 90; i++) ps.push({ x: innerWidth * (.3 + Math.random() * .4), y: innerHeight * .35, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 6 + 3, c: cols[i % 5], a: Math.random() * 6 });
-    let t0 = performance.now();
-    (function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
-      ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
-      if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
-  }
-
-  /* Read a typed answer: '1,009', '−0.5', '1/3', '2 / 15' and '35%' (read as 35) all work. */
-  function num(v) {
-    const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
-    const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
-    if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
-    return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
-  }
-
-  /* ---------- page chrome ---------- */
-  let CFG = null, ROOT = null, scenes = [], active = null;
-  function start(cfg) {
-    CFG = cfg;
-    document.body.innerHTML = '';
-    const pageHref = cfg.page, logo = LOGO;
-    ROOT = el('div', { class: 'pg' });
-    const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
-      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
-      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
-      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
-      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
-    ]);
-    ROOT.append(el('header', { class: 'pg-top' }, [
-      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
-      el('span', { class: 'pg-crumb', html: `<b>Playground</b> Episode ${cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
-    ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), el('p', { html: cfg.lead || '' })]));
-    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
-    if (cfg.scenes.length > 1) ROOT.append(tabs);
-    const host = el('div'); ROOT.append(host);
-    ROOT.append(el('footer', { class: 'pg-foot' }, [
-      el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
-      pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
-    document.body.append(ROOT);
-    scenes = cfg.scenes.map((sc, i) => {
-      const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
-      tabs.append(t);
-      return { cfg: sc, tab: t, node: null, api: null };
-    });
-    const want = (location.hash || '').slice(1), idx = Math.max(0, scenes.findIndex(s => s.cfg.id === want));
-    show(idx, false);
-    window.addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.cfg.id === location.hash.slice(1)); if (i >= 0 && scenes[i] !== active) show(i, false); });
-    function show(i, push) {
-      scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
-      const s = scenes[i]; active = s;
-      if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); }
-      s.node.hidden = false; s.api._redraw();
-      if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
-    }
-  }
-
-  /* ---------- one scene ---------- */
-  function sceneApi(node, sc) {
-    const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
-    grid.append(main, side); node.append(grid);
-    if (sc.intro) main.append(el('p', { class: 'pg-hero', style: 'margin:0 0 10px;color:#d5dfee', html: sc.intro }));
-    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
-    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
-    const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
-    const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
-    side.append(missionSlot, ctlCard, mathCard);
-    let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [];
-    const A = { node, state: {}, C, fmt, v, el };
-    A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
-    function drawAll() {
-      drawFns.forEach(f => f());
-      if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
-      if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
-      changeFns.forEach(f => f());
-    }
-    A._redraw = () => drawAll();
-    A._pause = () => pauseFns.forEach(f => f());
-    A._ready = () => readyFns.forEach(f => f());
-    A.onChange = f => changeFns.push(f);
-    A.math = f => { mathFn = f; };
-    A.hud = f => { hudFn = f; };
-    A.describe = f => { descFn = f; };
-    A.side = side; A.main = main;
-    A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
-
-    /* stage with a responsive, HiDPI canvas */
-    A.stage = (o = {}) => {
-      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' });
-      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
-      wrap.append(cv);
-      if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
-      stageCard.append(hud, wrap);
-      if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
-      const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
-      const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
-      function size() {
-        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
-        wrap.style.height = h + 'px'; const d = devicePixelRatio || 1;
-        if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-        St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
-      }
-      St.draw = fn => drawFns.push(() => { size(); St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); if (descFn) cv.setAttribute('aria-label', descFn()); });
-      if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
-      /* dragging: St.drag({hit(x,y)->id|null, move(id,x,y), end(id)}) ; empty-space drags go to onOrbit(dx,dy) */
-      let act = null, last = null;
-      const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-      St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
-      const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
-      cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
-      cv.addEventListener('pointerdown', e => {
-        const [x, y] = pos(e), hh = hitAny(x, y);
-        if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
-        else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
-      });
-      cv.addEventListener('pointermove', e => {
-        const [x, y] = pos(e);
-        if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
-        if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
-        act.h.move(act.id, x, y, false); A.redraw();
-      });
-      const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
-      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-      return St;
-    };
-
-    /* controls */
-    A.slider = o => {
-      const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
-      const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value });
-      const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), inp]);
-      if (o.help) box.append(el('small', { html: o.help }));
-      (o.into || ctlCard).append(box);
-      const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
-      inp.style.setProperty('--c', col);
-      const S = { el: inp, box, value: +o.value, def: +o.value };
-      const paint = () => { const f = (S.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--fill', f + '%'); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
-      S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
-      inp.addEventListener('input', () => { S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
-      paint(); return S;
-    };
-    A.presets = (label, list, onPick, isOn) => {
-      const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
-      if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
-      const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { onPick(p); A.redraw(); } }); box.append(b); return [b, p]; });
-      ctlCard.append(box);
-      if (isOn) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!isOn(p)))));
-      return box;
-    };
-    A.toggle = o => {
-      const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
-      const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
-      const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
-      inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
-      return T;
-    };
-    A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
-    A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
-
-    /* step player under the figure */
-    A.player = o => {
-      const P = { k: 0, running: false, doneFns: [], acc: 0 };
-      const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
-      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
-      const lab = el('span', { class: 'pg-step' });
-      stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
-      const N = () => Math.max(0, o.n());
-      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
-      P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
-      let lastT = 0;
-      function tick(t) {
-        if (!P.running) return;
-        const dt = Math.min(100, t - lastT); lastT = t; const n = N();
-        const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
-        P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
-        const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
-        if (P.running) requestAnimationFrame(tick);
-      }
-      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
-      P.reset = () => { P.stop(); P.set(0); };
-      P.onDone = f => P.doneFns.push(f);
-      bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
-      bRun.onclick = () => (P.running ? P.stop() : P.run());
-      bSkip.onclick = () => { P.stop(); P.set(N()); };
-      bReset.onclick = () => P.reset();
-      pauseFns.push(P.stop); readyFns.push(() => P.set(0));
-      document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
-      A.player_ = P; return P;
-    };
-
-    /* missions: predict (number or choice) or goal (reach a state) */
-    A.missions = (list, o = {}) => {
-      const key = 'pg:' + (CFG.id || location.pathname) + ':' + sc.id;
-      const won = store.get(key, {});
-      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
-      let i = 0, phase = 'ask', guess = null, goalT = 0;
-      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), stars = el('span', { class: 'pg-stars' }); head.append(stars);
-      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
-      const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
-      function paintDots() {
-        dots.innerHTML = ''; list.forEach((m, j) => dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (won[j] ? 'won' : ''), 'aria-label': `Mission ${j + 1}${won[j] ? ', done' : ''}`, text: won[j] ? '★' : String(j + 1), onclick: () => go(j) })));
-        const n = Object.keys(won).filter(k => won[k]).length; stars.textContent = `★ ${n} / ${list.length}`;
-      }
-      function win() { if (!won[i]) { won[i] = true; store.set(key, won); confetti(); } paintDots(); }
-      function go(j) {
-        i = clamp(j, 0, list.length); phase = 'ask'; guess = null; goalT = 0;
-        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
-        const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
-      }
-      function render(fb) {
-        const m = list[i]; body.innerHTML = '';
-        body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
-        if (m.goal) {
-          const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
-          A._goalBar = bar;
-        } else if (m.choices) {
-          const box = el('div', { class: 'pg-choices' });
-          m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: c, onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
-          body.append(box);
-        } else if (m.number) {
-          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
-          inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
-          inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
-          body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
-        }
-        const nav = el('div', { class: 'pg-mnav' });
-        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
-        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
-        if (phase === 'done' || (m.goal && won[i])) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
-        else nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Skip', onclick: () => go(i + 1) }));
-        if (m.hint && phase === 'ask') nav.append(el('details', { style: 'width:100%;margin-top:4px;color:var(--mut);font-size:.9rem', html: `<summary style="cursor:pointer;min-height:32px">Hint</summary>${m.hint}` }));
-        const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
-        body.append(f, nav);
-      }
-      function lock() {
-        const m = list[i];
-        if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
-        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(parseFloat(String(guess).replace('−', '-'))))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
-        if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
-        else reveal();
-      }
-      function reveal() {
-        const m = list[i]; phase = 'done'; let ok, msg = '';
-        if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; }
-        else { const g = parseFloat(String(guess).replace('−', '-')), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
-        if (ok) win();
-        render(ok ? { cls: 'ok', title: m.okTitle || 'Spot on! ★', msg } : { cls: 'no', title: m.noTitle || 'Not quite.', msg });
-      }
-      A.onChange(() => {
-        const m = list[i]; if (!m || !m.goal) return;
-        const r = m.goal(A); const p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
-        if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
-        if (p.done && phase !== 'done') { phase = 'done'; win(); render({ cls: 'ok', title: m.okTitle || 'You did it! ★', msg: p.msg || '' }); A._goalBar = null; }
-      });
-      readyFns.push(() => go(0));
-      A.reveal = reveal;
-      return { go };
-    };
-    return A;
-  }
-
-  return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, ramp, heat, surface, confetti, roundRect, store, RM };
+const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
+mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
+const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
+const nf = new Intl.NumberFormat('en-US');
+const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+function fmt(v, d = 4) {
+if (v === null || v === undefined) return '–';
+if (typeof v === 'string') return v;
+if (v === 0 || Object.is(v, -0)) return '0';
+if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
+const a = Math.abs(v);
+let s;
+if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
+else s = String(Number(v.toPrecision(d)));
+return s.replace(/^-/, '−');
+}
+const fint = n => nf.format(n);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+ease.smooth = ease;
+ease.cubicOut = t => 1 - Math.pow(1 - t, 3);
+ease.cubicInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+ease.backOut = t => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function el(tag, attrs, kids) {
+const e = document.createElement(tag);
+if (attrs) for (const k in attrs) {
+const v = attrs[k];
+if (v === undefined || v === null || v === false) continue;
+if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
+else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+}
+(kids || []).forEach(c => c != null && e.append(c));
+return e;
+}
+const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
+const store = {
+get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
+set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { } }
+};
+const slug = s => String(s).replace(/<[^>]*>/g, '').replace(/[₀-₉]/g, c => c.charCodeAt(0) - 8320).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'c';
+const NS = 'kinvecta.pg.v2';
+let mem = null;
+const progress = {
+key: NS,
+read() { const d = mem || store.get(NS, null); const r = d && d.v === 2 ? d : { v: 2, eps: {}, seen: {}, migrated: {} }; r.eps = r.eps || {}; r.seen = r.seen || {}; r.migrated = r.migrated || {}; return r; },
+write(fn) { const d = progress.read(); fn(d); mem = d; store.set(NS, d); return d; },
+ep(n, d) { const e = ((d || progress.read()).eps || {})[n] || {}; return { stars: e.stars || {}, counts: e.counts || {}, cards: e.cards || {}, allDone: e.allDone || 0 }; },
+stars(n) { const e = progress.ep(n); let full = 0, half = 0, total = 0; for (const s in e.counts) total += e.counts[s]; for (const s in e.stars) for (const k in e.stars[s]) { if (e.stars[s][k] >= 1) full++; else if (e.stars[s][k] > 0) half++; } return { full, half, total }; },
+cards(n) { const out = [], d = progress.read(); for (const e in d.eps) if (n == null || String(n) === e) for (const k in (d.eps[e].cards || {})) out.push(d.eps[e].cards[k]); return out; },
+saveCard(c) { return progress.write(d => { const e = epRec(d, c.ep), k = c.scene + ':' + c.m, old = e.cards[k]; const nc = e.cards[k] = Object.assign({ box: 0, due: c.t }, old && { box: old.box, due: old.due, rt: old.rt }, c, { n: ((old && old.n) || 0) + 1 }); if (!c.ok || c.revealed) { nc.box = 0; nc.due = c.t; delete nc.rt; } }); },
+migrate(oneKey, ep, scene) {
+const found = [];
+if (oneKey) found.push([oneKey, ep, scene]);
+else try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = /^pg:ep(\d+):(.+)$/.exec(k || ''); if (m) found.push([k, String(+m[1]), m[2]]); } } catch (e) { }
+const todo = found.filter(f => !progress.read().migrated[f[0]]);
+if (!todo.length) return;
+progress.write(d => todo.forEach(([k, e, s]) => {
+const old = store.get(k, null); d.migrated[k] = 1; if (!old || typeof old !== 'object') return;
+const st = (epRec(d, e).stars[s] = epRec(d, e).stars[s] || {});
+for (const j in old) if (old[j] && !st[j]) st[j] = 1;
+}));
+}
+};
+function epRec(d, n) { const e = (d.eps[n] = d.eps[n] || {}); e.stars = e.stars || {}; e.counts = e.counts || {}; e.cards = e.cards || {}; return e; }
+function view(box, x0, x1, y0, y1) {
+const V = { box, x0, x1, y0, y1 };
+V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
+V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
+V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
+V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
+V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+return V;
+}
+function niceStep(span, target) {
+const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+function grid(g, V, o = {}) {
+const b = V.box, fs = o.size || 12;
+const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
+g.save(); g.lineWidth = 1;
+for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
+g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
+if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
+}
+for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
+g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
+if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
+}
+if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
+if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
+g.restore();
+}
+function path(g, pts, o = {}) {
+if (pts.length < 2) return;
+g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
+if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
+g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+g.restore();
+}
+function curve(g, V, f, o = {}) {
+const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
+for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
+if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
+path(g, pts, o);
+}
+function dot(g, x, y, r, color, o = {}) {
+g.save();
+if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
+g.fillStyle = color; g.beginPath();
+if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
+g.fill(); g.shadowBlur = 0;
+if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
+if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
+g.restore();
+}
+/* PG.text(g, s, x, y, {size, color, weight, align, base, mono, bg, halo}); size is never below 11 CSS px.
+halo:true (or a colour) draws a navy outline first so the label reads over any background; it is on by default
+for labels without a bg box once PG.heat has drawn in the current frame. */
+let heatTouched = false;
+function text(g, s, x, y, o = {}) {
+const sz = Math.max(11, o.size || 13);
+g.save(); g.font = `${o.weight || 500} ${sz}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
+g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
+if (o.bg) {
+const m = g.measureText(s), w = m.width, h = sz * 1.25, px = 6;
+const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
+}
+const halo = o.halo ?? (!o.bg && heatTouched);
+if (halo) { g.lineJoin = 'round'; g.lineWidth = Math.max(3, sz * .3); g.strokeStyle = typeof halo === 'string' ? halo : 'rgba(10,26,47,.9)'; g.strokeText(s, x, y); }
+g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function callout(g, x, y, label, o = {}) {
+const col = o.color || C.gold, sc = g.getTransform().a || 1, W = g.canvas.width / sc, H = g.canvas.height / sc;
+let dx = o.dx ?? 30, dy = o.dy ?? -26; const sz = Math.max(11, o.size || 12);
+g.save(); g.font = `600 ${sz}px Inter,system-ui,sans-serif`; const tw = g.measureText(label).width; g.restore();
+let lx = x + dx, al = o.align || (dx >= 0 ? 'left' : 'right');
+const need = al === 'left' ? lx + 6 + tw : al === 'right' ? lx - 6 - tw : lx + tw / 2;
+if (!o.align && (need > W - 4 || (al === 'right' && lx - 6 - tw < 4))) { dx = -dx; lx = x + dx; al = dx >= 0 ? 'left' : 'right'; }
+{ const left = al === 'left' ? lx + 7 : al === 'right' ? lx - 7 - tw : lx - tw / 2; if (left < 4) lx += 4 - left; else if (left + tw > W - 4) lx -= left + tw - (W - 4); }
+const ly = clamp(y + dy, sz + 2, H - 6), ex = lx + (al === 'left' ? 4 : al === 'right' ? -4 : 0);
+g.save(); g.strokeStyle = col; g.lineWidth = 1; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * .55, ly); g.lineTo(lx, ly); g.stroke(); g.restore();
+dot(g, x, y, 3.5, col, { glow: 0, hi: false, ring: 'rgba(10,26,47,.9)' });
+text(g, label, ex + (al === 'left' ? 3 : al === 'right' ? -3 : 0), ly + sz * .36, { color: o.textColor || '#fff', size: sz, weight: 600, align: al, halo: true });
+}
+function arrow(g, x1, y1, x2, y2, o = {}) {
+const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+if (L < 1) return;
+g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
+if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
+g.setLineDash(o.dash || []);
+const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
+g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
+g.restore();
+}
+/* colour ramps. 'classic' = deep navy -> steel -> mint -> gold -> flame (PG.ramp, unchanged);
+'calm' = one family, navy -> violet -> steel -> pale mint (the default for PG.heat and PG.surface) */
+const RAMPS = {
+classic: [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]],
+calm: [[0, [12, 28, 52]], [.3, [58, 50, 124]], [.55, [132, 116, 214]], [.78, [143, 184, 232]], [1, [206, 246, 230]]]
+};
+function rampRGB(t, name) {
+const R = RAMPS[name || 'classic'] || RAMPS.classic; t = clamp(t, 0, 1); let i = 0; while (i < R.length - 2 && t > R[i + 1][0]) i++;
+const [t0, c0] = R[i], [t1, c1] = R[i + 1], u = (t - t0) / (t1 - t0);
+return [Math.round(lerp(c0[0], c1[0], u)), Math.round(lerp(c0[1], c1[1], u)), Math.round(lerp(c0[2], c1[2], u))];
+}
+function ramp(t, a = 1, name) { const c = rampRGB(t, name); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function marching(z, gw, gh, cell, L) {
+const segs = [];
+for (let j = 0; j < gh - 1; j++) for (let i = 0; i < gw - 1; i++) {
+const a = z[j * gw + i] - L, b = z[j * gw + i + 1] - L, c = z[(j + 1) * gw + i + 1] - L, d = z[(j + 1) * gw + i] - L, x = i * cell, y = j * cell, pts = [];
+if (!(isFinite(a) && isFinite(b) && isFinite(c) && isFinite(d))) continue;
+const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
+e(a, b, [x, y], [x + cell, y]); e(b, c, [x + cell, y], [x + cell, y + cell]); e(c, d, [x + cell, y + cell], [x, y + cell]); e(d, a, [x, y + cell], [x, y]);
+if (pts.length >= 2) { segs.push([pts[0][0], pts[0][1], pts[1][0], pts[1][1]]); if (pts.length === 4) segs.push([pts[2][0], pts[2][1], pts[3][0], pts[3][1]]); }
+}
+return segs;
+}
+/* Heat map of f over a view: f is sampled on a coarse lattice (o.cell px, default 6) into ImageData and drawn upscaled with
+smoothing, so there are no blocky cells. Same signature as before: heat(g, V, f, {zmin, zmax, t, cell, alpha, levels}).
+New options: ramp ('calm' default | 'classic'), labels:true (label each contour with its level), key (cache key).
+The rendered image and the contours are cached and only recomputed when f (or key), the view or the options change. */
+const heatCache = new Map(), fids = new WeakMap(); let fidN = 0;
+const fid = f => { if (!f) return ''; if (!fids.has(f)) fids.set(f, ++fidN); return fids.get(f); };
+function heat(g, V, f, o = {}) {
+const b = V.box; if (!(b.w >= 2 && b.h >= 2)) return;
+const cell = Math.max(3, o.cell || 6), zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin)), rn = o.ramp || 'calm', al = o.alpha ?? .74;
+const key = [o.key != null ? 'k' + o.key : 'f' + fid(f) + 't' + fid(o.t), b.w, b.h, V.x0, V.x1, V.y0, V.y1, zmin, zmax, cell, rn, al, (o.levels || []).join(), o.labels ? 1 : 0].join('|');
+let E = heatCache.get(key);
+if (!E) {
+const gw = Math.ceil(b.w / cell) + 1, gh = Math.ceil(b.h / cell) + 1, z = new Float32Array(gw * gh), cv = document.createElement('canvas'); cv.width = gw; cv.height = gh;
+const cg = cv.getContext('2d'), im = cg.createImageData(gw, gh), A8 = Math.round(clamp(al, 0, 1) * 255);
+for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+const zz = f(V.ix(b.x + i * cell), V.iy(b.y + j * cell)); z[j * gw + i] = zz; const k = (j * gw + i) * 4;
+if (!isFinite(zz)) continue;
+const c = rampRGB(Math.sqrt(clamp(tf(zz), 0, 1)), rn); im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = A8;
+}
+cg.putImageData(im, 0, 0);
+E = { cv, gw, gh, cell, paths: [], labels: [] };
+(o.levels || []).forEach((L, li, all) => {
+const segs = marching(z, gw, gh, cell, L); if (!segs.length) return;
+const p = new Path2D(); segs.forEach(s => { p.moveTo(s[0], s[1]); p.lineTo(s[2], s[3]); }); E.paths.push(p);
+if (o.labels) {
+const tx = b.w * (.18 + .64 * (li + .5) / all.length), ty = b.h - b.h * (.18 + .64 * (li + .5) / all.length); let best = null, bd = 1e9;
+segs.forEach(s => { const mx = (s[0] + s[2]) / 2, my = (s[1] + s[3]) / 2, d = Math.hypot(mx - tx, my - ty); if (d < bd && mx > 16 && mx < b.w - 16 && my > 12 && my < b.h - 12) { bd = d; best = [mx, my]; } });
+if (best) E.labels.push([best[0], best[1], o.labelFmt ? o.labelFmt(L) : fmt(L, 3)]);
+}
+});
+if (heatCache.size > 14) heatCache.delete(heatCache.keys().next().value);
+heatCache.set(key, E);
+}
+heatTouched = true;
+g.save(); g.beginPath(); g.rect(b.x, b.y, b.w, b.h); g.clip(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+g.drawImage(E.cv, b.x - cell / 2, b.y - cell / 2, E.gw * cell, E.gh * cell);
+if (E.paths.length) { g.translate(b.x, b.y); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; E.paths.forEach(p => g.stroke(p)); }
+g.restore();
+E.labels.forEach(l => text(g, l[2], b.x + l[0], b.y + l[1] + 4, { size: 11, color: 'rgba(255,255,255,.85)', align: 'center', halo: true }));
+}
+/* ---------- 3D surface (orbit by dragging empty space) ----------
+surface({f, x:[a,b], y:[a,b], z:[lo,hi], n, zscale, yaw, pitch}) as before, plus options:
+fit:true     auto-scale and centre so the whole surface (and floor) stays inside the box at any orbit angle
+floor:true   contours of f projected on a plane under the surface (levels: o.levels or 8 even ones)
+ramp         'calm' (default) | 'classic';   wire: draw a faint grid line every `wire` lines (default 4, 0 = none)
+Shading is Lambert from a fixed light. Without fit, project() and the default size are exactly as before.
+draw(g, w, h, {paths, balls, drops}): a ball with drop:true gets a dashed line down to the floor. */
+function surface(o) {
+const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1, fit: !!o.fit, floor: !!o.floor, ramp: o.ramp || 'calm', wire: o.wire ?? 4, levels: o.levels };
+const FLOOR = -0.17, LIGHT = (() => { const l = o.light || [-0.45, -0.4, 0.8], m = Math.hypot(...l); return l.map(q => q / m); })();
+const nz = z => (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
+const rot = (sx, sy, sz) => { const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy, cp = Math.cos(S.pitch), sp = Math.sin(S.pitch); return [X, Y * sp + sz * cp, Y * cp - sz * sp]; };
+let zt = null, fa = null, fv = null;
+const ztop = () => { if (zt === null) { zt = 0; for (let j = 0; j <= 16; j++) for (let i = 0; i <= 16; i++) zt = Math.max(zt, nz(S.f(lerp(S.xr[0], S.xr[1], i / 16), lerp(S.yr[0], S.yr[1], j / 16)))); } return zt; };
+S.refresh = () => { zt = null; fa = null; };
+const fitFor = (w, h) => {
+if (fa && fa[0] === S.yaw && fa[1] === S.pitch && fa[2] === w && fa[3] === h && fa[4] === S.floor) return fv; fa = [S.yaw, S.pitch, w, h, S.floor];
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+for (const sx of [-.5, .5]) for (const sy of [-.5, .5]) for (const sz of [S.floor ? FLOOR : 0, ztop() + .02]) { const r = rot(sx, sy, sz); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); y0 = Math.min(y0, -r[1]); y1 = Math.max(y1, -r[1]); }
+const m = 14, s = Math.max(1, Math.min((w - 2 * m) / (x1 - x0), (h - 2 * m) / (y1 - y0)));
+return (fv = { s, ox: w / 2 - s * (x0 + x1) / 2, oy: h / 2 - s * (y0 + y1) / 2 });
+};
+const proj = (sx, sy, sz, w, h) => {
+const r = rot(sx, sy, sz);
+if (S.fit) { const F = fitFor(w, h); return [F.ox + r[0] * F.s, F.oy - r[1] * F.s, r[2]]; }
+const s = Math.min(w, h * 1.45) * 0.78; return [w / 2 + r[0] * s, h * 0.56 - r[1] * s, r[2]];
+};
+S.project = (x, y, z, w, h) => proj((x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]), nz(z), w, h);
+S.draw = (g, w, h, extra = {}) => {
+const n = S.n, P = [], quads = [], zs = [], rn = S.ramp;
+for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y), sx = i / n - .5, sy = j / n - .5, sz = nz(z); P[j][i] = { p: proj(sx, sy, sz, w, h), z, w: [sx, sy, sz] }; } }
+const zspan = S.zr[1] - S.zr[0];
+if (S.floor) {
+const c4 = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(q => proj(q[0], q[1], FLOOR, w, h));
+g.save(); g.beginPath(); c4.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = 'rgba(255,255,255,.035)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.stroke();
+const Z = new Float32Array((n + 1) * (n + 1)); for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) Z[j * (n + 1) + i] = P[j][i].z;
+const lv = S.levels || Array.from({ length: 8 }, (_, k) => S.zr[0] + zspan * (k + 1) / 9);
+lv.forEach(L => { const segs = marching(Z, n + 1, n + 1, 1, L); if (!segs.length) return; g.strokeStyle = ramp(Math.sqrt(clamp((L - S.zr[0]) / zspan, 0, 1)), .9, rn); g.lineWidth = 1.1; g.beginPath();
+segs.forEach(s => { const a = proj(s[0] / n - .5, s[1] / n - .5, FLOOR, w, h), c = proj(s[2] / n - .5, s[3] / n - .5, FLOOR, w, h); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); }); g.stroke(); });
+g.restore();
+}
+for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
+const ux = b.w[0] - a.w[0], uy = b.w[1] - a.w[1], uz = b.w[2] - a.w[2], vx = d.w[0] - a.w[0], vy = d.w[1] - a.w[1], vz = d.w[2] - a.w[2];
+let X = uy * vz - uz * vy, Y = uz * vx - ux * vz, Z = ux * vy - uy * vx; const L = Math.hypot(X, Y, Z) || 1; X /= L; Y /= L; Z /= L;
+const lam = Math.max(0, X * LIGHT[0] + Y * LIGHT[1] + Z * LIGHT[2]);
+quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: .5 + .62 * lam, i, j });
+}
+quads.sort((q1, q2) => q2.depth - q1.depth);
+const wire = S.wire | 0;
+for (const q of quads) {
+const t = clamp((q.z - S.zr[0]) / zspan, 0, 1), c = rampRGB(Math.sqrt(t), rn), col = `rgb(${Math.min(255, c[0] * q.sh | 0)},${Math.min(255, c[1] * q.sh | 0)},${Math.min(255, c[2] * q.sh | 0)})`;
+g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = .8; g.lineJoin = 'round'; g.stroke();
+if (wire) {
+g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = .8; g.beginPath();
+const e = (p, r) => { g.moveTo(p[0], p[1]); g.lineTo(r[0], r[1]); };
+if (q.i % wire === 0) e(q.pts[0], q.pts[3]); if (q.i === n - 1) e(q.pts[1], q.pts[2]);
+if (q.j % wire === 0) e(q.pts[0], q.pts[1]); if (q.j === n - 1) e(q.pts[3], q.pts[2]);
+g.stroke();
+}
+}
+(extra.paths || []).forEach(pp => {
+const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
+path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
+if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
+});
+const drop = (x, y, color) => {
+const top = S.project(x, y, S.f(x, y), w, h), nx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), ny = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]), fl = proj(nx, ny, S.floor ? FLOOR : 0, w, h);
+path(g, [top, fl], { color: 'rgba(255,255,255,.55)', width: 1, dash: [3, 3] });
+g.save(); g.strokeStyle = color || '#fff'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(fl[0], fl[1], 6, 6 * Math.max(.25, Math.sin(S.pitch) * .7), 0, 0, 7); g.stroke(); g.restore();
+};
+(extra.drops || []).forEach(d => drop(d.x, d.y, d.color));
+(extra.balls || []).forEach(bl => { if (bl.drop) drop(bl.x, bl.y, bl.color); const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); const br = bl.r || 9; dot(g, p[0], p[1], br, bl.color, { square: bl.square }); g.save(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; g.beginPath(); if (bl.square) g.rect(p[0] - br * .88 - 2, p[1] - br * .88 - 2, br * 1.76 + 4, br * 1.76 + 4); else g.arc(p[0], p[1], br + 2, 0, 7); g.stroke(); g.restore(); });
+};
+S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
+return S;
+}
+/* ---------- ghost trails: faint earlier runs, newest strongest ----------
+const gh = PG.ghostStore(3); gh.push(points, 'η = 0.1', color); ...; gh.draw(g, V);   points are data coordinates [[x, y], ...] */
+function ghostStore(max = 3) {
+const G = { runs: [] };
+G.push = (pts, label, color) => { G.runs.push({ pts: pts.map(p => [p[0], p[1]]), label: label || '', color: color || C.steel }); while (G.runs.length > max) G.runs.shift(); };
+G.clear = () => { G.runs = []; };
+G.draw = (g, V, o = {}) => {
+const n = G.runs.length, b = V.box;
+G.runs.forEach((r, k) => {
+const age = n - 1 - k, a = Math.max(.1, (o.alpha ?? .5) * Math.pow(.62, age)), q = r.pts.map(p => [V.X(p[0]), V.Y(p[1])]);
+if (q.length < 2) return;
+g.save(); g.beginPath(); g.rect(b.x - 4, b.y - 4, b.w + 8, b.h + 8); g.clip(); path(g, q, { color: r.color, width: o.width || 1.8, alpha: a, dash: o.dash || [] }); g.restore();
+if (r.label) { const e = q[q.length - 1]; g.save(); g.font = '600 11px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); const lw = g.measureText(r.label).width; g.restore(); const lx = e[0] + 6 + lw > b.x + b.w - 2 ? e[0] - 6 - lw : e[0] + 6; text(g, r.label, clamp(lx, b.x + 2, Math.max(b.x + 2, b.x + b.w - lw - 2)), clamp(e[1] - 6, b.y + 12, b.y + b.h - 4), { size: 11, color: r.color, weight: 600, halo: true }); }
+});
+};
+return G;
+}
+function confetti(big) {
+if (RM.matches) return;
+const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
+const d = DPR(); c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
+const cols = [C.gold, C.flame, C.mint, C.steel, C.violet, '#fff'], ps = [], N = big ? 240 : 90;
+for (let i = 0; i < N; i++) ps.push({ x: innerWidth * (big ? .15 + Math.random() * .7 : .3 + Math.random() * .4), y: innerHeight * (big ? .25 : .35), vx: (Math.random() - .5) * (big ? 14 : 9), vy: -Math.random() * (big ? 13 : 9) - 3, r: Math.random() * 6 + 3, c: cols[i % cols.length], a: Math.random() * 6 });
+let t0 = performance.now();
+(function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
+ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
+}
+function num(v) {
+const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
+const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
+if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
+return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
+}
+const readNum = s => { const n = num(s); return isNaN(n) ? parseFloat(String(s).replace('−', '-')) : n; };
+function farOff(g, a, tol) {
+if (!isFinite(g) || !isFinite(a)) return '';
+if (a !== 0 && g !== 0) {
+if (Math.abs(g + a) <= Math.max(tol, Math.abs(a) * .02)) return 'Right size, but the sign is flipped.';
+if (g * a > 0) {
+const r = Math.abs(g / a), nr = x => Math.abs(Math.log(r / x)) < Math.log(1.2);
+for (const [x, w] of [[10, '10×'], [100, '100×'], [1000, '1000×']]) { if (nr(x)) return `Your number is about ${w} too big.`; if (nr(1 / x)) return `Your number is about ${w} too small.`; }
+if (nr(2)) return 'Your number is about 2× too big.'; if (nr(.5)) return 'Your number is about 2× too small.';
+if (Math.abs(g - a) <= Math.max(3 * tol, Math.abs(a) * .12)) return 'Close, but outside the tolerance' + (tol > 0 ? ' (±' + fmt(tol, 2) + ')' : ' (this one needs the exact number)') + '.';
+}
+}
+if (Number.isInteger(a) && Math.abs(Math.abs(g - a) - 1) < 1e-9) return 'Off by exactly one.';
+return '';
+}
+function tween(get, set, to, ms = 300, fn = ease.cubicOut) {
+const from = get(); let raf = 0, res; const p = new Promise(r => { res = r; });
+p.cancel = () => { cancelAnimationFrame(raf); res(); };
+if (RM.matches || ms <= 0 || from === to) { set(to); res(); return p; }
+const t0 = performance.now();
+(function step(now) { const u = clamp((now - t0) / ms, 0, 1); set(u < 1 ? lerp(from, to, fn(u)) : to); if (u < 1) raf = requestAnimationFrame(step); else res(); })(t0);
+return p;
+}
+const copyText = t => {
+const fb = () => { const a = el('textarea', { style: 'position:fixed;opacity:0;left:-999px;top:0', 'aria-hidden': 'true' }); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (e) { } a.remove(); };
+if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(fb);
+fb(); return Promise.resolve();
+};
+const parseVal = s => { if (s === 'true') return true; if (s === 'false') return false; const parts = s.split(','), ns = parts.map(Number); if (s !== '' && ns.every(x => isFinite(x) && x === x)) return parts.length > 1 ? ns : ns[0]; return s; };
+function parseHash() {
+const out = { id: '', kv: {} }; (location.hash || '').slice(1).split('&').forEach((p, j) => {
+if (!p) return; const e = p.indexOf('='), dec = x => { try { return decodeURIComponent(x); } catch (err) { return x; } };
+if (e < 0) { if (j === 0) out.id = dec(p); } else out.kv[dec(p.slice(0, e))] = parseVal(dec(p.slice(e + 1)));
+});
+return out;
+}
+const hashOf = (id, kv) => '#' + encodeURIComponent(id) + Object.keys(kv || {}).map(k => '&' + encodeURIComponent(k) + '=' + encodeURIComponent(Array.isArray(kv[k]) ? kv[k].join(',') : typeof kv[k] === 'boolean' ? String(kv[k]) : typeof kv[k] === 'number' ? +kv[k].toFixed(6) : kv[k])).join('');
+const ICON = {
+link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+flag: '<path d="M6 21V4"/><path d="M6 5h12l-2.5 4 2.5 4H6"/>',
+save: '<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/>'
+};
+let CFG = null, ROOT = null, scenes = [], active = null;
+function splitLead(h) { const m = /[.!?](?=\s+[A-Z<“"'(])/.exec(h || ''); return m ? [h.slice(0, m.index + 1), h.slice(m.index + 1).trim()] : [h || '', '']; }
+function start(cfg) {
+CFG = cfg; progress.migrate();
+document.body.innerHTML = '';
+const pageHref = cfg.page, logo = LOGO;
+ROOT = el('div', { class: 'pg' });
+const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
+cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
+cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
+cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
+cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
+]);
+ROOT.append(el('header', { class: 'pg-top' }, [
+el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
+el('span', { class: 'pg-crumb', html: `<b>Playground</b> ${cfg.episodeLabel || 'Episode ' + cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
+const lead = splitLead(cfg.lead), lp = el('p', { class: 'pg-lead', html: lead[1] ? `<span class="pg-l1">${lead[0]}</span><span class="pg-l2"> ${lead[1]}</span>` : lead[0] });
+const lm = el('button', { class: 'pg-lm', type: 'button', 'aria-expanded': 'false', text: 'More', onclick: () => { const on = ROOT.classList.toggle('more'); lm.textContent = on ? 'Less' : 'More'; lm.setAttribute('aria-expanded', String(on)); } });
+lp.append(lm);
+ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), lp]));
+const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
+if (cfg.scenes.length > 1) ROOT.append(tabs);
+const host = el('div'); ROOT.append(host);
+ROOT.append(el('footer', { class: 'pg-foot' }, [
+el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
+pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
+document.body.append(ROOT);
+scenes = cfg.scenes.map((sc, i) => {
+const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
+tabs.append(t);
+return { cfg: sc, tab: t, node: null, api: null };
+});
+const h0 = parseHash();
+show(Math.max(0, scenes.findIndex(s => s.cfg.id === h0.id)), false, h0.kv);
+window.addEventListener('hashchange', () => {
+const h = parseHash(), i = scenes.findIndex(s => s.cfg.id === h.id);
+if (i >= 0 && scenes[i] !== active) show(i, false, h.kv); else if (Object.keys(h.kv).length && active) active.api._apply(h.kv);
+});
+function show(i, push, kv) {
+scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
+const s = scenes[i]; active = s;
+if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); s.api._layout(); }
+s.node.hidden = false; s.api._redraw(); s.tab.scrollIntoView && s.tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+if (kv && Object.keys(kv).length) { s.api._apply(kv, true); setTimeout(() => s.api._apply(kv, false), 450); }
+if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
+}
+}
+function sceneApi(node, sc) {
+const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
+grid.append(main, side); node.append(grid);
+let checkIntro = null;
+if (sc.intro) {
+const p = el('p', { class: 'pg-intro', html: sc.intro }), w = el('div', { class: 'pg-introw' }, [p]);
+const b = el('button', { class: 'pg-more', type: 'button', 'aria-expanded': 'false', hidden: true, text: 'more', onclick: () => { const on = w.classList.toggle('open'); b.textContent = on ? 'less' : 'more'; b.setAttribute('aria-expanded', String(on)); if (!on) checkIntro(); } });
+w.append(b); main.append(w);
+checkIntro = () => { if (!w.classList.contains('open')) b.hidden = !(p.scrollHeight > p.clientHeight + 2); else b.hidden = false; };
+if (window.ResizeObserver) new ResizeObserver(checkIntro).observe(w);
+}
+const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
+const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card pg-ctlcard', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
+const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
+const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
+side.append(missionSlot, ctlCard, mathCard);
+let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [], shareFn = null, stale = false;
+const ctls = {}, A = { node, state: {}, C, fmt, v, el, ctls };
+const ukey = k => { let u = k, n = 1; while (ctls[u]) u = k + '-' + (++n); return u; };
+A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
+function drawAll(force) {
+if (force || A._vis !== false) { stale = false; drawFns.forEach(f => f()); } else stale = true;
+if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
+if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+changeFns.forEach(f => f());
+}
+A._redraw = () => drawAll(true);
+A._pause = () => pauseFns.forEach(f => f());
+A._ready = () => readyFns.forEach(f => f());
+A.onChange = f => changeFns.push(f);
+A.math = f => { mathFn = f; };
+A.hud = f => { hudFn = f; };
+A.describe = f => { descFn = f; };
+A.side = side; A.main = main;
+A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
+A.tween = tween;
+const mq = window.matchMedia ? matchMedia('(min-width:980px)') : { matches: false };
+const place = () => { if (mq.matches) main.append(ctlCard); else side.insertBefore(ctlCard, mathCard); };
+A._layout = () => { place(); if (mq.addEventListener) mq.addEventListener('change', place); if (checkIntro) requestAnimationFrame(checkIntro); };
+A.share = o => { shareFn = o; };
+A._state = () => { const s = {}; for (const k in ctls) s[k] = ctls[k].get(); if (shareFn) Object.assign(s, shareFn.get() || {}); if (A._mission && A._mission.n()) s.m = A._mission.get() + 1; return s; };
+A._apply = (kv, withMission) => {
+const rest = {};
+if (withMission && kv.m != null && A._mission) A._mission.go(clamp(Math.round(+kv.m) - 1, 0, A._mission.n()));
+for (const k in kv) { if (k === 'm') continue; if (ctls[k]) ctls[k].set(kv[k]); else rest[k] = kv[k]; }
+if (shareFn && Object.keys(rest).length) shareFn.set(rest);
+A.redraw();
+};
+A.link = (withState = true, mission) => {
+const kv = withState ? A._state() : {}; if (!withState) delete kv.m;
+if (mission != null && A._mission) kv.m = mission;
+return location.href.split('#')[0] + hashOf(sc.id, kv);
+};
+A.stage = (o = {}) => {
+const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' }), kb = el('div', { class: 'pg-kb' });
+const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
+wrap.append(cv, kb);
+if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
+const head = el('div', { class: 'pg-stagehead' }, [hud]); stageCard.append(head, wrap);
+if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
+const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
+const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
+let cue = null, seenDrag = !!progress.read().seen.drag;
+function size() {
+const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
+wrap.style.height = h + 'px'; const d = DPR();
+if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+if (St.w !== w || St.h !== h) cue = null;
+St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
+}
+const kbs = new Map(), KD = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+function keyMove(h, id, e) {
+const d = KD[e.key]; if (!d) return; e.preventDefault();
+const p0 = h.pos(id); if (!p0) return; const base = (h.step || 4) * (e.shiftKey ? 10 : 1);
+h.move(id, p0[0], p0[1], true);
+for (let k = 1; k <= 12; k++) { h.move(id, p0[0] + d[0] * base * k, p0[1] + d[1] * base * k, false); const p1 = h.pos(id); if (p1 && Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > .5) break; }
+if (h.end) h.end(id); markSeen(); A.redraw();
+}
+function syncKb() {
+const want = []; St.handles.forEach((h, hi) => { if (h.ids && h.pos) (h.ids() || []).forEach(id => want.push([h, hi, id])); });
+const keys = new Set(want.map(w => w[1] + ':' + w[2])); kbs.forEach((b, k) => { if (!keys.has(k)) { b.remove(); kbs.delete(k); } });
+want.forEach(([h, hi, id], n) => {
+const k = hi + ':' + id; let b = kbs.get(k);
+if (!b) { b = el('button', { class: 'pg-kbh', type: 'button', role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 }); b.addEventListener('keydown', e => keyMove(h, id, e)); b.addEventListener('focus', A.redraw); b.addEventListener('blur', A.redraw); kbs.set(k, b); kb.append(b); }
+const p = h.pos(id); b.hidden = !p; if (!p) return;
+b._p = p; b.style.transform = `translate(${p[0] - 16}px,${p[1] - 16}px)`;
+const lab = h.label ? h.label(id) : 'handle ' + (n + 1); b.setAttribute('aria-label', lab); b.setAttribute('aria-valuetext', lab + ' at ' + Math.round(p[0]) + ', ' + Math.round(p[1])); b.setAttribute('aria-valuenow', Math.round(clamp(p[0] / (St.w || 1) * 100, 0, 100)));
+});
+}
+function overlays() {
+syncKb(); const g = St.g;
+kbs.forEach(b => { if (document.activeElement === b && !b.hidden) { g.save(); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.shadowColor = C.gold; g.shadowBlur = 8; g.beginPath(); g.arc(b._p[0], b._p[1], 17.5, 0, 7); g.stroke(); g.restore(); } });
+if (seenDrag || !St.handles.length) return;
+const key = St.w + 'x' + St.h; if (cue && cue.key === key && !cueOk(cue)) cue = null; if (!cue || cue.key !== key) cue = findCue(key);
+if (cue.r) { const r = cue.r; g.save(); roundRect(g, r.x, r.y, r.w, r.h, 11); g.fillStyle = 'rgba(10,26,47,.94)'; g.fill(); g.strokeStyle = 'rgba(255,196,0,.7)'; g.lineWidth = 1; g.stroke(); g.restore(); text(g, 'drag me', r.x + r.w / 2, r.y + r.h / 2 + 4, { size: 11, weight: 700, color: C.gold, align: 'center', halo: false }); }
+}
+function cueOk(c) {
+if (!c.hd || c.bad) return performance.now() - c.t < 1000;
+for (const h of St.handles) {
+if (h.ids && h.pos) { const id = (h.ids() || [])[0], p = id !== undefined && h.pos(id); if (p) return Math.hypot(p[0] - c.hd.x, p[1] - c.hd.y) < 2; continue; }
+const id = h.hit(c.hd.x, c.hd.y); if (id !== null && id !== undefined && id !== false) return true;
+}
+return false;
+}
+function findCue(key) {
+const out = { key, r: null, hd: null, t: performance.now() }; let hd = null;
+for (const h of St.handles) {
+if (h.ids && h.pos) { for (const id of (h.ids() || [])) { const p = h.pos(id); if (p) { hd = { x: p[0], y: p[1], r: 15 }; break; } } }
+else { const ps = []; for (let y = 4; y < St.h; y += 5) for (let x = 4; x < St.w; x += 5) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) ps.push([x, y]); }
+if (ps.length) { const f = ps[0], cl = ps.filter(p => Math.hypot(p[0] - f[0], p[1] - f[1]) < 40), cx = cl.reduce((s, p) => s + p[0], 0) / cl.length, cy = cl.reduce((s, p) => s + p[1], 0) / cl.length; hd = { x: cx, y: cy, r: clamp(Math.max(...cl.map(p => Math.hypot(p[0] - cx, p[1] - cy))) + 4, 12, 34) }; } }
+if (hd) break;
+}
+if (!hd) return out;
+out.hd = hd;
+const tw = 60, th = 22, R = hd.r + 6, d = DPR(), g = St.g, c = [[R, -th / 2], [-R - tw, -th / 2], [-tw / 2, -R - th], [-tw / 2, R], [R * .7, -R * .7 - th], [R * .7, R * .7], [-R * .7 - tw, -R * .7 - th], [-R * .7 - tw, R * .7]];
+const X0 = clamp(Math.floor(hd.x - R - tw), 0, St.w), Y0 = clamp(Math.floor(hd.y - R - th), 0, St.h), X1 = clamp(Math.ceil(hd.x + R + tw), 0, St.w), Y1 = clamp(Math.ceil(hd.y + R + th), 0, St.h);
+let best = null, bs = 1e18, im = null; try { const rw = Math.max(1, Math.round((X1 - X0) * d)), rh = Math.max(1, Math.round((Y1 - Y0) * d)), tc = document.createElement('canvas'); tc.width = rw; tc.height = rh; const tg = tc.getContext('2d', { willReadFrequently: true }); tg.drawImage(g.canvas, Math.round(X0 * d), Math.round(Y0 * d), rw, rh, 0, 0, rw, rh); im = tg.getImageData(0, 0, rw, rh); } catch (err) { }
+c.forEach(([dx, dy], k) => {
+const x = hd.x + dx, y = hd.y + dy; if (x < 3 || y < 3 || x + tw > St.w - 3 || y + th > St.h - 3) return;
+let e = 50;
+if (im) { e = 0; let n = 0; const W = im.width, D = im.data;
+for (let py = Math.round((y - Y0) * d); py < Math.round((y + th - Y0) * d); py += 2) for (let px = Math.round((x - X0) * d) + 1; px < Math.round((x + tw - X0) * d); px += 2) { const q = (py * W + px) * 4; if (q < 4 || q >= D.length) continue; e += Math.abs(D[q] - D[q - 4]) + Math.abs(D[q + 1] - D[q - 3]) + Math.abs(D[q + 2] - D[q - 2]); n++; }
+e = n ? e / n : 50; }
+e += k * .4; if (e < bs) { bs = e; best = { x, y, w: tw, h: th }; }
+});
+out.r = best || { x: clamp(hd.x + R, 3, Math.max(3, St.w - tw - 3)), y: clamp(hd.y - th / 2, 3, Math.max(3, St.h - th - 3)), w: tw, h: th };
+out.bad = !cueOk(out); return out;
+}
+function markSeen() { if (seenDrag) return; seenDrag = true; cue = null; progress.write(d => { d.seen.drag = 1; }); A.redraw(); }
+St.draw = fn => drawFns.push(() => { size(); heatTouched = false; St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); overlays(); if (descFn) cv.setAttribute('aria-label', descFn()); });
+if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
+if (window.IntersectionObserver) new IntersectionObserver(es => { A._vis = es[es.length - 1].isIntersecting; if (A._vis && stale) A.redraw(); }, { rootMargin: '160px' }).observe(wrap);
+let act = null, last = null;
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
+const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
+cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
+cv.addEventListener('pointerdown', e => {
+const [x, y] = pos(e), hh = hitAny(x, y); markSeen();
+if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
+else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
+});
+cv.addEventListener('pointermove', e => {
+const [x, y] = pos(e);
+if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
+if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
+act.h.move(act.id, x, y, false); A.redraw();
+});
+const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+if (!A._stage) { A._stage = St; head.append(toolbar(St)); }
+return St;
+};
+function toolbar(St) {
+const bar = el('div', { class: 'pg-tools', role: 'group', 'aria-label': 'Share this figure' }), toast = el('span', { class: 'pg-toast', role: 'status' }); let tt = 0;
+const say = s => { toast.textContent = s; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+const tool = (ic, label, fn) => el('button', { class: 'pg-tool', type: 'button', title: label, 'aria-label': label, html: `<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`, onclick: fn });
+bar.append(
+tool(ICON.link, 'Copy link to this view', () => copyText(A.link(true)).then(() => say('Copied'))),
+tool(ICON.flag, 'Challenge a friend', () => { const mi = A._mission && A._mission.n() ? A._mission.get() + 1 : null; copyText(`Can you beat this? ${CFG.episodeLabel || 'Episode ' + CFG.episode}: ${CFG.episodeTitle || CFG.title.replace(/<[^>]+>/g, '')}\n${A.link(false, mi)}`).then(() => say('Challenge copied')); }),
+tool(ICON.save, 'Save image', () => { saveImage(St); say('Saved'); }), toast);
+return bar;
+}
+function saveImage(St) {
+const cv = St.canvas, d = cv.width / (St.w || cv.width), fh = Math.round(30 * d), out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height + fh;
+const g = out.getContext('2d'); g.fillStyle = C.navy; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, 0, 0);
+g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, cv.height, out.width, Math.max(1, d)); g.fillStyle = C.steel; g.font = `600 ${Math.round(13 * d)}px Inter,system-ui,sans-serif`; g.textBaseline = 'middle';
+g.fillText(`Kinvecta · How LLMs Work · ${CFG.episodeLabel || 'Episode ' + CFG.episode}`, 12 * d, cv.height + fh / 2 + d);
+const name = `kinvecta-ep${CFG.episode}-${sc.id}.png`, dl = href => { const a = el('a', { href, download: name }); document.body.append(a); a.click(); a.remove(); };
+if (out.toBlob) out.toBlob(b => { if (!b) return dl(out.toDataURL('image/png')); const u = URL.createObjectURL(b); dl(u); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png'); else dl(out.toDataURL('image/png'));
+}
+A.slider = o => {
+const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
+const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value }), ticks = el('div', { class: 'pg-ticks', 'aria-hidden': 'true' });
+const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), el('div', { class: 'pg-rng' }, [inp, ticks])]);
+if (o.help) box.append(el('small', { html: o.help }));
+(o.into || ctlCard).append(box);
+const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
+inp.style.setProperty('--c', col);
+const S = { el: inp, box, value: +o.value, def: +o.value, key: ukey(o.key || slug(o.label)), tw: [] };
+const frac = x => (x - o.min) / (o.max - o.min);
+const paint = () => { inp.style.setProperty('--f', clamp(frac(S.value), 0, 1)); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
+const paintTicks = () => { ticks.innerHTML = ''; [[S.def, 'd']].concat(S.tw.map(t => [t, 'p'])).forEach(([val, c]) => { const f = frac(val); if (f > .004 && f < .996 && !(c === 'p' && Math.abs(val - S.def) < 1e-9)) ticks.append(el('i', { class: c, style: '--p:' + f })); }); };
+S.addTick = val => { if (!S.tw.some(t => Math.abs(t - val) < 1e-9)) { S.tw.push(val); paintTicks(); } };
+S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
+S.glide = (to, ms = 400) => { if (S._tw) S._tw.cancel(); const st = +o.step; S._tw = tween(() => S.value, x => S.set(st > 0 && x !== to ? +(o.min + Math.round((x - o.min) / st) * st).toFixed(10) : x), clamp(+to, o.min, o.max), ms, ease.cubicInOut); return S._tw; };
+inp.addEventListener('pointerdown', () => S._tw && S._tw.cancel());
+inp.addEventListener('input', () => { if (S._tw) S._tw.cancel(); S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
+ctls[S.key] = { get: () => S.value, set: x => S.set(x), S };
+(o.ticks || []).forEach(S.addTick); paint(); paintTicks(); return S;
+};
+A.animateSliders = (map, ms = 450) => Promise.all(Object.keys(map).map(k => { const c = ctls[k]; return c && c.S ? (ms > 0 ? c.S.glide(map[k], ms) : (c.S.set(map[k]), null)) : null; }));
+A.presets = (label, list, onPick, isOn, po = {}) => {
+const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
+if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
+const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { if (onPick) onPick(p); if (p.set) A.animateSliders(p.set, p.glide === false ? 0 : (p.ms || 450)); A.redraw(); } }); box.append(b); return [b, p]; });
+ctlCard.append(box);
+list.forEach(p => { if (p.set) { const ks = Object.keys(p.set); if (ks.length === 1 && ctls[ks[0]] && ctls[ks[0]].S) ctls[ks[0]].S.addTick(p.set[ks[0]]); } });
+if (po.link) list.forEach(p => po.link[0].addTick(po.link[1](p)));
+const on = isOn || (list.some(p => p.set) ? p => p.set && Object.keys(p.set).every(k => ctls[k] && Math.abs(ctls[k].get() - p.set[k]) < 1e-6 * (1 + Math.abs(p.set[k]))) : null);
+if (on) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!on(p)))));
+return box;
+};
+A.toggle = o => {
+const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
+const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
+const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
+inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
+ctls[ukey(o.key || slug(o.label))] = { get: () => inp.checked, set: x => T.set(x === true || x === 1 || x === 'true') };
+return T;
+};
+A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
+A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
+A.player = o => {
+const P = { k: 0, running: false, doneFns: [], acc: 0 };
+const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
+const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
+const lab = el('span', { class: 'pg-step' });
+stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
+const N = () => Math.max(0, o.n());
+P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
+P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
+let lastT = 0;
+function tick(t) {
+if (!P.running) return;
+const dt = Math.min(100, t - lastT); lastT = t; const n = N();
+const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
+P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
+const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
+if (P.running) requestAnimationFrame(tick);
+}
+P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
+P.reset = () => { P.stop(); P.set(0); };
+P.onDone = f => P.doneFns.push(f);
+bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
+bRun.onclick = () => (P.running ? P.stop() : P.run());
+bSkip.onclick = () => { P.stop(); P.set(N()); };
+bReset.onclick = () => P.reset();
+pauseFns.push(P.stop); readyFns.push(() => P.set(0));
+document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
+A.player_ = P; return P;
+};
+/* missions: predict (number or choice) or goal (reach a state).
+Optional per mission: variant(seed, A) -> {text, answer, tol, choices, correct, hint, explain, setup} for "Try a new one";
+choices[k] may be {t, why}; hint may be an array (a ladder); review: {q, a} saves a review card. */
+A.missions = (list, o = {}) => {
+const ep = String(CFG.episode ?? CFG.id ?? ''), sid = sc.id;
+progress.migrate('pg:' + (CFG.id || location.pathname) + ':' + sid, ep, sid);
+progress.write(d => { epRec(d, ep).counts[sid] = list.length; });
+const stars = Object.assign({}, progress.ep(ep).stars[sid]), R = list.map(() => ({ seed: 0, hints: 0, hinted: false, seen: false }));
+const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
+let i = 0, phase = 'ask', guess = null, conf = null, outcome = null;
+const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), starsEl = el('span', { class: 'pg-stars' }); head.append(starsEl);
+const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
+const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
+const T = c => (typeof c === 'string' ? c : c.t), hintsOf = m => (Array.isArray(m.hint) ? m.hint : m.hint ? [m.hint] : []);
+function paintDots() {
+dots.innerHTML = '';
+list.forEach((m, j) => { const s = stars[j] || 0; dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (s ? 'won' + (s < 1 ? ' half' : '') : ''), 'aria-label': `Mission ${j + 1}${s >= 1 ? ', done' : s ? ', done with a half star' : ''}`, text: s >= 1 ? '★' : s ? '☆' : String(j + 1), onclick: () => go(j) })); });
+let f = 0, h = 0; for (const k in stars) { if (stars[k] >= 1) f++; else if (stars[k] > 0) h++; }
+starsEl.textContent = `★ ${f}${h ? ' ☆ ' + h : ''} / ${list.length}`;
+}
+function eff() {
+const m = list[i], r = R[i]; if (!m.variant || !r.seed) return m;
+if (r.effSeed !== r.seed) {
+const ov = m.variant(r.seed, A) || {}, e = Object.assign({}, m); ['title', 'text', 'hint', 'explain', 'choices', 'choiceMsg', 'review', 'okTitle', 'noTitle', 'setup'].forEach(k => { if (ov[k] !== undefined) e[k] = ov[k]; });
+if (ov.correct !== undefined) e.answer = ov.correct; else if (m.choices && ov.answer !== undefined) e.answer = ov.answer;
+if (m.number && !m.choices && (ov.answer !== undefined || ov.tol !== undefined)) e.number = Object.assign({}, m.number, ov.answer !== undefined ? { answer: ov.answer } : {}, ov.tol !== undefined ? { tol: ov.tol } : {});
+r.eff = e; r.effSeed = r.seed;
+}
+return r.eff;
+}
+function win() {
+const r = R[i], val = r.hinted || r.seen ? .5 : 1, prev = stars[i] || 0, first = !Object.keys(stars).some(k => stars[k] > 0); let big = false;
+if (val > prev) {
+stars[i] = val; progress.write(d => { epRec(d, ep).stars[sid] = Object.assign({}, stars); });
+const e = progress.ep(ep);
+if (!e.allDone && CFG.scenes.every(s => e.counts[s.id] && Object.keys(e.stars[s.id] || {}).filter(k => e.stars[s.id][k] > 0).length >= e.counts[s.id])) { progress.write(d => { epRec(d, ep).allDone = Date.now(); }); big = true; }
+if (big) confetti(true); else if (first) confetti();
+}
+paintDots(); return val;
+}
+function save(m, ok) {
+const rv = m.review || list[i].review; if (!rv) return; const r = R[i];
+progress.saveCard({ ep: +ep || ep, scene: sid, m: i, q: rv.q, a: rv.a, conf, ok: !!ok, revealed: r.seen, hinted: r.hinted, t: Date.now() });
+}
+function go(j) {
+i = clamp(j, 0, list.length); phase = 'ask'; guess = null; conf = null; outcome = null; A._goalBar = null;
+if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
+R[i].seed = 0; R[i].hints = 0;
+const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
+}
+function tryNew() {
+const r = R[i]; r.seed++; r.hints = 0; r.hinted = false; r.seen = false; phase = 'ask'; guess = null; conf = null; outcome = null;
+const m = eff(); if (list[i].setup) list[i].setup(A); if (m.setup && m.setup !== list[i].setup) m.setup(A);
+render(); paintDots(); A.redraw();
+}
+function render(fb) {
+const m = eff(), r = R[i], hs = hintsOf(m); body.innerHTML = '';
+body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
+if (m.goal) {
+const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
+A._goalBar = bar;
+} else if (m.choices) {
+const box = el('div', { class: 'pg-choices' });
+m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: T(c), onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
+body.append(box);
+} else if (m.number) {
+const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
+inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
+inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
+body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
+}
+if (!m.goal && phase === 'ask') {
+const row = el('div', { class: 'pg-conf', role: 'group', 'aria-label': 'How sure are you? (optional)' }, [el('span', { text: 'How sure?' })]);
+[['guess', 'Guess'], ['think', 'Think so'], ['sure', 'Sure']].forEach(([k, t]) => { const b = el('button', { type: 'button', class: 'pg-cf', 'aria-pressed': String(conf === k), text: t, onclick: () => { conf = conf === k ? null : k; row.querySelectorAll('.pg-cf').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === conf))); } }); b.dataset.k = k; row.append(b); });
+body.append(row);
+}
+const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
+const hbox = el('div', { class: 'pg-hints' }), nav = el('div', { class: 'pg-mnav' });
+const addHint = () => hbox.append(el('div', { class: 'pg-hint1', html: `<b>${hs.length > 1 ? `Hint ${r.hints} of ${hs.length}` : 'Hint'}</b> ${hs[r.hints - 1]}` }));
+for (let k = 1; k <= r.hints; k++) { const keep = r.hints; r.hints = k; addHint(); r.hints = keep; }
+body.append(f, hbox);
+if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
+if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
+if (phase === 'done' || (m.goal && (stars[i] || r.seen))) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
+if (phase === 'done' && list[i].variant && outcome !== 'ok') nav.append(el('button', { class: 'pg-btn sm', type: 'button', text: 'Try a new one', onclick: tryNew }));
+if (phase === 'ask' && !(m.goal && stars[i])) nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Show me the answer', onclick: () => reveal(true) }));
+if (phase === 'ask' && r.hints < hs.length) { const hb = el('button', { class: 'pg-btn ghost sm', type: 'button', text: r.hints ? 'Next hint' : 'Hint' }); hb.onclick = () => { r.hints++; r.hinted = true; addHint(); if (r.hints >= hs.length) hb.remove(); else hb.textContent = 'Next hint'; }; nav.append(hb); }
+body.append(nav);
+}
+function lock() {
+const m = eff();
+if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
+if (m.number && (guess === null || String(guess).trim() === '' || isNaN(readNum(guess)))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
+if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
+else reveal();
+}
+function reveal(shown) {
+const m = eff(), r = R[i]; let ok, msg = '';
+if (shown) {
+r.seen = true;
+if (m.goal) { save(m, false); render({ cls: 'info', title: 'One way to do it.', msg: '' }); return; }
+phase = 'done'; outcome = 'shown';
+if (m.choices) msg = `The answer: <b>${T(m.choices[m.answer])}</b>.`;
+else { const a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer; msg = `The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
+save(m, false); render({ cls: 'info', title: 'Here is the answer.', msg }); return;
+}
+phase = 'done'; let extra = '';
+if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; const c = m.choices[guess]; if (!ok && c && c.why) extra += `<div class="pg-why">${c.why}</div>`; }
+else { const g = readNum(guess), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; if (!ok) { const d = farOff(g, a, tol); if (d) extra += `<div class="pg-diag">${d}</div>`; } }
+outcome = ok ? 'ok' : 'no';
+if (!ok && conf === 'sure') extra += '<div class="pg-sure">Sure and wrong: this is the one worth remembering.</div>';
+let title = ok ? (m.okTitle || 'Spot on! ★') : (m.noTitle || 'Not quite.');
+if (ok) { const val = win(); if (val < 1) { title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; extra += '<div class="pg-diag">Half a star, because a hint or the answer came first. A new try earns the full one.</div>'; } }
+save(m, ok); render({ cls: ok ? 'ok' : 'no', title, msg: msg + extra });
+}
+A.onChange(() => {
+if (i >= list.length) return; const m = eff(); if (!m || !m.goal) return;
+const r = m.goal(A), p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
+if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
+if (p.done && phase !== 'done') { phase = 'done'; outcome = 'ok'; const val = win(); save(m, true); let title = m.okTitle || 'You did it! ★'; if (val < 1) title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; render({ cls: 'ok', title, msg: (p.msg || '') + (val < 1 ? '<div class="pg-diag">Half a star, because a hint or the answer came first.</div>' : '') }); A._goalBar = null; }
+});
+readyFns.push(() => go(0));
+A.reveal = () => reveal();
+A._mission = { get: () => i, go, n: () => list.length };
+return { go };
+};
+return A;
+}
+return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, callout, ramp, rampRGB, heat, surface, ghostStore, tween, confetti, roundRect, store, progress, RM, version: 2 };
 })();
 
 </script>
@@ -643,6 +1044,9 @@ const sse = (W, b) => { let s = 0; for (let i = 0; i < NN; i++) { const e = Y[i]
 const nll = (W, b, tau) => NN * cst(tau) + sse(W, b) / (2 * tau * tau);
 const pdf = (y, m, tau) => Math.exp(-(y - m) * (y - m) / (2 * tau * tau)) / Math.sqrt(2 * Math.PI * tau * tau);
 const XH = 3.5, YR = [-1, 7.5];
+const pickS = (arr, seed) => arr[(seed - 1) % arr.length];
+const t3 = x => (+x).toFixed(3).replace('-', '−');
+const lineTxt = (W, b) => `W = ${fd(W, 2).replace(/\.?0+$/, '')}, β = ${fd(b, 2).replace(/\.?0+$/, '')}`;
 
 function chip(g, x, y, w, h, top, bot, col, fs) {
   rr(g, x, y, w, h, 9, 'rgba(0,8,20,.55)', col, 1.6);
@@ -654,12 +1058,12 @@ function chip(g, x, y, w, h, top, bot, col, fs) {
 function roadsScene(A) {
   const S = { p1: 0.30, p2: 0.60, geo: {} };
   const T = tweener(A, { p1: S.p1, p2: S.p2 });
-  const st = A.stage({ aspect: 1.6, aspectMobile: 0.62, label: 'Two roads to one number',
+  const st = A.stage({ aspect: 1.9, aspectMobile: 0.62, label: 'Two roads to one number',
     legend: [{ color: C.gold, label: 'likelihood = the area p₁ × p₂' }, { color: C.flame, label: 'surprisals −ln p' }, { color: C.steel, label: 'model 1 (0.30, 0.60)' }] });
   let s1, s2;
   const setP = (a, b, instant) => { S.p1 = a; S.p2 = b; s1.set(a, true); s2.set(b, true); T.go({ p1: a, p2: b }, instant); };
-  s1 = A.slider({ label: 'p₁: probability of observed word 1', min: 0.01, max: 1, step: 0.01, value: S.p1, fmt: x => fd(x, 2), onInput: x => { S.p1 = x; T.go({ p1: x, p2: S.p2 }, true); } });
-  s2 = A.slider({ label: 'p₂: probability of observed word 2', min: 0.01, max: 1, step: 0.01, value: S.p2, color: 'violet', fmt: x => fd(x, 2), onInput: x => { S.p2 = x; T.go({ p1: S.p1, p2: x }, true); } });
+  s1 = A.slider({ label: 'p₁: probability of observed word 1', key: 'p1', min: 0.01, max: 1, step: 0.01, value: S.p1, fmt: x => fd(x, 2), onInput: x => { S.p1 = x; T.go({ p1: x, p2: S.p2 }, true); } });
+  s2 = A.slider({ label: 'p₂: probability of observed word 2', key: 'p2', min: 0.01, max: 1, step: 0.01, value: S.p2, color: 'violet', fmt: x => fd(x, 2), onInput: x => { S.p2 = x; T.go({ p1: S.p1, p2: x }, true); } });
   A.presets('Models from the episode and worksheet', [{ label: 'model 1: 0.30 · 0.60', a: .3, b: .6 }, { label: 'model 2: 0.40 · 0.50', a: .4, b: .5 }, { label: 'Q: 0.25 · 0.80', a: .25, b: .8 }, { label: '0.50 · 0.50', a: .5, b: .5 }], p => setP(p.a, p.b), p => Math.abs(S.p1 - p.a) < 1e-9 && Math.abs(S.p2 - p.b) < 1e-9);
   const Q = quizMask(A, [3]);
 
@@ -678,7 +1082,9 @@ function roadsScene(A) {
     g.save(); g.shadowColor = C.gold; g.shadowBlur = 18; g.fillStyle = 'rgba(255,196,0,.34)'; g.fillRect(V.X(0), y1, x1 - V.X(0), V.Y(0) - y1); g.restore();
     g.strokeStyle = C.gold; g.lineWidth = 2; g.strokeRect(V.X(0), y1, x1 - V.X(0), V.Y(0) - y1);
     if (L > 0.012) curve(g, V, p => L / p, { from: Math.max(L, 0.012), to: 1, color: 'rgba(255,255,255,.55)', width: 1.6, dash: [5, 5] });
-    [['1', .3, .6, C.steel], ['2', .4, .5, '#fff']].forEach(([l, a, b, c]) => { const x = V.X(a), y = V.Y(b); g.strokeStyle = c; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); text(g, l, x + 11, y - 7, { color: c, size: Math.max(11, fs - 1), weight: 800 }); });
+    g.save(); g.font = '600 12px Inter,system-ui,sans-serif'; const tw1 = g.measureText('model 1').width; g.restore();
+    const dx1 = Math.min(-8, Math.max(-34, V.box.x + 12 + tw1 - V.X(.3)));   /* as far left as the plot allows, never over the tick labels */
+    [['1', .3, .6, C.steel, dx1, dx1 > -30 ? -44 : -26], ['2', .4, .5, '#fff', 36, 30]].forEach(([l, a, b, c, dx, dy]) => { const x = V.X(a), y = V.Y(b); g.strokeStyle = c; g.lineWidth = 1.6; g.beginPath(); g.arc(x, y, 8, 0, 7); g.stroke(); if (sz > 150) PG.callout(g, x, y, 'model ' + l, { color: c, dx, dy, align: dx >= 0 ? 'left' : 'right' }); });
     { const rw = x1 - V.X(0), full = 'area ' + Q.q(fd(L, 3)), short = Q.q(fd(L, 3)), cw = (fs + 3) * 0.62;   /* the label must fit inside the rectangle */
       const lab = full.length * cw + 8 < rw ? full : short.length * cw + 8 < rw ? short : null;
       if (lab && V.Y(0) - y1 > 24) text(g, lab, (V.X(0) + x1) / 2, (y1 + V.Y(0)) / 2 + fs * .35, { size: fs + 3, weight: 800, align: 'center', color: C.gold }); }
@@ -708,6 +1114,7 @@ function roadsScene(A) {
     g.save(); g.shadowColor = C.mint; g.shadowBlur = 14; g.fillStyle = C.steel; g.beginPath(); g.arc(mx, sy + 4, 8, 0, 7); g.fill(); g.fillStyle = C.flame; g.beginPath(); g.arc(mx, sy + 4, 4.5, 0, 7); g.fill(); g.restore();
   });
   st.drag({
+    ids: () => ['c'], pos: () => { const V = S.geo.V; return V ? [V.X(S.p1), V.Y(S.p2)] : null; }, label: () => `the corner (p₁, p₂) = (${fd(S.p1, 2)}, ${fd(S.p2, 2)})`, step: 3,
     hit: (x, y) => { const V = S.geo.V; return V && Math.hypot(x - V.X(S.p1), y - V.Y(S.p2)) <= 28 ? 'c' : null; },
     move: (id, x, y) => { const V = S.geo.V, r = q => clamp(Math.round(q * 100) / 100, 0.01, 1); S.p1 = r(V.ix(x)); S.p2 = r(V.iy(y)); s1.set(S.p1, true); s2.set(S.p2, true); T.go({ p1: S.p1, p2: S.p2 }, true); }
   });
@@ -725,22 +1132,43 @@ function roadsScene(A) {
   A.missions([
     { title: 'Road 1: multiply', text: 'Two observed words get probabilities <b>0.30</b> and <b>0.60</b>. What is the <b>likelihood</b>, the probability of both?',
       setup: () => setP(.3, .6), number: { answer: 0.18, tol: 0.004, placeholder: 'e.g. 0.5' },
+      hint: ['The chain rule: the probability of both is one probability times the other.', 'Multiply the two numbers.', '0.30 × 0.60: 3 × 6 = 18, then place the decimal point.'],
+      review: { q: 'Two observed words get probabilities 0.30 and 0.60. What is the likelihood?', a: '0.18 (0.30 × 0.60, the chain rule)' },
+      variant: seed => { const [a, b] = pickS([[.5, .4], [.7, .5], [.25, .6], [.8, .3]], seed);
+        return { text: `Two observed words get probabilities <b>${a.toFixed(2)}</b> and <b>${b.toFixed(2)}</b>. What is the <b>likelihood</b>, the probability of both?`, answer: a * b, tol: 0.004, setup: () => setP(a, b), explain: `${a.toFixed(2)} × ${b.toFixed(2)} = <b>${fd(a * b, 3)}</b>, the area of the gold rectangle.` }; },
       explain: 'The chain rule makes the likelihood a product: 0.30 × 0.60 = <b>0.18</b>. On the left it is the area of the gold rectangle.' },
     { title: 'Road 1, finished', text: 'Take −ln of 0.18 (it is 1.715) and divide by N = 2. What is the loss?',
       setup: () => setP(.3, .6), number: { answer: 0.857, tol: 0.006, placeholder: 'e.g. 1' },
+      hint: ['Road 1 has three chips: multiply, −ln, then ÷ N.', 'The first two are done: −ln 0.18 = 1.715.', '1.715 ÷ 2.'],
+      review: { q: 'A likelihood of 0.18 over N = 2 words: what is the loss?', a: '0.857 nats (−ln 0.18 = 1.715, ÷ 2)' },
+      variant: seed => { const [a, b] = pickS([[.4, .5], [.5, .5], [.3, .5], [.7, .5]], seed), L = a * b;
+        return { text: `Two words give a likelihood of ${fd(L, 2)}. Take −ln of it (it is ${t3(-Math.log(L))}) and divide by N = 2. What is the loss?`, answer: -Math.log(L) / 2, tol: 0.006, setup: () => setP(a, b), explain: `${t3(-Math.log(L))} ÷ 2 = <b>${t3(-Math.log(L) / 2)}</b>.` }; },
       explain: '1.715 ÷ 2 = <b>0.857</b>. Road 2 gives (1.204 + 0.511) ÷ 2 = 0.857 too. Two roads, one number.' },
     { title: 'Higher likelihood, lower loss', text: 'Model 2 gives the same two words 0.40 and 0.50. Compared with model 1 (0.30 and 0.60), which has the higher likelihood, and which the lower loss?',
-      setup: () => setP(.3, .6), choices: ['Model 1 on both counts', 'Model 2 on both counts', 'Model 2 has the higher likelihood, model 1 the lower loss'], answer: 1,
+      setup: () => setP(.3, .6), choices: [{ t: 'Model 1 on both counts', why: 'Many pick this because 0.30 × 0.60 looks like the bolder pair; but 0.40 × 0.50 = 0.20 beats 0.18.' }, 'Model 2 on both counts', { t: 'Model 2 has the higher likelihood, model 1 the lower loss', why: 'Many pick this because “higher” and “lower” sound like a swap; but loss = −ln(likelihood) ÷ N, so the higher likelihood always has the lower loss.' }], answer: 1,
+      review: { q: 'A model has a higher likelihood than another. Does it have a higher or a lower loss?', a: 'A lower loss: loss = −ln(likelihood) ÷ N, so 0.20 (loss 0.805) beats 0.18 (loss 0.857)' },
+      variant: () => ({ text: 'Model 2 gives the same two words 0.35 and 0.45. Compared with model 1 (0.30 and 0.60), which has the higher likelihood, and which the lower loss?', choices: ['Model 1 on both counts', { t: 'Model 2 on both counts', why: 'Many pick this because 0.35 and 0.45 look like the more even pair; but 0.35 × 0.45 = 0.1575 is below 0.18.' }, { t: 'Model 2 has the higher likelihood, model 1 the lower loss', why: 'Many pick this because “higher” and “lower” sound like a swap; but the higher likelihood always has the lower loss.' }], correct: 0, setup: () => setP(.35, .45),
+        explain: `0.35 × 0.45 = <b>0.1575</b> is below 0.18, so model 1 has the higher likelihood and the lower loss (0.857 against ${t3(-Math.log(.1575) / 2)}).` }),
       explain: '0.40 × 0.50 = <b>0.20</b> beats 0.30 × 0.60 = 0.18, and its loss <b>0.805</b> is below 0.857. Higher likelihood, lower loss: they are the same ranking.' },
     { title: 'Lopsided or even?', text: 'Model P gives the two words 0.40 and 0.50. Model Q gives them <b>0.25 and 0.80</b>. Q is lopsided, P is even. Predict before you compute: which has the lower loss?',
-      setup: () => setP(.4, .5), choices: ['P', 'Q', 'A tie'], answer: 2,
+      setup: () => setP(.4, .5), choices: [{ t: 'P', why: 'Many pick this because even probabilities look more balanced; but the loss only sees the product, and both are 0.20.' }, { t: 'Q', why: 'Many pick this because 0.80 is a bold, high probability; but 0.25 is low, and 0.25 × 0.80 = 0.20 is the same product.' }, 'A tie'], answer: 2,
+      review: { q: 'Two models give two words 0.40, 0.50 and 0.25, 0.80. Which has the lower loss?', a: 'A tie: both likelihoods are 0.20, loss 0.805. The loss sees only the product' },
+      variant: seed => seed % 2
+        ? { text: 'Model P gives the two words 0.50 and 0.50. Model Q gives them <b>0.40 and 0.70</b>. Predict before you compute: which has the lower loss?', choices: [{ t: 'P', why: 'Many pick this because even halves feel safer; but 0.40 × 0.70 = 0.28 beats 0.50 × 0.50 = 0.25.' }, 'Q', { t: 'A tie', why: 'Many pick this because the last comparison tied; but here the products differ: 0.28 against 0.25.' }], correct: 1, setup: () => setP(.5, .5), explain: '0.40 × 0.70 = 0.28 is a higher likelihood than 0.25, so Q has the lower loss: <b>0.636</b> against 0.693.' }
+        : { text: 'Model P gives the two words 0.60 and 0.50. Model Q gives them <b>0.75 and 0.40</b>. Predict before you compute: which has the lower loss?', choices: [{ t: 'P', why: 'Many pick this because P is more even; but the loss only sees the product, and both are 0.30.' }, { t: 'Q', why: 'Many pick this because 0.75 is a bold probability; but 0.40 pulls the product back to 0.30.' }, 'A tie'], correct: 2, setup: () => setP(.6, .5), explain: '0.60 × 0.50 = 0.30 and 0.75 × 0.40 = 0.30: the same likelihood, so the same loss, <b>0.602</b>.' },
       explain: '0.40 × 0.50 = 0.20 and 0.25 × 0.80 = 0.20: the same likelihood, so the same loss, <b>0.805</b> (1.609 ÷ 2). The loss only sees the product. Try the Q preset: the dot moves along the dashed curve.' },
     { title: 'Even halves', text: 'Both words get probability <b>0.50</b>. What is the loss, in nats?',
       setup: () => setP(.5, .5), number: { answer: 0.693, tol: 0.006, placeholder: 'e.g. 1' },
+      hint: ['Likelihood first: 0.50 × 0.50.', '−ln 0.25 = 1.386.', 'Divide by N = 2.'],
+      review: { q: 'Both of two words get probability 0.50. What is the loss?', a: '0.693 nats (likelihood 0.25, −ln 0.25 = 1.386, ÷ 2)' },
+      variant: seed => { const p = pickS([.25, .4, .2, .1], seed);
+        return { text: `Both words get probability <b>${p.toFixed(2)}</b>. What is the loss, in nats?`, answer: -Math.log(p), tol: 0.006, setup: () => setP(p, p), explain: `Likelihood ${fd(p * p, 4).replace(/0+$/, '')}, −ln of that = ${t3(-2 * Math.log(p))}, ÷ 2 = <b>${t3(-Math.log(p))}</b>. Both surprisals are the same, so their mean is too.` }; },
       explain: 'Likelihood 0.25, −ln 0.25 = 1.386, ÷ 2 = <b>0.693</b>. Or: both surprisals are 0.693, and their mean is 0.693.' },
     { title: 'Same likelihood, different words', text: 'Start at model 1 (likelihood 0.18). Drag the dot to a <b>different</b> pair that still has likelihood 0.18 (between 0.175 and 0.185).',
       setup: () => setP(.3, .6), goal: () => { const L = S.p1 * S.p2, d = Math.hypot(S.p1 - .3, S.p2 - .6); return { done: Math.abs(L - .18) < .005 && d > .07, progress: clamp(1 - Math.abs(L - .18) / .3, 0, 1) * (d > .07 ? 1 : .6), label: 'Lik ' + fd(L, 3) }; },
-      hint: 'Slide along the dashed curve p₂ = 0.18 ÷ p₁. For example 0.40 × 0.45.', explain: 'Every point on the dashed curve has the same area, 0.18, so the same likelihood and the same loss, 0.857. The loss only sees the product.' }
+      hint: ['Every point with the same area has the same likelihood.', 'They lie along the dashed curve p₂ = 0.18 ÷ p₁.', 'For example 0.40 × 0.45.'],
+      review: { q: 'Do different pairs of probabilities with the same product have the same loss?', a: 'Yes: the loss only sees the product (the area), e.g. 0.30 × 0.60 and 0.40 × 0.45 both give 0.18' },
+      explain: 'Every point on the dashed curve has the same area, 0.18, so the same likelihood and the same loss, 0.857. The loss only sees the product.' }
   ], { freeText: 'Drag the gold corner anywhere. Bigger area, higher likelihood, lower loss. The loss only ever sees the area.' });
 }
 
@@ -759,16 +1187,21 @@ function movesScene(A) {
     onStep: k => { if (S.mode === 'moves') { S.k = k; target(); } else { S.N = Math.max(1, k * 10); sN.set(S.N, true); } } });
   const m2 = () => [S.a, S.b];
   function target() { T.go({ v1: vals(S.k, M1), v2: vals(S.k, m2()), z: zOf(S.k) }); }
-  const setMode = m => { P.stop(); S.mode = m; if (m === 'moves') { P.set(0); S.k = 0; T.go({ v1: vals(0, M1), v2: vals(0, m2()), z: .86 }, true); } else { S.N = 1000; sN.set(1000, true); P.set(100); } A.redraw(); };
+  /* the legend must follow the mode: models 1 and 2 belong to the four moves, not to the long text */
+  const LEG = { moves: [{ color: C.steel, label: 'model 1: 0.30, 0.60' }, { color: C.gold, label: 'model 2 (you can change it)' }],
+    long: [{ color: C.steel, label: 'log₁₀ of the product 0.5ᴺ' }, { color: C.gold, label: 'your N (where the dot is)' }, { color: C.flame, label: 'past the float64 limit: the product rounds to 0' }] };
+  const setLegend = m => { const el = A.node.querySelector('.pg-legend'); if (el) el.innerHTML = LEG[m].map(l => `<span><i style="background:${l.color}"></i>${l.label}</span>`).join(''); };
+  const setMode = m => { P.stop(); S.mode = m; setLegend(m); if (m === 'moves') { P.set(0); S.k = 0; T.go({ v1: vals(0, M1), v2: vals(0, m2()), z: .86 }, true); } else { S.N = 1000; sN.set(1000, true); P.set(100); } A.redraw(); };
   A.presets('Show', [{ label: 'The four moves', m: 'moves' }, { label: 'A long text', m: 'long' }], p => setMode(p.m), p => S.mode === p.m);
-  const sA = A.slider({ label: 'Model 2: first probability', min: 0.01, max: 1, step: 0.01, value: S.a, fmt: x => fd(x, 2), onInput: x => { if (S.mode !== 'moves') setMode('moves'); S.a = x; target(); } });
-  const sB = A.slider({ label: 'Model 2: second probability', min: 0.01, max: 1, step: 0.01, value: S.b, color: 'violet', fmt: x => fd(x, 2), onInput: x => { if (S.mode !== 'moves') setMode('moves'); S.b = x; target(); } });
-  const sN = A.slider({ label: 'Long text: N words, each at probability 0.5', min: 1, max: 1100, step: 1, value: S.N, color: 'flame', fmt: x => fint(Math.round(x)), onInput: x => setN(Math.round(x)) });
+  const sA = A.slider({ label: 'Model 2: first probability', key: 'pa', min: 0.01, max: 1, step: 0.01, value: S.a, fmt: x => fd(x, 2), onInput: x => { if (S.mode !== 'moves') setMode('moves'); S.a = x; target(); } });
+  const sB = A.slider({ label: 'Model 2: second probability', key: 'pb', min: 0.01, max: 1, step: 0.01, value: S.b, color: 'violet', fmt: x => fd(x, 2), onInput: x => { if (S.mode !== 'moves') setMode('moves'); S.b = x; target(); } });
+  const sN = A.slider({ label: 'Long text: N words, each at probability 0.5', key: 'n', min: 1, max: 1100, step: 1, value: S.N, color: 'flame', fmt: x => fint(Math.round(x)), onInput: x => setN(Math.round(x)) });
   /* set N by hand: stop the player and keep its label in step */
   function setN(n) { if (S.mode !== 'long') setMode('long'); P.stop(); S.N = n; sN.set(n, true); const lab = A.node.querySelector('.pg-step'); if (lab) lab.textContent = 'N = ' + fint(n); A.redraw(); }
   A.buttons([['N = 1,000', () => setN(1000)], ['N = 1,074', () => setN(1074)], ['N = 1,075', () => setN(1075)]]);
+  A.share({ get: () => ({ mode: S.mode, k: S.k }), set: o => { if ((o.mode === 'moves' || o.mode === 'long') && o.mode !== S.mode) setMode(o.mode); if (S.mode === 'moves' && typeof o.k === 'number') P.set(clamp(Math.round(o.k), 0, 4)); } });
   const Q = quizMask(A);
-  const float = n => { const x = Math.pow(0.5, n); if (x === 0) return '0'; const e = Math.floor(Math.log10(x)), m = x / Math.pow(10, e); return m.toFixed(2) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
+  const float = n => { if (Math.pow(0.5, n) === 0) return '0'; const l = n * Math.log10(0.5); let e = Math.floor(l), m = Math.pow(10, l - e); if (+m.toFixed(2) >= 10) { m /= 10; e += 1; } return m.toFixed(2) + ' × 10' + String(e).replace('-', '⁻').replace(/\d/g, d => '⁰¹²³⁴⁵⁶⁷⁸⁹'[d]); };
 
   st.draw((g, w, h) => {
     const fs = w < 520 ? 11 : 13;
@@ -784,7 +1217,7 @@ function movesScene(A) {
       [[v1, C.steel, 'model 1', `${fd(M1[0], 2)} × ${fd(M1[1], 2)}`], [v2, C.gold, 'model 2', `${fd(S.a, 2)} × ${fd(S.b, 2)}`]].forEach(([val, col, nm, sub], i) => {
         const ey = Z - val / sc * Lm, y0 = Math.min(Z, ey), hh = Math.abs(ey - Z);
         g.save(); g.shadowColor = col; g.shadowBlur = 16; rr(g, cx[i] - bw / 2, y0, bw, Math.max(hh, 2), 6, col + '66', col, 2); g.restore();
-        const up = val >= 0 ? ey - 8 : ey + fs + 8; text(g, i === 0 ? Q.q(fd(val, 3)) : fd(val, 3), cx[i], up, { color: col, size: fs + 3, weight: 800, align: 'center' });
+        const up = val >= 0 ? ey - 8 : ey + fs + 8; text(g, Q.q(fd(val, 3)), cx[i], up, { color: col, size: fs + 3, weight: 800, align: 'center' });
         text(g, nm, cx[i], box.y + box.h - fs - 6, { color: col, size: fs, weight: 700, align: 'center' }); text(g, sub, cx[i], box.y + box.h - 4, { color: C.mut, size: Math.max(11, fs - 1), align: 'center' });
         if (win === i && k !== undefined) { const sy = (val >= 0 ? ey - fs - 28 : ey + fs + 28); text(g, '★ ' + (k === 4 ? 'lower loss' : k === 0 ? 'higher likelihood' : k === 1 ? 'winner (closer to 0)' : 'same winner'), cx[i], sy, { color: C.mint, size: fs, weight: 800, align: 'center' }); }
       });
@@ -801,18 +1234,22 @@ function movesScene(A) {
       grid(g, V, { size: fs, xstep: 250, ystep: 100, xlabel: 'N, the number of words', xfmt: x => fint(x) });
       const fl = Math.log10(Math.pow(0.5, 1074)), l10 = Math.log10(0.5), end = Math.min(N, 1074);
       g.strokeStyle = C.flame; g.setLineDash([6, 5]); g.lineWidth = 1.5; g.beginPath(); g.moveTo(V.box.x, V.Y(fl)); g.lineTo(V.box.x + V.box.w, V.Y(fl)); g.stroke(); g.setLineDash([]);
-      text(g, 'smallest float64 ≈ 5 × 10⁻³²⁴', V.box.x + V.box.w - 4, V.Y(fl) - 6, { color: C.flame, size: Math.max(11, fs - 1), align: 'right', weight: 700 });
+      text(g, 'smallest float64 ≈ 5 × 10⁻³²⁴', V.box.x + 8, V.Y(fl) - 6, { color: C.flame, size: Math.max(11, fs - 1), align: 'left', weight: 700 });
       path(g, [[V.X(0), V.Y(0)], [V.X(Math.min(1074, 1100)), V.Y(l10 * 1074)]], { color: 'rgba(143,180,232,.35)', width: 2 });
       path(g, [[V.X(0), V.Y(0)], [V.X(end), V.Y(l10 * end)]], { color: C.steel, width: 4, glow: 12 });
       const dead = N >= 1075, px = V.X(N), py = V.Y(dead ? fl : l10 * N);
-      if (dead) { g.fillStyle = 'rgba(255,77,61,.18)'; g.fillRect(V.X(1075), V.box.y, V.box.x + V.box.w - V.X(1075), V.box.h); text(g, 'rounds to 0', V.X(1075) + 6, V.box.y + fs + 6, { color: C.flame, size: fs, weight: 800 }); }
+      if (dead) { g.fillStyle = 'rgba(255,77,61,.18)'; g.fillRect(V.X(1075), V.box.y, V.box.x + V.box.w - V.X(1075), V.box.h); text(g, 'here the product rounds to 0 →', V.X(1075) - 8, V.box.y + fs + 6, { color: C.flame, size: Math.max(11, fs - 1), weight: 800, align: 'right' }); }
       g.fillStyle = (dead ? C.flame : C.gold) + '33'; g.beginPath(); g.arc(px, py, 25, 0, 7); g.fill(); dot(g, px, py, 11, dead ? C.flame : C.gold, { glow: 18, ring: '#fff', hi: false });
+      PG.callout(g, V.X(1074), V.Y(fl), 'last N that fits: 1,074', { color: C.mint, dx: -30, dy: -56 });
       const by = h - fs * 2 - 28, cw = (w - 12 - 16) / 3;
       const nar = w < 520;
       [['product 0.5ᴺ', Q.q(float(N)), dead ? C.flame : C.steel], [nar ? 'N × ln 0.5' : 'sum of logs N × ln 0.5', Q.q(fd(N * Math.log(.5), 3)), C.mint], [nar ? 'the loss' : 'loss (÷ N, flip)', Q.q(fd(-Math.log(.5), 3)), C.gold]].forEach(([a, b, c], i) => chip(g, 6 + i * (cw + 8), by, cw, fs * 2 + 14, a, b, c, fs));
     }
   });
   st.drag({
+    ids: () => (S.mode === 'long' ? ['n'] : []),
+    pos: () => { const V = S.geo.V; if (S.mode !== 'long' || !V) return null; const N = S.N; return [V.X(N), V.Y(N >= 1075 ? Math.log10(Math.pow(.5, 1074)) : Math.log10(.5) * N)]; },
+    label: () => `N, the number of words: ${fint(S.N)}`, step: 3,
     hit: (x, y) => { const V = S.geo.V; if (S.mode !== 'long' || !V) return null; const N = S.N, dead = N >= 1075, py = V.Y(dead ? Math.log10(Math.pow(.5, 1074)) : Math.log10(.5) * N); return Math.hypot(x - V.X(N), y - py) <= 30 ? 'n' : null; },
     move: (id, x) => setN(clamp(Math.round(S.geo.V.ix(x)), 1, 1100))
   });
@@ -835,21 +1272,42 @@ function movesScene(A) {
   A.missions([
     { title: 'Move 1: the log', text: 'Model 1 has likelihood 0.18 = 0.30 × 0.60. Take the log of it: ln 0.3 + ln 0.6 = −1.204 + (−0.511). What is ln 0.18?',
       setup: () => { setMode('moves'); sA.set(.4, true); sB.set(.5, true); S.a = .4; S.b = .5; P.set(1); }, number: { answer: -1.715, tol: 0.006, placeholder: 'e.g. −1' },
+      hint: ['The log turns a product into a sum.', 'Add the two logs: −1.204 + (−0.511).'],
+      review: { q: 'What is ln 0.18, from ln 0.3 + ln 0.6?', a: '−1.715 (−1.204 − 0.511): the log turns the product into a sum' },
+      variant: seed => { const [a, b] = pickS([[.4, .5], [.5, .3], [.7, .5]], seed), l = Math.log(a * b);
+        return { text: `A model has likelihood ${fd(a * b, 2)} = ${a.toFixed(2)} × ${b.toFixed(2)}. Take the log of it: ln ${a} + ln ${b} = ${t3(Math.log(a))} + (${t3(Math.log(b))}). What is ln ${fd(a * b, 2)}?`, answer: l, tol: 0.006, setup: () => { setMode('moves'); S.a = a; S.b = b; sA.set(a, true); sB.set(b, true); P.set(1); target(); }, explain: `${t3(Math.log(a))} + (${t3(Math.log(b))}) = <b>${t3(l)}</b>.` }; },
       explain: '−1.204 − 0.511 = <b>−1.715</b>. The log turned a product into a sum, which a computer can add without trouble.' },
     { title: 'Does the log change the winner?', text: 'Model 2 has likelihood 0.20 and model 1 has 0.18. After the log, ln 0.20 = −1.609 and ln 0.18 = −1.715. Who wins now?',
-      setup: () => { setMode('moves'); S.a = .4; S.b = .5; sA.set(.4, true); sB.set(.5, true); P.set(2); }, choices: ['Model 1: the log flips the ranking', 'Model 2, the same winner as before', 'A tie'], answer: 1,
+      setup: () => { setMode('moves'); S.a = .4; S.b = .5; sA.set(.4, true); sB.set(.5, true); P.set(2); }, choices: [{ t: 'Model 1: the log flips the ranking', why: 'Many pick this because −1.715 looks bigger than −1.609; but it is smaller, since it sits further below 0.' }, 'Model 2, the same winner as before', { t: 'A tie', why: 'Many pick this because both logs are negative; but −1.609 is above −1.715, so they differ.' }], answer: 1,
+      review: { q: 'Does taking the log change which model has the higher likelihood?', a: 'No: the log only goes up, so the arg max stays the same (−1.609 beats −1.715)' },
+      variant: () => ({ text: 'Model 1 has likelihood 0.18 and a rival has 0.15. After the log, ln 0.18 = −1.715 and ln 0.15 = −1.897. Who wins now?', choices: ['Model 1, the same winner as before', { t: 'The rival: the log flips the ranking', why: 'Many pick this because −1.897 looks bigger than −1.715; but it is smaller, further below 0.' }, { t: 'A tie', why: 'Many pick this because both logs are negative; but −1.715 is above −1.897, so they differ.' }], correct: 0, setup: () => { setMode('moves'); P.set(2); }, explain: 'The log only goes up, so 0.18 > 0.15 stays true after the log: −1.715 beats −1.897.' }),
       explain: 'The log only goes up, so the biggest likelihood still has the biggest log likelihood: −1.609 beats −1.715. The arg max does not change.' },
     { title: 'When does the product vanish?', text: 'Multiply n halves: 0.5ⁿ. In float64, 0.5¹⁰⁷⁴ ≈ 4.94 × 10⁻³²⁴ is the smallest positive number. At which n does 0.5ⁿ first round to <b>0</b>? Lock in your answer, then slide N to check.',
       setup: () => setN(1000), number: { answer: 1075, tol: 0, placeholder: 'e.g. 1000' },
+      hint: ['0.5¹⁰⁷⁴ is the smallest positive number the computer can hold.', 'The next one down is too small to keep.', 'So the first n that rounds to 0 is one more than 1,074.'],
+      review: { q: 'In float64, at which n does 0.5ⁿ first round to 0?', a: 'n = 1,075 (0.5¹⁰⁷⁴ ≈ 4.94 × 10⁻³²⁴ is the smallest positive number)' },
+      variant: seed => { const [q, k, ans] = pickS([[0.25, 2, 538], [0.125, 3, 359]], seed);
+        return { text: `Now multiply n copies of ${q}: ${q}ⁿ = 0.5^(${k}n). In float64 the smallest positive number is 0.5¹⁰⁷⁴. At which n does ${q}ⁿ first round to <b>0</b>?`, answer: ans, tol: 0, setup: () => setN(1000), explain: `${q}ⁿ = 0.5^(${k}n). ${k} × ${ans - 1} = ${k * (ans - 1)} still fits (at most 1,074), but ${k} × ${ans} = ${k * ans} is past it: <b>n = ${ans}</b>.` }; },
       explain: '0.5¹⁰⁰⁰ ≈ 9.33 × 10⁻³⁰² still fits, but 0.5¹⁰⁷⁵ is <b>0</b>. A text of about a thousand words would already break a plain product.' },
     { title: 'The same thousand halves, as logs', text: 'Instead of multiplying 1,000 halves, add their logs: 1,000 × ln 0.5. What do you get?',
       setup: () => setN(1000), number: { answer: -693.147, tol: 0.5, placeholder: 'e.g. −100' },
+      hint: ['ln 0.5 = −0.693.', 'Multiply: 1,000 × (−0.693).'],
+      review: { q: 'What is the log of the product of 1,000 halves?', a: '1,000 × ln 0.5 = −693.147: a sum of logs is easy to hold' },
+      variant: seed => { const N = pickS([500, 2000, 1500], seed);
+        return { text: `Instead of multiplying ${fint(N)} halves, add their logs: ${fint(N)} × ln 0.5. What do you get?`, answer: N * Math.log(.5), tol: 0.5, setup: () => setN(1000), explain: `${fint(N)} × (−0.693) = <b>${t3(N * Math.log(.5))}</b>.` }; },
       explain: '1,000 × (−0.693) = <b>−693.147</b>. No trouble at all, even though the product itself is about 10⁻³⁰¹.' },
     { title: 'Does length matter?', text: 'A text has N = 100 words and the model gives every observed word 0.50. The log likelihood is −69.3. Divide by N and flip the sign: what is the loss?',
       setup: () => setN(100), number: { answer: 0.693, tol: 0.006, placeholder: 'e.g. 1' },
+      hint: ['Two moves are left: divide by N, then flip the sign.', '−69.3 ÷ 100, then drop the minus.'],
+      review: { q: 'A text of N words, each at probability 0.50: what is the loss?', a: '0.693 nats, whatever N is (divide the log likelihood by N, flip the sign)' },
+      variant: seed => { const [N, p] = pickS([[250, .25], [50, .1], [400, .5]], seed), ll = N * Math.log(p);
+        return { text: `A text has N = ${N} words and the model gives every observed word ${p}. The log likelihood is ${t3(ll)}. Divide by N and flip the sign: what is the loss?`, answer: -Math.log(p), tol: 0.006, setup: () => setN(100), explain: `${t3(-ll)} ÷ ${N} = <b>${t3(-Math.log(p))} nats</b>, the same as one word’s −ln ${p}.` }; },
       explain: '69.3 ÷ 100 = <b>0.693 nats</b>. Drag N: the loss stays 0.693 for 100 words or a million. Dividing by N makes the loss independent of the length.' },
     { title: 'Sum or mean?', text: 'The loss for a text of N = 1,000,000 words could be the sum or the mean of the surprisals. How many times bigger is the sum’s gradient than the mean’s?',
-      setup: () => setMode('moves'), choices: ['The same size', '2 times', '1,000,000 times'], answer: 2,
+      setup: () => setMode('moves'), choices: [{ t: 'The same size', why: 'Many pick this because dividing by N only rescales the loss; but it rescales the gradient by the same factor.' }, { t: '2 times', why: 'Many pick this because the episode’s example had N = 2; with a million words the factor is a million.' }, '1,000,000 times'], answer: 2,
+      review: { q: 'Why does the loss use the mean of the surprisals and not their sum?', a: 'A sum’s gradient is N times bigger and grows with the text; the mean keeps the step size independent of length' },
+      variant: seed => { const N = pickS([1000, 100], seed);
+        return { text: `The loss for a text of N = ${fint(N)} words could be the sum or the mean of the surprisals. How many times bigger is the sum’s gradient than the mean’s?`, choices: [{ t: 'The same size', why: 'Many pick this because dividing by N only rescales the loss; but it rescales the gradient by the same factor.' }, { t: '2 times', why: 'Many pick this because the episode’s example had N = 2; here the factor is N.' }, `${fint(N)} times`], correct: 2, setup: () => setMode('moves'), explain: `The sum’s gradient is N times the mean’s: <b>${fint(N)} times</b> bigger, which is why the step size η is set against the mean.` }; },
       explain: 'The sum’s gradient is N times the mean’s: with N = 2 the sum 1.715 has twice the gradient of the mean 0.857. With a million words it is <b>a million times bigger</b>, which is why the step size η is set against the mean.' }
   ], { freeText: 'Step through the four moves with a different model 2, or slide N past 1,074 and watch the product fall off the cliff while the log sum stays calm.' });
 }
@@ -859,16 +1317,16 @@ function gaussScene(A) {
   const S = { W: 2, b: 0, tau: 1, ghost: false, V: null };
   const T = tweener(A, { W: S.W, b: S.b, tau: S.tau });
   const st = A.stage({ aspect: 1.6, aspectMobile: 0.8, label: 'The bell curve and squared error',
-    legend: [{ color: C.gold, label: 'your line ŷ = W·u + β' }, { color: C.steel, label: 'bell curve around each prediction (gold tick: its height at the label)' }, { color: C.flame, label: '½(y − ŷ)²/τ² part' }, { color: C.violet, label: 'constant ½ ln 2πτ²' }] });
+    legend: [{ color: C.gold, label: 'your line ŷ = W·u + β' }, { color: C.steel, label: 'bell curve around each prediction' }, { color: C.flame, label: '½(y − ŷ)²/τ² part' }, { color: C.violet, label: 'constant ½ ln 2πτ²' }] });
   let sW, sB, sT;
   const sync = () => { sW.set(S.W, true); sB.set(S.b, true); T.go({ W: S.W, b: S.b, tau: S.tau }, true); };
   const setLine = (W, b, instant) => { S.W = W; S.b = b; sW.set(W, true); sB.set(b, true); T.go({ W, b, tau: S.tau }, instant); };
   const setTau = (t, instant) => { S.tau = t; sT.set(t, true); T.go({ W: S.W, b: S.b, tau: t }, instant); };
-  sW = A.slider({ label: 'Knob W', min: 0, max: 3, step: 0.01, value: S.W, fmt: x => fd(x, 2), onInput: x => { S.W = x; sync(); } });
-  sB = A.slider({ label: 'Knob β', min: -2, max: 3, step: 0.01, value: S.b, color: 'steel', fmt: x => fd(x, 2), onInput: x => { S.b = x; sync(); } });
-  sT = A.slider({ label: 'Spread τ of the noise', min: 0.5, max: 3, step: 0.1, value: S.tau, color: 'violet', fmt: x => fd(x, 1), onInput: x => { S.tau = x; sync(); }, help: 'Fixed while we compare lines. The episode uses τ = 1.' });
+  sW = A.slider({ label: 'Knob W', key: 'w', min: 0, max: 3, step: 0.01, value: S.W, fmt: x => fd(x, 2), onInput: x => { S.W = x; sync(); } });
+  sB = A.slider({ label: 'Knob β', key: 'b', min: -2, max: 3, step: 0.01, value: S.b, color: 'steel', fmt: x => fd(x, 2), onInput: x => { S.b = x; sync(); } });
+  sT = A.slider({ label: 'Spread τ of the noise', key: 'tau', min: 0.5, max: 3, step: 0.1, value: S.tau, color: 'violet', fmt: x => fd(x, 1), onInput: x => { S.tau = x; sync(); }, help: 'Fixed while we compare lines. The episode uses τ = 1.' });
   A.presets('Lines', [{ label: 'line A', k: 'A' }, { label: 'line B', k: 'B' }, { label: 'line C', k: 'C' }], p => setLine(LINES[p.k].W, LINES[p.k].b), p => which(S.W, S.b) === p.k);
-  A.toggle({ label: 'Ghost: show line B', value: false, onInput: x => { S.ghost = x; } });
+  A.toggle({ label: 'Ghost: show line B', key: 'ghost', value: false, onInput: x => { S.ghost = x; } });
   const Q = quizMask(A);
 
   st.draw((g, w, h) => {
@@ -893,6 +1351,7 @@ function gaussScene(A) {
     });
     g.restore();
     U.forEach((u, i) => { dot(g, V.X(u), V.Y(Y[i]), 7.5, '#fff', { glow: 10, ring: C.steel }); text(g, `(${u}, ${Y[i]})`, V.X(u) - 11, V.Y(Y[i]) - 9, { size: fs, align: 'right', weight: 600 }); });
+    { const yh3 = W * U[2] + b; if (Math.abs(Y[2] - yh3) < 3.2 * tau && inner.w > 200) PG.callout(g, V.X(U[2] + K * pdf(Y[2], yh3, tau)), V.Y(Y[2]), 'bell height at the label', { color: C.gold, dx: 22, dy: -46 }); }
     [[0, b], [XH, W * XH + b]].forEach(([x, y], i) => { const px = V.X(x), py = V.Y(clamp(y, YR[0], YR[1])); g.fillStyle = 'rgba(255,196,0,.14)'; g.beginPath(); g.arc(px, py, 24, 0, 7); g.fill(); dot(g, px, py, 12, C.gold, { glow: 18, ring: '#fff', hi: false }); text(g, i ? 'W' : 'β', px, py + fs * .36, { size: fs, align: 'center', weight: 800, color: '#0A1A2F' }); });
     /* the cost rows */
     const c = cst(tau), rows = U.map((u, i) => ({ k: c, q: (Y[i] - (W * u + b)) ** 2 / (2 * tau * tau) })), mx = Math.max(2.2, 1.1 * Math.max(...rows.map(r => r.k + r.q)));
@@ -910,6 +1369,8 @@ function gaussScene(A) {
     text(g, `line A ${Q.q(fd(nll(2, 0, tau), 3))} · line B ${Q.q(fd(nll(1.5, 2 / 3, tau), 3))}`, bb.x + 8, ty + 3 * fs + 16, { color: C.mut, size: Math.max(11, fs - 1) });
   });
   st.drag({
+    ids: () => ['b', 'W'], pos: id => { const V = S.V; if (!V) return null; return id === 'b' ? [V.X(0), V.Y(clamp(S.b, YR[0], YR[1]))] : [V.X(XH), V.Y(clamp(S.W * XH + S.b, YR[0], YR[1]))]; },
+    label: id => (id === 'b' ? 'knob β, the height at u = 0' : 'knob W, the slope') + ` (${id === 'b' ? fd(S.b, 2) : fd(S.W, 2)})`, step: 4,
     hit: (x, y) => { const V = S.V; if (!V) return null; const d1 = Math.hypot(x - V.X(0), y - V.Y(clamp(S.b, YR[0], YR[1]))), d2 = Math.hypot(x - V.X(XH), y - V.Y(clamp(S.W * XH + S.b, YR[0], YR[1]))); return Math.min(d1, d2) > 26 ? null : d1 <= d2 ? 'b' : 'W'; },
     move: (id, x, y) => { const yy = clamp(S.V.iy(y), YR[0], YR[1]); if (id === 'b') S.b = clamp(Math.round(yy * 100) / 100, -2, 3); else S.W = clamp(Math.round((yy - S.b) / XH * 100) / 100, 0, 3); sync(); },
     end: () => { for (const k in LINES) if (Math.abs(S.W - LINES[k].W) < 0.04 && Math.abs(S.b - LINES[k].b) < 0.08) { setLine(LINES[k].W, LINES[k].b); break; } }
@@ -928,22 +1389,46 @@ function gaussScene(A) {
   A.missions([
     { title: 'The constant', text: 'With spread τ = 1, minus log of the bell curve is ½ ln(2π) + (y − ŷ)²/2. A perfect hit pays only the constant. Use 2π ≈ 6.283 and ln 6.283 ≈ 1.838: what is ½ ln 2π?',
       setup: () => { setTau(1); setLine(2, 0); }, number: { answer: 0.919, tol: 0.004, placeholder: 'e.g. 1' },
+      hint: ['The constant is half of ln(2π).', 'ln 6.283 ≈ 1.838.', 'Half of 1.838.'],
+      review: { q: 'With τ = 1, what is the constant ½ ln(2π) that a perfect hit pays?', a: '0.919 nats (ln 6.283 = 1.838, halved)' },
+      variant: seed => { const [tau, lnT] = pickS([[2, '0.693'], [3, '1.099'], [0.5, '−0.693']], seed), c = cst(tau);
+        return { text: `With spread τ = ${tau}, the constant is ½ ln(2πτ²) = ½ ln 2π + ln τ. A perfect hit pays only the constant. Use ½ ln 2π = 0.919 and ln ${tau} = ${lnT}: what is it?`, answer: c, tol: 0.006, setup: () => { setTau(tau); setLine(2, 0); }, explain: `0.919 + (${lnT}) = <b>${t3(c)}</b>. ${tau > 1 ? 'A wider spread makes the constant bigger.' : 'A narrower spread makes the constant smaller.'}` }; },
       explain: '½ × 1.838 = <b>0.919</b>. The first two dots of line A are hit exactly, and each pays just that.' },
     { title: 'A miss of 1', text: 'Line A misses the third dot by 1 (it predicts 6, the label is 5). With τ = 1, how many nats does that dot pay?',
       setup: () => { setTau(1); setLine(2, 0); }, number: { answer: 1.419, tol: 0.006, placeholder: 'e.g. 1' },
+      hint: ['A dot pays the constant plus the miss part.', 'The miss part is (y − ŷ)² ÷ (2τ²) = 1² ÷ 2.', '0.919 + 0.5.'],
+      review: { q: 'With τ = 1, how many nats does a dot missed by 1 pay?', a: '1.419 nats (0.919 + 1² ÷ 2)' },
+      variant: seed => { const [m, tau] = pickS([[2, 1], [0.5, 1], [1, 2]], seed), c = cst(tau), ans = c + m * m / (2 * tau * tau);
+        return { text: `With τ = ${tau}, a dot is missed by ${m}. The constant is ${t3(c)}. How many nats does that dot pay?`, answer: ans, tol: 0.006, setup: () => { setTau(tau); setLine(2, 0); }, explain: `${t3(c)} + ${m}² ÷ (2 × ${tau * tau}) = ${t3(c)} + ${t3(m * m / (2 * tau * tau))} = <b>${t3(ans)}</b>.` }; },
       explain: '0.919 + 1² ÷ 2 = 0.919 + 0.5 = <b>1.419</b>. The square is hiding in the bell curve.' },
     { title: 'All three dots, line A', text: 'Add the three dots for line A (τ = 1): 0.919 + 0.919 + 1.419. What is the total negative log likelihood?',
       setup: () => { setTau(1); setLine(2, 0); }, number: { answer: 3.257, tol: 0.008, placeholder: 'e.g. 3' },
+      hint: ['Add the three costs.', '0.919 + 0.919 = 1.838, then add 1.419.'],
+      review: { q: 'Line A at τ = 1: what is the total negative log likelihood of the three dots?', a: '3.257 (3 × 0.919 + ½ × 1)' },
+      variant: seed => { const [W, b] = pickS([[1.5, 0.5], [1, 1], [1.5, 0]], seed), es = U.map((u, i) => Y[i] - (W * u + b)), parts = es.map(e => cst(1) + e * e / 2), tot = parts[0] + parts[1] + parts[2];
+        return { text: `Line <b>${lineTxt(W, b)}</b> predicts ${U.map(u => fd(W * u + b, 2).replace(/\.?0+$/, '')).join(', ')}, so its misses are ${es.map(e => fd(e, 2).replace(/\.?0+$/, '')).join(', ')}. Each dot pays 0.919 plus half its squared miss. Add the three dots (τ = 1): what is the total?`, answer: tot, tol: 0.008, setup: () => { setTau(1); setLine(W, b); },
+          explain: `${parts.map(x => t3(x)).join(' + ')} = <b>${t3(tot)}</b>.` }; },
       explain: 'Three constants, 3 × 0.919 = 2.757, plus ½ × (sum of squares = 1) = 0.5: <b>3.257</b>.' },
     { title: 'Line B, by hand', text: 'Line B (W = 1.5, β = 2/3) has squared errors adding to 1/6. With three constants of 0.919, what is its total?',
       setup: () => { setTau(1); setLine(1.5, 2 / 3); }, number: { answer: 2.840, tol: 0.008, placeholder: 'e.g. 3' },
+      hint: ['Three constants: 3 × 0.919 = 2.757.', 'Add half the squared errors: ½ × 1/6 = 0.083.'],
+      review: { q: 'Line B at τ = 1: what is the total negative log likelihood?', a: '2.840 (3 × 0.919 + ½ × 1/6), lower than line A’s 3.257' },
+      variant: seed => { const [nm, W, b, sse0] = pickS([['B', 1.5, 2 / 3, 1 / 6], ['A', 2, 0, 1]], seed), c = cst(2), tot = 3 * c + sse0 / 8;
+        return { text: `At τ = 2 each dot pays at least 1.612. Line ${nm}’s squared errors add to ${nm === 'B' ? '1/6' : '1'}. What is its total? (Three constants plus the squared errors ÷ (2τ²) = ÷ 8.)`, answer: tot, tol: 0.008, setup: () => { setTau(2); setLine(W, b); },
+          explain: `3 × 1.612 + ${nm === 'B' ? '(1/6)' : '1'} ÷ 8 = ${t3(3 * c)} + ${t3(sse0 / 8)} = <b>${t3(tot)}</b>.` }; },
       explain: '2.757 + ½ × 1/6 = 2.757 + 0.083 = <b>2.840</b>, lower than line A’s 3.257. Lower negative log likelihood is higher likelihood, so line B wins.' },
     { title: 'Wider noise: does the winner change?', text: 'Set the spread to <b>τ = 2</b> and compare lines A and B (use the presets). Which has the higher likelihood now?',
-      setup: () => { setLine(2, 0); setTau(1); }, choices: ['Line A', 'Line B, the same winner', 'They tie'], answer: 1,
+      setup: () => { setLine(2, 0); setTau(1); }, choices: [{ t: 'Line A', why: 'Many pick this because line A hits two dots exactly; but its one miss still costs more: 4.961 against line B’s 4.857.' }, 'Line B, the same winner', { t: 'They tie', why: 'Many pick this because the constant is the same for both lines; but the squared-error part differs, 1 against 1/6.' }], answer: 1,
+      review: { q: 'Does a wider noise spread τ change which line has the higher likelihood?', a: 'No: the constant is the same for both lines, so the least-squares line (B) still wins' },
+      variant: seed => { const tau = pickS([0.5, 3], seed), a = nll(2, 0, tau), b = nll(1.5, 2 / 3, tau);
+        return { text: `Set the spread to <b>τ = ${tau}</b> and compare lines A and B (use the presets). Which has the higher likelihood now?`, choices: [{ t: 'Line A', why: 'Many pick this because line A hits two dots exactly; but its one miss still costs more.' }, 'Line B, the same winner', { t: 'They tie', why: 'Many pick this because the constant is the same for both lines; but the squared-error part differs.' }], correct: 1, setup: () => { setLine(2, 0); setTau(1); },
+          explain: `At τ = ${tau} the totals are about ${t3(a)} for line A and ${t3(b)} for line B. Line B is still lower, so it still has the higher likelihood.` }; },
       explain: 'At τ = 2 the figure shows about 4.961 for line A and 4.857 for line B: both went up, because the constant grew, but line B is still lower. With τ fixed, the constant is the same for both lines, so the winner does not move: it is still the least-squares line.' },
     { title: 'Find the highest likelihood', text: 'Drag the knobs to the line with the <b>highest likelihood</b> for the current τ (within 0.005 of the lowest possible total).',
       setup: () => { setTau(1); setLine(1, 0); }, goal: () => { const best = NN * cst(S.tau) + (1 / 6) / (2 * S.tau * S.tau), x = nll(S.W, S.b, S.tau) - best; return { done: x < 0.005, progress: clamp(1 - x / 3, 0, 1), label: 'NLL ' + fd(nll(S.W, S.b, S.tau), 3) }; },
-      hint: 'It is the same line as in Episode 7: W = 1.5, β near 0.67.', explain: 'The highest likelihood is line B, W = 1.5 and β = 2/3: the least-squares line from Episode 7. Change τ and the totals move, but the best line stays put.' }
+      hint: ['Only the squared-error part changes with the line, so the best line makes it smallest.', 'That is the least-squares line from Episode 7.', 'W = 1.5, β near 0.67.'],
+      review: { q: 'Which line has the highest likelihood under the bell-curve model?', a: 'The least-squares line: W = 1.5, β = 2/3 (line B)' },
+      explain: 'The highest likelihood is line B, W = 1.5 and β = 2/3: the least-squares line from Episode 7. Change τ and the totals move, but the best line stays put.' }
   ], { freeText: 'Change τ and watch the bells fatten or thin. The constant moves, but the best line never does.' });
 }
 

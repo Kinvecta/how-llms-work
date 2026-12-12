@@ -12,9 +12,9 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
-**Play with it:** [open the Episode 12 playground](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html): five scenes, *The flat stretch*, *The valley*, *The stretched bowl*, *The saddle* and *Two valleys*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+**Play with it:** [open the Episode 12 playground](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html): six scenes, *The flat stretch*, *The valley*, *The stretched bowl*, *The saddle*, *Two valleys* and *The momentum map*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
-<a href="https://kinvecta.github.io/how-llms-work/episodes/12/playground.html"><img src="playground.jpg" width="560" alt="The Episode 12 playground: The flat stretch · The valley · The stretched bowl · The saddle · Two valleys"></a>
+<a href="https://kinvecta.github.io/how-llms-work/episodes/12/playground.html"><img src="playground.jpg" width="560" alt="The Episode 12 playground: The flat stretch · The valley · The stretched bowl · The saddle · Two valleys · The momentum map"></a>
 
 ## What you'll learn
 

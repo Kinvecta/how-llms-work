@@ -23,20 +23,36 @@ a{color:var(--steel)}
 .pg-hero h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.1;margin:.1em 0 .25em;letter-spacing:-.01em}
 .pg-hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFC400,#FF4D3D);-webkit-background-clip:text;background-clip:text;color:transparent}
 .pg-hero p{margin:0;color:#d5dfee;max-width:74ch}
+.pg-lm{display:none}
+.pg-introw{position:relative;margin:0 0 10px}
+.pg-intro{margin:0;color:#d5dfee;max-width:74ch}
+.pg-more{display:none}
 .pg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
 .pg-tab{font:inherit;font-size:.92rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cfdbec;cursor:pointer}
 .pg-tab[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
 .pg-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
-@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}}
+@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}.pg-stage+.pg-ctlcard{display:grid;grid-template-columns:1fr 1fr;column-gap:26px}.pg-ctlcard>*{grid-column:1/-1}.pg-ctlcard>.pg-ctl:has(>.pg-rng){grid-column:auto}}
 .pg-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
 .pg-card+.pg-card{margin-top:14px}
+.pg-ctlcard:has(>h2:only-child){display:none}
 .pg-card h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
 .pg-stage{padding:10px;position:relative}
 .pg-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,rgba(20,44,74,.9),rgba(2,10,22,.95))}
 .pg-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:pan-y}
 .pg-canvas-wrap.drag canvas{cursor:grab}
 .pg-canvas-wrap.dragging canvas{cursor:grabbing}
+.pg-stagehead{display:flex;gap:8px;align-items:flex-start}
+.pg-stagehead .pg-hud{flex:1 1 auto;min-width:0}
 .pg-hud{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 10px;min-height:28px}
+.pg-hud span,.pg-math,.v,.pg-ctl output,.pg-stars,.pg-step{font-variant-numeric:tabular-nums}
+.pg-tools{position:relative;display:flex;flex:none;margin:-3px -3px 0 0}
+.pg-tool{width:34px;height:34px;padding:0;border:0;border-radius:10px;background:transparent;color:var(--mut);cursor:pointer;display:grid;place-items:center;touch-action:manipulation}
+.pg-tool:hover{color:#fff;background:rgba(255,255,255,.09)}
+.pg-tool svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pg-toast{position:absolute;right:0;top:100%;margin-top:2px;z-index:6;background:var(--mint);color:var(--navy);font:700 .78rem/1 Inter,system-ui,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap;opacity:0;transform:translateY(-4px);transition:opacity .2s,transform .2s;pointer-events:none}
+.pg-toast.on{opacity:1;transform:none}
+.pg-kb{position:absolute;left:0;top:0;width:0;height:0}
+.pg-kbh{position:absolute;left:0;top:0;width:32px;height:32px;padding:0;margin:0;border:0;border-radius:50%;background:transparent;pointer-events:none;outline:none}
 .pg-hud span{font:600 .8rem/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(0,8,20,.72);border:1px solid var(--line);color:#e6eefb}
 .pg-hud span.g{color:var(--gold);border-color:rgba(255,196,0,.45)}
 .pg-hud span.r{color:var(--flame);border-color:rgba(255,77,61,.5)}
@@ -61,15 +77,20 @@ a{color:var(--steel)}
 .pg-ctl output{font:700 .95rem var(--mono);color:var(--gold);white-space:nowrap}
 .pg-ctl small{display:block;color:var(--mut);font-size:.8rem;line-height:1.3;margin-top:-2px}
 .pg-ctl.c-steel output{color:var(--steel)}.pg-ctl.c-mint output{color:var(--mint)}.pg-ctl.c-flame output{color:var(--flame)}.pg-ctl.c-violet output{color:var(--violet)}
-input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0;touch-action:pan-y;--fill:50%;--c:var(--gold)}
-input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.18) var(--fill) 100%)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--c);margin-top:-11px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
-input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
-input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--c)}
-input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.pg-rng{position:relative}
+input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;background:transparent;margin:0;touch-action:pan-y;--f:.5;--c:var(--gold);--fill:calc(14px + (100% - 28px) * var(--f));--thumb:radial-gradient(circle,#fff 0 4.5px,var(--c) 5.5px 8px,transparent 8.5px)}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.2) var(--fill) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-12px;border:0;border-radius:50%;background:var(--thumb);filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.2) var(--fill) 100%)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--thumb);filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+input[type=range]:focus-visible{outline:none;--thumb:radial-gradient(circle,#fff 0 4.5px,var(--c) 5.5px 8px,transparent 8.5px 11px,var(--gold) 11.5px 13.5px,transparent 14px)}
+.pg-ticks{position:absolute;left:0;right:0;top:22px;height:0;pointer-events:none}
+.pg-ticks i{position:absolute;left:calc(14px + (100% - 28px) * var(--p));top:-6px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:rgba(255,255,255,.5)}
+.pg-ticks i.p{top:-4px;height:8px;background:rgba(143,180,232,.85)}
 .pg-presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
 .pg-presets .pg-btn{min-height:36px;padding:3px 11px;font:600 .85rem var(--mono);border-radius:999px}
-.pg-presets .pg-btn[aria-pressed=true]{background:rgba(255,196,0,.18);border-color:var(--gold);color:var(--gold)}
+.pg-presets .pg-btn[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--navy);box-shadow:0 0 0 3px rgba(255,196,0,.25)}
+.pg-presets .pg-btn[aria-pressed=true]::before{content:"✓";font-weight:800}
 .pg-toggle{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-size:.95rem}
 .pg-toggle input{width:22px;height:22px;accent-color:var(--gold)}
 .pg-mission{border-color:rgba(255,196,0,.5);background:linear-gradient(180deg,rgba(255,196,0,.09),rgba(13,30,52,.82) 40%)}
@@ -80,6 +101,15 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .pg-dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font:700 .8rem var(--mono);cursor:pointer;padding:0}
 .pg-dots button.on{border-color:var(--gold);color:var(--gold)}
 .pg-dots button.won{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.pg-dots button.half{background:transparent;color:var(--gold)}
+.pg-conf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:2px 0 6px;font-size:.82rem;color:var(--mut)}
+.pg-cf{font:inherit;font-size:.82rem;min-height:34px;padding:2px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:#cfdbec;cursor:pointer;touch-action:manipulation}
+.pg-cf[aria-pressed=true]{background:rgba(143,180,232,.2);border-color:var(--steel);color:#fff}
+.pg-hints{margin-top:4px}
+.pg-hint1{margin:4px 0;padding:6px 10px;border-left:3px solid var(--steel);background:rgba(143,180,232,.08);border-radius:0 8px 8px 0;font-size:.9rem;color:#dbe5f3}
+.pg-hint1 b{color:var(--steel);margin-right:4px}
+.pg-why,.pg-diag,.pg-sure{margin-top:4px;font-size:.92rem}
+.pg-why{color:#ffd9d4}.pg-diag{color:#cfe0f7}.pg-sure{color:var(--gold);font-weight:600}
 .pg-mtitle{font-size:1.12rem;font-weight:700;margin:0 0 4px;line-height:1.25}
 .pg-mtext{margin:0 0 10px;color:#e3eaf6}
 .pg-mtext b,.pg-explain b{color:var(--gold)}
@@ -116,6 +146,31 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 @keyframes pgpop{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
 .pg,.pg-grid>*{min-width:0}
 @media(max-width:560px){.pg{padding:10px 12px 32px}.pg-crumb{flex:1 1 100%;font-size:.84rem}.pg-links{margin-left:0;width:100%}.pg-card{padding:12px}.pg-hud span{font-size:.72rem;padding:5px 7px}}
+@media(max-width:700px){
+.pg{padding:8px 12px 28px}
+.pg-top{flex-wrap:wrap;gap:4px 10px;padding:2px 0 6px}
+.pg-logo svg{height:22px}
+.pg-crumb{flex:1 1 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
+.pg-crumb b{display:none}
+.pg-links{display:none;margin:0;flex:1 1 100%;gap:6px}
+.pg-chip{min-height:34px;font-size:.84rem;padding:3px 10px}
+.pg.more .pg-links{display:flex}
+.pg-hero{margin:0 0 8px}
+.pg-hero h1{font-size:1.4rem;margin:0 0 .15em}
+.pg-hero p{font-size:.93rem;line-height:1.4}
+.pg-l2{display:none}
+.pg.more .pg-l2{display:inline}
+.pg-lm{display:inline;font:inherit;font-weight:600;color:var(--gold);background:none;border:0;padding:6px 6px;margin:-6px 0;cursor:pointer}
+.pg-tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 8px;padding:0 12px;-webkit-overflow-scrolling:touch}
+.pg-tabs::-webkit-scrollbar{display:none}
+.pg-tab{flex:none;min-height:38px;padding:4px 13px;font-size:.88rem}
+.pg-introw:not(.open) .pg-intro{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:.92rem;line-height:1.4}
+.pg-introw{margin-bottom:8px}
+.pg-more{position:absolute;right:0;bottom:0;display:block;font:600 .88rem/1.4 inherit;color:var(--gold);background:linear-gradient(90deg,rgba(8,20,36,0),#08162a 38%);border:0;padding:0 2px 0 26px;cursor:pointer}
+.pg-more[hidden]{display:none}
+.pg-introw.open .pg-more{position:static;display:block;margin:0 0 0 auto;background:none;padding:4px 0}
+.pg-stage{padding:8px}
+}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 </style>
@@ -125,463 +180,809 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 </head><body>
 <noscript>This playground needs JavaScript. The same ideas are worked by hand in the Episode 5 video and worksheet.</noscript>
 <script id="pg-kit">
-/* Kinvecta playground kit: shared chrome, controls, missions, math panel and drawing helpers.
-   Kept in tools/playground-kit/ and copied into every playground by tools/sync_playground_kit.py.
-   Everything runs in the browser; nothing is sent anywhere. */
+/* Kinvecta playground kit v2: shared chrome, controls, missions, math panel and drawing helpers (copied into every playground by tools/sync_playground_kit.py).
+   Store (localStorage "kinvecta.pg.v2", use PG.progress): {v:2, eps:{"<ep>":{stars:{scene:{missionIdx:1|0.5}}, counts:{scene:n}, allDone:ms,
+     cards:{"scene:idx":{ep,scene,m,q,a,conf:"guess|think|sure|null",ok,revealed,hinted,n,t, box,due (review page owns these two: Leitner box, due ms)}}}},
+   seen:{drag:1}, migrated:{"<old pg:epNN:scene key>":1}}.  Share links: #sceneId&key=value&...&m=<mission, 1-based>; "#sceneId" alone still works. */
 'use strict';
 const PG = (() => {
-  const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
-    mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
-  const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
-  const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
-  const nf = new Intl.NumberFormat('en-US');
-
-  /* ---------- small helpers ---------- */
-  function fmt(v, d = 4) {
-    if (v === null || v === undefined) return '–';
-    if (typeof v === 'string') return v;
-    if (v === 0 || Object.is(v, -0)) return '0';
-    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
-    const a = Math.abs(v);
-    let s;
-    if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
-    else s = String(Number(v.toPrecision(d)));
-    return s.replace(/^-/, '−');
-  }
-  const fint = n => nf.format(n);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const ease = t => t * t * (3 - 2 * t);
-  function el(tag, attrs, kids) {
-    const e = document.createElement(tag);
-    if (attrs) for (const k in attrs) {
-      const v = attrs[k];
-      if (v === undefined || v === null || v === false) continue;
-      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
-      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
-    }
-    (kids || []).forEach(c => c != null && e.append(c));
-    return e;
-  }
-  /* coloured value for the math panel: v(3.2,'gold') */
-  const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
-  const store = {
-    get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
-    set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { /* storage off: fine */ } }
-  };
-
-  /* ---------- drawing ---------- */
-  function view(box, x0, x1, y0, y1) {
-    const V = { box, x0, x1, y0, y1 };
-    V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
-    V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
-    V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
-    V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
-    V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
-    return V;
-  }
-  function niceStep(span, target) {
-    const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
-    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
-  }
-  function grid(g, V, o = {}) {
-    const b = V.box, fs = o.size || 12;
-    const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
-    g.save(); g.lineWidth = 1;
-    for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
-      g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
-      if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
-    }
-    for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
-      g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
-      if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
-    }
-    if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
-    if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
-    g.restore();
-  }
-  function path(g, pts, o = {}) {
-    if (pts.length < 2) return;
-    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
-    if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
-    if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
-    g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
-    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
-    g.restore();
-  }
-  function curve(g, V, f, o = {}) {
-    const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
-    for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
-    if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
-    path(g, pts, o);
-  }
-  function dot(g, x, y, r, color, o = {}) {
-    g.save();
-    if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
-    g.fillStyle = color; g.beginPath();
-    if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
-    g.fill(); g.shadowBlur = 0;
-    if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
-    if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
-    g.restore();
-  }
-  function text(g, s, x, y, o = {}) {
-    g.save(); g.font = `${o.weight || 500} ${o.size || 13}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
-    g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
-    if (o.bg) {
-      const m = g.measureText(s), w = m.width, h = (o.size || 13) * 1.25, px = 6;
-      const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
-      g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
-    }
-    g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
-  }
-  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
-  function arrow(g, x1, y1, x2, y2, o = {}) {
-    const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
-    if (L < 1) return;
-    g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
-    if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
-    g.setLineDash(o.dash || []);
-    const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
-    g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
-    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
-    g.restore();
-  }
-  /* height colour ramp: deep navy -> steel -> mint -> gold -> flame */
-  const RAMP = [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]];
-  function ramp(t, a = 1) {
-    t = clamp(t, 0, 1); let i = 0; while (i < RAMP.length - 2 && t > RAMP[i + 1][0]) i++;
-    const [t0, c0] = RAMP[i], [t1, c1] = RAMP[i + 1], u = (t - t0) / (t1 - t0);
-    return `rgba(${Math.round(lerp(c0[0], c1[0], u))},${Math.round(lerp(c0[1], c1[1], u))},${Math.round(lerp(c0[2], c1[2], u))},${a})`;
-  }
-  /* filled contour-style heat map of f over a view (coarse cells, smooth enough) */
-  function heat(g, V, f, o = {}) {
-    const b = V.box, cell = o.cell || 6, zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin));
-    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
-      const z = f(V.ix(px + cell / 2), V.iy(py + cell / 2)); g.fillStyle = ramp(Math.sqrt(clamp(tf(z), 0, 1)), o.alpha || .55); g.fillRect(px, py, cell + .5, cell + .5);
-    }
-    if (o.levels) {
-      g.save(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
-      o.levels.forEach(L => { marching(g, V, f, L, cell); });
-      g.restore();
-    }
-  }
-  function marching(g, V, f, L, cell) {
-    const b = V.box; g.beginPath();
-    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
-      const x0 = V.ix(px), x1 = V.ix(px + cell), y0 = V.iy(py), y1 = V.iy(py + cell);
-      const a = f(x0, y0) - L, bb = f(x1, y0) - L, c = f(x1, y1) - L, d = f(x0, y1) - L, pts = [];
-      const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
-      e(a, bb, [px, py], [px + cell, py]); e(bb, c, [px + cell, py], [px + cell, py + cell]); e(c, d, [px + cell, py + cell], [px, py + cell]); e(d, a, [px, py + cell], [px, py]);
-      if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); } }
-    }
-    g.stroke();
-  }
-
-  /* ---------- 3D surface (orbit by dragging empty space) ---------- */
-  function surface(o) {
-    const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1 };
-    S.project = (x, y, z, w, h) => {
-      const sx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), sy = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]);
-      const sz = (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
-      const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy;
-      const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch), Yr = Y * cp - sz * sp, Zr = Y * sp + sz * cp;
-      const s = Math.min(w, h * 1.45) * 0.78;
-      return [w / 2 + X * s, h * 0.56 - Zr * s, Yr];
-    };
-    S.draw = (g, w, h, extra = {}) => {
-      const n = S.n, P = [], quads = [];
-      for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y); P[j][i] = { p: S.project(x, y, z, w, h), z }; } }
-      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
-        const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
-        quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: (b.z - a.z) - (d.z - a.z) });
-      }
-      quads.sort((q1, q2) => q2.depth - q1.depth);
-      const zspan = S.zr[1] - S.zr[0];
-      for (const q of quads) {
-        const t = (q.z - S.zr[0]) / zspan, lit = clamp(.78 + q.sh / zspan * 3, .45, 1.15);
-        g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
-        g.fillStyle = ramp(Math.sqrt(clamp(t, 0, 1)) * lit, .92); g.fill();
-        g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1; g.stroke();
-      }
-      (extra.paths || []).forEach(pp => {
-        const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
-        path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
-        if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
-      });
-      (extra.balls || []).forEach(bl => { const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); dot(g, p[0], p[1], bl.r || 9, bl.color, { square: bl.square }); });
-    };
-    S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
-    return S;
-  }
-
-  /* ---------- confetti ---------- */
-  function confetti() {
-    if (RM.matches) return;
-    const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
-    const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
-    const cols = [C.gold, C.flame, C.mint, C.steel, '#fff'], ps = [];
-    for (let i = 0; i < 90; i++) ps.push({ x: innerWidth * (.3 + Math.random() * .4), y: innerHeight * .35, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 6 + 3, c: cols[i % 5], a: Math.random() * 6 });
-    let t0 = performance.now();
-    (function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
-      ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
-      if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
-  }
-
-  /* Read a typed answer: '1,009', '−0.5', '1/3', '2 / 15' and '35%' (read as 35) all work. */
-  function num(v) {
-    const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
-    const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
-    if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
-    return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
-  }
-
-  /* ---------- page chrome ---------- */
-  let CFG = null, ROOT = null, scenes = [], active = null;
-  function start(cfg) {
-    CFG = cfg;
-    document.body.innerHTML = '';
-    const pageHref = cfg.page, logo = LOGO;
-    ROOT = el('div', { class: 'pg' });
-    const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
-      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
-      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
-      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
-      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
-    ]);
-    ROOT.append(el('header', { class: 'pg-top' }, [
-      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
-      el('span', { class: 'pg-crumb', html: `<b>Playground</b> Episode ${cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
-    ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), el('p', { html: cfg.lead || '' })]));
-    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
-    if (cfg.scenes.length > 1) ROOT.append(tabs);
-    const host = el('div'); ROOT.append(host);
-    ROOT.append(el('footer', { class: 'pg-foot' }, [
-      el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
-      pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
-    document.body.append(ROOT);
-    scenes = cfg.scenes.map((sc, i) => {
-      const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
-      tabs.append(t);
-      return { cfg: sc, tab: t, node: null, api: null };
-    });
-    const want = (location.hash || '').slice(1), idx = Math.max(0, scenes.findIndex(s => s.cfg.id === want));
-    show(idx, false);
-    window.addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.cfg.id === location.hash.slice(1)); if (i >= 0 && scenes[i] !== active) show(i, false); });
-    function show(i, push) {
-      scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
-      const s = scenes[i]; active = s;
-      if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); }
-      s.node.hidden = false; s.api._redraw();
-      if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
-    }
-  }
-
-  /* ---------- one scene ---------- */
-  function sceneApi(node, sc) {
-    const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
-    grid.append(main, side); node.append(grid);
-    if (sc.intro) main.append(el('p', { class: 'pg-hero', style: 'margin:0 0 10px;color:#d5dfee', html: sc.intro }));
-    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
-    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
-    const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
-    const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
-    side.append(missionSlot, ctlCard, mathCard);
-    let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [];
-    const A = { node, state: {}, C, fmt, v, el };
-    A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
-    function drawAll() {
-      drawFns.forEach(f => f());
-      if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
-      if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
-      changeFns.forEach(f => f());
-    }
-    A._redraw = () => drawAll();
-    A._pause = () => pauseFns.forEach(f => f());
-    A._ready = () => readyFns.forEach(f => f());
-    A.onChange = f => changeFns.push(f);
-    A.math = f => { mathFn = f; };
-    A.hud = f => { hudFn = f; };
-    A.describe = f => { descFn = f; };
-    A.side = side; A.main = main;
-    A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
-
-    /* stage with a responsive, HiDPI canvas */
-    A.stage = (o = {}) => {
-      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' });
-      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
-      wrap.append(cv);
-      if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
-      stageCard.append(hud, wrap);
-      if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
-      const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
-      const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
-      function size() {
-        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
-        wrap.style.height = h + 'px'; const d = devicePixelRatio || 1;
-        if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
-        St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
-      }
-      St.draw = fn => drawFns.push(() => { size(); St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); if (descFn) cv.setAttribute('aria-label', descFn()); });
-      if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
-      /* dragging: St.drag({hit(x,y)->id|null, move(id,x,y), end(id)}) ; empty-space drags go to onOrbit(dx,dy) */
-      let act = null, last = null;
-      const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-      St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
-      const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
-      cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
-      cv.addEventListener('pointerdown', e => {
-        const [x, y] = pos(e), hh = hitAny(x, y);
-        if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
-        else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
-      });
-      cv.addEventListener('pointermove', e => {
-        const [x, y] = pos(e);
-        if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
-        if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
-        act.h.move(act.id, x, y, false); A.redraw();
-      });
-      const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
-      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
-      return St;
-    };
-
-    /* controls */
-    A.slider = o => {
-      const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
-      const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value });
-      const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), inp]);
-      if (o.help) box.append(el('small', { html: o.help }));
-      (o.into || ctlCard).append(box);
-      const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
-      inp.style.setProperty('--c', col);
-      const S = { el: inp, box, value: +o.value, def: +o.value };
-      const paint = () => { const f = (S.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--fill', f + '%'); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
-      S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
-      inp.addEventListener('input', () => { S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
-      paint(); return S;
-    };
-    A.presets = (label, list, onPick, isOn) => {
-      const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
-      if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
-      const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { onPick(p); A.redraw(); } }); box.append(b); return [b, p]; });
-      ctlCard.append(box);
-      if (isOn) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!isOn(p)))));
-      return box;
-    };
-    A.toggle = o => {
-      const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
-      const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
-      const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
-      inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
-      return T;
-    };
-    A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
-    A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
-
-    /* step player under the figure */
-    A.player = o => {
-      const P = { k: 0, running: false, doneFns: [], acc: 0 };
-      const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
-      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
-      const lab = el('span', { class: 'pg-step' });
-      stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
-      const N = () => Math.max(0, o.n());
-      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
-      P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
-      let lastT = 0;
-      function tick(t) {
-        if (!P.running) return;
-        const dt = Math.min(100, t - lastT); lastT = t; const n = N();
-        const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
-        P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
-        const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
-        if (P.running) requestAnimationFrame(tick);
-      }
-      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
-      P.reset = () => { P.stop(); P.set(0); };
-      P.onDone = f => P.doneFns.push(f);
-      bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
-      bRun.onclick = () => (P.running ? P.stop() : P.run());
-      bSkip.onclick = () => { P.stop(); P.set(N()); };
-      bReset.onclick = () => P.reset();
-      pauseFns.push(P.stop); readyFns.push(() => P.set(0));
-      document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
-      A.player_ = P; return P;
-    };
-
-    /* missions: predict (number or choice) or goal (reach a state) */
-    A.missions = (list, o = {}) => {
-      const key = 'pg:' + (CFG.id || location.pathname) + ':' + sc.id;
-      const won = store.get(key, {});
-      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
-      let i = 0, phase = 'ask', guess = null, goalT = 0;
-      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), stars = el('span', { class: 'pg-stars' }); head.append(stars);
-      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
-      const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
-      function paintDots() {
-        dots.innerHTML = ''; list.forEach((m, j) => dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (won[j] ? 'won' : ''), 'aria-label': `Mission ${j + 1}${won[j] ? ', done' : ''}`, text: won[j] ? '★' : String(j + 1), onclick: () => go(j) })));
-        const n = Object.keys(won).filter(k => won[k]).length; stars.textContent = `★ ${n} / ${list.length}`;
-      }
-      function win() { if (!won[i]) { won[i] = true; store.set(key, won); confetti(); } paintDots(); }
-      function go(j) {
-        i = clamp(j, 0, list.length); phase = 'ask'; guess = null; goalT = 0;
-        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
-        const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
-      }
-      function render(fb) {
-        const m = list[i]; body.innerHTML = '';
-        body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
-        if (m.goal) {
-          const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
-          A._goalBar = bar;
-        } else if (m.choices) {
-          const box = el('div', { class: 'pg-choices' });
-          m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: c, onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
-          body.append(box);
-        } else if (m.number) {
-          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
-          inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
-          inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
-          body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
-        }
-        const nav = el('div', { class: 'pg-mnav' });
-        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
-        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
-        if (phase === 'done' || (m.goal && won[i])) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
-        else nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Skip', onclick: () => go(i + 1) }));
-        if (m.hint && phase === 'ask') nav.append(el('details', { style: 'width:100%;margin-top:4px;color:var(--mut);font-size:.9rem', html: `<summary style="cursor:pointer;min-height:32px">Hint</summary>${m.hint}` }));
-        const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
-        body.append(f, nav);
-      }
-      function lock() {
-        const m = list[i];
-        if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
-        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(parseFloat(String(guess).replace('−', '-'))))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
-        if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
-        else reveal();
-      }
-      function reveal() {
-        const m = list[i]; phase = 'done'; let ok, msg = '';
-        if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; }
-        else { const g = parseFloat(String(guess).replace('−', '-')), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
-        if (ok) win();
-        render(ok ? { cls: 'ok', title: m.okTitle || 'Spot on! ★', msg } : { cls: 'no', title: m.noTitle || 'Not quite.', msg });
-      }
-      A.onChange(() => {
-        const m = list[i]; if (!m || !m.goal) return;
-        const r = m.goal(A); const p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
-        if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
-        if (p.done && phase !== 'done') { phase = 'done'; win(); render({ cls: 'ok', title: m.okTitle || 'You did it! ★', msg: p.msg || '' }); A._goalBar = null; }
-      });
-      readyFns.push(() => go(0));
-      A.reveal = reveal;
-      return { go };
-    };
-    return A;
-  }
-
-  return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, ramp, heat, surface, confetti, roundRect, store, RM };
+const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
+mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
+const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
+const nf = new Intl.NumberFormat('en-US');
+const DPR = () => Math.min(2, window.devicePixelRatio || 1);
+function fmt(v, d = 4) {
+if (v === null || v === undefined) return '–';
+if (typeof v === 'string') return v;
+if (v === 0 || Object.is(v, -0)) return '0';
+if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
+const a = Math.abs(v);
+let s;
+if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
+else s = String(Number(v.toPrecision(d)));
+return s.replace(/^-/, '−');
+}
+const fint = n => nf.format(n);
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = t => t * t * (3 - 2 * t);
+ease.smooth = ease;
+ease.cubicOut = t => 1 - Math.pow(1 - t, 3);
+ease.cubicInOut = t => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+ease.backOut = t => { const c = 1.70158; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
+function el(tag, attrs, kids) {
+const e = document.createElement(tag);
+if (attrs) for (const k in attrs) {
+const v = attrs[k];
+if (v === undefined || v === null || v === false) continue;
+if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
+else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+}
+(kids || []).forEach(c => c != null && e.append(c));
+return e;
+}
+const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
+const store = {
+get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
+set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { } }
+};
+const slug = s => String(s).replace(/<[^>]*>/g, '').replace(/[₀-₉]/g, c => c.charCodeAt(0) - 8320).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '-').replace(/^-+|-+$/g, '').slice(0, 24) || 'c';
+const NS = 'kinvecta.pg.v2';
+let mem = null;
+const progress = {
+key: NS,
+read() { const d = mem || store.get(NS, null); const r = d && d.v === 2 ? d : { v: 2, eps: {}, seen: {}, migrated: {} }; r.eps = r.eps || {}; r.seen = r.seen || {}; r.migrated = r.migrated || {}; return r; },
+write(fn) { const d = progress.read(); fn(d); mem = d; store.set(NS, d); return d; },
+ep(n, d) { const e = ((d || progress.read()).eps || {})[n] || {}; return { stars: e.stars || {}, counts: e.counts || {}, cards: e.cards || {}, allDone: e.allDone || 0 }; },
+stars(n) { const e = progress.ep(n); let full = 0, half = 0, total = 0; for (const s in e.counts) total += e.counts[s]; for (const s in e.stars) for (const k in e.stars[s]) { if (e.stars[s][k] >= 1) full++; else if (e.stars[s][k] > 0) half++; } return { full, half, total }; },
+cards(n) { const out = [], d = progress.read(); for (const e in d.eps) if (n == null || String(n) === e) for (const k in (d.eps[e].cards || {})) out.push(d.eps[e].cards[k]); return out; },
+saveCard(c) { return progress.write(d => { const e = epRec(d, c.ep), k = c.scene + ':' + c.m, old = e.cards[k]; const nc = e.cards[k] = Object.assign({ box: 0, due: c.t }, old && { box: old.box, due: old.due, rt: old.rt }, c, { n: ((old && old.n) || 0) + 1 }); if (!c.ok || c.revealed) { nc.box = 0; nc.due = c.t; delete nc.rt; } }); },
+migrate(oneKey, ep, scene) {
+const found = [];
+if (oneKey) found.push([oneKey, ep, scene]);
+else try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i), m = /^pg:ep(\d+):(.+)$/.exec(k || ''); if (m) found.push([k, String(+m[1]), m[2]]); } } catch (e) { }
+const todo = found.filter(f => !progress.read().migrated[f[0]]);
+if (!todo.length) return;
+progress.write(d => todo.forEach(([k, e, s]) => {
+const old = store.get(k, null); d.migrated[k] = 1; if (!old || typeof old !== 'object') return;
+const st = (epRec(d, e).stars[s] = epRec(d, e).stars[s] || {});
+for (const j in old) if (old[j] && !st[j]) st[j] = 1;
+}));
+}
+};
+function epRec(d, n) { const e = (d.eps[n] = d.eps[n] || {}); e.stars = e.stars || {}; e.counts = e.counts || {}; e.cards = e.cards || {}; return e; }
+function view(box, x0, x1, y0, y1) {
+const V = { box, x0, x1, y0, y1 };
+V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
+V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
+V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
+V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
+V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+return V;
+}
+function niceStep(span, target) {
+const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+}
+function grid(g, V, o = {}) {
+const b = V.box, fs = o.size || 12;
+const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
+g.save(); g.lineWidth = 1;
+for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
+g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
+if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
+}
+for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
+g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
+if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
+}
+if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
+if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
+g.restore();
+}
+function path(g, pts, o = {}) {
+if (pts.length < 2) return;
+g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
+if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
+g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+g.restore();
+}
+function curve(g, V, f, o = {}) {
+const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
+for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
+if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
+path(g, pts, o);
+}
+function dot(g, x, y, r, color, o = {}) {
+g.save();
+if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
+g.fillStyle = color; g.beginPath();
+if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
+g.fill(); g.shadowBlur = 0;
+if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
+if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
+g.restore();
+}
+/* PG.text(g, s, x, y, {size, color, weight, align, base, mono, bg, halo}); size is never below 11 CSS px.
+halo:true (or a colour) draws a navy outline first so the label reads over any background; it is on by default
+for labels without a bg box once PG.heat has drawn in the current frame. */
+let heatTouched = false;
+function text(g, s, x, y, o = {}) {
+const sz = Math.max(11, o.size || 13);
+g.save(); g.font = `${o.weight || 500} ${sz}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
+g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
+if (o.bg) {
+const m = g.measureText(s), w = m.width, h = sz * 1.25, px = 6;
+const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
+}
+const halo = o.halo ?? (!o.bg && heatTouched);
+if (halo) { g.lineJoin = 'round'; g.lineWidth = Math.max(3, sz * .3); g.strokeStyle = typeof halo === 'string' ? halo : 'rgba(10,26,47,.9)'; g.strokeText(s, x, y); }
+g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
+}
+function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+function callout(g, x, y, label, o = {}) {
+const col = o.color || C.gold, sc = g.getTransform().a || 1, W = g.canvas.width / sc, H = g.canvas.height / sc;
+let dx = o.dx ?? 30, dy = o.dy ?? -26; const sz = Math.max(11, o.size || 12);
+g.save(); g.font = `600 ${sz}px Inter,system-ui,sans-serif`; const tw = g.measureText(label).width; g.restore();
+let lx = x + dx, al = o.align || (dx >= 0 ? 'left' : 'right');
+const need = al === 'left' ? lx + 6 + tw : al === 'right' ? lx - 6 - tw : lx + tw / 2;
+if (!o.align && (need > W - 4 || (al === 'right' && lx - 6 - tw < 4))) { dx = -dx; lx = x + dx; al = dx >= 0 ? 'left' : 'right'; }
+{ const left = al === 'left' ? lx + 7 : al === 'right' ? lx - 7 - tw : lx - tw / 2; if (left < 4) lx += 4 - left; else if (left + tw > W - 4) lx -= left + tw - (W - 4); }
+const ly = clamp(y + dy, sz + 2, H - 6), ex = lx + (al === 'left' ? 4 : al === 'right' ? -4 : 0);
+g.save(); g.strokeStyle = col; g.lineWidth = 1; g.lineJoin = 'round'; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * .55, ly); g.lineTo(lx, ly); g.stroke(); g.restore();
+dot(g, x, y, 3.5, col, { glow: 0, hi: false, ring: 'rgba(10,26,47,.9)' });
+text(g, label, ex + (al === 'left' ? 3 : al === 'right' ? -3 : 0), ly + sz * .36, { color: o.textColor || '#fff', size: sz, weight: 600, align: al, halo: true });
+}
+function arrow(g, x1, y1, x2, y2, o = {}) {
+const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+if (L < 1) return;
+g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
+if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
+g.setLineDash(o.dash || []);
+const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
+g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
+g.restore();
+}
+/* colour ramps. 'classic' = deep navy -> steel -> mint -> gold -> flame (PG.ramp, unchanged);
+'calm' = one family, navy -> violet -> steel -> pale mint (the default for PG.heat and PG.surface) */
+const RAMPS = {
+classic: [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]],
+calm: [[0, [12, 28, 52]], [.3, [58, 50, 124]], [.55, [132, 116, 214]], [.78, [143, 184, 232]], [1, [206, 246, 230]]]
+};
+function rampRGB(t, name) {
+const R = RAMPS[name || 'classic'] || RAMPS.classic; t = clamp(t, 0, 1); let i = 0; while (i < R.length - 2 && t > R[i + 1][0]) i++;
+const [t0, c0] = R[i], [t1, c1] = R[i + 1], u = (t - t0) / (t1 - t0);
+return [Math.round(lerp(c0[0], c1[0], u)), Math.round(lerp(c0[1], c1[1], u)), Math.round(lerp(c0[2], c1[2], u))];
+}
+function ramp(t, a = 1, name) { const c = rampRGB(t, name); return `rgba(${c[0]},${c[1]},${c[2]},${a})`; }
+function marching(z, gw, gh, cell, L) {
+const segs = [];
+for (let j = 0; j < gh - 1; j++) for (let i = 0; i < gw - 1; i++) {
+const a = z[j * gw + i] - L, b = z[j * gw + i + 1] - L, c = z[(j + 1) * gw + i + 1] - L, d = z[(j + 1) * gw + i] - L, x = i * cell, y = j * cell, pts = [];
+if (!(isFinite(a) && isFinite(b) && isFinite(c) && isFinite(d))) continue;
+const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
+e(a, b, [x, y], [x + cell, y]); e(b, c, [x + cell, y], [x + cell, y + cell]); e(c, d, [x + cell, y + cell], [x, y + cell]); e(d, a, [x, y + cell], [x, y]);
+if (pts.length >= 2) { segs.push([pts[0][0], pts[0][1], pts[1][0], pts[1][1]]); if (pts.length === 4) segs.push([pts[2][0], pts[2][1], pts[3][0], pts[3][1]]); }
+}
+return segs;
+}
+/* Heat map of f over a view: f is sampled on a coarse lattice (o.cell px, default 6) into ImageData and drawn upscaled with
+smoothing, so there are no blocky cells. Same signature as before: heat(g, V, f, {zmin, zmax, t, cell, alpha, levels}).
+New options: ramp ('calm' default | 'classic'), labels:true (label each contour with its level), key (cache key).
+The rendered image and the contours are cached and only recomputed when f (or key), the view or the options change. */
+const heatCache = new Map(), fids = new WeakMap(); let fidN = 0;
+const fid = f => { if (!f) return ''; if (!fids.has(f)) fids.set(f, ++fidN); return fids.get(f); };
+function heat(g, V, f, o = {}) {
+const b = V.box; if (!(b.w >= 2 && b.h >= 2)) return;
+const cell = Math.max(3, o.cell || 6), zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin)), rn = o.ramp || 'calm', al = o.alpha ?? .74;
+const key = [o.key != null ? 'k' + o.key : 'f' + fid(f) + 't' + fid(o.t), b.w, b.h, V.x0, V.x1, V.y0, V.y1, zmin, zmax, cell, rn, al, (o.levels || []).join(), o.labels ? 1 : 0].join('|');
+let E = heatCache.get(key);
+if (!E) {
+const gw = Math.ceil(b.w / cell) + 1, gh = Math.ceil(b.h / cell) + 1, z = new Float32Array(gw * gh), cv = document.createElement('canvas'); cv.width = gw; cv.height = gh;
+const cg = cv.getContext('2d'), im = cg.createImageData(gw, gh), A8 = Math.round(clamp(al, 0, 1) * 255);
+for (let j = 0; j < gh; j++) for (let i = 0; i < gw; i++) {
+const zz = f(V.ix(b.x + i * cell), V.iy(b.y + j * cell)); z[j * gw + i] = zz; const k = (j * gw + i) * 4;
+if (!isFinite(zz)) continue;
+const c = rampRGB(Math.sqrt(clamp(tf(zz), 0, 1)), rn); im.data[k] = c[0]; im.data[k + 1] = c[1]; im.data[k + 2] = c[2]; im.data[k + 3] = A8;
+}
+cg.putImageData(im, 0, 0);
+E = { cv, gw, gh, cell, paths: [], labels: [] };
+(o.levels || []).forEach((L, li, all) => {
+const segs = marching(z, gw, gh, cell, L); if (!segs.length) return;
+const p = new Path2D(); segs.forEach(s => { p.moveTo(s[0], s[1]); p.lineTo(s[2], s[3]); }); E.paths.push(p);
+if (o.labels) {
+const tx = b.w * (.18 + .64 * (li + .5) / all.length), ty = b.h - b.h * (.18 + .64 * (li + .5) / all.length); let best = null, bd = 1e9;
+segs.forEach(s => { const mx = (s[0] + s[2]) / 2, my = (s[1] + s[3]) / 2, d = Math.hypot(mx - tx, my - ty); if (d < bd && mx > 16 && mx < b.w - 16 && my > 12 && my < b.h - 12) { bd = d; best = [mx, my]; } });
+if (best) E.labels.push([best[0], best[1], o.labelFmt ? o.labelFmt(L) : fmt(L, 3)]);
+}
+});
+if (heatCache.size > 14) heatCache.delete(heatCache.keys().next().value);
+heatCache.set(key, E);
+}
+heatTouched = true;
+g.save(); g.beginPath(); g.rect(b.x, b.y, b.w, b.h); g.clip(); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high';
+g.drawImage(E.cv, b.x - cell / 2, b.y - cell / 2, E.gw * cell, E.gh * cell);
+if (E.paths.length) { g.translate(b.x, b.y); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; E.paths.forEach(p => g.stroke(p)); }
+g.restore();
+E.labels.forEach(l => text(g, l[2], b.x + l[0], b.y + l[1] + 4, { size: 11, color: 'rgba(255,255,255,.85)', align: 'center', halo: true }));
+}
+/* ---------- 3D surface (orbit by dragging empty space) ----------
+surface({f, x:[a,b], y:[a,b], z:[lo,hi], n, zscale, yaw, pitch}) as before, plus options:
+fit:true     auto-scale and centre so the whole surface (and floor) stays inside the box at any orbit angle
+floor:true   contours of f projected on a plane under the surface (levels: o.levels or 8 even ones)
+ramp         'calm' (default) | 'classic';   wire: draw a faint grid line every `wire` lines (default 4, 0 = none)
+Shading is Lambert from a fixed light. Without fit, project() and the default size are exactly as before.
+draw(g, w, h, {paths, balls, drops}): a ball with drop:true gets a dashed line down to the floor. */
+function surface(o) {
+const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1, fit: !!o.fit, floor: !!o.floor, ramp: o.ramp || 'calm', wire: o.wire ?? 4, levels: o.levels };
+const FLOOR = -0.17, LIGHT = (() => { const l = o.light || [-0.45, -0.4, 0.8], m = Math.hypot(...l); return l.map(q => q / m); })();
+const nz = z => (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
+const rot = (sx, sy, sz) => { const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy, cp = Math.cos(S.pitch), sp = Math.sin(S.pitch); return [X, Y * sp + sz * cp, Y * cp - sz * sp]; };
+let zt = null, fa = null, fv = null;
+const ztop = () => { if (zt === null) { zt = 0; for (let j = 0; j <= 16; j++) for (let i = 0; i <= 16; i++) zt = Math.max(zt, nz(S.f(lerp(S.xr[0], S.xr[1], i / 16), lerp(S.yr[0], S.yr[1], j / 16)))); } return zt; };
+S.refresh = () => { zt = null; fa = null; };
+const fitFor = (w, h) => {
+if (fa && fa[0] === S.yaw && fa[1] === S.pitch && fa[2] === w && fa[3] === h && fa[4] === S.floor) return fv; fa = [S.yaw, S.pitch, w, h, S.floor];
+let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+for (const sx of [-.5, .5]) for (const sy of [-.5, .5]) for (const sz of [S.floor ? FLOOR : 0, ztop() + .02]) { const r = rot(sx, sy, sz); x0 = Math.min(x0, r[0]); x1 = Math.max(x1, r[0]); y0 = Math.min(y0, -r[1]); y1 = Math.max(y1, -r[1]); }
+const m = 14, s = Math.max(1, Math.min((w - 2 * m) / (x1 - x0), (h - 2 * m) / (y1 - y0)));
+return (fv = { s, ox: w / 2 - s * (x0 + x1) / 2, oy: h / 2 - s * (y0 + y1) / 2 });
+};
+const proj = (sx, sy, sz, w, h) => {
+const r = rot(sx, sy, sz);
+if (S.fit) { const F = fitFor(w, h); return [F.ox + r[0] * F.s, F.oy - r[1] * F.s, r[2]]; }
+const s = Math.min(w, h * 1.45) * 0.78; return [w / 2 + r[0] * s, h * 0.56 - r[1] * s, r[2]];
+};
+S.project = (x, y, z, w, h) => proj((x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]), nz(z), w, h);
+S.draw = (g, w, h, extra = {}) => {
+const n = S.n, P = [], quads = [], zs = [], rn = S.ramp;
+for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y), sx = i / n - .5, sy = j / n - .5, sz = nz(z); P[j][i] = { p: proj(sx, sy, sz, w, h), z, w: [sx, sy, sz] }; } }
+const zspan = S.zr[1] - S.zr[0];
+if (S.floor) {
+const c4 = [[-.5, -.5], [.5, -.5], [.5, .5], [-.5, .5]].map(q => proj(q[0], q[1], FLOOR, w, h));
+g.save(); g.beginPath(); c4.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fillStyle = 'rgba(255,255,255,.035)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.stroke();
+const Z = new Float32Array((n + 1) * (n + 1)); for (let j = 0; j <= n; j++) for (let i = 0; i <= n; i++) Z[j * (n + 1) + i] = P[j][i].z;
+const lv = S.levels || Array.from({ length: 8 }, (_, k) => S.zr[0] + zspan * (k + 1) / 9);
+lv.forEach(L => { const segs = marching(Z, n + 1, n + 1, 1, L); if (!segs.length) return; g.strokeStyle = ramp(Math.sqrt(clamp((L - S.zr[0]) / zspan, 0, 1)), .9, rn); g.lineWidth = 1.1; g.beginPath();
+segs.forEach(s => { const a = proj(s[0] / n - .5, s[1] / n - .5, FLOOR, w, h), c = proj(s[2] / n - .5, s[3] / n - .5, FLOOR, w, h); g.moveTo(a[0], a[1]); g.lineTo(c[0], c[1]); }); g.stroke(); });
+g.restore();
+}
+for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
+const ux = b.w[0] - a.w[0], uy = b.w[1] - a.w[1], uz = b.w[2] - a.w[2], vx = d.w[0] - a.w[0], vy = d.w[1] - a.w[1], vz = d.w[2] - a.w[2];
+let X = uy * vz - uz * vy, Y = uz * vx - ux * vz, Z = ux * vy - uy * vx; const L = Math.hypot(X, Y, Z) || 1; X /= L; Y /= L; Z /= L;
+const lam = Math.max(0, X * LIGHT[0] + Y * LIGHT[1] + Z * LIGHT[2]);
+quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: .5 + .62 * lam, i, j });
+}
+quads.sort((q1, q2) => q2.depth - q1.depth);
+const wire = S.wire | 0;
+for (const q of quads) {
+const t = clamp((q.z - S.zr[0]) / zspan, 0, 1), c = rampRGB(Math.sqrt(t), rn), col = `rgb(${Math.min(255, c[0] * q.sh | 0)},${Math.min(255, c[1] * q.sh | 0)},${Math.min(255, c[2] * q.sh | 0)})`;
+g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+g.fillStyle = col; g.fill(); g.strokeStyle = col; g.lineWidth = .8; g.lineJoin = 'round'; g.stroke();
+if (wire) {
+g.strokeStyle = 'rgba(255,255,255,.13)'; g.lineWidth = .8; g.beginPath();
+const e = (p, r) => { g.moveTo(p[0], p[1]); g.lineTo(r[0], r[1]); };
+if (q.i % wire === 0) e(q.pts[0], q.pts[3]); if (q.i === n - 1) e(q.pts[1], q.pts[2]);
+if (q.j % wire === 0) e(q.pts[0], q.pts[1]); if (q.j === n - 1) e(q.pts[3], q.pts[2]);
+g.stroke();
+}
+}
+(extra.paths || []).forEach(pp => {
+const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
+path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
+if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
+});
+const drop = (x, y, color) => {
+const top = S.project(x, y, S.f(x, y), w, h), nx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), ny = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]), fl = proj(nx, ny, S.floor ? FLOOR : 0, w, h);
+path(g, [top, fl], { color: 'rgba(255,255,255,.55)', width: 1, dash: [3, 3] });
+g.save(); g.strokeStyle = color || '#fff'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(fl[0], fl[1], 6, 6 * Math.max(.25, Math.sin(S.pitch) * .7), 0, 0, 7); g.stroke(); g.restore();
+};
+(extra.drops || []).forEach(d => drop(d.x, d.y, d.color));
+(extra.balls || []).forEach(bl => { if (bl.drop) drop(bl.x, bl.y, bl.color); const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); const br = bl.r || 9; dot(g, p[0], p[1], br, bl.color, { square: bl.square }); g.save(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.5; g.beginPath(); if (bl.square) g.rect(p[0] - br * .88 - 2, p[1] - br * .88 - 2, br * 1.76 + 4, br * 1.76 + 4); else g.arc(p[0], p[1], br + 2, 0, 7); g.stroke(); g.restore(); });
+};
+S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
+return S;
+}
+/* ---------- ghost trails: faint earlier runs, newest strongest ----------
+const gh = PG.ghostStore(3); gh.push(points, 'η = 0.1', color); ...; gh.draw(g, V);   points are data coordinates [[x, y], ...] */
+function ghostStore(max = 3) {
+const G = { runs: [] };
+G.push = (pts, label, color) => { G.runs.push({ pts: pts.map(p => [p[0], p[1]]), label: label || '', color: color || C.steel }); while (G.runs.length > max) G.runs.shift(); };
+G.clear = () => { G.runs = []; };
+G.draw = (g, V, o = {}) => {
+const n = G.runs.length, b = V.box;
+G.runs.forEach((r, k) => {
+const age = n - 1 - k, a = Math.max(.1, (o.alpha ?? .5) * Math.pow(.62, age)), q = r.pts.map(p => [V.X(p[0]), V.Y(p[1])]);
+if (q.length < 2) return;
+g.save(); g.beginPath(); g.rect(b.x - 4, b.y - 4, b.w + 8, b.h + 8); g.clip(); path(g, q, { color: r.color, width: o.width || 1.8, alpha: a, dash: o.dash || [] }); g.restore();
+if (r.label) { const e = q[q.length - 1]; g.save(); g.font = '600 11px ' + (getComputedStyle(document.body).fontFamily || 'sans-serif'); const lw = g.measureText(r.label).width; g.restore(); const lx = e[0] + 6 + lw > b.x + b.w - 2 ? e[0] - 6 - lw : e[0] + 6; text(g, r.label, clamp(lx, b.x + 2, Math.max(b.x + 2, b.x + b.w - lw - 2)), clamp(e[1] - 6, b.y + 12, b.y + b.h - 4), { size: 11, color: r.color, weight: 600, halo: true }); }
+});
+};
+return G;
+}
+function confetti(big) {
+if (RM.matches) return;
+const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
+const d = DPR(); c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
+const cols = [C.gold, C.flame, C.mint, C.steel, C.violet, '#fff'], ps = [], N = big ? 240 : 90;
+for (let i = 0; i < N; i++) ps.push({ x: innerWidth * (big ? .15 + Math.random() * .7 : .3 + Math.random() * .4), y: innerHeight * (big ? .25 : .35), vx: (Math.random() - .5) * (big ? 14 : 9), vy: -Math.random() * (big ? 13 : 9) - 3, r: Math.random() * 6 + 3, c: cols[i % cols.length], a: Math.random() * 6 });
+let t0 = performance.now();
+(function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
+ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
+}
+function num(v) {
+const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
+const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
+if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
+return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
+}
+const readNum = s => { const n = num(s); return isNaN(n) ? parseFloat(String(s).replace('−', '-')) : n; };
+function farOff(g, a, tol) {
+if (!isFinite(g) || !isFinite(a)) return '';
+if (a !== 0 && g !== 0) {
+if (Math.abs(g + a) <= Math.max(tol, Math.abs(a) * .02)) return 'Right size, but the sign is flipped.';
+if (g * a > 0) {
+const r = Math.abs(g / a), nr = x => Math.abs(Math.log(r / x)) < Math.log(1.2);
+for (const [x, w] of [[10, '10×'], [100, '100×'], [1000, '1000×']]) { if (nr(x)) return `Your number is about ${w} too big.`; if (nr(1 / x)) return `Your number is about ${w} too small.`; }
+if (nr(2)) return 'Your number is about 2× too big.'; if (nr(.5)) return 'Your number is about 2× too small.';
+if (Math.abs(g - a) <= Math.max(3 * tol, Math.abs(a) * .12)) return 'Close, but outside the tolerance' + (tol > 0 ? ' (±' + fmt(tol, 2) + ')' : ' (this one needs the exact number)') + '.';
+}
+}
+if (Number.isInteger(a) && Math.abs(Math.abs(g - a) - 1) < 1e-9) return 'Off by exactly one.';
+return '';
+}
+function tween(get, set, to, ms = 300, fn = ease.cubicOut) {
+const from = get(); let raf = 0, res; const p = new Promise(r => { res = r; });
+p.cancel = () => { cancelAnimationFrame(raf); res(); };
+if (RM.matches || ms <= 0 || from === to) { set(to); res(); return p; }
+const t0 = performance.now();
+(function step(now) { const u = clamp((now - t0) / ms, 0, 1); set(u < 1 ? lerp(from, to, fn(u)) : to); if (u < 1) raf = requestAnimationFrame(step); else res(); })(t0);
+return p;
+}
+const copyText = t => {
+const fb = () => { const a = el('textarea', { style: 'position:fixed;opacity:0;left:-999px;top:0', 'aria-hidden': 'true' }); a.value = t; document.body.append(a); a.select(); try { document.execCommand('copy'); } catch (e) { } a.remove(); };
+if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(t).catch(fb);
+fb(); return Promise.resolve();
+};
+const parseVal = s => { if (s === 'true') return true; if (s === 'false') return false; const parts = s.split(','), ns = parts.map(Number); if (s !== '' && ns.every(x => isFinite(x) && x === x)) return parts.length > 1 ? ns : ns[0]; return s; };
+function parseHash() {
+const out = { id: '', kv: {} }; (location.hash || '').slice(1).split('&').forEach((p, j) => {
+if (!p) return; const e = p.indexOf('='), dec = x => { try { return decodeURIComponent(x); } catch (err) { return x; } };
+if (e < 0) { if (j === 0) out.id = dec(p); } else out.kv[dec(p.slice(0, e))] = parseVal(dec(p.slice(e + 1)));
+});
+return out;
+}
+const hashOf = (id, kv) => '#' + encodeURIComponent(id) + Object.keys(kv || {}).map(k => '&' + encodeURIComponent(k) + '=' + encodeURIComponent(Array.isArray(kv[k]) ? kv[k].join(',') : typeof kv[k] === 'boolean' ? String(kv[k]) : typeof kv[k] === 'number' ? +kv[k].toFixed(6) : kv[k])).join('');
+const ICON = {
+link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+flag: '<path d="M6 21V4"/><path d="M6 5h12l-2.5 4 2.5 4H6"/>',
+save: '<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/>'
+};
+let CFG = null, ROOT = null, scenes = [], active = null;
+function splitLead(h) { const m = /[.!?](?=\s+[A-Z<“"'(])/.exec(h || ''); return m ? [h.slice(0, m.index + 1), h.slice(m.index + 1).trim()] : [h || '', '']; }
+function start(cfg) {
+CFG = cfg; progress.migrate();
+document.body.innerHTML = '';
+const pageHref = cfg.page, logo = LOGO;
+ROOT = el('div', { class: 'pg' });
+const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
+cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
+cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
+cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
+cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
+]);
+ROOT.append(el('header', { class: 'pg-top' }, [
+el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
+el('span', { class: 'pg-crumb', html: `<b>Playground</b> ${cfg.episodeLabel || 'Episode ' + cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
+const lead = splitLead(cfg.lead), lp = el('p', { class: 'pg-lead', html: lead[1] ? `<span class="pg-l1">${lead[0]}</span><span class="pg-l2"> ${lead[1]}</span>` : lead[0] });
+const lm = el('button', { class: 'pg-lm', type: 'button', 'aria-expanded': 'false', text: 'More', onclick: () => { const on = ROOT.classList.toggle('more'); lm.textContent = on ? 'Less' : 'More'; lm.setAttribute('aria-expanded', String(on)); } });
+lp.append(lm);
+ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), lp]));
+const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
+if (cfg.scenes.length > 1) ROOT.append(tabs);
+const host = el('div'); ROOT.append(host);
+ROOT.append(el('footer', { class: 'pg-foot' }, [
+el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
+pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
+document.body.append(ROOT);
+scenes = cfg.scenes.map((sc, i) => {
+const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
+tabs.append(t);
+return { cfg: sc, tab: t, node: null, api: null };
+});
+const h0 = parseHash();
+show(Math.max(0, scenes.findIndex(s => s.cfg.id === h0.id)), false, h0.kv);
+window.addEventListener('hashchange', () => {
+const h = parseHash(), i = scenes.findIndex(s => s.cfg.id === h.id);
+if (i >= 0 && scenes[i] !== active) show(i, false, h.kv); else if (Object.keys(h.kv).length && active) active.api._apply(h.kv);
+});
+function show(i, push, kv) {
+scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
+const s = scenes[i]; active = s;
+if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); s.api._layout(); }
+s.node.hidden = false; s.api._redraw(); s.tab.scrollIntoView && s.tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+if (kv && Object.keys(kv).length) { s.api._apply(kv, true); setTimeout(() => s.api._apply(kv, false), 450); }
+if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
+}
+}
+function sceneApi(node, sc) {
+const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
+grid.append(main, side); node.append(grid);
+let checkIntro = null;
+if (sc.intro) {
+const p = el('p', { class: 'pg-intro', html: sc.intro }), w = el('div', { class: 'pg-introw' }, [p]);
+const b = el('button', { class: 'pg-more', type: 'button', 'aria-expanded': 'false', hidden: true, text: 'more', onclick: () => { const on = w.classList.toggle('open'); b.textContent = on ? 'less' : 'more'; b.setAttribute('aria-expanded', String(on)); if (!on) checkIntro(); } });
+w.append(b); main.append(w);
+checkIntro = () => { if (!w.classList.contains('open')) b.hidden = !(p.scrollHeight > p.clientHeight + 2); else b.hidden = false; };
+if (window.ResizeObserver) new ResizeObserver(checkIntro).observe(w);
+}
+const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
+const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card pg-ctlcard', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
+const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
+const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
+side.append(missionSlot, ctlCard, mathCard);
+let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [], shareFn = null, stale = false;
+const ctls = {}, A = { node, state: {}, C, fmt, v, el, ctls };
+const ukey = k => { let u = k, n = 1; while (ctls[u]) u = k + '-' + (++n); return u; };
+A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
+function drawAll(force) {
+if (force || A._vis !== false) { stale = false; drawFns.forEach(f => f()); } else stale = true;
+if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
+if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+changeFns.forEach(f => f());
+}
+A._redraw = () => drawAll(true);
+A._pause = () => pauseFns.forEach(f => f());
+A._ready = () => readyFns.forEach(f => f());
+A.onChange = f => changeFns.push(f);
+A.math = f => { mathFn = f; };
+A.hud = f => { hudFn = f; };
+A.describe = f => { descFn = f; };
+A.side = side; A.main = main;
+A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
+A.tween = tween;
+const mq = window.matchMedia ? matchMedia('(min-width:980px)') : { matches: false };
+const place = () => { if (mq.matches) main.append(ctlCard); else side.insertBefore(ctlCard, mathCard); };
+A._layout = () => { place(); if (mq.addEventListener) mq.addEventListener('change', place); if (checkIntro) requestAnimationFrame(checkIntro); };
+A.share = o => { shareFn = o; };
+A._state = () => { const s = {}; for (const k in ctls) s[k] = ctls[k].get(); if (shareFn) Object.assign(s, shareFn.get() || {}); if (A._mission && A._mission.n()) s.m = A._mission.get() + 1; return s; };
+A._apply = (kv, withMission) => {
+const rest = {};
+if (withMission && kv.m != null && A._mission) A._mission.go(clamp(Math.round(+kv.m) - 1, 0, A._mission.n()));
+for (const k in kv) { if (k === 'm') continue; if (ctls[k]) ctls[k].set(kv[k]); else rest[k] = kv[k]; }
+if (shareFn && Object.keys(rest).length) shareFn.set(rest);
+A.redraw();
+};
+A.link = (withState = true, mission) => {
+const kv = withState ? A._state() : {}; if (!withState) delete kv.m;
+if (mission != null && A._mission) kv.m = mission;
+return location.href.split('#')[0] + hashOf(sc.id, kv);
+};
+A.stage = (o = {}) => {
+const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' }), kb = el('div', { class: 'pg-kb' });
+const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
+wrap.append(cv, kb);
+if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
+const head = el('div', { class: 'pg-stagehead' }, [hud]); stageCard.append(head, wrap);
+if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
+const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
+const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
+let cue = null, seenDrag = !!progress.read().seen.drag;
+function size() {
+const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
+wrap.style.height = h + 'px'; const d = DPR();
+if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+if (St.w !== w || St.h !== h) cue = null;
+St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
+}
+const kbs = new Map(), KD = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+function keyMove(h, id, e) {
+const d = KD[e.key]; if (!d) return; e.preventDefault();
+const p0 = h.pos(id); if (!p0) return; const base = (h.step || 4) * (e.shiftKey ? 10 : 1);
+h.move(id, p0[0], p0[1], true);
+for (let k = 1; k <= 12; k++) { h.move(id, p0[0] + d[0] * base * k, p0[1] + d[1] * base * k, false); const p1 = h.pos(id); if (p1 && Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) > .5) break; }
+if (h.end) h.end(id); markSeen(); A.redraw();
+}
+function syncKb() {
+const want = []; St.handles.forEach((h, hi) => { if (h.ids && h.pos) (h.ids() || []).forEach(id => want.push([h, hi, id])); });
+const keys = new Set(want.map(w => w[1] + ':' + w[2])); kbs.forEach((b, k) => { if (!keys.has(k)) { b.remove(); kbs.delete(k); } });
+want.forEach(([h, hi, id], n) => {
+const k = hi + ':' + id; let b = kbs.get(k);
+if (!b) { b = el('button', { class: 'pg-kbh', type: 'button', role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 }); b.addEventListener('keydown', e => keyMove(h, id, e)); b.addEventListener('focus', A.redraw); b.addEventListener('blur', A.redraw); kbs.set(k, b); kb.append(b); }
+const p = h.pos(id); b.hidden = !p; if (!p) return;
+b._p = p; b.style.transform = `translate(${p[0] - 16}px,${p[1] - 16}px)`;
+const lab = h.label ? h.label(id) : 'handle ' + (n + 1); b.setAttribute('aria-label', lab); b.setAttribute('aria-valuetext', lab + ' at ' + Math.round(p[0]) + ', ' + Math.round(p[1])); b.setAttribute('aria-valuenow', Math.round(clamp(p[0] / (St.w || 1) * 100, 0, 100)));
+});
+}
+function overlays() {
+syncKb(); const g = St.g;
+kbs.forEach(b => { if (document.activeElement === b && !b.hidden) { g.save(); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.shadowColor = C.gold; g.shadowBlur = 8; g.beginPath(); g.arc(b._p[0], b._p[1], 17.5, 0, 7); g.stroke(); g.restore(); } });
+if (seenDrag || !St.handles.length) return;
+const key = St.w + 'x' + St.h; if (cue && cue.key === key && !cueOk(cue)) cue = null; if (!cue || cue.key !== key) cue = findCue(key);
+if (cue.r) { const r = cue.r; g.save(); roundRect(g, r.x, r.y, r.w, r.h, 11); g.fillStyle = 'rgba(10,26,47,.94)'; g.fill(); g.strokeStyle = 'rgba(255,196,0,.7)'; g.lineWidth = 1; g.stroke(); g.restore(); text(g, 'drag me', r.x + r.w / 2, r.y + r.h / 2 + 4, { size: 11, weight: 700, color: C.gold, align: 'center', halo: false }); }
+}
+function cueOk(c) {
+if (!c.hd || c.bad) return performance.now() - c.t < 1000;
+for (const h of St.handles) {
+if (h.ids && h.pos) { const id = (h.ids() || [])[0], p = id !== undefined && h.pos(id); if (p) return Math.hypot(p[0] - c.hd.x, p[1] - c.hd.y) < 2; continue; }
+const id = h.hit(c.hd.x, c.hd.y); if (id !== null && id !== undefined && id !== false) return true;
+}
+return false;
+}
+function findCue(key) {
+const out = { key, r: null, hd: null, t: performance.now() }; let hd = null;
+for (const h of St.handles) {
+if (h.ids && h.pos) { for (const id of (h.ids() || [])) { const p = h.pos(id); if (p) { hd = { x: p[0], y: p[1], r: 15 }; break; } } }
+else { const ps = []; for (let y = 4; y < St.h; y += 5) for (let x = 4; x < St.w; x += 5) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) ps.push([x, y]); }
+if (ps.length) { const f = ps[0], cl = ps.filter(p => Math.hypot(p[0] - f[0], p[1] - f[1]) < 40), cx = cl.reduce((s, p) => s + p[0], 0) / cl.length, cy = cl.reduce((s, p) => s + p[1], 0) / cl.length; hd = { x: cx, y: cy, r: clamp(Math.max(...cl.map(p => Math.hypot(p[0] - cx, p[1] - cy))) + 4, 12, 34) }; } }
+if (hd) break;
+}
+if (!hd) return out;
+out.hd = hd;
+const tw = 60, th = 22, R = hd.r + 6, d = DPR(), g = St.g, c = [[R, -th / 2], [-R - tw, -th / 2], [-tw / 2, -R - th], [-tw / 2, R], [R * .7, -R * .7 - th], [R * .7, R * .7], [-R * .7 - tw, -R * .7 - th], [-R * .7 - tw, R * .7]];
+const X0 = clamp(Math.floor(hd.x - R - tw), 0, St.w), Y0 = clamp(Math.floor(hd.y - R - th), 0, St.h), X1 = clamp(Math.ceil(hd.x + R + tw), 0, St.w), Y1 = clamp(Math.ceil(hd.y + R + th), 0, St.h);
+let best = null, bs = 1e18, im = null; try { const rw = Math.max(1, Math.round((X1 - X0) * d)), rh = Math.max(1, Math.round((Y1 - Y0) * d)), tc = document.createElement('canvas'); tc.width = rw; tc.height = rh; const tg = tc.getContext('2d', { willReadFrequently: true }); tg.drawImage(g.canvas, Math.round(X0 * d), Math.round(Y0 * d), rw, rh, 0, 0, rw, rh); im = tg.getImageData(0, 0, rw, rh); } catch (err) { }
+c.forEach(([dx, dy], k) => {
+const x = hd.x + dx, y = hd.y + dy; if (x < 3 || y < 3 || x + tw > St.w - 3 || y + th > St.h - 3) return;
+let e = 50;
+if (im) { e = 0; let n = 0; const W = im.width, D = im.data;
+for (let py = Math.round((y - Y0) * d); py < Math.round((y + th - Y0) * d); py += 2) for (let px = Math.round((x - X0) * d) + 1; px < Math.round((x + tw - X0) * d); px += 2) { const q = (py * W + px) * 4; if (q < 4 || q >= D.length) continue; e += Math.abs(D[q] - D[q - 4]) + Math.abs(D[q + 1] - D[q - 3]) + Math.abs(D[q + 2] - D[q - 2]); n++; }
+e = n ? e / n : 50; }
+e += k * .4; if (e < bs) { bs = e; best = { x, y, w: tw, h: th }; }
+});
+out.r = best || { x: clamp(hd.x + R, 3, Math.max(3, St.w - tw - 3)), y: clamp(hd.y - th / 2, 3, Math.max(3, St.h - th - 3)), w: tw, h: th };
+out.bad = !cueOk(out); return out;
+}
+function markSeen() { if (seenDrag) return; seenDrag = true; cue = null; progress.write(d => { d.seen.drag = 1; }); A.redraw(); }
+St.draw = fn => drawFns.push(() => { size(); heatTouched = false; St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); overlays(); if (descFn) cv.setAttribute('aria-label', descFn()); });
+if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
+if (window.IntersectionObserver) new IntersectionObserver(es => { A._vis = es[es.length - 1].isIntersecting; if (A._vis && stale) A.redraw(); }, { rootMargin: '160px' }).observe(wrap);
+let act = null, last = null;
+const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
+const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
+cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
+cv.addEventListener('pointerdown', e => {
+const [x, y] = pos(e), hh = hitAny(x, y); markSeen();
+if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
+else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
+});
+cv.addEventListener('pointermove', e => {
+const [x, y] = pos(e);
+if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
+if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
+act.h.move(act.id, x, y, false); A.redraw();
+});
+const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
+cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+if (!A._stage) { A._stage = St; head.append(toolbar(St)); }
+return St;
+};
+function toolbar(St) {
+const bar = el('div', { class: 'pg-tools', role: 'group', 'aria-label': 'Share this figure' }), toast = el('span', { class: 'pg-toast', role: 'status' }); let tt = 0;
+const say = s => { toast.textContent = s; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
+const tool = (ic, label, fn) => el('button', { class: 'pg-tool', type: 'button', title: label, 'aria-label': label, html: `<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`, onclick: fn });
+bar.append(
+tool(ICON.link, 'Copy link to this view', () => copyText(A.link(true)).then(() => say('Copied'))),
+tool(ICON.flag, 'Challenge a friend', () => { const mi = A._mission && A._mission.n() ? A._mission.get() + 1 : null; copyText(`Can you beat this? ${CFG.episodeLabel || 'Episode ' + CFG.episode}: ${CFG.episodeTitle || CFG.title.replace(/<[^>]+>/g, '')}\n${A.link(false, mi)}`).then(() => say('Challenge copied')); }),
+tool(ICON.save, 'Save image', () => { saveImage(St); say('Saved'); }), toast);
+return bar;
+}
+function saveImage(St) {
+const cv = St.canvas, d = cv.width / (St.w || cv.width), fh = Math.round(30 * d), out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height + fh;
+const g = out.getContext('2d'); g.fillStyle = C.navy; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, 0, 0);
+g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, cv.height, out.width, Math.max(1, d)); g.fillStyle = C.steel; g.font = `600 ${Math.round(13 * d)}px Inter,system-ui,sans-serif`; g.textBaseline = 'middle';
+g.fillText(`Kinvecta · How LLMs Work · ${CFG.episodeLabel || 'Episode ' + CFG.episode}`, 12 * d, cv.height + fh / 2 + d);
+const name = `kinvecta-ep${CFG.episode}-${sc.id}.png`, dl = href => { const a = el('a', { href, download: name }); document.body.append(a); a.click(); a.remove(); };
+if (out.toBlob) out.toBlob(b => { if (!b) return dl(out.toDataURL('image/png')); const u = URL.createObjectURL(b); dl(u); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png'); else dl(out.toDataURL('image/png'));
+}
+A.slider = o => {
+const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
+const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value }), ticks = el('div', { class: 'pg-ticks', 'aria-hidden': 'true' });
+const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), el('div', { class: 'pg-rng' }, [inp, ticks])]);
+if (o.help) box.append(el('small', { html: o.help }));
+(o.into || ctlCard).append(box);
+const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
+inp.style.setProperty('--c', col);
+const S = { el: inp, box, value: +o.value, def: +o.value, key: ukey(o.key || slug(o.label)), tw: [] };
+const frac = x => (x - o.min) / (o.max - o.min);
+const paint = () => { inp.style.setProperty('--f', clamp(frac(S.value), 0, 1)); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
+const paintTicks = () => { ticks.innerHTML = ''; [[S.def, 'd']].concat(S.tw.map(t => [t, 'p'])).forEach(([val, c]) => { const f = frac(val); if (f > .004 && f < .996 && !(c === 'p' && Math.abs(val - S.def) < 1e-9)) ticks.append(el('i', { class: c, style: '--p:' + f })); }); };
+S.addTick = val => { if (!S.tw.some(t => Math.abs(t - val) < 1e-9)) { S.tw.push(val); paintTicks(); } };
+S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
+S.glide = (to, ms = 400) => { if (S._tw) S._tw.cancel(); const st = +o.step; S._tw = tween(() => S.value, x => S.set(st > 0 && x !== to ? +(o.min + Math.round((x - o.min) / st) * st).toFixed(10) : x), clamp(+to, o.min, o.max), ms, ease.cubicInOut); return S._tw; };
+inp.addEventListener('pointerdown', () => S._tw && S._tw.cancel());
+inp.addEventListener('input', () => { if (S._tw) S._tw.cancel(); S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
+ctls[S.key] = { get: () => S.value, set: x => S.set(x), S };
+(o.ticks || []).forEach(S.addTick); paint(); paintTicks(); return S;
+};
+A.animateSliders = (map, ms = 450) => Promise.all(Object.keys(map).map(k => { const c = ctls[k]; return c && c.S ? (ms > 0 ? c.S.glide(map[k], ms) : (c.S.set(map[k]), null)) : null; }));
+A.presets = (label, list, onPick, isOn, po = {}) => {
+const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
+if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
+const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { if (onPick) onPick(p); if (p.set) A.animateSliders(p.set, p.glide === false ? 0 : (p.ms || 450)); A.redraw(); } }); box.append(b); return [b, p]; });
+ctlCard.append(box);
+list.forEach(p => { if (p.set) { const ks = Object.keys(p.set); if (ks.length === 1 && ctls[ks[0]] && ctls[ks[0]].S) ctls[ks[0]].S.addTick(p.set[ks[0]]); } });
+if (po.link) list.forEach(p => po.link[0].addTick(po.link[1](p)));
+const on = isOn || (list.some(p => p.set) ? p => p.set && Object.keys(p.set).every(k => ctls[k] && Math.abs(ctls[k].get() - p.set[k]) < 1e-6 * (1 + Math.abs(p.set[k]))) : null);
+if (on) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!on(p)))));
+return box;
+};
+A.toggle = o => {
+const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
+const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
+const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
+inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
+ctls[ukey(o.key || slug(o.label))] = { get: () => inp.checked, set: x => T.set(x === true || x === 1 || x === 'true') };
+return T;
+};
+A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
+A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
+A.player = o => {
+const P = { k: 0, running: false, doneFns: [], acc: 0 };
+const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
+const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
+const lab = el('span', { class: 'pg-step' });
+stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
+const N = () => Math.max(0, o.n());
+P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
+P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
+let lastT = 0;
+function tick(t) {
+if (!P.running) return;
+const dt = Math.min(100, t - lastT); lastT = t; const n = N();
+const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
+P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
+const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
+if (P.running) requestAnimationFrame(tick);
+}
+P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
+P.reset = () => { P.stop(); P.set(0); };
+P.onDone = f => P.doneFns.push(f);
+bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
+bRun.onclick = () => (P.running ? P.stop() : P.run());
+bSkip.onclick = () => { P.stop(); P.set(N()); };
+bReset.onclick = () => P.reset();
+pauseFns.push(P.stop); readyFns.push(() => P.set(0));
+document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
+A.player_ = P; return P;
+};
+/* missions: predict (number or choice) or goal (reach a state).
+Optional per mission: variant(seed, A) -> {text, answer, tol, choices, correct, hint, explain, setup} for "Try a new one";
+choices[k] may be {t, why}; hint may be an array (a ladder); review: {q, a} saves a review card. */
+A.missions = (list, o = {}) => {
+const ep = String(CFG.episode ?? CFG.id ?? ''), sid = sc.id;
+progress.migrate('pg:' + (CFG.id || location.pathname) + ':' + sid, ep, sid);
+progress.write(d => { epRec(d, ep).counts[sid] = list.length; });
+const stars = Object.assign({}, progress.ep(ep).stars[sid]), R = list.map(() => ({ seed: 0, hints: 0, hinted: false, seen: false }));
+const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
+let i = 0, phase = 'ask', guess = null, conf = null, outcome = null;
+const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), starsEl = el('span', { class: 'pg-stars' }); head.append(starsEl);
+const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
+const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
+const T = c => (typeof c === 'string' ? c : c.t), hintsOf = m => (Array.isArray(m.hint) ? m.hint : m.hint ? [m.hint] : []);
+function paintDots() {
+dots.innerHTML = '';
+list.forEach((m, j) => { const s = stars[j] || 0; dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (s ? 'won' + (s < 1 ? ' half' : '') : ''), 'aria-label': `Mission ${j + 1}${s >= 1 ? ', done' : s ? ', done with a half star' : ''}`, text: s >= 1 ? '★' : s ? '☆' : String(j + 1), onclick: () => go(j) })); });
+let f = 0, h = 0; for (const k in stars) { if (stars[k] >= 1) f++; else if (stars[k] > 0) h++; }
+starsEl.textContent = `★ ${f}${h ? ' ☆ ' + h : ''} / ${list.length}`;
+}
+function eff() {
+const m = list[i], r = R[i]; if (!m.variant || !r.seed) return m;
+if (r.effSeed !== r.seed) {
+const ov = m.variant(r.seed, A) || {}, e = Object.assign({}, m); ['title', 'text', 'hint', 'explain', 'choices', 'choiceMsg', 'review', 'okTitle', 'noTitle', 'setup'].forEach(k => { if (ov[k] !== undefined) e[k] = ov[k]; });
+if (ov.correct !== undefined) e.answer = ov.correct; else if (m.choices && ov.answer !== undefined) e.answer = ov.answer;
+if (m.number && !m.choices && (ov.answer !== undefined || ov.tol !== undefined)) e.number = Object.assign({}, m.number, ov.answer !== undefined ? { answer: ov.answer } : {}, ov.tol !== undefined ? { tol: ov.tol } : {});
+r.eff = e; r.effSeed = r.seed;
+}
+return r.eff;
+}
+function win() {
+const r = R[i], val = r.hinted || r.seen ? .5 : 1, prev = stars[i] || 0, first = !Object.keys(stars).some(k => stars[k] > 0); let big = false;
+if (val > prev) {
+stars[i] = val; progress.write(d => { epRec(d, ep).stars[sid] = Object.assign({}, stars); });
+const e = progress.ep(ep);
+if (!e.allDone && CFG.scenes.every(s => e.counts[s.id] && Object.keys(e.stars[s.id] || {}).filter(k => e.stars[s.id][k] > 0).length >= e.counts[s.id])) { progress.write(d => { epRec(d, ep).allDone = Date.now(); }); big = true; }
+if (big) confetti(true); else if (first) confetti();
+}
+paintDots(); return val;
+}
+function save(m, ok) {
+const rv = m.review || list[i].review; if (!rv) return; const r = R[i];
+progress.saveCard({ ep: +ep || ep, scene: sid, m: i, q: rv.q, a: rv.a, conf, ok: !!ok, revealed: r.seen, hinted: r.hinted, t: Date.now() });
+}
+function go(j) {
+i = clamp(j, 0, list.length); phase = 'ask'; guess = null; conf = null; outcome = null; A._goalBar = null;
+if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
+R[i].seed = 0; R[i].hints = 0;
+const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
+}
+function tryNew() {
+const r = R[i]; r.seed++; r.hints = 0; r.hinted = false; r.seen = false; phase = 'ask'; guess = null; conf = null; outcome = null;
+const m = eff(); if (list[i].setup) list[i].setup(A); if (m.setup && m.setup !== list[i].setup) m.setup(A);
+render(); paintDots(); A.redraw();
+}
+function render(fb) {
+const m = eff(), r = R[i], hs = hintsOf(m); body.innerHTML = '';
+body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
+if (m.goal) {
+const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
+A._goalBar = bar;
+} else if (m.choices) {
+const box = el('div', { class: 'pg-choices' });
+m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: T(c), onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
+body.append(box);
+} else if (m.number) {
+const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
+inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
+inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
+body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
+}
+if (!m.goal && phase === 'ask') {
+const row = el('div', { class: 'pg-conf', role: 'group', 'aria-label': 'How sure are you? (optional)' }, [el('span', { text: 'How sure?' })]);
+[['guess', 'Guess'], ['think', 'Think so'], ['sure', 'Sure']].forEach(([k, t]) => { const b = el('button', { type: 'button', class: 'pg-cf', 'aria-pressed': String(conf === k), text: t, onclick: () => { conf = conf === k ? null : k; row.querySelectorAll('.pg-cf').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === conf))); } }); b.dataset.k = k; row.append(b); });
+body.append(row);
+}
+const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
+const hbox = el('div', { class: 'pg-hints' }), nav = el('div', { class: 'pg-mnav' });
+const addHint = () => hbox.append(el('div', { class: 'pg-hint1', html: `<b>${hs.length > 1 ? `Hint ${r.hints} of ${hs.length}` : 'Hint'}</b> ${hs[r.hints - 1]}` }));
+for (let k = 1; k <= r.hints; k++) { const keep = r.hints; r.hints = k; addHint(); r.hints = keep; }
+body.append(f, hbox);
+if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
+if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
+if (phase === 'done' || (m.goal && (stars[i] || r.seen))) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
+if (phase === 'done' && list[i].variant && outcome !== 'ok') nav.append(el('button', { class: 'pg-btn sm', type: 'button', text: 'Try a new one', onclick: tryNew }));
+if (phase === 'ask' && !(m.goal && stars[i])) nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Show me the answer', onclick: () => reveal(true) }));
+if (phase === 'ask' && r.hints < hs.length) { const hb = el('button', { class: 'pg-btn ghost sm', type: 'button', text: r.hints ? 'Next hint' : 'Hint' }); hb.onclick = () => { r.hints++; r.hinted = true; addHint(); if (r.hints >= hs.length) hb.remove(); else hb.textContent = 'Next hint'; }; nav.append(hb); }
+body.append(nav);
+}
+function lock() {
+const m = eff();
+if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
+if (m.number && (guess === null || String(guess).trim() === '' || isNaN(readNum(guess)))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
+if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
+else reveal();
+}
+function reveal(shown) {
+const m = eff(), r = R[i]; let ok, msg = '';
+if (shown) {
+r.seen = true;
+if (m.goal) { save(m, false); render({ cls: 'info', title: 'One way to do it.', msg: '' }); return; }
+phase = 'done'; outcome = 'shown';
+if (m.choices) msg = `The answer: <b>${T(m.choices[m.answer])}</b>.`;
+else { const a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer; msg = `The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
+save(m, false); render({ cls: 'info', title: 'Here is the answer.', msg }); return;
+}
+phase = 'done'; let extra = '';
+if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; const c = m.choices[guess]; if (!ok && c && c.why) extra += `<div class="pg-why">${c.why}</div>`; }
+else { const g = readNum(guess), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; if (!ok) { const d = farOff(g, a, tol); if (d) extra += `<div class="pg-diag">${d}</div>`; } }
+outcome = ok ? 'ok' : 'no';
+if (!ok && conf === 'sure') extra += '<div class="pg-sure">Sure and wrong: this is the one worth remembering.</div>';
+let title = ok ? (m.okTitle || 'Spot on! ★') : (m.noTitle || 'Not quite.');
+if (ok) { const val = win(); if (val < 1) { title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; extra += '<div class="pg-diag">Half a star, because a hint or the answer came first. A new try earns the full one.</div>'; } }
+save(m, ok); render({ cls: ok ? 'ok' : 'no', title, msg: msg + extra });
+}
+A.onChange(() => {
+if (i >= list.length) return; const m = eff(); if (!m || !m.goal) return;
+const r = m.goal(A), p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
+if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
+if (p.done && phase !== 'done') { phase = 'done'; outcome = 'ok'; const val = win(); save(m, true); let title = m.okTitle || 'You did it! ★'; if (val < 1) title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; render({ cls: 'ok', title, msg: (p.msg || '') + (val < 1 ? '<div class="pg-diag">Half a star, because a hint or the answer came first.</div>' : '') }); A._goalBar = null; }
+});
+readyFns.push(() => go(0));
+A.reveal = () => reveal();
+A._mission = { get: () => i, go, n: () => list.length };
+return { go };
+};
+return A;
+}
+return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, callout, ramp, rampRGB, heat, surface, ghostStore, tween, confetti, roundRect, store, progress, RM, version: 2 };
 })();
 
 </script>
@@ -627,15 +1028,15 @@ function slowSlope(A) {
   const st = A.stage({ aspect: 1.5, aspectMobile: 1.05, label: 'The curve z squared with a secant and a tangent',
     legend: [{ color: C.gold, label: 'the point (z, z²)' }, { color: C.mint, label: 'the nudged point (z + h)' }, { color: C.mint, label: 'secant: slope over a step', square: true }, { color: C.gold, label: 'tangent: slope 2z', square: true }] });
   const secant = () => 2 * S.z + S.h;
-  const sZ = A.slider({ label: 'Where you stand, z', min: 0.5, max: 5, step: 0.1, value: 3, fmt: x => x.toFixed(1), onInput: x => { S.z = +x.toFixed(1); }, help: 'The episode stands at z = 3.' });
+  const sZ = A.slider({ label: 'Where you stand, z', key: 'z', min: 0.5, max: 5, step: 0.1, value: 3, fmt: x => x.toFixed(1), onInput: x => { S.z = +x.toFixed(1); }, help: 'The episode stands at z = 3.' });
   const Lmin = -2, Lmax = Math.log10(1.5);
-  const sH = A.slider({ label: 'The nudge (step), h', min: Lmin, max: Lmax, step: 0.01, value: 0, color: 'mint', fmt: x => String(snap2(Math.pow(10, x))), onInput: x => { S.h = clamp(snap2(Math.pow(10, x)), 0.01, 1.5); }, help: 'Slide left to make the step tiny (log scale).' });
+  const sH = A.slider({ label: 'The nudge (step), h', key: 'h', ticks: [-1], min: Lmin, max: Lmax, step: 0.01, value: 0, color: 'mint', fmt: x => String(snap2(Math.pow(10, x))), onInput: x => { S.h = clamp(snap2(Math.pow(10, x)), 0.01, 1.5); }, help: 'Slide left to make the step tiny (log scale).' });
   const setH = (h, animate) => { const L0 = Math.log10(S.h), L1 = Math.log10(h);
     if (animate) tween('h', L0, L1, 250, L => { S.h = clamp(snap2(Math.pow(10, L)), 0.01, 1.5); sH.set(L, true); }, () => { S.h = h; sH.set(L1, true); });
     else { S.h = h; sH.set(L1, true); } };
   const setZ = (z, animate) => { if (animate) tween('z', S.z, z, 250, x => { S.z = +x.toFixed(2); sZ.set(S.z, true); }, () => { S.z = z; sZ.set(z, true); }); else { S.z = z; sZ.set(z, true); } };
   A.presets('Steps from the episode', [1, 0.1, 0.01].map(x => ({ label: 'h = ' + x, h: x })), p => setH(p.h, true), p => Math.abs(S.h - p.h) < 1e-9);
-  A.toggle({ label: 'Show the episode’s steps 1, 0.1, 0.01', value: true, onInput: b => { S.ghosts = b; } });
+  A.toggle({ label: 'Show the episode’s steps 1, 0.1, 0.01', key: 'steps', value: true, onInput: b => { S.ghosts = b; } });
   A.buttons([['▶ Shrink h to 0.01', () => { S.h = 1; sH.set(0, true); tween('h', 0, Lmin, 2600, L => { S.h = clamp(snap2(Math.pow(10, L)), 0.01, 1.5); sH.set(L, true); }, () => { S.h = 0.01; sH.set(Lmin, true); }); }],
     ['Back to z = 3, h = 1', () => { setZ(3, true); setH(1, true); }, 'ghost']]);
   A.note('Drag the gold dot to move z. Drag the mint dot to change the step h. When the two dots overlap, grab just to the right of the gold one to pull the step out again.');
@@ -661,6 +1062,10 @@ function slowSlope(A) {
     if (ay - by > 30) text(g, 'rise ' + n8(+(y1 - y0).toFixed(8)), bx + 8, (ay + by) / 2 + 4, { color: C.flame, size: fs, weight: 700, bg: 'rgba(0,8,20,.7)' });
     dot(g, bx, by, 9, C.mint, { glow: 16 });
     dot(g, ax, ay, 11, C.gold, { glow: 20 });
+    /* callouts: the tangent, and the secant when its step is big enough to tell the two lines apart */
+    const tx = Math.min(z + 1.3, 5.7), ty = y0 + 2 * z * (tx - z);
+    if (tx - z > 0.5 && ty < 33) PG.callout(g, V.X(tx), V.Y(ty), 'tangent: slope ' + n8(2 * z), { color: C.gold, dx: 26, dy: 34 });
+    if (hh >= 0.3) { const sx = Math.min(z1 + 0.5, 5.8), sy = y1 + m * (sx - z1); if (sx - z1 > 0.15 && sy < 34) PG.callout(g, V.X(sx), V.Y(sy), 'secant: slope ' + n8(+m.toFixed(8)), { color: C.mint, dx: -30, dy: -30 }); }
     /* slope card, top left (the empty corner above the curve) */
     const rows = [[1, C.mint], [0.1, C.mint], [0.01, C.mint]], cw = Math.min(176, w * 0.5), cx = b.x + 8, cy = b.y + 8, rh = fs + 7;
     g.save(); PG.roundRect(g, cx, cy, cw, rh * 5 + 8, 10); g.fillStyle = 'rgba(0,8,20,.72)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.stroke(); g.restore();
@@ -672,6 +1077,9 @@ function slowSlope(A) {
   st.drag({
     hit: (x, y) => { if (!V) return null; const ax = V.X(S.z), ay = V.Y(S.z * S.z), bx = V.X(S.z + S.h), by = V.Y((S.z + S.h) ** 2), R = 26, da = near(x, y, ax, ay), db = near(x, y, bx, by);
       if (da < R && db < R) return x > ax ? 'h' : 'z'; if (db < R) return 'h'; if (da < R) return 'z'; return null; },
+    ids: () => ['z', 'h'], step: 6,
+    pos: id => (V ? (id === 'z' ? [V.X(S.z), V.Y(S.z * S.z)] : [V.X(S.z + S.h), V.Y((S.z + S.h) ** 2)]) : null),
+    label: id => (id === 'z' ? 'Gold dot: where you stand, z = ' + n8(S.z) : 'Mint dot: the nudged point, step h = ' + n8(S.h)),
     move: (id, x) => { if (id === 'z') { S.z = clamp(Math.round(V.ix(x) * 10) / 10, 0.5, 5); sZ.set(S.z, true); } else { const nh = clamp(snap2(V.ix(x) - S.z), 0.01, 1.5); S.h = nh; sH.set(Math.log10(nh), true); } }
   });
   A.hud(() => [{ t: 'z = ' + n8(S.z), c: 'g' }, { t: 'h = ' + n8(S.h), c: 'm' }, { t: 'secant slope ' + n8(+secant().toFixed(8)), c: 'm' }, { t: 'tangent 2z = ' + n8(2 * S.z), c: 'g' }]);
@@ -689,25 +1097,57 @@ function slowSlope(A) {
       { t: `Your secant is ${n8(hh)} above the tangent. The extra bit is always the step itself, so it vanishes as h shrinks.`, c: 'note' },
       { t: 'The proof, in three lines', c: 'hd' }, `(z + h)² = z² + 2zh + h²`, `change = 2zh + h²`, `÷ h = 2z + h`];
   });
-  A.missions([
+  /* variants recompute the answer the long way: (f(z + h) − f(z)) ÷ h, not the 2z + h shortcut */
+  const secOf = (z, h) => +(((z + h) ** 2 - z * z) / h).toFixed(6), cl = x => +(+x).toFixed(6);
+  const V1 = [[4, 0.5], [2, 1], [5, 0.1]], V3 = [2, 5, 1.5], V4 = [[4, 0.1], [5, 0.5], [2, 0.5]], V5 = [[4, 1], [2, 0.5], [3, 0.5]];
+  const pick = (L, seed) => L[(seed - 1) % L.length];
+  A.missions(vfx([
     { title: 'One secant, by hand', text: 'Stand at <b>z = 3</b> and nudge by <b>h = 0.1</b>. What is the secant slope: the change in z² divided by the step?',
       setup: () => { setZ(3, true); setH(0.1, true); }, number: { answer: 6.1, tol: 0.005, placeholder: 'slope' },
-      explain: 'f(3.1) = 9.61, the change is 9.61 − 9 = 0.61, and 0.61 ÷ 0.1 = <b>6.1</b>. That is 6 + 0.1: the exact slope plus the step.' },
+      hint: ['Find f(3.1) = 3.1², then subtract f(3) = 9 to get the change.', 'Secant slope = the change ÷ the step.', '3.1² = 9.61, so the change is 0.61. Now divide by 0.1.'],
+      review: { q: 'z² at z = 3, step h = 0.1: what is the secant slope?', a: '6.1 (9.61 − 9 = 0.61, then ÷ 0.1)' },
+      explain: 'f(3.1) = 9.61, the change is 9.61 − 9 = 0.61, and 0.61 ÷ 0.1 = <b>6.1</b>. That is 6 + 0.1: the exact slope plus the step.',
+      variant: seed => { const [z, h] = pick(V1, seed), z1 = cl(z + h), f1 = cl(z1 * z1), f0 = z * z, ch = cl(f1 - f0), a = secOf(z, h);
+        return { text: `Stand at <b>z = ${z}</b> and nudge by <b>h = ${h}</b>. What is the secant slope: the change in z² divided by the step?`, answer: a, tol: 0.005,
+          hint: [`Find f(${z1}) = ${z1}², then subtract f(${z}) = ${f0} to get the change.`, 'Secant slope = the change ÷ the step.', `${z1}² = ${f1}, so the change is ${ch}. Now divide by ${h}.`],
+          explain: `f(${z1}) = ${f1}, the change is ${f1} − ${f0} = ${ch}, and ${ch} ÷ ${h} = <b>${a}</b>. That is ${2 * z} + ${h}: the exact slope plus the step.`, setup: () => { setZ(z, true); setH(h, true); } }; } },
     { title: 'Close in on the tangent', text: 'Shrink the nudge until the secant slope is <b>within 0.01</b> of the tangent slope. Drag the mint dot toward the gold one, or use the slider.',
       setup: () => { setZ(3, true); setH(1, true); },
       goal: () => ({ done: S.h <= 0.0100001, progress: clamp(-Math.log10(S.h) / 2, 0, 1), label: `secant ${n8(+secant().toFixed(8))} vs tangent ${n8(2 * S.z)}` }),
-      hint: 'The episode used steps 1, 0.1 and 0.01. Press “Shrink h to 0.01” to watch it happen.',
+      hint: ['Drag the mint dot toward the gold one.', 'The smaller the step h, the closer the secant is to the tangent.', 'The episode used steps 1, 0.1 and 0.01. Press “Shrink h to 0.01” to watch it happen.'],
+      review: { q: 'Secant slopes of z² at z = 3 with steps 1, 0.1, 0.01: 7, 6.1, 6.01. What do they close in on?', a: '6 (the tangent slope, 2z at z = 3)' },
       explain: 'At h = 0.01 the secant slope is 6.01. The slopes 7, 6.1, 6.01 are closing in on <b>6</b>.' },
     { title: 'What are they closing in on?', text: 'Move to <b>z = 4</b>. With h = 0.01 the secant slope reads 8.01. As h keeps shrinking, which number do the secant slopes close in on?',
       setup: () => { setZ(4, true); setH(0.01, true); }, number: { answer: 8, tol: 0.005, placeholder: 'slope' },
-      explain: 'At z = 4 the steps 1, 0.1, 0.01 give 9, 8.1, 8.01, which are 8 + step. The power rule agrees: 2 × 4 = <b>8</b>.' },
+      hint: ['At z = 4 the steps 1, 0.1, 0.01 give 9, 8.1, 8.01.', 'Each one is a number plus the step. What is the number?', 'Let the step shrink to 0: what is left is 2z, with z = 4.'],
+      review: { q: 'Secant slopes of z² at z = 4 (steps 1, 0.1, 0.01) are 9, 8.1, 8.01. What do they close in on?', a: '8 (2z at z = 4: the power rule)' },
+      explain: 'At z = 4 the steps 1, 0.1, 0.01 give 9, 8.1, 8.01, which are 8 + step. The power rule agrees: 2 × 4 = <b>8</b>.',
+      variant: seed => { const z = pick(V3, seed), a = 2 * z;
+        return { text: `Move to <b>z = ${z}</b>. With h = 0.01 the secant slope reads ${cl(a + 0.01)}. As h keeps shrinking, which number do the secant slopes close in on?`, answer: a, tol: 0.005,
+          hint: [`At z = ${z} the steps 1, 0.1, 0.01 give ${cl(a + 1)}, ${cl(a + 0.1)}, ${cl(a + 0.01)}.`, 'Each one is a number plus the step. What is the number?', `Let the step shrink to 0: what is left is 2z, with z = ${z}.`],
+          explain: `At z = ${z} the steps 1, 0.1, 0.01 give ${cl(a + 1)}, ${cl(a + 0.1)}, ${cl(a + 0.01)}, which are ${a} + step. The power rule agrees: 2 × ${z} = <b>${a}</b>.`, setup: () => { setZ(z, true); setH(0.01, true); } }; } },
     { title: 'The secant formula', text: 'The episode proved that the secant slope of z², with step h, is exactly which expression?', setup: () => { setZ(3, true); setH(0.1, true); },
-      choices: ['2z + h', '2z − h', 'z + h', '2z × h'], answer: 0,
-      explain: '(z + h)² = z² + 2zh + h². Subtract z²: the change is 2zh + h². Divide by h: <b>2z + h</b>. At z = 3: 7 = 6 + 1, 6.1 = 6 + 0.1, 6.01 = 6 + 0.01.' },
+      choices: ['2z + h', { t: '2z − h', why: 'Many pick this because a smaller step should lower the slope, but (z + h)² adds 2zh + h², so h is added.' },
+        { t: 'z + h', why: 'Many pick this because it looks like a slope of a straight line, but the middle term of (z + h)² is 2zh, so the 2 stays.' },
+        { t: '2z × h', why: 'Many pick this because the middle term is 2zh, but we divide by h, which takes the h away: 2zh ÷ h = 2z.' }], answer: 0,
+      hint: ['Expand (z + h)² first.', 'Subtract z², then divide by h.', '(z + h)² − z² = 2zh + h². Divide that by h.'],
+      review: { q: 'The exact secant slope of z² at z with step h?', a: '2z + h ((z + h)² − z² = 2zh + h², then ÷ h)' },
+      explain: '(z + h)² = z² + 2zh + h². Subtract z²: the change is 2zh + h². Divide by h: <b>2z + h</b>. At z = 3: 7 = 6 + 1, 6.1 = 6 + 0.1, 6.01 = 6 + 0.01.',
+      variant: seed => { const [z, h] = pick(V4, seed), good = { t: `${cl(2 * z + h)}  (2z + h)` }, bad = [{ t: `${cl(2 * z - h)}  (2z − h)`, why: 'Many pick this because a smaller step should lower the slope, but the extra bit is added, not taken away.' },
+          { t: `${cl(z + h)}  (z + h)`, why: 'Many pick this by dropping the 2: the middle term of (z + h)² is 2zh.' }, { t: `${cl(2 * z * h)}  (2z × h)`, why: 'Many pick this because the middle term is 2zh, but dividing by h removes the h.' }], sh = seed % 4, arr = bad.slice(); arr.splice(sh, 0, good);
+        return { text: `At <b>z = ${z}</b> with step <b>h = ${h}</b>, the secant slope of z² is exactly which number?`, choices: arr, correct: sh,
+          hint: [`The formula from the proof: secant slope = 2z + h.`, `Here z = ${z} and h = ${h}.`, `2 × ${z} = ${2 * z}, then add ${h}.`],
+          explain: `The secant slope is 2z + h = ${2 * z} + ${h} = <b>${cl(2 * z + h)}</b>. Check the long way: ${cl((z + h) ** 2)} − ${z * z} = ${cl((z + h) ** 2 - z * z)}, and ${cl((z + h) ** 2 - z * z)} ÷ ${h} = ${cl(2 * z + h)}.`, setup: () => { setZ(z, true); setH(h, true); } }; } },
     { title: 'Predict with the formula', text: 'Set <b>z = 5</b> and <b>h = 0.5</b>. Use 2z + h to predict the secant slope <i>before</i> you read the math panel.',
       setup: () => { setZ(5, true); setH(0.5, true); }, number: { answer: 10.5, tol: 0.01, placeholder: 'slope' },
-      explain: '2 × 5 + 0.5 = <b>10.5</b>. Check the long way: 5.5² = 30.25, minus 25 is 5.25, and 5.25 ÷ 0.5 = 10.5.' }
-  ], { freeText: 'Drag the gold dot to any z and the mint dot to any step. Slide h from 1 down to 0.01 and watch the secant lie down on the tangent: at z = 3 the slopes are 7, 6.1, 6.01, then 6.' });
+      hint: ['Use the formula from the last mission.', 'Secant slope = 2z + h.', '2 × 5 = 10, then add 0.5.'],
+      review: { q: 'Secant slope of z² at z = 5 with step h = 0.5, from 2z + h?', a: '10.5 (2 × 5 + 0.5; check: 5.5² − 25 = 5.25, ÷ 0.5)' },
+      explain: '2 × 5 + 0.5 = <b>10.5</b>. Check the long way: 5.5² = 30.25, minus 25 is 5.25, and 5.25 ÷ 0.5 = 10.5.',
+      variant: seed => { const [z, h] = pick(V5, seed), a = cl(2 * z + h);
+        return { text: `Set <b>z = ${z}</b> and <b>h = ${h}</b>. Use 2z + h to predict the secant slope <i>before</i> you read the math panel.`, answer: a, tol: 0.01,
+          hint: ['Use the formula from the last mission.', 'Secant slope = 2z + h.', `2 × ${z} = ${2 * z}, then add ${h}.`],
+          explain: `2 × ${z} + ${h} = <b>${a}</b>. Check the long way: ${cl((z + h) ** 2)} − ${z * z} = ${cl((z + h) ** 2 - z * z)}, and ${cl((z + h) ** 2 - z * z)} ÷ ${h} = ${a}.`, setup: () => { setZ(z, true); setH(h, true); } }; } }
+  ]), { freeText: 'Drag the gold dot to any z and the mint dot to any step. Slide h from 1 down to 0.01 and watch the secant lie down on the tangent: at z = 3 the slopes are 7, 6.1, 6.01, then 6.' });
 }
 
 /* ================= scene 2: the slope of surprisal, S(p) = -ln p ================= */
@@ -717,20 +1157,27 @@ function surprisalSlope(A) {
     legend: [{ color: C.gold, label: 'where you start, p' }, { color: C.steel, label: 'the true surprisal after the nudge' }, { color: C.gold, label: 'the straight-line guess', square: true }] });
   const slope = () => -1 / S.p, S0 = () => -Math.log(S.p), p1 = () => clamp(S.p + S.d, 0.02, 0.98);
   const guess = () => S0() + (p1() - S.p) * slope(), tru = () => -Math.log(p1());
-  const sP = A.slider({ label: 'Start probability, p', min: 0.05, max: 0.95, step: 0.01, value: 0.3, fmt: x => x.toFixed(2), onInput: x => { S.p = x; }, help: 'The episode starts at p = 0.30, mat’s probability.' });
-  const sD = A.slider({ label: 'Nudge to p, Δ', min: -0.25, max: 0.65, step: 0.01, value: 0.02, color: 'mint', fmt: x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2), onInput: x => { S.d = x; }, help: 'A small nudge is a good guess. A big one is not.' });
+  const sP = A.slider({ label: 'Start probability, p', key: 'p', min: 0.05, max: 0.95, step: 0.01, value: 0.3, fmt: x => x.toFixed(2), onInput: x => { S.p = x; }, help: 'The episode starts at p = 0.30, mat’s probability.' });
+  const sD = A.slider({ label: 'Nudge to p, Δ', key: 'd', min: -0.25, max: 0.65, step: 0.01, value: 0.02, color: 'mint', fmt: x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2), onInput: x => { S.d = x; }, help: 'A small nudge is a good guess. A big one is not.' });
   const setP = (p, a) => a ? tween('p', S.p, p, 250, x => { S.p = +x.toFixed(3); sP.set(S.p, true); }, () => { S.p = p; sP.set(p, true); }) : (S.p = p, sP.set(p, true));
   const setD = (d, a) => a ? tween('d', S.d, d, 250, x => { S.d = +x.toFixed(3); sD.set(S.d, true); }, () => { S.d = d; sD.set(d, true); }) : (S.d = d, sD.set(d, true));
   A.presets('Cases from the episode and worksheet', [
     { label: '0.30 → 0.32', p: 0.30, d: 0.02 }, { label: '0.50 → 0.52', p: 0.50, d: 0.02 }, { label: '0.50 → 0.90', p: 0.50, d: 0.40 }],
     q => { setP(q.p, true); setD(q.d, true); }, q => Math.abs(S.p - q.p) < 1e-9 && Math.abs(S.d - q.d) < 1e-9);
+  /* faint earlier runs: once a nudge settles, the run you move away from stays behind as a thin chord, labelled with its start and end */
+  const GH = PG.ghostStore(2); let lastRun = null, gtm = 0;
+  A.onChange(() => { clearTimeout(gtm); gtm = setTimeout(() => { const cur = { p: S.p, d: S.d, p1: p1() }; let pushed = false;
+    if (lastRun && (Math.abs(lastRun.p - cur.p) > 1e-9 || Math.abs(lastRun.d - cur.d) > 1e-9)) { GH.push([[lastRun.p, -Math.log(lastRun.p)], [lastRun.p1, -Math.log(lastRun.p1)]], '→ ' + t(lastRun.p1), C.steel); pushed = true; }
+    lastRun = cur; if (pushed) A.redraw(); }, 700); });
 
   let V = null;
   st.draw((g, w, h) => {
     const fs = w < 520 ? 11 : 13, b = { x: 42, y: 14, w: w - 58, h: h - 14 - 46 }; V = view(b, 0, 1, 0, 3.4);
-    grid(g, V, { size: fs, xstep: 0.25, ystep: 1, xlabel: 'p (probability)', ylabel: 'surprisal (nats)' });
+    grid(g, V, { size: fs, xstep: 0.25, ystep: 1, xlabel: 'p (probability)' });
+    text(g, 'surprisal (nats)', V.X(0.06), b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
     curve(g, V, x => -Math.log(x), { from: 0.03, to: 1, color: '#d9e6ff', width: 3.2, glow: 14, area: 'rgba(143,180,232,.18)', areaBase: 0 });
     text(g, 'S(p) = −ln p', V.X(0.55), V.Y(1.7), { color: C.mut, size: fs, mono: true });
+    GH.draw(g, V, { alpha: .6, width: 2, dash: [3, 3] });
     const p0 = S.p, P1 = p1(), s0 = S0(), m = slope();
     g.save(); clipBox(g, b);
     path(g, [[V.X(0), V.Y(s0 + m * (0 - p0))], [V.X(1), V.Y(s0 + m * (1 - p0))]], { color: C.gold, width: 2.4, dash: [8, 6], glow: 8 });
@@ -738,13 +1185,17 @@ function surprisalSlope(A) {
     const ax = V.X(p0), ay = V.Y(s0), bx = V.X(P1), by = V.Y(tru()), gyRaw = V.Y(guess()), gy = clamp(gyRaw, b.y + 4, b.y + b.h + 6), off = gyRaw > b.y + b.h + 6;
     path(g, [[bx, V.Y(0)], [bx, Math.min(by, gy)]], { color: 'rgba(143,180,232,.35)', width: 1.2, dash: [3, 4] });
     if (Math.abs(gy - by) > 2) path(g, [[bx, gy], [bx, by]], { color: C.flame, width: 3.2, glow: 8 });
-    if (off) { arrow(g, bx, gy - 18, bx, gy + 4, { color: C.gold, width: 2.5, head: 9 }); text(g, 'guess ' + t(guess(), 2) + ', far below', bx + (bx > b.x + b.w - 150 ? -10 : 10), gy - 26, { color: C.gold, size: fs, weight: 700, align: bx > b.x + b.w - 150 ? 'right' : 'left', bg: 'rgba(0,8,20,.75)' }); }
+    if (off) { arrow(g, bx, gy - 18, bx, gy + 4, { color: C.gold, width: 2.5, head: 9 }); text(g, 'guess ' + t(guess(), 2) + ', far below', bx + (bx > b.x + b.w - 150 ? -10 : 10), gy - 34, { color: C.gold, size: fs, weight: 700, align: bx > b.x + b.w - 150 ? 'right' : 'left', bg: 'rgba(0,8,20,.75)' }); }
     else dot(g, bx, gy, 7, C.gold, { square: true, glow: 12 });
     dot(g, bx, by, 9, C.steel, { glow: 16 });
     dot(g, ax, ay, 11, C.gold, { glow: 20 });
     const lowRoom = ay - 16 < b.y + fs + 16;   /* near the top, the label goes beside the dot so it clears the axis title */
+    { const tp = p0 + 0.15 <= 0.97 ? p0 + 0.15 : p0 - 0.15, ty = s0 + m * (tp - p0);
+      if (ty > 0.1 && ty < 3.2 && Math.abs(gy - by) < 14 && !off) PG.callout(g, V.X(tp), V.Y(ty), 'tangent: slope ' + t(m), { color: C.gold, dx: 28, dy: 30 }); }
+    if (!off && Math.abs(gy - by) >= 14) PG.callout(g, bx, (gy + by) / 2, 'the gap: ' + t(Math.abs(tru() - guess()), 3), { color: C.flame, dx: bx > b.x + b.w - 170 ? -30 : 30, dy: 0 });
     text(g, 'p = ' + t(p0), lowRoom ? ax + 18 : ax - 14, lowRoom ? ay + 5 : ay - 16, { color: C.gold, size: fs, align: lowRoom ? 'left' : (Math.abs(bx - ax) < 80 ? 'right' : 'center'), weight: 700, bg: 'rgba(0,8,20,.7)' });
-    if (Math.abs(P1 - p0) > 0.005) text(g, t(P1), bx + 4, V.Y(0) - 8, { color: C.steel, size: fs, align: bx > b.x + b.w - 40 ? 'right' : 'left', weight: 700 });
+    if (Math.abs(P1 - p0) > 0.005) { if (V.Y(0) - by < 24) text(g, t(P1), clamp(bx, b.x + 16, b.x + b.w - 16), V.Y(0) + fs + 6, { color: C.steel, size: fs, align: 'center', weight: 700, bg: 'rgba(8,24,44,.96)' });   /* steel dot on the axis: label sits in the axis row */
+      else text(g, t(P1), bx + 4, V.Y(0) - 8, { color: C.steel, size: fs, align: bx > b.x + b.w - 40 ? 'right' : 'left', weight: 700 }); }
     /* answer card, top right */
     const cw = Math.min(190, w * 0.52), cx = b.x + b.w - cw - 6, cy = b.y + 6, rh = fs + 8;
     g.save(); PG.roundRect(g, cx, cy, cw, rh * 4 + 6, 10); g.fillStyle = 'rgba(0,8,20,.74)'; g.fill(); g.strokeStyle = 'rgba(255,255,255,.12)'; g.stroke(); g.restore();
@@ -757,6 +1208,9 @@ function surprisalSlope(A) {
   st.drag({
     hit: (x, y) => { if (!V) return null; const ax = V.X(S.p), ay = V.Y(S0()), bx = V.X(p1()), by = V.Y(tru()), R = 26, da = near(x, y, ax, ay), db = near(x, y, bx, by);
       if (da < R && db < R) return x > ax ? 'd' : 'p'; if (db < R) return 'd'; if (da < R) return 'p'; return null; },
+    ids: () => ['p', 'd'], step: 4,
+    pos: id => (V ? (id === 'p' ? [V.X(S.p), V.Y(S0())] : [V.X(p1()), V.Y(tru())]) : null),
+    label: id => (id === 'p' ? 'Gold dot: the starting probability, p = ' + t(S.p) : 'Steel dot: the nudged probability, ' + t(p1())),
     move: (id, x) => { const val = V.ix(x); if (id === 'p') { S.p = clamp(Math.round(val * 100) / 100, 0.05, 0.95); sP.set(S.p, true); } else { S.d = clamp(Math.round((val - S.p) * 100) / 100, -0.25, 0.65); sD.set(S.d, true); } }
   });
   A.hud(() => [{ t: 'p = ' + t(S.p), c: 'g' }, { t: 'slope ' + t(slope()), c: 'g' }, { t: 'guess ' + t(guess(), 3), c: 'g' }, { t: 'true ' + t(tru(), 3), c: 's' }, { t: 'off by ' + t(Math.abs(tru() - guess()), 3), c: 'r' }]);
@@ -774,34 +1228,70 @@ function surprisalSlope(A) {
       { t: Math.abs(d) <= 0.05 ? 'A small nudge: the slope is a very good guide.' : 'A big nudge: the curve bends away from the straight line.', c: 'note' },
       { t: guess() < 0 ? 'A negative surprisal is impossible: −ln p is never below 0 for a probability.' : 'Negative slope: raise p and surprisal falls.', c: 'note' }];
   });
-  A.missions([
+  const cl = x => +(+x).toFixed(6), s3 = x => +(+x).toFixed(3), pick = (L, seed) => L[(seed - 1) % L.length];
+  const VS1 = [0.50, 0.25, 0.40], VS2 = [[0.40, 0.02], [0.25, 0.01], [0.20, 0.02]], VS3 = [[0.80, 0.02], [0.50, 0.04], [0.10, 0.01]], VS4 = [[0.30, 0.60], [0.50, 0.45], [0.30, 0.65]];
+  A.missions(vfx([
     { title: 'The slope at 0.30', text: 'Mat’s probability is <b>p = 0.30</b>. What is the slope of surprisal, −1 ÷ p?',
       setup: () => { setP(0.30, true); setD(0.02, true); }, number: { answer: -1 / 0.3, tol: 0.02, placeholder: 'slope' },
-      explain: '−1 ÷ 0.30 = <b>−3.33</b>. The minus sign says: raise the probability and the surprisal falls, about 3.33 times as fast.' },
+      hint: ['The slope of −ln p is −1/p (the log rule from the episode).', 'Put p = 0.30 into −1 ÷ p.', '1 ÷ 0.30 is 3.33. Keep the minus sign.'],
+      review: { q: 'What is the slope of surprisal −ln p at p = 0.30?', a: '−1 ÷ 0.30 = −3.33 (the slope of −ln p is −1/p)' },
+      explain: '−1 ÷ 0.30 = <b>−3.33</b>. The minus sign says: raise the probability and the surprisal falls, about 3.33 times as fast.',
+      variant: seed => { const p = pick(VS1, seed), a = -1 / p;
+        return { text: `Now the probability is <b>p = ${t(p)}</b>. What is the slope of surprisal, −1 ÷ p?`, answer: a, tol: 0.02,
+          hint: ['The slope of −ln p is −1/p (the log rule from the episode).', `Put p = ${t(p)} into −1 ÷ p.`, `1 ÷ ${t(p)} is ${cl(-a)}. Keep the minus sign.`],
+          explain: `−1 ÷ ${t(p)} = <b>${cl(a)}</b>. The minus sign says: raise the probability and the surprisal falls.`, setup: () => { setP(p, true); setD(0.02, true); } }; } },
     { title: 'Predict 0.30 → 0.32', text: 'Nudge p from 0.30 to 0.32, so Δ = 0.02. Start from S = 1.204 and use the slope. What surprisal do you predict?',
       setup: () => { setP(0.30, true); setD(0.02, true); }, number: { answer: 1.204 - 0.02 * 3.33, tol: 0.001, placeholder: 'surprisal' },
-      explain: '1.204 − 0.02 × 3.33 = <b>1.137</b>. The true value, −ln 0.32, is 1.139: off by only 0.002.' },
+      hint: ['Small-change rule: new S ≈ old S + Δ × slope.', 'The slope is −3.33 and Δ = 0.02.', '0.02 × 3.33 = 0.0666. Take it from 1.204.'],
+      review: { q: 'Surprisal is 1.204 at p = 0.30 (slope −3.33). Predict it at p = 0.32.', a: '1.137 (1.204 − 0.02 × 3.33; true value 1.139)' },
+      explain: '1.204 − 0.02 × 3.33 = <b>1.137</b>. The true value, −ln 0.32, is 1.139: off by only 0.002.',
+      variant: seed => { const [p, d] = pick(VS2, seed), s0 = s3(-Math.log(p)), m = -1 / p, a = cl(s0 + d * m), p1 = cl(p + d);
+        return { text: `Nudge p from ${t(p)} to ${t(p1)}, so Δ = ${d}. Start from S = ${s0} and use the slope. What surprisal do you predict?`, answer: a, tol: 0.001,
+          hint: ['Small-change rule: new S ≈ old S + Δ × slope.', `The slope is −1 ÷ ${t(p)} = ${cl(m)} and Δ = ${d}.`, `${d} × ${cl(-m)} = ${cl(d * -m)}. Take it from ${s0}.`],
+          explain: `${s0} + ${d} × (${cl(m)}) = <b>${a}</b>. The true value, −ln ${t(p1)}, is ${s3(-Math.log(p1))}.`, setup: () => { setP(p, true); setD(d, true); } }; } },
     { title: 'Your turn: 0.50 → 0.52', text: 'Now start at <b>p = 0.50</b>, where surprisal is 0.693. Predict the surprisal at p = 0.52 with the slope.',
       setup: () => { setP(0.50, true); setD(0.02, true); }, number: { answer: 0.693 - 0.04, tol: 0.0008, placeholder: 'surprisal' },
-      explain: 'The slope is −1 ÷ 0.50 = −2. So 0.693 + 0.02 × (−2) = <b>0.653</b>. The true value is 0.654: off by 0.001.' },
+      hint: ['Find the slope first: −1 ÷ p.', 'Then S + Δ × slope, with Δ = 0.02.', 'The slope is −2. So 0.02 × (−2) = −0.04. Add it to 0.693.'],
+      review: { q: 'Surprisal is 0.693 at p = 0.50. Predict it at p = 0.52 from the slope.', a: '0.653 (slope −2; 0.693 − 0.04; true value 0.654)' },
+      explain: 'The slope is −1 ÷ 0.50 = −2. So 0.693 + 0.02 × (−2) = <b>0.653</b>. The true value is 0.654: off by 0.001.',
+      variant: seed => { const [p, d] = pick(VS3, seed), s0 = s3(-Math.log(p)), m = -1 / p, a = cl(s0 + d * m), p1 = cl(p + d);
+        return { text: `Now start at <b>p = ${t(p)}</b>, where surprisal is ${s0}. Predict the surprisal at p = ${t(p1)} with the slope.`, answer: a, tol: 0.001,
+          hint: ['Find the slope first: −1 ÷ p.', `Then S + Δ × slope, with Δ = ${d}.`, `The slope is ${cl(m)}. So ${d} × (${cl(m)}) = ${cl(d * m)}. Add it to ${s0}.`],
+          explain: `The slope is −1 ÷ ${t(p)} = ${cl(m)}. So ${s0} + ${d} × (${cl(m)}) = <b>${a}</b>. The true value is ${s3(-Math.log(p1))}.`, setup: () => { setP(p, true); setD(d, true); } }; } },
     { title: 'Spot the mistake', text: 'A learner says: “the slope at 0.50 is −2, so moving p up to <b>0.90</b> (a step of 0.40) drops surprisal by 0.80, to −0.107.” Look at the true surprisal at 0.90. What is it?',
       setup: () => { setP(0.50, true); setD(0.40, true); }, number: { answer: 0.105, tol: 0.004, placeholder: 'true value' },
-      explain: 'The true value is <b>0.105</b>, so the real drop is 0.693 − 0.105 = 0.588, not 0.80. A surprisal of −0.107 is impossible: −ln p is never negative for a probability.' },
+      hint: ['Look at the steel dot at p = 0.90: it sits on the true curve.', 'The true surprisal is −ln p, at p = 0.90.', 'The worksheet table says −ln 0.90 = 0.105.'],
+      review: { q: 'A straight-line guess says surprisal is −0.107 at p = 0.90. What is wrong, and what is the true value?', a: 'The slope is only a local guide: a big step bends away. −ln p is never negative; true −ln 0.90 = 0.105.' },
+      explain: 'The true value is <b>0.105</b>, so the real drop is 0.693 − 0.105 = 0.588, not 0.80. A surprisal of −0.107 is impossible: −ln p is never negative for a probability.',
+      variant: seed => { const [p, d] = pick(VS4, seed), p1 = cl(p + d), s0 = s3(-Math.log(p)), sl = -1 / p, drop = +(d / p).toFixed(2), naive = s3(s0 + d * sl), a = s3(-Math.log(p1));
+        return { text: `A learner says: “the slope at ${t(p)} is ${t(sl)}, so moving p up to <b>${t(p1)}</b> (a step of ${t(d)}) drops surprisal by ${t(drop)}, to ${naive}.” Look at the true surprisal at ${t(p1)}. What is it?`, answer: a, tol: 0.004,
+          hint: [`Look at the steel dot at p = ${t(p1)}: it sits on the true curve.`, 'The true surprisal is −ln p, at the new p.', `−ln ${t(p1)} is a small positive number, close to 0.`],
+          explain: `The true value is <b>${a}</b>, so the real drop is ${s0} − ${a} = ${s3(s0 - a)}, not ${t(drop)}. A surprisal of ${naive} is impossible: −ln p is never negative for a probability.`, setup: () => { setP(p, true); setD(d, true); } }; } },
     { title: 'Why did it fail?', text: 'The straight-line guess was great from 0.30 to 0.32 and terrible from 0.50 to 0.90. Why?', setup: () => { setP(0.50, true); setD(0.40, true); },
-      choices: ['The slope −2 was calculated wrongly', 'The slope is a local guide: over a big step the curve bends away from the straight line', 'Logs are never accurate', 'Surprisal has no slope at 0.50'], answer: 1,
-      explain: 'A slope describes the curve right at one point. Take a tiny step and the curve and its tangent are almost the same line. Take a big step and the curve bends away. <b>Small nudge, good guess; big step, bad guess.</b>' }
-  ], { freeText: 'Drag the steel dot along the curve and watch the red gap between the true value and the straight-line guess grow. Try p = 0.30 with Δ = 0.02 (off by 0.002), then Δ = 0.5.' });
+      choices: [{ t: 'The slope −2 was calculated wrongly', why: 'Many pick this because the guess was so far off, but −1 ÷ 0.50 = −2 is right. The slope is fine; the step is too big for it.' },
+        'The slope is a local guide: over a big step the curve bends away from the straight line',
+        { t: 'Logs are never accurate', why: 'Many pick this because the guess missed, but the same kind of slope gave 1.137 against 1.139 for a small nudge.' },
+        { t: 'Surprisal has no slope at 0.50', why: 'Many pick this because the guess failed, but −ln p has a slope at every p above 0. At 0.50 it is −2.' }], answer: 1,
+      hint: ['Compare the two nudges: 0.02 and 0.40. What differs?', 'A slope describes the curve only at one point.', 'Over a big step, the curve bends away from its tangent line.'],
+      review: { q: 'Why does a slope predict a small nudge well but a big step badly?', a: 'It describes the curve only right at one point; over a big step the curve bends away from the straight line.' },
+      explain: 'A slope describes the curve right at one point. Take a tiny step and the curve and its tangent are almost the same line. Take a big step and the curve bends away. <b>Small nudge, good guess; big step, bad guess.</b>',
+      variant: seed => ({ text: `The straight-line guess was great from 0.30 to 0.32 and terrible from 0.30 to 0.${seed % 2 ? '90' : '95'}. Why?`, setup: () => { setP(0.30, true); setD(seed % 2 ? 0.60 : 0.65, true); },
+        choices: [{ t: 'The slope −3.33 was calculated wrongly', why: 'Many pick this because the guess was so far off, but −1 ÷ 0.30 = −3.33 is right. The slope is fine; the step is too big for it.' },
+          'The slope is a local guide: over a big step the curve bends away from the straight line',
+          { t: 'Logs are never accurate', why: 'Many pick this because the guess missed, but the same slope gave 1.137 against 1.139 for the small nudge to 0.32.' },
+          { t: 'Surprisal has no slope at 0.30', why: 'Many pick this because the guess failed, but −ln p has a slope at every p above 0. At 0.30 it is −3.33.' }], correct: 1 }) }
+  ]), { freeText: 'Drag the steel dot along the curve and watch the red gap between the true value and the straight-line guess grow. Try p = 0.30 with Δ = 0.02 (off by 0.002), then Δ = 0.5.' });
 }
 
 /* ================= scene 3: the chain, score -> probability -> surprisal ================= */
 function chainScene(A) {
   const R = 0.70;
-  const S = { mode: 'soft', p: 0.30, dz: 0.1, pt0: -1e9 };
+  const S = { mode: 'soft', p: 0.30, dz: 0.1, pt0: -1e9, k: 3 };
   const MODES = {
     soft: () => { const z0 = Math.log(R * S.p / (1 - S.p));
       return { z0, g: z => Math.exp(z) / (Math.exp(z) + R), dg: z => { const p = Math.exp(z) / (Math.exp(z) + R); return p * (1 - p); }, f: u => -Math.log(u), df: u => -1 / u,
         names: ['score z', 'probability p', 'surprisal S'], links: ['inner g′ = p(1 − p)', 'outer f′ = −1/p'], zlab: 'z, the score for mat', ylab: 'surprisal (nats)' }; },
-    tiny: () => ({ z0: 1, g: z => 3 * z, dg: () => 3, f: u => u * u, df: u => 2 * u, names: ['z', 'g = 3z', 'f = g²'], links: ['inner g′ = 3', 'outer f′ = 2g'], zlab: 'z', ylab: 'f(g(z))' })
+    tiny: () => ({ z0: 1, g: z => S.k * z, dg: () => S.k, f: u => u * u, df: u => 2 * u, names: ['z', `g = ${S.k}z`, 'f = g²'], links: [`inner g′ = ${S.k}`, 'outer f′ = 2g'], zlab: 'z', ylab: 'f(g(z))' })
   };
   const M = () => MODES[S.mode]();
   const calc = () => { const m = M(), z0 = m.z0, u0 = m.g(z0), inner = m.dg(z0), outer = m.df(u0), tot = inner * outer, z1 = z0 + S.dz, u1 = m.g(z1), F0 = m.f(u0), F1 = m.f(u1);
@@ -809,13 +1299,20 @@ function chainScene(A) {
   const st = A.stage({ aspect: 1.5, aspectMobile: 0.82, label: 'The chain from score to probability to surprisal',
     legend: [{ color: C.gold, label: 'straight-line guess', square: true }, { color: C.steel, label: 'what really happens' }, { color: C.flame, label: 'the gap' }] });
   const pulse = () => { S.pt0 = performance.now(); A.redraw(); };
-  const sP = A.slider({ label: 'Mat’s starting probability, p', min: 0.05, max: 0.95, step: 0.01, value: 0.3, color: 'steel', fmt: x => x.toFixed(2), onInput: x => { S.p = x; pulse(); }, help: 'With R = 0.70 held fixed, p = 0.30 means z = ln 0.30.' });
-  const sD = A.slider({ label: 'Nudge the score, Δz', min: -1, max: 2, step: 0.05, value: 0.1, fmt: x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2), onInput: x => { S.dz = +x.toFixed(2); pulse(); }, help: 'Try +0.1 and +1.0, the episode’s two nudges.' });
+  const sP = A.slider({ label: 'Mat’s starting probability, p', key: 'p', min: 0.05, max: 0.95, step: 0.01, value: 0.3, color: 'steel', fmt: x => x.toFixed(2), onInput: x => { S.p = x; pulse(); }, help: 'With R = 0.70 held fixed, p = 0.30 means z = ln 0.30.' });
+  const sD = A.slider({ label: 'Nudge the score, Δz', key: 'dz', min: -1, max: 2, step: 0.05, value: 0.1, fmt: x => (x < 0 ? '−' : '+') + Math.abs(x).toFixed(2), onInput: x => { S.dz = +x.toFixed(2); pulse(); }, help: 'Try +0.1 and +1.0, the episode’s two nudges.' });
   const setD = (d, a) => { pulse(); a ? tween('dz', S.dz, d, 250, x => { S.dz = +x.toFixed(3); sD.set(S.dz, true); }, () => { S.dz = d; sD.set(d, true); }) : (S.dz = d, sD.set(d, true)); };
   const setP = (p, a) => a ? tween('pp', S.p, p, 250, x => { S.p = +x.toFixed(3); sP.set(S.p, true); }, () => { S.p = p; sP.set(p, true); }) : (S.p = p, sP.set(p, true));
-  const setMode = mode => { S.mode = mode; sP.box.style.display = mode === 'soft' ? '' : 'none'; pulse(); };
+  const setMode = (mode, k) => { S.mode = mode; S.k = k || 3; sP.box.style.display = mode === 'soft' ? '' : 'none'; pulse(); };
   A.presets('Which chain?', [{ label: 'Softmax: mat', mode: 'soft' }, { label: 'Tiny: g = 3z, f = g²', mode: 'tiny' }], q => setMode(q.mode), q => S.mode === q.mode);
   A.presets('The episode’s nudges', [0.1, 1.0].map(x => ({ label: 'Δz = +' + x.toFixed(1), d: x })), q => setD(q.d, true), q => Math.abs(S.dz - q.d) < 1e-9);
+  /* faint earlier runs: the nudge you just left stays behind as a thin chord from the start to where the real curve went */
+  const GH = PG.ghostStore(2); let lastRun = null, gtm = 0;
+  A.onChange(() => { clearTimeout(gtm); gtm = setTimeout(() => { const c = calc(), cur = { key: S.mode + S.k + (S.mode === 'soft' ? S.p : ''), dz: S.dz, z0: c.z0, F0: c.F0, z1: c.z1, F1: c.F1 }; let pushed = false;
+    if (lastRun && lastRun.key !== cur.key) { GH.clear(); pushed = true; }
+    else if (lastRun && Math.abs(lastRun.dz - cur.dz) > 1e-9) { GH.push([[lastRun.z0, lastRun.F0], [lastRun.z1, lastRun.F1]], 'Δz ' + sg(lastRun.dz, 2), C.steel); pushed = true; }
+    lastRun = cur; if (pushed) A.redraw(); }, 700); });
+  A.share({ get: () => ({ mode: S.mode, k: S.k }), set: o => { setMode(o.mode === 'tiny' ? 'tiny' : 'soft', o.k); } });
 
   let V = null;
   st.draw((g, w, h) => {
@@ -845,11 +1342,12 @@ function chainScene(A) {
     if (u < 1) { const px = lerp(xs[0] + cw / 2, xs[2] + cw / 2, u); dot(g, px, mid, 8, C.gold, { glow: 22, hi: false }); }
     /* the curve below */
     const top = rowY + fs * 2 + 22, b = { x: 44, y: top, w: w - 60, h: h - top - 46 };
-    const zlo = c.z0 - (soft ? 1.6 : 1), zhi = c.z0 + (soft ? 2.2 : 2.2), ymax = soft ? m.f(m.g(zlo)) + 0.3 : 100, ymin = soft ? -0.25 : 0;
+    const zlo = c.z0 - (soft ? 1.6 : 1), zhi = c.z0 + (soft ? 2.2 : 2.2), ymax = soft ? m.f(m.g(zlo)) + 0.3 : Math.round((S.k * zhi) ** 2 * 1.08), ymin = soft ? -0.25 : 0;
     V = view(b, zlo, zhi, ymin, ymax);
-    grid(g, V, { size: fs, xstep: soft ? 1 : 0.5, ystep: soft ? 1 : 20, xlabel: m.zlab, ylabel: m.ylab });
+    grid(g, V, { size: fs, xstep: soft ? 1 : 0.5, ystep: soft ? 1 : (S.k >= 4 ? 40 : 20), xlabel: m.zlab, ylabel: m.ylab });
     const Fz = z => m.f(m.g(z));
     curve(g, V, Fz, { color: '#d9e6ff', width: 3.2, glow: 14, area: 'rgba(143,180,232,.16)', areaBase: ymin });
+    GH.draw(g, V, { alpha: .6, width: 2, dash: [3, 3] });
     g.save(); clipBox(g, b);
     path(g, [[V.X(zlo), V.Y(c.F0 + c.tot * (zlo - c.z0))], [V.X(zhi), V.Y(c.F0 + c.tot * (zhi - c.z0))]], { color: C.gold, width: 2.4, dash: [8, 6], glow: 8 });
     g.restore();
@@ -860,23 +1358,25 @@ function chainScene(A) {
     dot(g, bx, by, 9, C.steel, { glow: 16 });
     dot(g, ax, ay, 10, C.gold, { glow: 18 });
     const gapv = Math.abs(c.dSa - c.dSg);
-    if (gapv > 0.0005) { const lft = bx > b.x + b.w - 100; text(g, 'gap ' + t(gapv, soft ? 3 : 2), bx + (lft ? -18 : 18), clamp((gy + by) / 2 + 4, b.y + fs + 4, b.y + b.h - 4), { color: C.flame, size: fs, align: lft ? 'right' : 'left', weight: 700, bg: 'rgba(0,8,20,.7)' }); }
-    text(g, 'slope ' + t(c.tot, soft ? 2 : 0), ax - 12, Math.min(ay + 28, b.y + b.h - 10), { color: C.gold, size: fs, align: 'right', weight: 800, bg: 'rgba(0,8,20,.7)' });
+    if (gapv > 0.0005 && Math.abs(gy - by) >= 6) { const lft = bx > b.x + b.w - 130; PG.callout(g, bx, clamp((gy + by) / 2, b.y + fs + 6, b.y + b.h - 8), 'gap ' + t(gapv, soft ? 3 : 2), { color: C.flame, dx: lft ? -30 : 30, dy: 0 }); }
+    PG.callout(g, ax, ay, 'slope ' + t(c.tot, soft ? 2 : 0), { color: C.gold, dx: -30, dy: ay > b.y + b.h * 0.6 ? -34 : 34 });
   });
   const near = (x, y, px, py) => Math.hypot(x - px, y - py);
   st.drag({
     hit: (x, y) => { if (!V) return null; const c = calc(); return near(x, y, V.X(c.z1), V.Y(c.F1)) < 28 || near(x, y, V.X(c.z1), V.Y(c.F0 + c.tot * S.dz)) < 22 ? 'd' : null; },
+    ids: () => ['d'], step: 4, pos: () => { if (!V) return null; const c = calc(); return [V.X(c.z1), V.Y(c.F1)]; },
+    label: () => 'Steel dot: the nudged score, Δz = ' + sg(S.dz, 2),
     move: (id, x) => { const c = calc(); S.dz = clamp(Math.round((V.ix(x) - c.z0) * 20) / 20, -1, 2); sD.set(S.dz, true); }
   });
   A.hud(() => { const c = calc(), s = S.mode === 'soft'; return [{ t: 'slope ' + t(c.tot, s ? 2 : 0), c: 'g' }, { t: 'Δz ' + sg(S.dz, 2), c: '' }, { t: 'guess ' + sg(c.dSg, 3), c: 'g' }, { t: 'real ' + sg(c.dSa, 3), c: 's' }, { t: 'gap ' + t(Math.abs(c.dSa - c.dSg), 3), c: 'r' }]; });
   holdHud(A, [[{ t: 'slope −0.70', c: 'g' }, { t: 'Δz −0.85', c: '' }, { t: 'guess +0.595', c: 'g' }, { t: 'real +0.848', c: 's' }, { t: 'gap 0.253', c: 'r' }], [{ t: 'slope 18', c: 'g' }, { t: 'Δz +2.00', c: '' }, { t: 'guess +36.000', c: 'g' }, { t: 'real +72.000', c: 's' }, { t: 'gap 36.000', c: 'r' }]]);
-  A.describe(() => { const c = calc(); return `Chain ${S.mode === 'soft' ? 'score, probability, surprisal' : 'g of z equals 3z, then f equals g squared'}. Inner link ${t(c.inner, 2)}, outer link ${t(c.outer, 2)}, chain slope ${t(c.tot, 2)}. A nudge of ${t(S.dz, 2)} to z: straight-line guess ${t(c.dSg, 3)}, real change ${t(c.dSa, 3)}.`; });
+  A.describe(() => { const c = calc(); return `Chain ${S.mode === 'soft' ? 'score, probability, surprisal' : `g of z equals ${S.k}z, then f equals g squared`}. Inner link ${t(c.inner, 2)}, outer link ${t(c.outer, 2)}, chain slope ${t(c.tot, 2)}. A nudge of ${t(S.dz, 2)} to z: straight-line guess ${t(c.dSg, 3)}, real change ${t(c.dSa, 3)}.`; });
   A.math(() => {
     const c = calc();
-    if (S.mode === 'tiny') return [{ t: 'A tiny chain', c: 'hd' }, { t: 'g(z) = 3z,  f(u) = u²,  at z = 1', c: 'big' },
-      `inner: g(1) = ${v('3', 'violet')},  g′ = ${v('3', 'violet')}`, `outer: f′(3) = 2 × 3 = ${v('6', 'flame')}`,
-      `chain rule: ${v('6', 'flame')} × ${v('3', 'violet')} = ${v('18', 'gold')}`, { t: 'The long way: f(g(z)) = 9z², slope 18z, at 1: 18.', c: 'note' },
-      { t: `Nudge z by ${sg(S.dz, 2)}`, c: 'hd' }, `guess: 18 × ${t(S.dz, 2)} = ${v(t(c.dSg, 2), 'gold')}`, `real: f(g(${t(c.z1, 2)})) − 9 = ${v(t(c.dSa, 2), 'steel')}`, `gap = ${v(t(Math.abs(c.dSa - c.dSg), 2), 'flame')}`];
+    if (S.mode === 'tiny') return [{ t: 'A tiny chain', c: 'hd' }, { t: `g(z) = ${S.k}z,  f(u) = u²,  at z = 1`, c: 'big' },
+      `inner: g(1) = ${v(S.k, 'violet')},  g′ = ${v(S.k, 'violet')}`, `outer: f′(${S.k}) = 2 × ${S.k} = ${v(2 * S.k, 'flame')}`,
+      `chain rule: ${v(2 * S.k, 'flame')} × ${v(S.k, 'violet')} = ${v(2 * S.k * S.k, 'gold')}`, { t: `The long way: f(g(z)) = ${S.k * S.k}z², slope ${2 * S.k * S.k}z, at 1: ${2 * S.k * S.k}.`, c: 'note' },
+      { t: `Nudge z by ${sg(S.dz, 2)}`, c: 'hd' }, `guess: ${2 * S.k * S.k} × ${t(S.dz, 2)} = ${v(t(c.dSg, 2), 'gold')}`, `real: f(g(${t(c.z1, 2)})) − ${S.k * S.k} = ${v(t(c.dSa, 2), 'steel')}`, `gap = ${v(t(Math.abs(c.dSa - c.dSg), 2), 'flame')}`];
     const p = c.u0;
     return [{ t: 'Two links, multiplied', c: 'hd' }, { t: 'z → p = eᶻ ÷ (eᶻ + R) → S = −ln p', c: 'big' },
       `R = 0.20 + 0.15 + 0.35 = ${v('0.70', 'w')} (held fixed)`,
@@ -889,30 +1389,257 @@ function chainScene(A) {
       `real: p ${t(p, 3)} → ${t(c.u1, 3)},  S ${t(c.F0, 3)} → ${t(c.F1, 3)}`, `real change ${v(sg(c.dSa, 3), 'steel')},  gap ${v(t(Math.abs(c.dSa - c.dSg), 3), 'flame')}`,
       { t: Math.abs(S.dz) <= 0.15 ? 'A small nudge: the slope predicts it almost exactly.' : 'A big step: the curve bends away from the straight line.', c: 'note' }];
   });
-  A.missions([
+  const cl = x => +(+x).toFixed(6), pick = (L, seed) => L[(seed - 1) % L.length];
+  const dropOf = (p, dz) => { const z0 = Math.log(R * p / (1 - p)), e = Math.exp(z0 + dz), p1 = e / (e + R); return +Math.log(p1 / p).toFixed(3); };
+  const VC1 = [0.20, 0.40, 0.10], VC2 = [0.40, 0.20, 0.80], VC3 = [4, 2, 5], VC4 = [[0.30, 0.2], [0.50, 0.1], [0.20, 0.1]], VC6 = [0.10, 0.60, 0.90];
+  A.missions(vfx([
     { title: 'The inner link', text: 'Mat’s probability is <b>0.30</b>. Under softmax, the slope of the probability with respect to its own score is p(1 − p). What is it?',
       setup: () => { setMode('soft'); setP(0.30, true); setD(0.1, true); }, number: { answer: 0.21, tol: 0.005, placeholder: 'inner link' },
-      explain: 'p(1 − p) = 0.30 × 0.70 = <b>0.21</b>. The quotient rule gives the same: R · eᶻ ÷ (eᶻ + R)² = 0.70 × 0.30 ÷ 1² = 0.21.' },
+      hint: ['The inner link is the slope of p with respect to the score z.', 'The episode found it is p(1 − p).', 'With p = 0.30, the other factor is 1 − 0.30.'],
+      review: { q: 'Through softmax, the slope of the probability p with respect to its own score is?', a: 'p(1 − p) (at p = 0.30 that is 0.30 × 0.70 = 0.21)' },
+      explain: 'p(1 − p) = 0.30 × 0.70 = <b>0.21</b>. The quotient rule gives the same: R · eᶻ ÷ (eᶻ + R)² = 0.70 × 0.30 ÷ 1² = 0.21.',
+      variant: seed => { const p = pick(VC1, seed), a = cl(p * (1 - p));
+        return { text: `Now mat’s probability is <b>${t(p)}</b>. Under softmax, the slope of the probability with respect to its own score is p(1 − p). What is it?`, answer: a, tol: 0.005,
+          hint: ['The inner link is the slope of p with respect to the score z.', 'The episode found it is p(1 − p).', `With p = ${t(p)}, the other factor is 1 − ${t(p)} = ${t(1 - p)}.`],
+          explain: `p(1 − p) = ${t(p)} × ${t(1 - p)} = <b>${t(a)}</b>.`, setup: () => { setMode('soft'); setP(p, true); setD(0.1, true); } }; } },
     { title: 'Multiply the links', text: 'The outer link is −1/p = −3.33 and the inner link is 0.21. What is the slope of mat’s surprisal with respect to mat’s score?',
       setup: () => { setMode('soft'); setP(0.30, true); setD(0.1, true); }, number: { answer: -0.7, tol: 0.01, placeholder: 'slope' },
-      explain: '(−1 ÷ 0.30) × 0.21 = −(0.21 ÷ 0.30) = <b>−0.70</b>. The shortcut: (1/p) · p(1 − p) = 1 − p, so the slope is −(1 − p) = −0.70.' },
+      hint: ['The chain rule multiplies the two links.', 'Outer × inner: (−3.33) × 0.21.', 'Shortcut: (1/p) · p(1 − p) = 1 − p, so the slope is −(1 − p).'],
+      review: { q: 'Softmax chain, p = 0.30: what is the slope of mat’s surprisal with respect to mat’s score?', a: '−0.70 ((−1/0.30) × 0.21 = −(1 − p))' },
+      explain: '(−1 ÷ 0.30) × 0.21 = −(0.21 ÷ 0.30) = <b>−0.70</b>. The shortcut: (1/p) · p(1 − p) = 1 − p, so the slope is −(1 − p) = −0.70.',
+      variant: seed => { const p = pick(VC2, seed), o = cl(-1 / p), i = cl(p * (1 - p)), a = cl(-(1 - p));
+        return { text: `Now mat’s probability is <b>${t(p)}</b>: the outer link is −1/p = ${t(o)} and the inner link is ${t(i)}. What is the slope of mat’s surprisal with respect to mat’s score?`, answer: a, tol: 0.01,
+          hint: ['The chain rule multiplies the two links.', `Outer × inner: (${t(o)}) × ${t(i)}.`, `Shortcut: (1/p) · p(1 − p) = 1 − p, so the slope is −(1 − ${t(p)}).`],
+          explain: `(${t(o)}) × ${t(i)} = <b>${t(a)}</b>. The shortcut agrees: −(1 − p) = −(1 − ${t(p)}) = ${t(a)}.`, setup: () => { setMode('soft'); setP(p, true); setD(0.1, true); } }; } },
     { title: 'A tiny chain', text: 'Switch to the tiny chain: g(z) = 3z and f(g) = g², at z = 1. Multiply the links to find the slope.',
       setup: () => { setMode('tiny'); setD(0.1, true); }, number: { answer: 18, tol: 0.01, placeholder: 'slope' },
-      explain: 'g = 3 and g′ = 3. f′(3) = 2 × 3 = 6. Multiply: 6 × 3 = <b>18</b>. The long way agrees: f(g(z)) = 9z², and 18z at z = 1 is 18.' },
+      hint: ['Find the inner link g′ and the outer link f′(g), at z = 1.', 'g = 3 and g′ = 3. Then f′(g) = 2g.', 'f′(3) = 6. Multiply it by g′.'],
+      review: { q: 'g(z) = 3z, f(u) = u², at z = 1: what is the chain-rule slope of f(g(z))?', a: '18 (f′(3) × g′ = 6 × 3; check: f(g(z)) = 9z², slope 18z)' },
+      explain: 'g = 3 and g′ = 3. f′(3) = 2 × 3 = 6. Multiply: 6 × 3 = <b>18</b>. The long way agrees: f(g(z)) = 9z², and 18z at z = 1 is 18.',
+      variant: seed => { const k = pick(VC3, seed), a = 2 * k * k;
+        return { text: `Now the tiny chain is g(z) = ${k}z and f(g) = g², at z = 1. Multiply the links to find the slope.`, answer: a, tol: 0.01,
+          hint: ['Find the inner link g′ and the outer link f′(g), at z = 1.', `g = ${k} and g′ = ${k}. Then f′(g) = 2g.`, `f′(${k}) = ${2 * k}. Multiply it by g′.`],
+          explain: `g = ${k} and g′ = ${k}. f′(${k}) = 2 × ${k} = ${2 * k}. Multiply: ${2 * k} × ${k} = <b>${a}</b>. The long way agrees: f(g(z)) = ${k * k}z², and ${a}z at z = 1 is ${a}.`, setup: () => { setMode('tiny', k); setD(0.1, true); } }; } },
     { title: 'A small nudge', text: 'Back to mat. Nudge the score by <b>+0.1</b>. The slope −0.70 predicts a drop of 0.070. What is the real drop in surprisal?',
       setup: () => { setMode('soft'); setP(0.30, true); setD(0.1, true); }, number: { answer: 0.069, tol: 0.0008, placeholder: 'drop' },
-      explain: 'p goes 0.300 → 0.321 and S goes 1.204 → 1.135. The real drop is <b>0.069</b>, against a prediction of 0.070.' },
+      hint: ['Read “real” in the math panel: it is the real change in S.', 'The real change is S after the nudge minus S before.', 'p goes 0.300 → 0.321 and S goes 1.204 → 1.135.'],
+      review: { q: 'Softmax chain, p = 0.30: nudge the score by +0.1. Predicted drop 0.070. What is the real drop?', a: '0.069 (p 0.300 → 0.321, S 1.204 → 1.135)' },
+      explain: 'p goes 0.300 → 0.321 and S goes 1.204 → 1.135. The real drop is <b>0.069</b>, against a prediction of 0.070.',
+      variant: seed => { const [p, dz] = pick(VC4, seed), a = dropOf(p, dz), pr = cl((1 - p) * dz);
+        return { text: `Back to mat, now with <b>p = ${t(p)}</b>. Nudge the score by <b>+${dz}</b>. The slope −${t(1 - p)} predicts a drop of ${t(pr, 3)}. What is the real drop in surprisal?`, answer: a, tol: 0.0008,
+          hint: ['Read “real” in the math panel: it is the real change in S.', 'The real change is S after the nudge minus S before.', 'The drop is the real change with its sign flipped.'],
+          explain: `The real drop is <b>${t(a, 3)}</b>, against a prediction of ${t(pr, 3)}.`, setup: () => { setMode('soft'); setP(p, true); setD(dz, true); } }; } },
     { title: 'Break the guess', text: 'Make the straight-line guess miss by <b>more than 0.1</b>. Which way? Make the nudge bigger.',
       setup: () => { setMode('soft'); setP(0.30, true); setD(0.1, true); },
       goal: () => { const c = calc(), gp = Math.abs(c.dSa - c.dSg); return { done: gp > 0.1, progress: clamp(gp / 0.1, 0, 1), label: `gap ${t(gp, 3)}` }; },
-      hint: 'The episode’s big step was +1.0.',
+      hint: ['A bigger nudge bends further away from the straight line.', 'Raise the nudge Δz, or drag the steel dot to the right.', 'The episode’s big step was +1.0.'],
+      review: { q: 'Softmax chain, p = 0.30: raise the score by +1.0. Predicted drop vs real drop?', a: 'Predicted 0.70, real 0.584 (p → 0.538, S → 0.620): the slope is local.' },
       explain: 'A step of +1.0 moves p to 0.538 and S to 0.620. The slope predicted a drop of 0.70, but the real drop is only <b>0.584</b>. The slope is local: the curve bends away.' },
     { title: 'Your own chain', text: 'Set mat’s probability to <b>0.50</b> instead of 0.30. What is the slope of surprisal with respect to mat’s score?',
       setup: () => { setMode('soft'); setP(0.50, true); setD(0.1, true); }, number: { answer: -0.5, tol: 0.01, placeholder: 'slope' },
-      explain: 'Outer: −1 ÷ 0.50 = −2. Inner: 0.50 × 0.50 = 0.25. Multiply: −2 × 0.25 = <b>−0.50</b>, and the shortcut −(1 − p) = −0.50 agrees.' }
-  ], { freeText: 'Change the starting probability and the nudge. The slope of surprisal with respect to mat’s score is always −(1 − p): the more likely mat already is, the less a bigger score can help.' });
+      hint: ['Find the outer link −1/p and the inner link p(1 − p), at p = 0.50.', 'Multiply them, or use the shortcut −(1 − p).', 'Outer is −2 and inner is 0.25.'],
+      review: { q: 'Softmax chain, p = 0.50: what is the slope of surprisal with respect to the score?', a: '−0.50 ((−2) × 0.25 = −(1 − p))' },
+      explain: 'Outer: −1 ÷ 0.50 = −2. Inner: 0.50 × 0.50 = 0.25. Multiply: −2 × 0.25 = <b>−0.50</b>, and the shortcut −(1 − p) = −0.50 agrees.',
+      variant: seed => { const p = pick(VC6, seed), a = cl(-(1 - p));
+        return { text: `Set mat’s probability to <b>${t(p)}</b> instead of 0.30. What is the slope of surprisal with respect to mat’s score?`, answer: a, tol: 0.01,
+          hint: [`Find the outer link −1/p and the inner link p(1 − p), at p = ${t(p)}.`, 'Multiply them, or use the shortcut −(1 − p).', `Outer is ${t(-1 / p)} and inner is ${t(p * (1 - p))}.`],
+          explain: `Outer: −1 ÷ ${t(p)} = ${t(-1 / p)}. Inner: ${t(p)} × ${t(1 - p)} = ${t(p * (1 - p))}. Multiply: <b>${t(a)}</b>, and the shortcut −(1 − p) = ${t(a)} agrees.`, setup: () => { setMode('soft'); setP(p, true); setD(0.1, true); } }; } }
+  ]), { freeText: 'Change the starting probability and the nudge. The slope of surprisal with respect to mat’s score is always −(1 − p): the more likely mat already is, the less a bigger score can help.' });
 }
 
+/* ================= scene 4: the chain as a graph (nodes hold values, arrows hold slopes) ================= */
+function graphScene(A) {
+  const R = 0.70, Z0 = Math.log(0.30);
+  const S = { mode: 'tiny', fwd: 0, bwd: 0 };               /* fwd 0..2 (two nodes to fill), bwd 0..3 (output, then two arrows) */
+  const st = A.stage({ aspect: 1.5, aspectMobile: 0.78, label: 'A small computation graph: nodes hold values, arrows hold slopes',
+    legend: [{ color: C.gold, label: 'a value, filled in by Forward' }, { color: C.violet, label: 'inner link (slope of g)' }, { color: C.flame, label: 'outer link (slope of f)' }, { color: C.mint, label: 'slope so far: the product, built by Backward' }] });
+  const sT = A.slider({ label: 'z, the input (tiny chain)', key: 'zt', min: -2, max: 3, step: 0.1, value: 1, fmt: x => fmt(x, 3), onInput: () => rerun() });
+  const sS = A.slider({ label: 'z, the score for mat', key: 'zs', min: -3.5, max: 1.5, step: 0.01, value: Z0, color: 'steel', fmt: x => fmt(x, 4), onInput: () => rerun(), help: 'The episode starts at z = ln 0.30 = −1.204, where p = 0.30. R = 0.70 is held fixed.' });
+  const chain = () => {
+    if (S.mode === 'tiny') { const z = sT.value, u = 3 * z, outer = 2 * u, inner = 3; return { z, u, F: u * u, inner, outer, tot: outer * inner }; }
+    const z = sS.value, e = Math.exp(z), p = e / (e + R), outer = -1 / p, inner = p * (1 - p); return { z, e, u: p, F: -Math.log(p), inner, outer, tot: outer * inner };
+  };
+  const D = (x, d) => (S.mode === 'tiny' ? fmt(+x.toFixed(4), 5) : t(x, d));
+
+  /* ---- the two passes: eased tweens, one at a time; a token cancels a pass that has been replaced ---- */
+  let tk = 0, tw = null, replayT = 0, prevDone = null;
+  const GH = PG.ghostStore(3);
+  const stopAnim = () => { tk++; if (tw) { tw.cancel(); tw = null; } clearTimeout(replayT); };
+  const go = (key, to, ms) => { tw = PG.tween(() => S[key], x => { S[key] = x; A.redraw(); }, to, ms, PG.ease.cubicInOut); return tw; };
+  const seg = d => [[d.z - d.span, d.F - d.tot * d.span], [d.z + d.span, d.F + d.tot * d.span]];
+  const finishRun = () => { const c = chain(), cur = { mode: S.mode, z: c.z, F: c.F, tot: c.tot, span: S.mode === 'tiny' ? 0.5 : 0.6 };
+    if (prevDone && prevDone.mode === cur.mode && Math.abs(prevDone.z - cur.z) > 1e-9) GH.push(seg(prevDone), 'z = ' + D(prevDone.z, 2), C.steel);
+    prevDone = cur; A.redraw(); };
+  const stepF = async my => { S.fwd = 0; S.bwd = 0; A.redraw(); await go('fwd', 1, 900); if (my !== tk) return false; await go('fwd', 2, 900); return my === tk; };
+  const stepB = async my => { S.bwd = 0; A.redraw(); await go('bwd', 1, 500); if (my !== tk) return; await go('bwd', 2, 1000); if (my !== tk) return; await go('bwd', 3, 1000); if (my === tk) finishRun(); };
+  const doFwd = async () => { stopAnim(); await stepF(tk); };
+  const doBwd = async () => { stopAnim(); const my = tk; S.bwd = 0; if (S.fwd < 1) { await go('fwd', 1, 700); if (my !== tk) return; } if (S.fwd < 2) { await go('fwd', 2, 700); if (my !== tk) return; } await stepB(my); };
+  const doBoth = async () => { stopAnim(); const my = tk; if (await stepF(my)) await stepB(my); };
+  const reset = () => { stopAnim(); S.fwd = 0; S.bwd = 0; A.redraw(); };
+  /* moving z re-runs whatever you had run: the numbers follow the slider at once, then the passes replay when it rests */
+  function rerun() {
+    if (S.bwd > 0) { stopAnim(); S.fwd = 2; S.bwd = 3; replayT = setTimeout(doBoth, 550); }
+    else if (S.fwd > 0) { stopAnim(); S.fwd = 2; replayT = setTimeout(doFwd, 550); }
+    A.redraw();
+  }
+  const setMode = m => { if (S.mode !== m) S.gp = 0; S.mode = m; sT.box.style.display = m === 'tiny' ? '' : 'none'; sS.box.style.display = m === 'soft' ? '' : 'none'; GH.clear(); prevDone = null; };
+  const setTiny = z => { S.gp = 0; setMode('tiny'); sT.set(z, true); reset(); };
+  const setSoft = p => { S.gp = 0; setMode('soft'); sS.set(p === 0.30 ? Z0 : Math.log(R * p / (1 - p)), true); reset(); };
+  A.presets('Which chain?', [{ label: 'Tiny: g(z) = 3z, then f(u) = u²', mode: 'tiny' }, { label: 'Softmax: z → p → −ln p', mode: 'soft' }], q => { setMode(q.mode); reset(); }, q => S.mode === q.mode);
+  A.buttons([['▶ Forward', doFwd, 'pri'], ['◀ Backward', doBwd], ['↺ Clear', reset, 'ghost']]);
+  A.note('Forward fills in the value of each node, left to right. Backward sends the slope the other way: it multiplies the slope on each arrow, and the product so far sits in the node. Move z and both passes run again.');
+  A.share({ get: () => ({ mode: S.mode, run: S.bwd >= 3 ? 2 : S.fwd >= 2 ? 1 : 0 }),
+    set: o => { stopAnim(); setMode(o.mode === 'soft' ? 'soft' : 'tiny'); S.fwd = o.run >= 1 ? 2 : 0; S.bwd = o.run >= 2 ? 3 : 0; A.redraw(); } });
+
+  const pf2 = x => (x < 0 ? '(' + fmt(+x.toFixed(4), 5) + ')' : fmt(+x.toFixed(4), 5));
+  setMode('tiny');
+  let V = null;
+  const fitName = (g, pair, maxW, fs) => { g.save(); g.font = `600 ${fs}px Inter,system-ui,sans-serif`; const ok = g.measureText(pair[0]).width <= maxW; g.restore(); return ok ? pair[0] : pair[1]; };
+  st.draw((g, w, h) => {
+    const fs = w < 520 ? 11 : 13, tiny = S.mode === 'tiny', c = chain(), fw = S.fwd, bw = S.bwd;
+    const f1 = clamp(fw, 0, 1), f2 = clamp(fw - 1, 0, 1), b0 = clamp(bw, 0, 1), b1 = clamp(bw - 1, 0, 1), b2 = clamp(bw - 2, 0, 1);
+    const gap = w < 520 ? 36 : 70, cw = Math.min(190, (w - 16 - 2 * gap) / 3), ch = 104, cy = 10, x0 = (w - (3 * cw + 2 * gap)) / 2, xs = [0, 1, 2].map(i => x0 + i * (cw + gap));
+    const fills = [1, f1, f2], vals = [c.z, c.u, c.F];
+    const prods = [b2 >= 0.999 ? c.tot : null, b1 >= 0.999 ? c.outer : null, b0 > 0 ? 1 : null];
+    const names = tiny ? [['z  (input)', 'z'], ['u = g(z)', 'u'], ['f(u)  (output)', 'f(u)']] : [['z  (score)', 'z'], ['p  (probability)', 'p'], ['S  (surprisal)', 'S']];
+    const fy = cy + 46, by = cy + ch - 14;
+    /* arrows first, so the cards sit on top */
+    for (let L = 0; L < 2; L++) {
+      const xa = xs[L] + cw + 3, xb = xs[L + 1] - 3, fp = L === 0 ? f1 : f2, bp = L === 1 ? b1 : b2, col = L === 0 ? C.violet : C.flame;
+      arrow(g, xa, fy, xb, fy, { color: C.steel, width: 2, alpha: .35, head: 9 });
+      if (fp > 0.02) arrow(g, xa, fy, lerp(xa, xb, fp), fy, { color: C.gold, width: 3.2, glow: 8, head: 10 });
+      if (fp > 0 && fp < 1) dot(g, lerp(xa, xb, fp), fy, 5, C.gold, { glow: 12, hi: false });
+      text(g, L === 0 ? 'g' : 'f', (xa + xb) / 2, fy - 12, { size: fs + 2, color: C.gold, align: 'center', weight: 800 });
+      g.save(); g.globalAlpha = .38; arrow(g, xb, by, xa, by, { color: col, width: 2, head: 9 }); g.restore();
+      if (bp > 0.02) arrow(g, xb, by, lerp(xb, xa, bp), by, { color: col, width: 3.2, glow: 8, head: 10 });
+      if (bp > 0 && bp < 1) dot(g, lerp(xb, xa, bp), by, 5, col, { glow: 12, hi: false });
+    }
+    /* the three nodes */
+    for (let i = 0; i < 3; i++) {
+      const x = xs[i], a = fills[i], mid = x + cw / 2, filled = a >= 0.999;
+      card(g, x, cy, cw, ch, filled ? C.gold : C.steel, i === 0 ? 1 : lerp(.45, 1, a));
+      if (a > 0.001 && a < 0.999) { g.save(); PG.roundRect(g, x, cy, cw, ch, 12); g.clip(); g.fillStyle = 'rgba(255,196,0,.15)'; g.fillRect(x, cy + ch * (1 - a), cw, ch * a); g.restore(); }
+      text(g, fitName(g, names[i], cw - 10, fs), mid, cy + 17, { color: C.mut, size: fs, align: 'center', weight: 600 });
+      if (filled) text(g, D(vals[i], 3), mid, cy + 47, { color: C.gold, size: fs + 6, align: 'center', weight: 800, mono: true });
+      else text(g, '?', mid, cy + 47, { color: 'rgba(169,184,207,.7)', size: fs + 6, align: 'center', weight: 800, mono: true });
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.14)'; g.lineWidth = 1; g.beginPath(); g.moveTo(x + 10, cy + 60.5); g.lineTo(x + cw - 10, cy + 60.5); g.stroke(); g.restore();
+      text(g, 'slope so far', mid, cy + 76, { color: C.mut, size: 11, align: 'center', weight: 600 });
+      const pv = prods[i], last = i === 0 && bw >= 2.999;
+      text(g, pv === null ? '?' : D(pv, 2), mid, cy + 95, { color: pv === null ? 'rgba(169,184,207,.7)' : C.mint, size: fs + 4, align: 'center', weight: 800, mono: true, bg: last ? 'rgba(67,224,168,.2)' : undefined });
+    }
+    /* a badge under each gap: the local slope on that arrow */
+    const bt = cy + ch + 12;
+    for (let L = 0; L < 2; L++) {
+      const gx = xs[L] + cw + gap / 2, bp = L === 1 ? b1 : b2, col = L === 0 ? C.violet : C.flame, shown = bp > 0.02;
+      const l1 = L === 0 ? 'g′ = ' + (shown ? D(c.inner, 2) : '?') : 'f′ = ' + (shown ? D(c.outer, 2) : '?');
+      const l2 = tiny ? (L === 0 ? 'slope of 3z' : 'slope of u²: 2u') : (L === 0 ? 'p(1 − p)' : '−1/p');
+      g.save(); g.font = `800 ${fs + 2}px Inter,system-ui,sans-serif`; const w1 = g.measureText(l1).width; g.font = `600 11px Inter,system-ui,sans-serif`; const w2 = g.measureText(l2).width; g.restore();
+      const bw2 = Math.max(w1, w2) + 18, bx = clamp(gx - bw2 / 2, 4, w - bw2 - 4);
+      path(g, [[gx, by + 3], [gx, bt]], { color: col, width: 1.2, alpha: .6 });
+      g.save(); g.fillStyle = 'rgba(8,24,44,.95)'; PG.roundRect(g, bx, bt, bw2, 42, 9); g.fill(); g.globalAlpha = shown ? 1 : .55; g.strokeStyle = col; g.lineWidth = 1.6; g.stroke(); g.restore();
+      text(g, l1, bx + bw2 / 2, bt + 18, { size: fs + 2, color: shown ? col : C.mut, align: 'center', weight: 800 });
+      text(g, l2, bx + bw2 / 2, bt + 34, { size: 11, color: C.mut, align: 'center', weight: 600 });
+    }
+    /* the whole chain as a curve, with the slope the Backward pass found */
+    const top = bt + 42 + 22, pb = { x: 44, y: top, w: w - 60, h: h - top - 46 };
+    if (pb.h < 60) return;
+    const zlo = tiny ? -2 : -3.5, zhi = tiny ? 3 : 1.5;
+    V = view(pb, zlo, zhi, tiny ? 0 : -0.2, tiny ? 85 : 3.6);
+    const Fz = z => (tiny ? 9 * z * z : Math.log(1 + R * Math.exp(-z)));
+    grid(g, V, { size: fs, xstep: 1, ystep: tiny ? 20 : 1, xlabel: 'z', ylabel: tiny ? 'f(g(z))' : 'surprisal (nats)' });
+    PG.curve(g, V, Fz, { color: '#d9e6ff', width: 3, glow: 10, n: 160 });
+    text(g, tiny ? 'f(g(z)) = 9z²' : 'S = −ln p', tiny ? pb.x + pb.w * 0.4 : pb.x + pb.w - 8, pb.y + fs + 4, { color: C.mut, size: fs, mono: true, align: tiny ? 'left' : 'right' });
+    GH.draw(g, V, { alpha: .6, width: 2, dash: [3, 3] });
+    const px = V.X(c.z), py = V.Y(c.F);
+    path(g, [[px, V.Y(V.y0)], [px, py]], { color: 'rgba(255,196,0,.4)', width: 1.2, dash: [3, 4] });
+    if (b2 > 0) { const sp = tiny ? 0.8 : 1.0; g.save(); clipBox(g, pb); path(g, [[V.X(c.z - sp), V.Y(c.F - c.tot * sp)], [V.X(c.z + sp), V.Y(c.F + c.tot * sp)]], { color: C.gold, width: 2.4, dash: [8, 6], glow: 8, alpha: b2 }); g.restore(); }
+    dot(g, px, py, 9, C.gold, { glow: 16 });
+    if (bw >= 2.999) PG.callout(g, px, py, 'slope = ' + D(c.tot, 2), { color: C.mint, dx: tiny ? -34 : -30, dy: tiny ? -34 : 44 });
+  });
+  st.drag({
+    hit: (x, y) => { if (!V) return null; const c = chain(); return Math.hypot(x - V.X(c.z), y - V.Y(c.F)) < 26 ? 'z' : null; },
+    ids: () => ['z'], step: 6,
+    pos: () => { if (!V) return null; const c = chain(); return [V.X(c.z), V.Y(c.F)]; },
+    label: () => 'Gold dot: the input z = ' + D(chain().z, 3),
+    move: (id, x, y, first) => { if (first || !V) return; const z = V.ix(x); if (S.mode === 'tiny') sT.set(clamp(Math.round(z * 10) / 10, -2, 3)); else sS.set(clamp(Math.round(z * 100) / 100, -3.5, 1.5)); }
+  });
+  A.hud(() => { const c = chain(), tiny = S.mode === 'tiny';
+    return [{ t: 'z = ' + D(c.z, 3), c: 'g' }, { t: tiny ? (S.fwd >= 1 ? 'u = ' + D(c.u, 3) : 'u = ?') : (S.fwd >= 1 ? 'p = ' + D(c.u, 3) : 'p = ?') }, { t: tiny ? (S.fwd >= 2 ? 'f(u) = ' + D(c.F, 3) : 'f(u) = ?') : (S.fwd >= 2 ? 'S = ' + D(c.F, 3) : 'S = ?') }, { t: S.bwd >= 3 ? 'slope ' + D(c.tot, 2) : 'slope ?', c: 'm' }]; });
+  holdHud(A, [[{ t: 'z = −2', c: 'g' }, { t: 'u = −6' }, { t: 'f(u) = 36' }, { t: 'slope −36', c: 'm' }], [{ t: 'z = −3.500', c: 'g' }, { t: 'p = 0.041' }, { t: 'S = 3.185' }, { t: 'slope −0.96', c: 'm' }]]);
+  A.describe(() => { const c = chain(); return `Computation graph of ${S.mode === 'tiny' ? 'g of z equals 3z, then f of u equals u squared' : 'score, probability, surprisal with R 0.70'}, at z = ${D(c.z, 3)}. Forward pass ${S.fwd >= 2 ? 'done' : 'not run'}; Backward pass ${S.bwd >= 3 ? `done: the slope of the whole chain is ${D(c.tot, 2)}` : 'not run'}.`; });
+  A.math(() => {
+    const c = chain(), fw = S.fwd, bw = S.bwd, tiny = S.mode === 'tiny', hold = { t: 'Press Forward, then Backward.', c: 'note' };
+    if (tiny) return [{ t: 'Forward: fill in the values', c: 'hd' }, { t: 'z → u = g(z) → f(u)', c: 'big' }, `g(z) = 3z,  f(u) = u²,  z = ${v(D(c.z, 3), 'gold')}`,
+      fw >= 1 ? `u = g(z) = 3 × ${pf2(c.z)} = ${v(D(c.u, 3), 'gold')}` : 'u = g(z) = ?', fw >= 2 ? `f(u) = ${pf2(c.u)}² = ${v(D(c.F, 3), 'gold')}` : 'f(u) = ?',
+      { t: 'Backward: multiply the slopes', c: 'hd' }, bw > 0 ? `start at the output: ${v('1', 'mint')}` : hold,
+      bw >= 1 ? `× outer link f′(u) = 2u = 2 × ${pf2(c.u)} = ${v(D(c.outer, 3), 'flame')}  →  ${v(D(c.outer, 3), 'mint')}` : '', bw >= 2 ? `× inner link g′ = ${v('3', 'violet')}  →  ${D(c.outer, 3)} × 3 = ${v(D(c.tot, 3), 'gold')}` : '',
+      bw >= 3 ? { t: `The long way: f(g(z)) = 9z², slope 18z, at z = ${D(c.z, 3)}: ${D(18 * c.z, 3)}. Same number.`, c: 'note' } : ''].filter(x => x !== '');
+    return [{ t: 'Forward: fill in the values', c: 'hd' }, { t: 'z → p = eᶻ ÷ (eᶻ + R) → S = −ln p', c: 'big' }, `R = 0.20 + 0.15 + 0.35 = ${v('0.70', 'w')} (held fixed),  z = ${v(t(c.z, 3), 'gold')}`,
+      fw >= 1 ? `p = ${t(c.e, 3)} ÷ (${t(c.e, 3)} + 0.70) = ${v(t(c.u, 3), 'gold')}` : 'p = ?', fw >= 2 ? `S = −ln ${t(c.u, 3)} = ${v(t(c.F, 3), 'gold')}` : 'S = ?',
+      { t: 'Backward: multiply the slopes', c: 'hd' }, bw > 0 ? `start at the output: ${v('1', 'mint')}` : hold,
+      bw >= 1 ? `× outer link f′(p) = −1 ÷ ${t(c.u, 3)} = ${v(t(c.outer, 2), 'flame')}` : '', bw >= 2 ? `× inner link g′(z) = p(1 − p) = ${t(c.u, 3)} × ${t(1 - c.u, 3)} = ${v(t(c.inner, 2), 'violet')}` : '',
+      bw >= 3 ? `slope: ${t(c.outer, 2)} × ${t(c.inner, 2)} = ${v(t(c.tot, 2), 'gold')}` : '', bw >= 3 ? { t: `Shortcut: −(1 − p) = ${t(-(1 - c.u), 2)}. Same number.`, c: 'note' } : ''].filter(x => x !== '');
+  });
+  const cl = x => +(+x).toFixed(6), r2 = x => +(+x).toFixed(2), pick = (L, seed) => L[(seed - 1) % L.length];
+  const VG1 = [2, 1.5, 0.5], VG2 = [2, 0.5, -1], VG3 = [0.40, 0.20, 0.50], VG4 = [0.50, 0.20, 0.60];
+  const WHY = [{ t: 'Because multiplying always makes the biggest number', why: 'Many pick this because products often look big. But the softmax links −3.33 and 0.21 multiply to −0.70, much smaller in size than −3.33, and that is the true slope.' },
+    { t: 'Because we add the slopes of the links', why: 'Many pick this because slopes are rates, and rates seem to add. But 3 + 6 = 9, while the true slope of 9z² at z = 1 is 18 = 3 × 6.' },
+    { t: 'Because we average the slopes', why: 'Many pick this by treating the links as two readings of one slope. But the average of 3 and 6 is 4.5, not the true slope 18.' }];
+  A.missions(vfx([
+    { title: 'Predict an arrow', text: 'Tiny chain: g(z) = 3z, then f(u) = u², with <b>z = 1</b>. Forward gives u = 3. Before you press Backward: what slope will show on the f arrow, the slope of f at u = 3?',
+      setup: () => setTiny(1), number: { answer: 6, tol: 0.01, placeholder: 'slope' },
+      hint: ['f(u) = u². Its slope comes from the power rule.', 'The slope of u² is 2u.', 'Put in u = 3: 2 × 3.'],
+      review: { q: 'Tiny chain g(z) = 3z, f(u) = u², z = 1: what is the slope of f at u = g(1)?', a: 'f′(3) = 2 × 3 = 6 (the slope of u² is 2u)' },
+      explain: 'The slope of u² is 2u, and u = g(1) = 3, so the arrow reads <b>6</b>. Press Backward to watch it land.',
+      variant: seed => { const z = pick(VG1, seed), u = cl(3 * z), a = cl(2 * u);
+        return { text: `Tiny chain: g(z) = 3z, then f(u) = u², now with <b>z = ${z}</b>. Forward gives u = ${u}. Before you press Backward: what slope will show on the f arrow, the slope of f at u = ${u}?`, answer: a, tol: 0.01,
+          hint: ['f(u) = u². Its slope comes from the power rule.', 'The slope of u² is 2u.', `Put in u = ${u}: 2 × ${u}.`], explain: `The slope of u² is 2u, and u = g(${z}) = ${u}, so the arrow reads <b>${a}</b>. Press Backward to watch it land.`, setup: () => setTiny(z) }; } },
+    { title: 'Predict the product at the input', text: 'Same chain, <b>z = 1</b>. Backward multiplies the slope on each arrow as it goes. Before you press it: what number will end up in the z node?',
+      setup: () => setTiny(1), number: { answer: 18, tol: 0.01, placeholder: 'number' },
+      hint: ['This is the chain rule: multiply the slope on each arrow.', 'f′(g(z)) × g′(z). At z = 1 the arrows read 6 and 3.', '6 × 3.'],
+      review: { q: 'g(z) = 3z, f(u) = u², z = 1: what slope does the chain rule give for f(g(z))?', a: '18 (6 × 3; check: f(g(z)) = 9z², slope 18z)' },
+      explain: 'The arrows read 6 and 3, and the product that reaches the z node is 6 × 3 = <b>18</b>. The long way agrees: f(g(z)) = 9z², and its slope 18z is 18 at z = 1.',
+      variant: seed => { const z = pick(VG2, seed), u = cl(3 * z), o = cl(2 * u), a = cl(o * 3);
+        return { text: `Same chain, now with <b>z = ${z}</b>. Backward multiplies the slope on each arrow as it goes. Before you press it: what number will end up in the z node?`, answer: a, tol: 0.01,
+          hint: ['This is the chain rule: multiply the slope on each arrow.', `f′(g(z)) × g′(z). At z = ${z} the arrows read ${o} and 3.`, `${o} × 3.`],
+          explain: `The arrows read ${o} and 3, and the product that reaches the z node is ${o} × 3 = <b>${a}</b>. The long way agrees: 9z² has slope 18z, and 18 × ${z} = ${a}.`, setup: () => setTiny(z) }; } },
+    { title: 'Why multiply?', text: 'The Backward pass <i>multiplies</i> the slopes along the arrows. Why multiply, and not add?', setup: () => setTiny(1),
+      choices: [WHY[1], 'Each link scales the nudge it receives: z’s nudge is scaled by g′, and that result is scaled by f′', WHY[0], WHY[2]], answer: 1,
+      hint: ['Picture a small nudge to z travelling along the arrows.', 'The nudge to z moves g by g′ times the nudge. Then that move changes f by f′ times that.', 'Two scalings in a row multiply: 3 × 6 = 18.'],
+      review: { q: 'Why does the chain rule multiply the slopes along a chain?', a: 'Each link scales the nudge it receives: z moves g by g′ × nudge, and that moves f by f′ × that.' },
+      explain: 'Nudge z: g moves by g′ times the nudge, and f moves by f′ times <i>that</i>. Scaling twice in a row means multiplying: <b>3 × 6 = 18</b>, the true slope of 9z² at z = 1.',
+      variant: seed => { const p = pick(VG3, seed), o = r2(-1 / p), i = r2(p * (1 - p)), a = r2(o * i), tot = r2(-(1 - p)), sh = seed % 4;
+        const good = { t: `Multiply them: (${t(o, 2)}) × ${t(i, 2)}` }, bad = [{ t: `Add them: (${t(o, 2)}) + ${t(i, 2)}`, why: `Many pick this because slopes feel like rates to add. But the sum is ${t(o + i, 2)}, not ${t(tot, 2)}: the nudge is scaled twice in a row, so the scalings multiply.` },
+          { t: `Keep only the steeper link: ${t(o, 2)}`, why: 'Many pick this because the steepest link seems to rule. But the other link scales the nudge too, so it cannot be ignored.' },
+          { t: `Divide them: (${t(o, 2)}) ÷ ${t(i, 2)}`, why: `Many pick this because dividing also combines two numbers. But it gives ${t(o / i, 1)}: a link that shrinks the nudge cannot make the total bigger.` }], arr = bad.slice(); arr.splice(sh, 0, good);
+        return { text: `In the softmax chain with <b>p = ${t(p)}</b> the arrows read ${t(o, 2)} and ${t(i, 2)}. Which combination gives the true slope, ${t(tot, 2)}?`, choices: arr, correct: sh,
+          hint: ['Picture a small nudge to z travelling along the arrows.', 'The nudge is scaled by the first link, then that result is scaled by the second.', 'Two scalings in a row multiply.'],
+          explain: `The nudge is scaled twice, so the slopes multiply: (${t(o, 2)}) × ${t(i, 2)} = <b>${t(a, 2)}</b>, which matches −(1 − p) = ${t(tot, 2)}.`, setup: () => setSoft(p) }; } },
+    { title: 'Through softmax', text: 'Switch to the softmax chain, at the episode’s start: z = ln 0.30, so <b>p = 0.30</b> and R = 0.70. Before you press Backward: what number will end up in the z node?',
+      setup: () => setSoft(0.30), number: { answer: -0.7, tol: 0.01, placeholder: 'number' },
+      hint: ['Two arrows: the outer one is −1/p and the inner one is p(1 − p).', 'Multiply them. The shortcut: (1/p) · p(1 − p) = 1 − p.', 'With p = 0.30 the slope is −(1 − 0.30).'],
+      review: { q: 'Softmax chain, p = 0.30: what lands in the z node, the slope of −ln p with respect to z?', a: '−0.70 ((−3.33) × 0.21 = −(1 − p))' },
+      explain: 'The arrows read −3.33 and 0.21, and the product is <b>−0.70</b>, the episode’s answer. The shortcut: −(1 − p) = −0.70.',
+      variant: seed => { const p = pick(VG4, seed), o = r2(-1 / p), i = r2(p * (1 - p)), a = r2(-(1 - p));
+        return { text: `Softmax chain with <b>p = ${t(p)}</b> (the score is set for you; R = 0.70). Before you press Backward: what number will end up in the z node?`, answer: a, tol: 0.01,
+          hint: ['Two arrows: the outer one is −1/p and the inner one is p(1 − p).', 'Multiply them. The shortcut: (1/p) · p(1 − p) = 1 − p.', `With p = ${t(p)} the slope is −(1 − ${t(p)}).`],
+          explain: `The arrows read ${t(o, 2)} and ${t(i, 2)}, and the product is <b>${t(a, 2)}</b>. The shortcut: −(1 − p) = ${t(a, 2)}.`, setup: () => setSoft(p) }; } },
+    { title: 'Find the z', text: 'Tiny chain. Use the z slider to find the z where the slope of the whole chain is <b>36</b>. Press Backward to check.', setup: () => setTiny(1),
+      goal: () => { const c = chain(), e = Math.abs(c.tot - 36), on = S.mode === 'tiny', known = on && S.bwd >= 2.999; if (known) S.gp = clamp(1 - e / 36, 0, 1); else if (!on) S.gp = 0; return { done: known && e < 0.05, progress: S.gp || 0, label: known ? 'chain slope ' + D(c.tot, 2) : 'chain slope ? (press Backward)' }; },
+      hint: ['At z = 1 the slope is 18. What changes when z changes?', 'f′(u) = 2u and u = 3z, so the product is 2 × 3z × 3.', 'The slope is 18z. Solve 18z = 36.'],
+      review: { q: 'g(z) = 3z, f(u) = u²: at which z is the chain-rule slope 36?', a: 'z = 2 (the slope is 18z)' },
+      explain: 'The slope is f′(u) × g′ = 2(3z) × 3 = 18z. For 36 you need <b>z = 2</b>.' },
+    { title: 'Find the score', text: 'Softmax chain. Use the z slider to make the slope of the whole chain <b>−0.50</b>, then press Backward to check. (The episode’s check question asked about p = 0.50.)', setup: () => setSoft(0.30),
+      goal: () => { const c = chain(), e = Math.abs(c.tot + 0.5), on = S.mode === 'soft', known = on && S.bwd >= 2.999; if (known) S.gp = clamp(1 - e / 0.5, 0, 1); else if (!on) S.gp = 0; return { done: known && e < 0.012, progress: S.gp || 0, label: known ? 'chain slope ' + t(c.tot, 3) : 'chain slope ? (press Backward)' }; },
+      hint: ['The slope of the chain is −(1 − p).', 'You need −(1 − p) = −0.50, so p must be 0.50.', 'p = 0.50 needs eᶻ = R = 0.70, so z = ln 0.70, about −0.357.'],
+      review: { q: 'Softmax chain with R = 0.70: at what score z is the slope of surprisal −0.50?', a: 'z = ln 0.70 = −0.357 (then p = 0.50 and the slope is −(1 − p))' },
+      explain: 'The slope is −(1 − p), so −0.50 needs p = 0.50. That happens when eᶻ = R = 0.70, so <b>z = ln 0.70 ≈ −0.357</b>.' }
+  ]), { freeText: 'Switch chains, move z, and press Forward then Backward. The product that lands in the z node is always the slope of the whole chain: the outer link times the inner link.' });
+}
+
+/* variant text: a minus sign typed from a number becomes the real minus sign the rest of the page uses */
+const vfx = list => list.map(m => { if (!m.variant) return m; const f = m.variant, fix = x => (typeof x === 'string' ? x.replace(/(^|[\s(=,>])-(?=\d)/g, '$1−') : Array.isArray(x) ? x.map(fix) : x && typeof x === 'object' && x.t !== undefined ? { ...x, t: fix(x.t), why: x.why === undefined ? undefined : fix(x.why) } : x);
+  return { ...m, variant: seed => { const o = f(seed); if (!o) return o; const r = {}; for (const k in o) r[k] = (k === 'text' || k === 'explain' || k === 'hint' || k === 'choices') ? fix(o[k]) : o[k]; return r; } }; });
 PG.start({
   id: 'ep05', episode: 5, episodeTitle: 'Derivatives and the Chain Rule',
   title: 'The slope, and the <em>chain rule</em>',
@@ -922,7 +1649,8 @@ PG.start({
   scenes: [
     { id: 'slope', label: '1 · The slope, slowly', intro: 'Episode 5’s first example: f(z) = z² at z = 3. Nudge by a step h, divide the change by the step, and watch the answer settle on 6.', build: slowSlope },
     { id: 'surprisal', label: '2 · Slope of surprisal', intro: 'Surprisal is −ln p, and its slope is −1/p. At p = 0.30 that is −3.33. How good a guide is it when p moves?', build: surprisalSlope },
-    { id: 'chain', label: '3 · The chain rule', intro: 'The score z feeds the probability p, which feeds the surprisal S. Each link has a rate. Multiply the rates to get the slope of the whole chain.', build: chainScene }
+    { id: 'chain', label: '3 · The chain rule', intro: 'The score z feeds the probability p, which feeds the surprisal S. Each link has a rate. Multiply the rates to get the slope of the whole chain.', build: chainScene },
+    { id: 'graph', label: '4 · The chain as a graph', intro: 'The same chain drawn as a graph. Press Forward to fill in each node’s value, left to right. Then press Backward: each arrow shows its own slope, the slopes multiply on the way back, and the number that lands in the z node is the slope of the whole chain (6 × 3 = 18 in the tiny example).', build: graphScene }
   ]
 });
 </script>
