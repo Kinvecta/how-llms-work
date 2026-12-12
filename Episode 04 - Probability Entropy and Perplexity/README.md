@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 4 playground](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html): three scenes, *Softmax*, *Surprise and entropy* and *Perplexity*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/04/playground.html"><img src="playground.jpg" width="560" alt="The Episode 4 playground: Softmax · Surprise and entropy · Perplexity"></a>
+
 **En español:** [video en español](https://youtu.be/eG2uJ_21SJU) · [página del episodio en español](../es/Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/)
 
 **Length:** 18:33 · **Part I:** Foundations · **Math:** softmax, −Σ p ln p, e to the average surprise · **Code:** NumPy and matplotlib, runs anywhere

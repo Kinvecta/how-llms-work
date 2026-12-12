@@ -1,0 +1,1004 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playground: mean or sum, and mini-batches | Episode 10 | How Large Language Models Work</title>
+<meta name="description" content="Episode 10 playground: average the slopes or add them up and watch the safe step size change, then draw random mini-batches and measure their noise. Missions, live math, works on phones.">
+<meta name="theme-color" content="#0A1A2F">
+<style id="pg-kit">
+:root{--topo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cpath d='M248 260 L248 262 L247 265 L245 267 L244 269 L242 270 L240 271 L238 272 L236 274 L235 275 L234 277 L233 279 L232 281 L231 283 L229 285 L227 287 L225 288 L223 289 L220 290 L217 289 L215 289 L213 288 L210 286 L208 285 L206 284 L204 282 L203 281 L201 279 L200 277 L198 275 L198 273 L197 271 L197 268 L197 266 L198 264 L198 262 L198 260 L198 258 L198 256 L197 254 L197 251 L196 249 L196 246 L197 244 L198 241 L199 239 L201 238 L203 236 L206 236 L209 236 L211 236 L214 236 L216 236 L218 236 L220 236 L222 236 L224 235 L227 235 L229 236 L231 236 L233 237 L235 238 L237 240 L239 241 L240 243 L241 245 L243 247 L244 249 L245 251 L247 253 L248 255 L248 258 L248 260Z M275 260 L274 265 L272 269 L269 273 L266 277 L262 280 L258 282 L255 285 L252 287 L250 290 L248 294 L247 298 L244 302 L242 307 L239 311 L235 315 L230 318 L225 320 L220 320 L215 319 L210 318 L205 315 L201 312 L197 309 L193 306 L190 303 L186 300 L183 297 L180 293 L178 290 L176 285 L175 281 L174 277 L174 272 L175 268 L175 264 L175 260 L174 256 L174 252 L173 247 L172 242 L171 237 L172 232 L173 227 L175 222 L178 218 L183 215 L188 214 L193 213 L198 213 L203 213 L207 213 L212 213 L216 213 L220 213 L224 212 L229 211 L233 211 L238 211 L243 211 L247 213 L251 215 L255 218 L258 222 L261 225 L264 229 L266 233 L269 237 L271 241 L273 246 L275 250 L275 255 L275 260Z M301 260 L299 267 L296 273 L292 279 L287 284 L282 289 L277 293 L272 297 L269 301 L266 306 L263 312 L261 318 L258 325 L254 333 L249 339 L243 345 L236 349 L228 351 L220 351 L212 349 L205 346 L198 342 L192 337 L186 332 L181 328 L176 323 L171 319 L166 314 L162 309 L158 304 L155 298 L153 291 L151 285 L151 279 L150 272 L150 266 L150 260 L149 254 L148 247 L147 240 L146 233 L146 225 L147 218 L149 210 L153 204 L158 198 L165 194 L172 192 L180 191 L188 191 L195 191 L202 192 L208 192 L214 191 L220 190 L226 188 L233 186 L240 185 L247 185 L255 186 L262 188 L268 191 L274 196 L279 201 L283 207 L287 213 L290 219 L294 226 L296 232 L299 239 L301 246 L301 253 L301 260Z M325 260 L322 269 L319 277 L313 285 L307 292 L301 298 L296 304 L291 309 L286 316 L283 323 L280 331 L276 340 L272 350 L266 360 L259 368 L251 375 L241 380 L231 382 L220 381 L210 378 L200 373 L191 367 L183 360 L176 354 L169 348 L163 342 L156 336 L150 330 L143 324 L138 317 L133 310 L130 302 L127 294 L125 285 L125 277 L124 268 L123 260 L123 251 L122 243 L120 233 L120 224 L120 213 L122 203 L126 194 L132 186 L139 179 L148 174 L158 172 L168 171 L178 171 L188 171 L196 171 L204 171 L212 169 L220 167 L228 164 L238 160 L247 158 L257 157 L268 158 L277 161 L286 166 L294 172 L300 180 L306 188 L310 197 L314 206 L317 215 L321 223 L323 232 L325 242 L326 251 L325 260Z M347 260 L345 271 L340 281 L335 291 L328 299 L322 307 L315 315 L310 323 L305 331 L301 341 L297 352 L292 363 L287 376 L280 388 L270 398 L259 406 L247 411 L233 413 L220 411 L207 406 L196 399 L185 391 L176 382 L167 374 L159 366 L150 359 L142 353 L134 346 L125 340 L117 332 L111 323 L105 314 L101 303 L99 293 L97 282 L96 271 L96 260 L95 249 L94 238 L94 226 L94 214 L95 202 L98 190 L104 179 L111 169 L121 161 L133 156 L145 153 L157 151 L169 151 L180 151 L191 151 L201 149 L210 147 L220 142 L231 138 L242 133 L255 129 L268 128 L281 129 L293 133 L304 139 L314 148 L322 158 L328 170 L333 181 L337 193 L340 204 L343 215 L346 226 L347 238 L348 249 L347 260Z M369 260 L366 273 L362 285 L357 297 L350 307 L343 317 L336 327 L330 337 L325 348 L320 360 L315 374 L309 388 L302 402 L293 416 L281 428 L267 437 L252 441 L236 442 L220 439 L205 432 L191 423 L179 412 L168 402 L158 392 L148 384 L138 377 L128 370 L117 363 L106 356 L96 347 L87 337 L79 326 L74 313 L70 300 L68 287 L67 273 L67 260 L67 247 L67 233 L67 219 L69 205 L71 191 L76 177 L83 164 L93 153 L105 145 L118 139 L132 135 L147 133 L161 133 L173 132 L185 130 L197 127 L208 123 L220 116 L233 110 L248 104 L263 99 L279 97 L295 99 L310 104 L323 113 L334 124 L343 137 L349 151 L354 166 L358 180 L361 194 L364 208 L366 221 L368 234 L369 247 L369 260Z M390 260 L388 275 L385 289 L380 303 L373 316 L366 328 L359 340 L353 353 L347 366 L341 381 L334 396 L327 413 L318 429 L306 444 L292 457 L275 466 L257 470 L238 469 L220 464 L203 456 L187 444 L174 433 L161 421 L150 410 L138 402 L126 394 L113 387 L100 380 L86 373 L73 363 L61 352 L51 339 L44 324 L40 308 L38 292 L37 276 L38 260 L39 244 L40 228 L42 212 L45 196 L49 180 L56 165 L64 151 L76 139 L89 129 L105 122 L121 118 L136 115 L152 114 L166 112 L179 108 L192 103 L206 97 L220 88 L236 80 L253 72 L272 67 L291 65 L310 68 L327 75 L342 86 L354 100 L363 117 L370 134 L374 152 L377 169 L380 185 L383 201 L386 216 L388 230 L389 245 L390 260Z M411 260 L411 277 L409 293 L405 309 L399 325 L392 340 L384 355 L377 370 L369 385 L362 402 L354 420 L345 438 L333 456 L319 472 L302 485 L282 493 L262 496 L241 494 L220 488 L201 477 L184 465 L169 452 L155 439 L141 428 L128 420 L113 412 L98 406 L81 399 L64 391 L48 381 L33 368 L22 352 L13 335 L8 317 L6 298 L7 279 L9 260 L12 242 L15 224 L19 206 L23 188 L29 171 L37 154 L47 139 L60 126 L75 115 L91 107 L109 101 L126 97 L142 94 L158 90 L173 85 L188 78 L203 69 L220 58 L239 48 L259 39 L281 34 L303 33 L324 37 L343 46 L360 60 L373 78 L382 98 L388 119 L392 139 L395 159 L398 177 L400 194 L404 211 L407 227 L410 243 L411 260Z M434 260 L436 279 L435 298 L432 317 L426 335 L419 353 L411 370 L402 387 L393 405 L384 424 L374 443 L362 462 L348 481 L331 497 L311 510 L289 518 L266 521 L243 517 L220 509 L199 498 L181 484 L164 470 L148 458 L133 447 L117 439 L99 432 L81 426 L61 419 L40 411 L21 399 L4 385 L-9 367 L-19 347 L-23 325 L-24 303 L-22 281 L-18 260 L-13 240 L-8 220 L-2 200 L4 181 L11 163 L20 145 L31 128 L45 113 L61 101 L78 91 L96 83 L114 77 L132 72 L149 66 L166 59 L183 49 L201 38 L220 26 L241 15 L265 5 L290 0 L315 0 L338 6 L359 19 L377 36 L390 57 L399 81 L405 105 L408 128 L411 150 L414 170 L417 188 L421 206 L426 224 L431 242 L434 260Z M716 610 L715 612 L714 614 L713 616 L712 618 L711 620 L710 622 L710 624 L709 626 L709 629 L708 631 L706 633 L705 635 L703 637 L700 638 L698 639 L695 638 L692 638 L690 637 L688 636 L686 635 L684 634 L682 633 L680 632 L678 631 L676 630 L675 628 L673 627 L672 625 L671 624 L670 622 L669 620 L668 618 L667 616 L666 614 L665 612 L663 610 L662 608 L661 605 L661 602 L661 599 L662 597 L663 595 L665 593 L668 591 L670 590 L673 590 L676 590 L678 589 L680 589 L682 589 L684 588 L686 587 L688 586 L690 586 L692 585 L694 585 L697 585 L699 586 L701 586 L703 588 L705 589 L707 590 L708 592 L710 593 L712 595 L713 596 L715 598 L716 601 L717 603 L717 605 L717 608 L716 610Z M741 610 L740 614 L737 618 L735 622 L734 626 L732 630 L731 634 L730 638 L729 643 L728 648 L726 653 L724 658 L720 662 L716 665 L711 667 L705 667 L700 667 L695 665 L690 663 L686 660 L682 658 L678 656 L674 654 L670 652 L667 650 L663 649 L659 646 L656 644 L653 641 L651 638 L648 634 L646 630 L644 627 L642 623 L640 619 L638 615 L636 610 L634 605 L632 600 L632 594 L632 589 L634 584 L637 580 L642 576 L647 574 L652 572 L657 571 L662 570 L667 570 L671 569 L675 568 L678 566 L682 564 L686 562 L690 560 L694 559 L699 558 L704 558 L708 560 L713 561 L717 564 L720 567 L724 570 L727 573 L730 576 L733 580 L736 583 L739 587 L741 591 L742 596 L743 601 L742 605 L741 610Z M766 610 L764 616 L761 623 L759 628 L756 634 L755 640 L753 647 L752 654 L751 661 L749 669 L746 676 L741 683 L736 689 L729 693 L721 695 L713 695 L705 694 L697 691 L690 687 L684 683 L678 680 L672 676 L667 674 L661 672 L656 670 L650 667 L644 665 L639 661 L634 657 L630 652 L626 647 L622 641 L619 636 L616 630 L613 624 L610 617 L607 610 L605 603 L603 595 L603 587 L605 579 L608 572 L613 565 L619 560 L627 557 L634 554 L642 553 L649 552 L656 551 L662 549 L667 547 L672 544 L678 540 L684 537 L690 533 L697 531 L704 530 L711 530 L718 532 L725 536 L731 540 L736 545 L741 550 L745 555 L749 560 L753 566 L757 571 L761 577 L764 583 L766 590 L767 596 L767 603 L766 610Z M790 610 L788 619 L785 627 L783 635 L780 643 L779 651 L777 660 L775 670 L773 680 L770 690 L766 700 L760 709 L751 716 L742 721 L731 723 L720 722 L709 720 L699 715 L690 710 L682 705 L674 700 L667 696 L660 693 L652 691 L645 689 L637 686 L628 683 L621 679 L614 674 L607 668 L602 661 L597 653 L593 645 L589 637 L586 628 L582 619 L579 610 L576 600 L575 590 L576 579 L578 569 L583 560 L590 552 L598 546 L608 541 L618 538 L628 536 L637 534 L645 532 L652 529 L659 525 L666 520 L673 515 L681 510 L690 505 L699 502 L709 500 L719 501 L728 504 L737 509 L744 516 L751 523 L757 530 L762 538 L767 545 L772 552 L777 560 L782 567 L786 575 L789 584 L791 592 L791 601 L790 610Z M815 610 L813 621 L811 631 L809 642 L806 652 L804 663 L802 675 L800 687 L797 700 L792 712 L786 724 L777 735 L767 743 L754 748 L741 750 L727 748 L714 744 L701 738 L690 731 L680 724 L671 719 L662 715 L653 712 L643 710 L633 708 L623 706 L612 703 L601 699 L592 692 L583 685 L576 676 L571 666 L566 655 L561 644 L558 633 L554 622 L551 610 L549 598 L548 585 L550 572 L553 560 L560 549 L568 540 L578 532 L590 526 L602 522 L613 518 L624 516 L633 512 L642 508 L651 502 L659 495 L668 488 L679 481 L690 475 L702 471 L715 470 L727 471 L739 476 L749 483 L758 492 L766 502 L772 512 L778 522 L784 531 L790 540 L796 549 L802 558 L807 568 L811 578 L814 588 L815 599 L815 610Z M841 610 L841 623 L839 636 L836 649 L834 662 L831 676 L828 690 L825 705 L821 720 L814 734 L806 748 L795 760 L781 768 L766 773 L750 774 L733 772 L718 766 L703 759 L690 751 L678 743 L667 738 L657 734 L646 731 L634 730 L621 729 L608 728 L594 724 L581 719 L569 712 L558 702 L550 691 L543 679 L538 665 L534 652 L530 638 L527 624 L525 610 L523 595 L523 581 L526 566 L530 552 L538 539 L548 528 L559 518 L572 511 L586 506 L598 501 L610 496 L621 491 L632 485 L642 477 L652 468 L663 459 L676 450 L690 443 L705 439 L720 438 L735 442 L749 448 L761 458 L771 470 L779 482 L787 495 L793 507 L800 518 L806 529 L813 539 L820 549 L827 560 L833 572 L838 584 L840 597 L841 610Z M869 610 L870 626 L868 641 L866 657 L863 673 L859 689 L855 705 L851 722 L844 739 L836 756 L825 771 L811 783 L795 792 L777 797 L758 797 L739 793 L721 787 L705 778 L690 770 L677 762 L664 757 L652 753 L638 752 L624 752 L608 752 L592 751 L575 747 L559 741 L544 732 L532 720 L523 707 L515 691 L510 675 L507 659 L504 643 L502 626 L500 610 L500 593 L501 577 L503 560 L509 544 L517 529 L528 516 L540 505 L554 496 L569 489 L583 482 L596 476 L609 469 L620 460 L632 450 L644 439 L658 428 L673 418 L690 411 L708 407 L726 408 L743 413 L758 422 L772 434 L783 449 L792 464 L800 479 L807 493 L814 506 L821 518 L830 529 L839 541 L848 553 L856 566 L863 580 L867 595 L869 610Z M900 610 L901 628 L900 647 L897 665 L893 684 L888 702 L882 721 L875 740 L867 759 L856 776 L843 792 L826 805 L808 814 L787 818 L766 818 L745 814 L725 806 L706 797 L690 789 L675 782 L661 777 L646 775 L630 774 L613 776 L594 776 L574 775 L554 772 L536 764 L519 753 L506 739 L495 722 L488 704 L484 685 L481 666 L480 647 L479 628 L478 610 L478 591 L480 573 L483 554 L488 537 L497 520 L508 505 L521 492 L536 481 L551 471 L566 462 L581 454 L594 444 L608 434 L622 422 L636 409 L652 397 L670 386 L690 379 L711 376 L731 378 L750 385 L767 397 L782 413 L794 430 L803 448 L811 465 L819 481 L827 495 L836 508 L847 520 L858 532 L869 545 L880 559 L889 575 L896 592 L900 610Z M788 140 L788 142 L788 145 L787 147 L786 150 L785 152 L784 154 L783 156 L782 158 L780 160 L778 161 L776 163 L773 163 L771 163 L769 163 L766 163 L764 163 L762 162 L760 162 L758 162 L756 162 L754 163 L752 163 L749 164 L746 164 L744 163 L741 162 L739 161 L738 159 L737 156 L736 154 L736 151 L736 149 L736 146 L736 144 L736 142 L736 140 L735 138 L735 136 L735 133 L736 131 L736 129 L737 127 L739 125 L740 123 L742 122 L743 120 L745 119 L747 117 L749 116 L751 114 L753 113 L755 112 L757 111 L760 111 L763 111 L765 112 L767 114 L769 116 L770 118 L771 120 L772 122 L774 124 L775 125 L776 126 L778 127 L780 128 L782 130 L784 131 L786 133 L787 135 L788 138 L788 140Z M818 140 L818 145 L816 150 L815 155 L812 159 L810 163 L808 168 L805 172 L802 175 L799 179 L795 182 L791 184 L786 185 L782 186 L777 186 L772 186 L768 185 L764 185 L760 185 L756 185 L752 186 L747 187 L743 188 L737 188 L732 188 L727 187 L723 185 L719 181 L716 177 L714 172 L713 167 L713 162 L713 157 L713 153 L713 148 L713 144 L712 140 L712 136 L711 131 L711 127 L711 122 L712 118 L714 113 L716 109 L719 106 L723 103 L726 99 L729 96 L733 93 L737 90 L741 87 L745 85 L750 83 L755 82 L760 83 L765 84 L769 86 L773 90 L777 94 L780 98 L782 102 L784 105 L787 108 L790 110 L793 112 L797 114 L801 116 L806 119 L810 122 L813 126 L816 130 L817 135 L818 140Z M848 140 L847 148 L845 155 L841 162 L838 168 L834 174 L830 180 L826 186 L821 191 L816 196 L811 201 L805 204 L799 207 L792 209 L785 209 L779 209 L772 209 L766 209 L760 209 L754 210 L747 211 L741 213 L733 214 L725 214 L718 213 L710 211 L704 207 L699 201 L695 195 L693 187 L692 180 L691 172 L692 165 L692 158 L692 152 L691 146 L690 140 L688 134 L687 127 L686 120 L686 113 L687 106 L689 99 L693 93 L697 87 L702 82 L708 77 L713 73 L719 69 L725 65 L731 61 L738 58 L745 56 L753 55 L760 56 L767 58 L774 62 L780 67 L785 73 L789 78 L793 84 L796 88 L800 92 L805 95 L810 98 L817 100 L824 103 L830 107 L837 112 L842 118 L846 125 L848 132 L848 140Z M879 140 L876 150 L872 160 L867 169 L862 177 L856 185 L851 192 L845 200 L839 207 L833 213 L827 219 L819 225 L811 229 L803 231 L794 233 L785 234 L777 234 L768 234 L760 235 L752 236 L743 238 L733 239 L723 240 L713 240 L703 239 L694 235 L686 229 L679 221 L675 212 L672 201 L671 191 L671 181 L672 172 L672 164 L671 156 L670 148 L667 140 L664 132 L661 123 L660 113 L659 103 L660 93 L663 84 L668 75 L674 68 L681 61 L689 55 L697 49 L705 44 L713 40 L722 35 L731 32 L741 30 L750 29 L760 31 L769 34 L778 39 L785 45 L792 52 L798 59 L803 66 L808 71 L814 76 L821 79 L829 82 L838 86 L847 90 L857 95 L865 102 L872 110 L877 119 L879 130 L879 140Z M908 140 L904 153 L898 164 L891 175 L884 185 L877 194 L870 203 L863 212 L857 221 L850 230 L842 238 L833 245 L824 251 L814 255 L803 258 L792 260 L781 261 L771 262 L760 263 L749 264 L738 266 L726 267 L714 267 L701 266 L689 263 L678 258 L668 249 L661 239 L656 227 L653 215 L653 202 L653 190 L653 179 L653 169 L651 159 L648 150 L644 140 L639 129 L635 118 L632 106 L631 93 L632 80 L636 68 L642 57 L650 48 L659 39 L669 32 L680 26 L691 20 L702 16 L713 11 L725 8 L736 6 L748 5 L760 7 L771 11 L782 17 L791 24 L799 32 L807 40 L814 47 L821 53 L829 58 L838 62 L849 66 L860 70 L873 75 L884 82 L895 91 L903 102 L908 114 L910 127 L908 140Z M146 760 L146 762 L145 764 L145 767 L144 769 L144 771 L143 773 L141 775 L140 776 L138 778 L136 779 L134 780 L132 781 L130 782 L129 784 L127 785 L125 787 L122 788 L120 789 L117 789 L115 789 L113 788 L110 786 L109 784 L107 782 L106 780 L105 778 L104 776 L103 774 L102 773 L101 771 L99 770 L97 768 L96 767 L94 765 L93 762 L92 760 L92 758 L92 755 L93 753 L94 750 L95 748 L96 746 L97 744 L98 742 L100 740 L102 738 L104 737 L106 736 L108 735 L111 735 L113 735 L116 736 L118 737 L120 738 L122 739 L124 739 L126 739 L128 739 L130 739 L132 739 L135 739 L137 739 L140 740 L142 741 L144 743 L145 745 L146 748 L146 750 L146 753 L146 755 L146 758 L146 760Z M170 760 L170 764 L169 769 L169 773 L168 778 L167 782 L165 786 L163 790 L160 793 L156 796 L153 799 L149 801 L145 804 L142 806 L138 809 L134 811 L130 814 L125 816 L120 817 L115 817 L110 816 L105 814 L101 811 L98 807 L95 803 L93 798 L91 794 L89 791 L87 788 L85 785 L81 782 L78 780 L74 777 L70 773 L67 769 L65 765 L63 760 L63 755 L63 750 L65 745 L66 741 L69 736 L71 732 L74 728 L77 724 L81 721 L84 717 L88 715 L93 713 L97 712 L102 711 L107 712 L112 713 L116 715 L120 716 L124 717 L127 718 L131 718 L136 717 L140 717 L145 716 L151 716 L156 717 L161 719 L165 722 L168 726 L170 731 L172 736 L172 741 L172 746 L171 751 L171 756 L170 760Z M193 760 L192 766 L192 773 L192 779 L192 786 L190 793 L188 799 L185 805 L181 811 L176 816 L170 820 L165 824 L159 828 L153 831 L147 835 L141 838 L134 841 L127 844 L120 845 L113 845 L105 843 L99 840 L93 835 L88 829 L84 822 L81 816 L78 810 L75 805 L71 801 L67 797 L62 794 L56 790 L49 786 L44 780 L38 774 L35 767 L32 760 L32 752 L33 745 L36 737 L39 731 L43 724 L48 718 L52 713 L57 707 L62 702 L68 698 L74 694 L80 691 L87 689 L94 689 L101 689 L108 690 L114 692 L120 693 L126 695 L131 695 L138 695 L144 694 L151 693 L159 692 L167 693 L175 695 L182 698 L188 703 L192 709 L195 717 L196 724 L196 732 L196 740 L195 747 L194 754 L193 760Z M214 760 L215 768 L215 777 L216 786 L216 795 L215 804 L212 813 L208 822 L203 830 L197 837 L189 842 L181 848 L173 852 L165 857 L157 861 L148 865 L139 868 L130 871 L120 872 L110 871 L101 868 L92 863 L85 857 L79 849 L73 841 L69 833 L65 826 L60 820 L55 815 L48 810 L41 806 L32 801 L23 795 L15 788 L8 780 L3 770 L1 760 L1 750 L3 739 L7 730 L12 721 L19 713 L25 705 L32 698 L38 692 L45 685 L52 679 L60 674 L68 670 L77 668 L86 666 L95 666 L104 667 L112 668 L120 670 L128 670 L136 671 L144 670 L153 669 L163 668 L173 668 L184 669 L194 672 L203 677 L210 684 L216 693 L219 703 L220 713 L219 724 L218 734 L216 743 L215 752 L214 760Z M236 760 L237 770 L238 781 L240 792 L241 804 L240 816 L238 828 L233 839 L227 850 L218 858 L209 866 L199 872 L188 878 L177 883 L166 887 L155 891 L144 894 L132 896 L120 897 L108 895 L97 891 L86 885 L77 877 L70 868 L63 859 L57 850 L51 842 L45 835 L37 829 L28 824 L18 819 L7 813 L-4 805 L-15 796 L-23 785 L-29 773 L-32 760 L-31 747 L-27 734 L-21 722 L-13 711 L-5 702 L4 693 L13 685 L21 677 L29 669 L38 662 L47 656 L57 650 L67 646 L78 643 L88 642 L99 642 L110 643 L120 644 L130 645 L140 644 L151 644 L163 643 L175 642 L188 642 L201 645 L213 649 L223 657 L232 666 L238 678 L241 690 L242 703 L241 716 L239 728 L237 739 L236 750 L236 760Z M257 760 L259 772 L262 785 L266 799 L268 814 L268 829 L265 844 L260 858 L252 870 L241 881 L229 890 L216 897 L202 903 L189 908 L175 912 L162 915 L148 918 L134 920 L120 920 L106 918 L93 913 L81 906 L70 897 L61 887 L52 877 L45 867 L37 859 L29 851 L19 845 L7 839 L-6 833 L-20 825 L-34 816 L-46 804 L-56 791 L-62 776 L-64 760 L-62 744 L-56 729 L-47 715 L-37 703 L-26 692 L-16 682 L-5 672 L5 663 L14 654 L24 645 L34 637 L45 630 L56 624 L69 620 L82 617 L95 616 L107 616 L120 617 L133 617 L145 617 L159 616 L173 616 L187 616 L202 617 L217 621 L231 628 L243 637 L252 649 L258 663 L261 678 L262 694 L260 709 L258 723 L257 736 L256 748 L257 760Z' fill='none' stroke='%238FB4E8' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");--navy:#0A1A2F;--ink:#000814;--gold:#FFC400;--flame:#FF4D3D;--steel:#8FB4E8;--mint:#43E0A8;--violet:#B69CFF;--mut:#a9b8cf;--line:rgba(255,255,255,.12);--panel:rgba(13,30,52,.78);--panel2:rgba(255,255,255,.04);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:16px}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 700px at 78% -10%,rgba(255,196,0,.10),transparent 60%),radial-gradient(900px 600px at 0% 20%,rgba(143,180,232,.10),transparent 60%),linear-gradient(180deg,#0A1A2F 0,#06111f 60%,#000814 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:var(--topo);background-size:900px 900px;z-index:0}
+a{color:var(--steel)}
+.pg{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:12px 16px 40px}
+.pg-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0 10px}
+.pg-logo{display:flex;align-items:center;text-decoration:none}
+.pg-logo svg{height:26px;width:auto}
+.pg-crumb{color:var(--mut);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.pg-crumb b{color:var(--gold);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem;border:1px solid rgba(255,196,0,.45);border-radius:999px;padding:3px 10px;margin-right:6px}
+.pg-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pg-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#dfe8f6;text-decoration:none;font-size:.88rem}
+.pg-chip:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.pg-hero{margin:4px 0 14px}
+.pg-hero h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.1;margin:.1em 0 .25em;letter-spacing:-.01em}
+.pg-hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFC400,#FF4D3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-hero p{margin:0;color:#d5dfee;max-width:74ch}
+.pg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pg-tab{font:inherit;font-size:.92rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cfdbec;cursor:pointer}
+.pg-tab[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.pg-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}}
+.pg-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+.pg-card+.pg-card{margin-top:14px}
+.pg-card h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
+.pg-stage{padding:10px;position:relative}
+.pg-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,rgba(20,44,74,.9),rgba(2,10,22,.95))}
+.pg-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.pg-canvas-wrap.drag canvas{cursor:grab}
+.pg-canvas-wrap.dragging canvas{cursor:grabbing}
+.pg-hud{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 10px;min-height:28px}
+.pg-hud span{font:600 .8rem/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(0,8,20,.72);border:1px solid var(--line);color:#e6eefb}
+.pg-hud span.g{color:var(--gold);border-color:rgba(255,196,0,.45)}
+.pg-hud span.r{color:var(--flame);border-color:rgba(255,77,61,.5)}
+.pg-hud span.s{color:var(--steel)}
+.pg-hud span.m{color:var(--mint);border-color:rgba(67,224,168,.45)}
+.pg-hint{position:absolute;right:10px;bottom:10px;font-size:.78rem;color:var(--mut);background:rgba(0,8,20,.6);border-radius:999px;padding:4px 10px;pointer-events:none}
+.pg-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 4px 2px;font-size:.86rem;color:var(--mut)}
+.pg-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pg-legend i.sq{border-radius:2px}
+.pg-player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 2px 2px}
+.pg-player .pg-step{margin-left:auto;font:600 .9rem var(--mono);color:var(--mut)}
+.pg-btn{font:inherit;font-size:.95rem;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:#12294a;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}
+.pg-btn:hover{background:#1a3a66}
+.pg-btn.pri{background:linear-gradient(180deg,#FFD23D,#FFC400);color:var(--navy);border-color:#FFC400;font-weight:700;box-shadow:0 6px 18px -8px rgba(255,196,0,.7)}
+.pg-btn.pri:hover{filter:brightness(1.05)}
+.pg-btn.ghost{background:transparent;color:var(--steel)}
+.pg-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pg-btn.sm{min-height:38px;padding:4px 12px;font-size:.88rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pg-ctl{margin:2px 0 12px}
+.pg-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.95rem}
+.pg-ctl output{font:700 .95rem var(--mono);color:var(--gold);white-space:nowrap}
+.pg-ctl small{display:block;color:var(--mut);font-size:.8rem;line-height:1.3;margin-top:-2px}
+.pg-ctl.c-steel output{color:var(--steel)}.pg-ctl.c-mint output{color:var(--mint)}.pg-ctl.c-flame output{color:var(--flame)}.pg-ctl.c-violet output{color:var(--violet)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0;touch-action:pan-y;--fill:50%;--c:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.18) var(--fill) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--c);margin-top:-11px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--c)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.pg-presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.pg-presets .pg-btn{min-height:36px;padding:3px 11px;font:600 .85rem var(--mono);border-radius:999px}
+.pg-presets .pg-btn[aria-pressed=true]{background:rgba(255,196,0,.18);border-color:var(--gold);color:var(--gold)}
+.pg-toggle{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-size:.95rem}
+.pg-toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.pg-mission{border-color:rgba(255,196,0,.5);background:linear-gradient(180deg,rgba(255,196,0,.09),rgba(13,30,52,.82) 40%)}
+.pg-mhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pg-mhead h2{margin:0;color:var(--gold)}
+.pg-stars{margin-left:auto;font:700 .9rem var(--mono);color:var(--gold);white-space:nowrap}
+.pg-dots{display:flex;gap:6px;margin:2px 0 10px;flex-wrap:wrap}
+.pg-dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font:700 .8rem var(--mono);cursor:pointer;padding:0}
+.pg-dots button.on{border-color:var(--gold);color:var(--gold)}
+.pg-dots button.won{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.pg-mtitle{font-size:1.12rem;font-weight:700;margin:0 0 4px;line-height:1.25}
+.pg-mtext{margin:0 0 10px;color:#e3eaf6}
+.pg-mtext b,.pg-explain b{color:var(--gold)}
+.pg-answer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.pg-answer input{width:8.5em;min-height:44px;font:700 1rem var(--mono);color:#fff;background:#0a1d34;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.pg-choices{display:grid;gap:6px;margin:4px 0 8px}
+.pg-choices button{text-align:left;font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0f2442;color:#fff;cursor:pointer}
+.pg-choices button[aria-pressed=true]{border-color:var(--gold);background:rgba(255,196,0,.12)}
+.pg-choices button.right{border-color:var(--mint);background:rgba(67,224,168,.15)}
+.pg-choices button.wrong{border-color:var(--flame);background:rgba(255,77,61,.12)}
+.pg-feedback{border-radius:12px;padding:10px 12px;margin:8px 0 6px;font-size:.95rem;display:none}
+.pg-feedback.show{display:block;animation:pgpop .35s ease}
+.pg-feedback.ok{background:rgba(67,224,168,.12);border:1px solid rgba(67,224,168,.5)}
+.pg-feedback.no{background:rgba(255,77,61,.10);border:1px solid rgba(255,77,61,.45)}
+.pg-feedback.info{background:rgba(143,180,232,.10);border:1px solid rgba(143,180,232,.4)}
+.pg-feedback strong{display:block;margin-bottom:2px}
+.pg-explain{color:#dbe5f3;font-size:.93rem;margin-top:4px}
+.pg-mnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pg-goal{display:flex;align-items:center;gap:8px;font:600 .9rem var(--mono);color:var(--mut);margin:4px 0}
+.pg-goal .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.pg-goal .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC400,#43E0A8);width:0;transition:width .2s}
+.pg-math{font:500 .92rem/1.55 var(--mono);color:#dfe8f6;overflow-x:auto}
+.pg-math .ln{white-space:pre-wrap;padding:2px 0}
+.pg-math .ln.hd{font:700 .74rem Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.pg-math .ln.hd:first-child{margin-top:0}
+.pg-math .ln.big{font-size:1.02rem}
+.pg-math .ln.note{font:400 .84rem/1.4 Inter,system-ui,sans-serif;color:var(--mut)}
+.v{font-weight:700;border-radius:6px;padding:0 4px;white-space:nowrap}
+.v.gold{color:var(--gold);background:rgba(255,196,0,.10)}.v.steel{color:var(--steel);background:rgba(143,180,232,.10)}.v.flame{color:var(--flame);background:rgba(255,77,61,.10)}.v.mint{color:var(--mint);background:rgba(67,224,168,.10)}.v.violet{color:var(--violet);background:rgba(182,156,255,.10)}.v.w{color:#fff;background:rgba(255,255,255,.08)}
+.pg-foot{margin-top:22px;color:var(--mut);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.pg-foot a{color:var(--steel)}
+.pg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pg-confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pgpop{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
+.pg,.pg-grid>*{min-width:0}
+@media(max-width:560px){.pg{padding:10px 12px 32px}.pg-crumb{flex:1 1 100%;font-size:.84rem}.pg-links{margin-left:0;width:100%}.pg-card{padding:12px}.pg-hud span{font-size:.72rem;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head><body>
+<noscript>This playground needs JavaScript. The numbers are all in the Episode 10 video and worksheet.</noscript>
+<script id="pg-kit">
+/* Kinvecta playground kit: shared chrome, controls, missions, math panel and drawing helpers.
+   Kept in tools/playground-kit/ and copied into every playground by tools/sync_playground_kit.py.
+   Everything runs in the browser; nothing is sent anywhere. */
+'use strict';
+const PG = (() => {
+  const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
+    mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
+  const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
+  const nf = new Intl.NumberFormat('en-US');
+
+  /* ---------- small helpers ---------- */
+  function fmt(v, d = 4) {
+    if (v === null || v === undefined) return '–';
+    if (typeof v === 'string') return v;
+    if (v === 0 || Object.is(v, -0)) return '0';
+    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
+    const a = Math.abs(v);
+    let s;
+    if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
+    else s = String(Number(v.toPrecision(d)));
+    return s.replace(/^-/, '−');
+  }
+  const fint = n => nf.format(n);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+  function el(tag, attrs, kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(c => c != null && e.append(c));
+    return e;
+  }
+  /* coloured value for the math panel: v(3.2,'gold') */
+  const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
+  const store = {
+    get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
+    set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { /* storage off: fine */ } }
+  };
+
+  /* ---------- drawing ---------- */
+  function view(box, x0, x1, y0, y1) {
+    const V = { box, x0, x1, y0, y1 };
+    V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
+    V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
+    V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
+    V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
+    V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+    return V;
+  }
+  function niceStep(span, target) {
+    const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  }
+  function grid(g, V, o = {}) {
+    const b = V.box, fs = o.size || 12;
+    const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
+    g.save(); g.lineWidth = 1;
+    for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
+      g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
+      if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
+    }
+    for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
+      g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
+      if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
+    }
+    if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
+    if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
+    g.restore();
+  }
+  function path(g, pts, o = {}) {
+    if (pts.length < 2) return;
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
+    if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
+    g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+    g.restore();
+  }
+  function curve(g, V, f, o = {}) {
+    const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
+    for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
+    if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
+    path(g, pts, o);
+  }
+  function dot(g, x, y, r, color, o = {}) {
+    g.save();
+    if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
+    g.fillStyle = color; g.beginPath();
+    if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill(); g.shadowBlur = 0;
+    if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
+    if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  }
+  function text(g, s, x, y, o = {}) {
+    g.save(); g.font = `${o.weight || 500} ${o.size || 13}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
+    g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
+    if (o.bg) {
+      const m = g.measureText(s), w = m.width, h = (o.size || 13) * 1.25, px = 6;
+      const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+      g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
+    }
+    g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
+  }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function arrow(g, x1, y1, x2, y2, o = {}) {
+    const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 1) return;
+    g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
+    if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
+    g.setLineDash(o.dash || []);
+    const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
+    g.restore();
+  }
+  /* height colour ramp: deep navy -> steel -> mint -> gold -> flame */
+  const RAMP = [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]];
+  function ramp(t, a = 1) {
+    t = clamp(t, 0, 1); let i = 0; while (i < RAMP.length - 2 && t > RAMP[i + 1][0]) i++;
+    const [t0, c0] = RAMP[i], [t1, c1] = RAMP[i + 1], u = (t - t0) / (t1 - t0);
+    return `rgba(${Math.round(lerp(c0[0], c1[0], u))},${Math.round(lerp(c0[1], c1[1], u))},${Math.round(lerp(c0[2], c1[2], u))},${a})`;
+  }
+  /* filled contour-style heat map of f over a view (coarse cells, smooth enough) */
+  function heat(g, V, f, o = {}) {
+    const b = V.box, cell = o.cell || 6, zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin));
+    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
+      const z = f(V.ix(px + cell / 2), V.iy(py + cell / 2)); g.fillStyle = ramp(Math.sqrt(clamp(tf(z), 0, 1)), o.alpha || .55); g.fillRect(px, py, cell + .5, cell + .5);
+    }
+    if (o.levels) {
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
+      o.levels.forEach(L => { marching(g, V, f, L, cell); });
+      g.restore();
+    }
+  }
+  function marching(g, V, f, L, cell) {
+    const b = V.box; g.beginPath();
+    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
+      const x0 = V.ix(px), x1 = V.ix(px + cell), y0 = V.iy(py), y1 = V.iy(py + cell);
+      const a = f(x0, y0) - L, bb = f(x1, y0) - L, c = f(x1, y1) - L, d = f(x0, y1) - L, pts = [];
+      const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
+      e(a, bb, [px, py], [px + cell, py]); e(bb, c, [px + cell, py], [px + cell, py + cell]); e(c, d, [px + cell, py + cell], [px, py + cell]); e(d, a, [px, py + cell], [px, py]);
+      if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); } }
+    }
+    g.stroke();
+  }
+
+  /* ---------- 3D surface (orbit by dragging empty space) ---------- */
+  function surface(o) {
+    const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1 };
+    S.project = (x, y, z, w, h) => {
+      const sx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), sy = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]);
+      const sz = (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
+      const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy;
+      const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch), Yr = Y * cp - sz * sp, Zr = Y * sp + sz * cp;
+      const s = Math.min(w, h * 1.45) * 0.78;
+      return [w / 2 + X * s, h * 0.56 - Zr * s, Yr];
+    };
+    S.draw = (g, w, h, extra = {}) => {
+      const n = S.n, P = [], quads = [];
+      for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y); P[j][i] = { p: S.project(x, y, z, w, h), z }; } }
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
+        quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: (b.z - a.z) - (d.z - a.z) });
+      }
+      quads.sort((q1, q2) => q2.depth - q1.depth);
+      const zspan = S.zr[1] - S.zr[0];
+      for (const q of quads) {
+        const t = (q.z - S.zr[0]) / zspan, lit = clamp(.78 + q.sh / zspan * 3, .45, 1.15);
+        g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+        g.fillStyle = ramp(Math.sqrt(clamp(t, 0, 1)) * lit, .92); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1; g.stroke();
+      }
+      (extra.paths || []).forEach(pp => {
+        const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
+        path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
+        if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
+      });
+      (extra.balls || []).forEach(bl => { const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); dot(g, p[0], p[1], bl.r || 9, bl.color, { square: bl.square }); });
+    };
+    S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
+    return S;
+  }
+
+  /* ---------- confetti ---------- */
+  function confetti() {
+    if (RM.matches) return;
+    const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
+    const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
+    const cols = [C.gold, C.flame, C.mint, C.steel, '#fff'], ps = [];
+    for (let i = 0; i < 90; i++) ps.push({ x: innerWidth * (.3 + Math.random() * .4), y: innerHeight * .35, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 6 + 3, c: cols[i % 5], a: Math.random() * 6 });
+    let t0 = performance.now();
+    (function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
+      ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+      if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
+  }
+
+  /* Read a typed answer: '1,009', '−0.5', '1/3', '2 / 15' and '35%' (read as 35) all work. */
+  function num(v) {
+    const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
+    const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
+    if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
+    return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
+  }
+
+  /* ---------- page chrome ---------- */
+  let CFG = null, ROOT = null, scenes = [], active = null;
+  function start(cfg) {
+    CFG = cfg;
+    document.body.innerHTML = '';
+    const pageHref = cfg.page, logo = LOGO;
+    ROOT = el('div', { class: 'pg' });
+    const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
+      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
+      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
+      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
+      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
+    ]);
+    ROOT.append(el('header', { class: 'pg-top' }, [
+      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
+      el('span', { class: 'pg-crumb', html: `<b>Playground</b> Episode ${cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
+    ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), el('p', { html: cfg.lead || '' })]));
+    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
+    if (cfg.scenes.length > 1) ROOT.append(tabs);
+    const host = el('div'); ROOT.append(host);
+    ROOT.append(el('footer', { class: 'pg-foot' }, [
+      el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
+      pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
+    document.body.append(ROOT);
+    scenes = cfg.scenes.map((sc, i) => {
+      const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
+      tabs.append(t);
+      return { cfg: sc, tab: t, node: null, api: null };
+    });
+    const want = (location.hash || '').slice(1), idx = Math.max(0, scenes.findIndex(s => s.cfg.id === want));
+    show(idx, false);
+    window.addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.cfg.id === location.hash.slice(1)); if (i >= 0 && scenes[i] !== active) show(i, false); });
+    function show(i, push) {
+      scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
+      const s = scenes[i]; active = s;
+      if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); }
+      s.node.hidden = false; s.api._redraw();
+      if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
+    }
+  }
+
+  /* ---------- one scene ---------- */
+  function sceneApi(node, sc) {
+    const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
+    grid.append(main, side); node.append(grid);
+    if (sc.intro) main.append(el('p', { class: 'pg-hero', style: 'margin:0 0 10px;color:#d5dfee', html: sc.intro }));
+    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
+    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
+    const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
+    const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
+    side.append(missionSlot, ctlCard, mathCard);
+    let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [];
+    const A = { node, state: {}, C, fmt, v, el };
+    A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
+    function drawAll() {
+      drawFns.forEach(f => f());
+      if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
+      if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+      changeFns.forEach(f => f());
+    }
+    A._redraw = () => drawAll();
+    A._pause = () => pauseFns.forEach(f => f());
+    A._ready = () => readyFns.forEach(f => f());
+    A.onChange = f => changeFns.push(f);
+    A.math = f => { mathFn = f; };
+    A.hud = f => { hudFn = f; };
+    A.describe = f => { descFn = f; };
+    A.side = side; A.main = main;
+    A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
+
+    /* stage with a responsive, HiDPI canvas */
+    A.stage = (o = {}) => {
+      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' });
+      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
+      wrap.append(cv);
+      if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
+      stageCard.append(hud, wrap);
+      if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
+      const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
+      const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
+      function size() {
+        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
+        wrap.style.height = h + 'px'; const d = devicePixelRatio || 1;
+        if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+        St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
+      }
+      St.draw = fn => drawFns.push(() => { size(); St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); if (descFn) cv.setAttribute('aria-label', descFn()); });
+      if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
+      /* dragging: St.drag({hit(x,y)->id|null, move(id,x,y), end(id)}) ; empty-space drags go to onOrbit(dx,dy) */
+      let act = null, last = null;
+      const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
+      const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
+      cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
+      cv.addEventListener('pointerdown', e => {
+        const [x, y] = pos(e), hh = hitAny(x, y);
+        if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
+        else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
+      });
+      cv.addEventListener('pointermove', e => {
+        const [x, y] = pos(e);
+        if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
+        if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
+        act.h.move(act.id, x, y, false); A.redraw();
+      });
+      const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
+      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+      return St;
+    };
+
+    /* controls */
+    A.slider = o => {
+      const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
+      const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value });
+      const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), inp]);
+      if (o.help) box.append(el('small', { html: o.help }));
+      (o.into || ctlCard).append(box);
+      const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
+      inp.style.setProperty('--c', col);
+      const S = { el: inp, box, value: +o.value, def: +o.value };
+      const paint = () => { const f = (S.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--fill', f + '%'); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
+      S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
+      inp.addEventListener('input', () => { S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
+      paint(); return S;
+    };
+    A.presets = (label, list, onPick, isOn) => {
+      const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
+      if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
+      const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { onPick(p); A.redraw(); } }); box.append(b); return [b, p]; });
+      ctlCard.append(box);
+      if (isOn) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!isOn(p)))));
+      return box;
+    };
+    A.toggle = o => {
+      const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
+      const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
+      const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
+      inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
+      return T;
+    };
+    A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
+    A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
+
+    /* step player under the figure */
+    A.player = o => {
+      const P = { k: 0, running: false, doneFns: [], acc: 0 };
+      const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
+      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
+      const lab = el('span', { class: 'pg-step' });
+      stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
+      const N = () => Math.max(0, o.n());
+      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
+      P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
+      let lastT = 0;
+      function tick(t) {
+        if (!P.running) return;
+        const dt = Math.min(100, t - lastT); lastT = t; const n = N();
+        const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
+        P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
+        const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
+        if (P.running) requestAnimationFrame(tick);
+      }
+      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
+      P.reset = () => { P.stop(); P.set(0); };
+      P.onDone = f => P.doneFns.push(f);
+      bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
+      bRun.onclick = () => (P.running ? P.stop() : P.run());
+      bSkip.onclick = () => { P.stop(); P.set(N()); };
+      bReset.onclick = () => P.reset();
+      pauseFns.push(P.stop); readyFns.push(() => P.set(0));
+      document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
+      A.player_ = P; return P;
+    };
+
+    /* missions: predict (number or choice) or goal (reach a state) */
+    A.missions = (list, o = {}) => {
+      const key = 'pg:' + (CFG.id || location.pathname) + ':' + sc.id;
+      const won = store.get(key, {});
+      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
+      let i = 0, phase = 'ask', guess = null, goalT = 0;
+      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), stars = el('span', { class: 'pg-stars' }); head.append(stars);
+      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
+      const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
+      function paintDots() {
+        dots.innerHTML = ''; list.forEach((m, j) => dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (won[j] ? 'won' : ''), 'aria-label': `Mission ${j + 1}${won[j] ? ', done' : ''}`, text: won[j] ? '★' : String(j + 1), onclick: () => go(j) })));
+        const n = Object.keys(won).filter(k => won[k]).length; stars.textContent = `★ ${n} / ${list.length}`;
+      }
+      function win() { if (!won[i]) { won[i] = true; store.set(key, won); confetti(); } paintDots(); }
+      function go(j) {
+        i = clamp(j, 0, list.length); phase = 'ask'; guess = null; goalT = 0;
+        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
+        const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
+      }
+      function render(fb) {
+        const m = list[i]; body.innerHTML = '';
+        body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
+        if (m.goal) {
+          const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
+          A._goalBar = bar;
+        } else if (m.choices) {
+          const box = el('div', { class: 'pg-choices' });
+          m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: c, onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
+          body.append(box);
+        } else if (m.number) {
+          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
+          inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
+          body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
+        }
+        const nav = el('div', { class: 'pg-mnav' });
+        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
+        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
+        if (phase === 'done' || (m.goal && won[i])) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
+        else nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Skip', onclick: () => go(i + 1) }));
+        if (m.hint && phase === 'ask') nav.append(el('details', { style: 'width:100%;margin-top:4px;color:var(--mut);font-size:.9rem', html: `<summary style="cursor:pointer;min-height:32px">Hint</summary>${m.hint}` }));
+        const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
+        body.append(f, nav);
+      }
+      function lock() {
+        const m = list[i];
+        if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
+        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(parseFloat(String(guess).replace('−', '-'))))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
+        if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
+        else reveal();
+      }
+      function reveal() {
+        const m = list[i]; phase = 'done'; let ok, msg = '';
+        if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; }
+        else { const g = parseFloat(String(guess).replace('−', '-')), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
+        if (ok) win();
+        render(ok ? { cls: 'ok', title: m.okTitle || 'Spot on! ★', msg } : { cls: 'no', title: m.noTitle || 'Not quite.', msg });
+      }
+      A.onChange(() => {
+        const m = list[i]; if (!m || !m.goal) return;
+        const r = m.goal(A); const p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
+        if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
+        if (p.done && phase !== 'done') { phase = 'done'; win(); render({ cls: 'ok', title: m.okTitle || 'You did it! ★', msg: p.msg || '' }); A._goalBar = null; }
+      });
+      readyFns.push(() => go(0));
+      A.reveal = reveal;
+      return { go };
+    };
+    return A;
+  }
+
+  return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, ramp, heat, surface, confetti, roundRect, store, RM };
+})();
+
+</script>
+<script>
+const { C, fmt, fint, v, view, grid, path, curve, dot, text, arrow, clamp, lerp, ease } = PG;
+const BASE = 'https://kinvecta.github.io/how-llms-work/';
+
+/* ---------- the episode's data and maths (Episode 7's three dots) ---------- */
+const U = [1, 2, 3], Y = [2, 4, 5];                       // inputs and heights of the three dots
+const LAM = (17 + Math.sqrt(265)) / 3, LIM_MEAN = 2 / LAM;  // steepest curvature of the mean loss, and the safe limit 0.1803
+const errs = (W, b) => Y.map((y, i) => y - (W * U[i] + b));
+const mse = (W, b) => errs(W, b).reduce((s, e) => s + e * e, 0) / 3;
+const dgrad = (W, b) => errs(W, b).map((e, i) => [-2 * U[i] * e, -2 * e]);   // one dot's slopes: -2*u*e and -2*e
+const gmean = (W, b) => { const g = dgrad(W, b); return [(g[0][0] + g[1][0] + g[2][0]) / 3, (g[0][1] + g[1][1] + g[2][1]) / 3]; };
+const mulberry = seed => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const sgn = x => (x < 0 ? '−' : '');
+
+/* smooth transitions: an.get(key, target) glides to a new target over ~250 ms (snaps with reduced motion) */
+function anim(A, dur = 250) {
+  const M = {}; let raf = 0, kicked = -1e9;
+  const now = () => performance.now();
+  const u = t0 => (PG.RM.matches ? 1 : ease(clamp((now() - t0) / dur, 0, 1)));
+  const live = () => now() - kicked < dur || Object.values(M).some(o => now() - o.t0 < dur);
+  const loop = () => { raf = 0; A.redraw(); if (live()) raf = requestAnimationFrame(loop); };
+  const ensure = () => { if (!raf) raf = requestAnimationFrame(loop); };
+  return {
+    get(k, target) {
+      const o = M[k]; if (!o) { M[k] = { from: target, to: target, t0: -1e9 }; return target; }
+      if (o.to !== target) { o.from = lerp(o.from, o.to, u(o.t0)); o.to = target; o.t0 = now(); ensure(); }
+      return lerp(o.from, o.to, u(o.t0));
+    },
+    kick() { kicked = now(); ensure(); },
+    u(t0) { return u(t0); }
+  };
+}
+const labelPow = e => (e >= 6 ? '1M' : e >= 3 ? Math.pow(10, e - 3) + 'k' : e >= 0 ? String(Math.pow(10, e)) : String(Math.pow(10, e)));
+
+/* ================= scene 1: the mean against the sum ================= */
+function meanSum(A) {
+  const an = anim(A), NS = 8;
+  const S = { mode: 'mean', eta: 0.1, copies: 1, walks: {} };
+  const N = () => 3 * S.copies, lim = (m = S.mode) => (m === 'sum' ? LIM_MEAN / N() : LIM_MEAN);
+  function walkOf(mode) {
+    const mult = mode === 'sum' ? N() : 1; let p = [2, 0]; const pts = [p.slice()], sc = [mse(2, 0)];
+    for (let k = 0; k < NS; k++) {
+      const g = gmean(p[0], p[1]); p = [p[0] - S.eta * mult * g[0], p[1] - S.eta * mult * g[1]]; pts.push(p.slice());
+      const s = mse(p[0], p[1]); sc.push(isFinite(s) ? Math.min(s, 1e6) : 1e6);
+    }
+    return { pts, sc };
+  }
+  const cur = () => S.walks[S.mode];
+  const st = A.stage({ aspect: 1.5, aspectMobile: 0.66, label: 'Mean against sum',
+    legend: [{ color: C.gold, label: 'average the slopes (mean)' }, { color: C.flame, label: 'add them up (sum)' }, { color: C.steel, label: 'line A (start)', square: true }] });
+  const P = A.player({ n: () => NS, rate: () => 3, label: (k, n) => `step ${k} / ${n}` });
+  const rebuild = () => { S.walks = { mean: walkOf('mean'), sum: walkOf('sum') }; P.set(0); };
+  const apply = o => { if (o.mode) S.mode = o.mode; if (o.copies) { S.copies = o.copies; sCop.set(o.copies, true); } if (o.eta !== undefined) { S.eta = o.eta; sEta.set(o.eta, true); } rebuild(); };
+
+  A.presets('How the slopes are combined', [{ label: 'Average them (mean)', mode: 'mean' }, { label: 'Add them up (sum)', mode: 'sum' }], p => apply({ mode: p.mode }), p => S.mode === p.mode);
+  const sEta = A.slider({ label: 'Step size η', min: 0, max: 0.3, step: 0.001, value: 0.1, fmt: x => x.toFixed(3), onInput: x => { S.eta = x; rebuild(); },
+    help: 'The episode used 0.1. The safe limit for the mean is about 0.1803.' });
+  A.presets('Step sizes to try', [0.005, 0.05, 0.1, 0.17, 0.3].map(x => ({ label: 'η = ' + x, eta: x })), p => apply({ eta: p.eta }), p => Math.abs(S.eta - p.eta) < 1e-9);
+  const sCop = A.slider({ label: 'Copies of the three dots', min: 1, max: 10, step: 1, value: 1, color: 'steel', fmt: x => `${x} × 3 = ${3 * x} dots`, onInput: x => { S.copies = x; rebuild(); },
+    help: 'Copy the data to get more dots. The episode used ten copies: 30 dots.' });
+  A.buttons([['Restore defaults', () => apply({ mode: 'mean', copies: 1, eta: 0.1 }), 'ghost']]);
+
+  /* layout shared by drawing and hit-testing */
+  function lay(w, h) {
+    const small = w < 560, stripH = small ? 88 : 92, gap = 8;
+    if (!small) {
+      const topH = h - stripH - gap, bw = (w - 36 - 40) / 2;
+      return { small, data: { x: 40, y: 26, w: bw - 6, h: topH - 58 }, loss: { x: 40 + bw + 52, y: 26, w: bw - 40, h: topH - 58 }, strip: { x: 18, y: h - stripH, w: w - 36, h: stripH } };
+    }
+    const R = h - stripH - gap, ph = (R - 2 * 54) / 2;
+    return { small, data: { x: 38, y: 22, w: w - 56, h: ph }, loss: { x: 38, y: 22 + ph + 54, w: w - 56, h: ph }, strip: { x: 14, y: h - stripH, w: w - 28, h: stripH } };
+  }
+  const ETAMAX = 0.3;
+  const stripGeo = L => ({ x0: L.strip.x + 26, x1: L.strip.x + L.strip.w - 14, y: L.strip.y + 24 });
+  const EX = (L, e) => { const s = stripGeo(L); return s.x0 + e / ETAMAX * (s.x1 - s.x0); };
+  St_drag();
+  function St_drag() {
+    st.drag({
+      hit: (x, y) => { const L = lay(st.w, st.h), s = L.strip; return (x >= s.x - 6 && x <= s.x + s.w + 6 && y >= s.y - 6 && y <= s.y + s.h + 6) ? 'eta' : null; },
+      move: (id, x) => { const L = lay(st.w, st.h), g = stripGeo(L); const e = clamp(Math.round((x - g.x0) / (g.x1 - g.x0) * ETAMAX * 1000) / 1000, 0, ETAMAX); if (e !== S.eta) { S.eta = e; sEta.set(e, true); rebuild(); } }
+    });
+  }
+
+  st.draw((g, w, h) => {
+    const L = lay(w, h), fs = 11, k = P.k, W = cur().pts[k][0], b = cur().pts[k][1];
+    const kf = an.get('k', k), aw = an.get('W', W), ab = an.get('b', b);
+    const mc = S.mode === 'sum' ? C.flame : C.gold;
+    /* --- panel 1: dots and line --- */
+    const D = L.data, VD = view(D, 0, 4, -1, 8);
+    grid(g, VD, { size: fs, xstep: 1, ystep: 2, xlabel: 'input u', ylabel: '' });
+    text(g, 'the line and the three dots', D.x + 8, D.y - 8, { color: C.mut, size: fs, weight: 600 });
+    g.save(); g.beginPath(); g.rect(D.x, D.y, D.w, D.h); g.clip();
+    path(g, [[VD.X(0), VD.Y(0)], [VD.X(4), VD.Y(8)]], { color: C.steel, width: 2, dash: [6, 6], alpha: .6 });
+    const lineAt = u => aw * u + ab;
+    for (let i = 0; i < 3; i++) {
+      const ly = lineAt(U[i]), e = Y[i] - ly;
+      path(g, [[VD.X(U[i]), VD.Y(Y[i])], [VD.X(U[i]), VD.Y(ly)]], { color: Math.abs(e) < 0.005 ? C.mint : mc, width: 2.5, dash: [3, 4], alpha: .9 });
+    }
+    path(g, [[VD.X(0), VD.Y(lineAt(0))], [VD.X(4), VD.Y(lineAt(4))]], { color: mc, width: 3.5, glow: 14 });
+    g.restore();
+    if (Math.abs(lineAt(0)) > 14 || Math.abs(lineAt(4)) > 14) text(g, 'the line has flown off the chart', D.x + D.w / 2, D.y + D.h * 0.55, { color: C.flame, size: 12, align: 'center', weight: 700, bg: 'rgba(0,8,20,.7)' });
+    for (let i = 0; i < 3; i++) { dot(g, VD.X(U[i]), VD.Y(Y[i]), 8, '#ffffff', { glow: 12 }); text(g, `(${U[i]}, ${Y[i]})`, VD.X(U[i]) + 12, VD.Y(Y[i]) - 8, { color: '#fff', size: fs, bg: 'rgba(0,8,20,.55)' }); }
+    text(g, 'line A', VD.X(0.45) + 8, VD.Y(0.9) + 16, { color: C.steel, size: fs, weight: 600, bg: 'rgba(0,8,20,.55)' });
+    /* --- panel 2: loss on a log scale --- */
+    const Q = L.loss, lo = Math.floor(Math.log10(Math.min(...cur().sc))), hi = Math.ceil(Math.log10(Math.max(...cur().sc)));
+    const y0 = an.get('y0', Math.min(lo, -1)), y1 = an.get('y1', Math.max(hi, 1) + 0.25), VQ = view(Q, 0, NS, y0, y1);
+    grid(g, VQ, { size: fs, xstep: 2, ystep: Math.max(1, Math.ceil((y1 - y0) / 5)), yfmt: e => labelPow(Math.round(e)), xlabel: 'step' });
+    text(g, 'the loss (log scale)', Q.x + 8, Q.y - 8, { color: C.mut, size: fs, weight: 600 });
+    const other = S.mode === 'sum' ? 'mean' : 'sum', ly = s => Math.log10(Math.max(s, 1e-9));
+    const series = (sc, kk) => { const pts = []; for (let i = 0; i <= Math.floor(kk); i++) pts.push([VQ.X(i), VQ.Y(ly(sc[i]))]); const fr = kk - Math.floor(kk); if (fr > 0.001 && Math.floor(kk) < NS) pts.push([VQ.X(kk), VQ.Y(lerp(ly(sc[Math.floor(kk)]), ly(sc[Math.floor(kk) + 1]), fr))]); return pts; };
+    g.save(); g.beginPath(); g.rect(Q.x - 2, Q.y - 2, Q.w + 4, Q.h + 4); g.clip();
+    path(g, series(S.walks[other].sc, NS), { color: other === 'sum' ? C.flame : C.gold, width: 2, alpha: .3, dash: [4, 5] });
+    const sel = series(cur().sc, kf); path(g, sel, { color: mc, width: 3.5, glow: 12 });
+    g.restore();
+    if (sel.length) { const q = sel[sel.length - 1]; dot(g, q[0], q[1], 7, mc, { glow: 14 }); }
+    const sc = cur().sc[k], lab = sc >= 1e6 ? 'off the chart' : fmt(sc, 4);
+    if (sel.length) { const q = sel[sel.length - 1]; text(g, lab, clamp(q[0], Q.x + 30, Q.x + Q.w - 6), clamp(q[1] - 12, Q.y + 12, Q.y + Q.h - 6), { color: '#fff', size: fs, align: q[0] > Q.x + Q.w - 40 ? 'right' : 'left', weight: 700, bg: 'rgba(0,8,20,.65)' }); }
+    /* --- panel 3: the η strip with both safe limits --- */
+    const T = L.strip, G = stripGeo(L), n = N();
+    text(g, L.small ? 'step size η (drag)' : 'step size η  (drag anywhere on this strip)', T.x + 4, T.y + 10, { color: C.mut, size: fs, weight: 600 });
+    const mx = EX(L, S.eta);
+    [['mean', LIM_MEAN, C.gold, G.y], ['sum', LIM_MEAN / n, C.flame, G.y + 24]].forEach(([nm, lm, col, yy]) => {
+      const xl = EX(L, Math.min(lm, ETAMAX)), isSel = nm === S.mode;
+      g.fillStyle = 'rgba(67,224,168,.30)'; g.fillRect(G.x0, yy, Math.max(2, xl - G.x0), 18);
+      g.fillStyle = 'rgba(255,77,61,.28)'; g.fillRect(xl, yy, G.x1 - xl, 18);
+      g.strokeStyle = isSel ? '#fff' : 'rgba(255,255,255,.25)'; g.lineWidth = isSel ? 1.6 : 1; g.strokeRect(G.x0 + .5, yy + .5, G.x1 - G.x0, 18);
+      g.fillStyle = col; g.fillRect(xl - 1.5, yy - 3, 3, 24);
+      text(g, nm, G.x0 - 6, yy + 13, { color: col, size: fs, align: 'right', weight: 700 });
+      const lt = `safe below ${lm.toFixed(4)}`, tw = 8 + lt.length * 6.4, free = (a, b2) => mx < a - 10 || mx > b2 + 10;
+      const cands = [[xl + 6, xl + 6 + tw, 'left', xl + 6], [G.x1 - 6 - tw, G.x1 - 6, 'right', G.x1 - 6], [xl - 6 - tw, xl - 6, 'right', xl - 6], [G.x0 + 6, G.x0 + 6 + tw, 'left', G.x0 + 6]];
+      const pick = cands.find(c => c[1] <= G.x1 && c[0] >= G.x0 && free(c[0], c[1]) && (c[0] >= xl - 1 || c[1] <= xl + 1)) || cands.find(c => c[1] <= G.x1 && c[0] >= G.x0 && free(c[0], c[1])) || cands[0];
+      text(g, lt, pick[3], yy + 13, { color: '#fff', size: fs, align: pick[2], weight: 600, bg: 'rgba(0,8,20,.55)' });
+    });
+    [0, 0.1, 0.2, 0.3].forEach(e => text(g, String(e), EX(L, e), G.y + 62, { color: C.mut, size: fs, align: 'center' }));
+    const st1 = S.eta < lim(), hc = st1 ? C.mint : C.flame;
+    g.save(); g.shadowColor = hc; g.shadowBlur = 14; g.fillStyle = '#fff'; PG.roundRect(g, mx - 6, G.y - 8, 12, 56, 6); g.fill(); g.restore();
+    text(g, 'η = ' + fmt(S.eta, 4), T.x + T.w - 4, T.y + 10, { color: hc, size: 12, align: 'right', weight: 800 });
+  });
+
+  A.hud(() => { const ok = S.eta < lim(), sc = cur().sc[P.k]; return [{ t: 'step ' + P.k }, { t: 'loss ' + (sc >= 1e6 ? 'off the chart' : fmt(sc, 4)), c: 'g' }, { t: 'η = ' + fmt(S.eta, 4), c: 's' }, { t: S.mode === 'sum' ? `acts like ${fmt(N() * S.eta, 4)} on the mean` : 'the mean', c: S.mode === 'sum' ? 'r' : '' }, { t: S.eta === 0 ? 'η = 0: no step at all' : ok ? 'safe: it settles' : 'past the limit: it explodes', c: S.eta === 0 ? '' : ok ? 'm' : 'r' }]; });
+  A.describe(() => `Three dots with a line. Taking the ${S.mode} of the slopes with step size ${fmt(S.eta)} on ${N()} dots, after ${P.k} steps the loss is ${fmt(cur().sc[P.k], 4)}. The safe limit for this loss is ${fmt(lim(), 3)}.`);
+
+  A.math(() => {
+    const k = P.k, p = cur().pts[k], W = p[0], b = p[1], e = errs(W, b), g = dgrad(W, b), gm = gmean(W, b), n = N(), cp = S.copies, isSum = S.mode === 'sum';
+    const L = [{ t: 'The line right now', c: 'hd' }, `W = ${v(W, 'steel', 4)}   β = ${v(b, 'steel', 4)}   (step ${k})`, `loss = mean of the squared errors = ${v(mse(W, b), 'gold', 4)}`,
+      { t: 'One dot at a time', c: 'hd' }, { t: 'error = dot − line.  W slope = −2·u·error.  β slope = −2·error.', c: 'note' }];
+    for (let i = 0; i < 3; i++) L.push(`dot ${i + 1}: error ${v(e[i], 'w', 3)}   W ${v(g[i][0], 'gold', 3)}   β ${v(g[i][1], 'gold', 3)}`);
+    L.push({ t: 'Combine them', c: 'hd' },
+      `mean:  W (${fmt(g[0][0], 3)} + ${fmt(g[1][0], 3)} + ${fmt(g[2][0], 3)}) ÷ 3 = ${v(gm[0], 'gold', 4)}`, `       β = ${v(gm[1], 'gold', 4)}`,
+      `sum:   W = ${cp > 1 ? cp + ' × ' : ''}${v(gm[0] * 3, 'flame', 4)} = ${v(gm[0] * n, 'flame', 4)}`, `       β = ${v(gm[1] * n, 'flame', 4)}`,
+      { t: `The sum is exactly N = ${n} times longer, same direction.`, c: 'note' });
+    const mult = isSum ? n : 1, nw = W - S.eta * mult * gm[0], nb = b - S.eta * mult * gm[1];
+    L.push({ t: `The next step (${isSum ? 'sum' : 'mean'})`, c: 'hd' }, `new W = ${v(W, 'w', 4)} − ${v(S.eta, 'steel', 4)} × ${v(mult * gm[0], isSum ? 'flame' : 'gold', 4)} = ${v(nw, 'steel', 4)}`,
+      `new β = ${v(b, 'w', 4)} − ${v(S.eta, 'steel', 4)} × ${v(mult * gm[1], isSum ? 'flame' : 'gold', 4)} = ${v(nb, 'steel', 4)}`, `loss after it = ${mse(nw, nb) >= 1e6 ? v('over 1,000,000', 'flame') : v(mse(nw, nb), 'gold', 4)}`);
+    L.push({ t: 'Why it can explode', c: 'hd' }, `η on the sum = N × η on the mean`, `${n} × ${v(S.eta, 'steel', 4)} = ${v(n * S.eta, isSum ? 'flame' : 'w', 4)}`,
+      `safe limit, mean: ${v(LIM_MEAN, 'mint', 4)}`, `safe limit, sum:  ${v(LIM_MEAN, 'mint', 4)} ÷ ${n} = ${v(LIM_MEAN / n, 'mint', 3)}`,
+      { t: S.eta === 0 ? 'η = 0 takes no step: nothing moves.' : S.eta < lim() ? `${fmt(S.eta, 4)} is below the limit: it settles.` : `${fmt(S.eta, 4)} is past the limit: each step overshoots farther.`, c: 'note' });
+    return L;
+  });
+
+  A.missions([
+    { title: 'One calm step', text: 'Start at line A (W = 2, β = 0, loss 1/3). <b>Average</b> the slopes with η = 0.1. What is the loss after <b>one</b> step? Press Run and read it at step 1.',
+      setup: () => apply({ mode: 'mean', copies: 1, eta: 0.1 }), number: { answer: 2 / 15, tol: 0.004 }, run: true,
+      explain: 'The mean gradient is (2, 2/3), so W = 2 − 0.1 × 2 = 1.8 and β = −1/15. The errors are 4/15, 7/15, −1/3, and the loss is <b>2/15 ≈ 0.133</b>, down from 1/3.' },
+    { title: 'Change one word', text: 'Same dots, same line, same η = 0.1, but now <b>add up</b> the slopes. Predict the loss after one step.',
+      setup: () => apply({ mode: 'sum', copies: 1, eta: 0.1 }), number: { answer: 1.2, tol: 0.03 }, run: true,
+      explain: 'The sum gradient is (6, 2), so W = 2 − 0.1 × 6 = 1.4 and β = −0.2. The errors are 0.8, 1.4, 1, so the loss is (0.64 + 1.96 + 1) ÷ 3 = <b>1.2</b>. Keep going and it reads 5.95, then 31.7.' },
+    { title: 'Why did it explode?', text: 'Both walks use η = 0.1 on the same dots. What changed?', setup: () => apply({ mode: 'sum', copies: 1, eta: 0.1 }),
+      choices: ['The sum points a different way, so the step went uphill', 'The sum is exactly 3 times longer: a valley 3 times as steep, with a safe step 3 times smaller', 'The sum used different dots', 'The sum is a bug in the maths'], answer: 1,
+      explain: 'Same direction, 3 times longer. The safe limit is about <b>0.18</b> for the mean and about <b>0.06</b> for the sum, and 0.1 sits between them.' },
+    { title: 'The rule: N times', text: 'Switch to the <b>mean</b> and set η = 0.3, which is 3 × 0.1. Predict the loss after one step.',
+      setup: () => apply({ mode: 'mean', copies: 1, eta: 0.3 }), number: { answer: 1.2, tol: 0.03 }, run: true,
+      explain: 'The very same walk: 1.2, 5.95, 31.7. <b>η on the sum acts like N × η on the mean</b>, so 0.1 on the sum of 3 dots is 0.3 on the mean, past the limit of 0.18.' },
+    { title: 'More data, smaller limit', text: 'Copy the three dots ten times: 30 dots. With the <b>sum</b>, what is the new safe limit for η?',
+      setup: () => apply({ mode: 'sum', copies: 10, eta: 0.1 }), choices: ['0.0601, the same as before', '0.0180', '0.0060', '0.1803'], answer: 2,
+      explain: 'The sum is now 30 times as steep as the mean, so the limit is 0.1803 ÷ 30 = <b>0.0060</b>. The mean\'s limit stays at 0.1803: the same step size keeps working when the amount of data changes. That is why the mean is the usual default.' },
+    { title: 'Tame the sum', text: 'With 30 dots on the <b>sum</b>, find a step size that settles. Drag the marker or the slider.',
+      setup: () => apply({ mode: 'sum', copies: 10, eta: 0.1 }),
+      goal: () => { const l = lim('sum'); return { done: S.mode === 'sum' && S.copies >= 10 && S.eta > 0 && S.eta < l, progress: clamp(1 - (S.eta - l) / 0.1, 0, 0.95), label: `η = ${fmt(S.eta, 3)}, limit ${fmt(l, 3)}` }; },
+      hint: 'The limit is 0.0060, so try η = 0.005 or smaller.', okTitle: 'It settles. ★', explain: 'Below 0.0060 the sum settles, but only because you made η 30 times smaller. A step size copied from a mean must be checked before it is used on a sum.' }
+  ], { freeText: 'Try the mean at η = 0.18 and 0.19, or the sum of three dots at 0.06 and 0.065: each settles just below its limit and diverges just above it.' });
+  rebuild();
+}
+
+/* ================= scene 2: mini-batches ================= */
+function miniBatch(A) {
+  const an = anim(A), MAXD = 60;
+  const S = { sl: [0, 0, 6], m: 1, seed: 10, picks: [], avgs: [], run: [], dist: [], mean: 2, var0: 8, var: 8, miss: Math.sqrt(8), t0: 0 };
+  function stats() {
+    const sl = S.sl, m = S.m; S.mean = (sl[0] + sl[1] + sl[2]) / 3; S.var0 = sl.reduce((s, x) => s + (x - S.mean) ** 2, 0) / 3; S.var = S.var0 / m; S.miss = Math.sqrt(S.var);
+    let dp = new Map([[0, 1]]);
+    for (let j = 0; j < m; j++) { const nx = new Map(); for (const [s, pr] of dp) for (const x of sl) nx.set(s + x, (nx.get(s + x) || 0) + pr / 3); dp = nx; }
+    S.dist = [...dp].map(([s, pr]) => [s / m, pr]).sort((a, b) => a[0] - b[0]);
+    const r = mulberry(S.seed * 131 + m * 7919 + sl[0] * 31 + sl[1] * 17 + sl[2] * 5); S.picks = []; S.avgs = []; S.run = [];
+    let tot = 0;
+    for (let i = 0; i < MAXD; i++) { const pk = []; let s = 0; for (let j = 0; j < m; j++) { const t = Math.floor(r() * 3); pk.push(t); s += sl[t]; } S.picks.push(pk); S.avgs.push(s / m); tot += s / m; S.run.push(tot / (i + 1)); }
+    S.t0 = performance.now(); an.kick();
+  }
+  const st = A.stage({ aspect: 1.45, aspectMobile: 0.74, label: 'Mini-batches',
+    legend: [{ color: C.steel, label: 'one mini-batch average' }, { color: C.flame, label: 'running average' }, { color: C.gold, label: 'full gradient (the mean)' }, { color: C.mint, label: 'typical miss' }] });
+  const P = A.player({ n: () => MAXD, rate: () => 8, label: (k, n) => `draw ${k} / ${n}` });
+  const rebuild = () => { stats(); P.set(0); };
+  const sM = A.slider({ label: 'Dots per mini-batch', min: 1, max: 100, step: 1, value: 1, color: 'steel', fmt: x => String(x), onInput: x => { S.m = x; rebuild(); }, help: 'Each pick puts the dot back, so the same dot can come up twice.' });
+  A.presets('Batch sizes from the episode', [1, 2, 8, 100].map(x => ({ label: x === 1 ? 'one dot' : x + ' dots', m: x })), p => { S.m = p.m; sM.set(p.m, true); rebuild(); }, p => S.m === p.m);
+  A.presets('The three slopes (drag the bars to make your own)', [{ label: 'Episode: 0, 0, 6', sl: [0, 0, 6] }, { label: 'Check 2: 0, 3, 9', sl: [0, 3, 9] }], p => { S.sl = p.sl.slice(); rebuild(); }, p => S.sl.join() === p.sl.join());
+  A.buttons([['New random draws', () => { S.seed++; rebuild(); }, 'ghost']]);
+
+  const ymax = () => Math.max(6, ...S.sl) + 0.6;
+  function lay(w, h) {
+    const small = w < 560, ph = Math.round(h * (small ? 0.3 : 0.31)), top = { x: 14, y: 10, w: w - 28, h: ph }, by = ph + 38, bh = h - by - 42;
+    const cw = Math.round((w - 40) * (small ? 0.64 : 0.67));
+    return { small, top, c: { x: 34, y: by, w: cw - 30, h: bh }, d: { x: 34 + cw - 30 + 14, y: by, w: w - 34 - (cw - 30) - 14 - 14, h: bh } };
+  }
+  const barX = (T, i) => T.x + T.w * (i + 0.5) / 3;
+  st.drag({
+    hit: (x, y) => { const L = lay(st.w, st.h), T = L.top; if (y < T.y - 6 || y > T.y + T.h + 6) return null; for (let i = 0; i < 3; i++) if (Math.abs(x - barX(T, i)) < Math.max(34, T.w / 7)) return i; return null; },
+    move: (i, x, y) => { const L = lay(st.w, st.h), T = L.top, VT = view({ x: T.x, y: T.y + 28, w: T.w, h: T.h - 56 }, 0, 3, 0, ymax()); const nv = clamp(Math.round(VT.iy(y)), 0, 9); if (S.sl[i] !== nv) { S.sl[i] = nv; rebuild(); } }
+  });
+
+  st.draw((g, w, h) => {
+    const L = lay(w, h), fs = 11, k = P.k, T = L.top, ym = ymax(), VT = view({ x: T.x, y: T.y + 28, w: T.w, h: T.h - 56 }, 0, 3, 0, ym);
+    /* --- the pot: three dots with their W slopes --- */
+    g.fillStyle = 'rgba(255,255,255,.04)'; PG.roundRect(g, T.x, T.y, T.w, T.h, 10); g.fill();
+    text(g, L.small ? 'the pot: drag a bar to change a slope' : 'the pot: each dot\'s W slope (drag a bar). Full gradient = their average', T.x + 10, T.y + 16, { color: C.mut, size: fs, weight: 600 });
+    const last = k > 0 ? S.picks[k - 1] : [], cnt = [0, 0, 0]; last.forEach(t => cnt[t]++);
+    const bwid = Math.min(54, T.w / 6);
+    for (let i = 0; i < 3; i++) {
+      const cx = barX(T, i), val = an.get('bar' + i, S.sl[i]), top = VT.Y(val), base = VT.Y(0), picked = cnt[i] > 0 && S.m <= 8;
+      const gr = g.createLinearGradient(0, top, 0, base); gr.addColorStop(0, picked ? 'rgba(255,196,0,.95)' : 'rgba(143,180,232,.9)'); gr.addColorStop(1, picked ? 'rgba(255,196,0,.25)' : 'rgba(143,180,232,.25)');
+      g.save(); if (picked) { g.shadowColor = C.gold; g.shadowBlur = 16; } g.fillStyle = gr; PG.roundRect(g, cx - bwid / 2, Math.min(top, base - 3), bwid, Math.max(3, base - top), 6); g.fill(); g.restore();
+      dot(g, cx, top, 11, '#fff', { glow: 10, hi: false }); text(g, '↕', cx, top + 4, { color: '#0A1A2F', size: 12, align: 'center', weight: 800 });
+      text(g, fmt(S.sl[i]), cx + bwid / 2 + 8, top + 5, { color: '#fff', size: 14, weight: 800 });
+      text(g, `dot ${i + 1}` + (picked ? (cnt[i] > 1 ? ` ×${cnt[i]}` : ' ←') : ''), cx, base + 27, { color: picked ? C.gold : C.mut, size: fs, align: 'center', weight: picked ? 700 : 500 });
+    }
+    path(g, [[T.x + 8, VT.Y(S.mean)], [T.x + T.w - 8, VT.Y(S.mean)]], { color: C.gold, width: 2, dash: [6, 5], glow: 6 });
+    { /* put the mean's label where no bar or bar value sits */
+      const ml = `mean ${fmt(S.mean, 4)}`; g.save(); g.font = `700 ${fs}px Inter,system-ui,sans-serif`; const mw = g.measureText(ml).width + 12; g.restore();
+      const my = VT.Y(S.mean) - 6, boxes = [0, 1, 2].map(i => { const cx = barX(T, i), top = VT.Y(an.get('bar' + i, S.sl[i])); return [cx - bwid / 2 - 4, Math.min(top, VT.Y(0)) - 12, cx + bwid / 2 + 34, VT.Y(0) + 2]; });
+      const free = x0 => boxes.every(b => x0 + mw < b[0] || x0 > b[2] || my + 4 < b[1] || my - 14 > b[3]);
+      const cands = [T.x + T.w - 10 - mw, T.x + 10, ...[0, 1, 2].map(i => barX(T, i) + bwid / 2 + 36), ...[1, 2].map(i => barX(T, i) - bwid / 2 - 8 - mw)].filter(x0 => x0 >= T.x + 4 && x0 + mw <= T.x + T.w - 4);
+      const x0 = cands.find(free) ?? cands[0];
+      text(g, ml, x0 + 6, my, { color: C.gold, size: fs, weight: 700, bg: 'rgba(0,8,20,.75)' }); }
+    /* --- running chart (left) and exact spread (right), sharing one value axis --- */
+    const Cc = L.c, Dd = L.d, VC = view(Cc, 0, MAXD, 0, ym), VD = view(Dd, 0, 1, 0, ym);
+    grid(g, VC, { size: fs, xstep: 20, ystep: ym > 7 ? 3 : 2, xlabel: 'draw' });
+    text(g, 'your draws', Cc.x + 6, Cc.y - 8, { color: C.mut, size: fs, weight: 600 });
+    text(g, 'every possible batch', Dd.x + Dd.w, Dd.y - 8, { color: C.mut, size: fs, weight: 600, align: 'right' });
+    g.fillStyle = 'rgba(255,255,255,.03)'; g.fillRect(Dd.x, Dd.y, Dd.w, Dd.h);
+    const ms = an.get('miss', S.miss), mn = S.mean;
+    [Cc, Dd].forEach(B => { const a = clamp(VC.Y(mn + ms), B.y, B.y + B.h), bb = clamp(VC.Y(mn - ms), B.y, B.y + B.h); g.fillStyle = 'rgba(67,224,168,.14)'; g.fillRect(B.x, a, B.w, bb - a); });
+    text(g, `± ${fmt(S.miss, 3)}`, Cc.x + Cc.w - 4, clamp(VC.Y(mn + ms), Cc.y + 12, Cc.y + Cc.h) - 4, { color: C.mint, size: fs, align: 'right', weight: 700 });
+    [Cc, Dd].forEach(B => path(g, [[B.x, VC.Y(mn)], [B.x + B.w, VC.Y(mn)]], { color: C.gold, width: 2.2, glow: 6 }));
+    /* exact distribution as bars growing from the left of the right-hand panel */
+    const fade = an.u(S.t0), pmax = Math.max(...S.dist.map(d => d[1])), many = S.dist.length > 30;
+    const thick = clamp((VC.Y(0) - VC.Y(1 / S.m)) * 0.78, 2, 18);
+    if (many) { const pts = [[Dd.x, VC.Y(S.dist[0][0])]]; S.dist.forEach(d => pts.push([Dd.x + d[1] / pmax * Dd.w * 0.9 * fade, VC.Y(d[0])])); pts.push([Dd.x, VC.Y(S.dist[S.dist.length - 1][0])]); path(g, pts, { color: C.steel, width: 2, fill: 'rgba(143,180,232,.35)', glow: 6 }); }
+    else S.dist.forEach(d => { const len = d[1] / pmax * Dd.w * 0.8 * fade, yy = VC.Y(d[0]); g.fillStyle = 'rgba(143,180,232,.85)'; PG.roundRect(g, Dd.x, yy - thick / 2, Math.max(2, len), thick, 3); g.fill(); if (S.dist.length <= 12 && fade > .9) text(g, d[1] < 0.005 ? '<1%' : Math.round(d[1] * 100) + '%', Dd.x + len + 4, yy + 4, { color: '#fff', size: fs, weight: 600 }); });
+    /* the draws */
+    for (let i = 0; i < k; i++) dot(g, VC.X(i + 1), VC.Y(S.avgs[i]), i === k - 1 ? 6.5 : 3.6, i === k - 1 ? C.gold : C.steel, { glow: i === k - 1 ? 14 : 0, ring: false, hi: false });
+    if (k > 1) path(g, S.run.slice(0, k).map((r, i) => [VC.X(i + 1), VC.Y(r)]), { color: C.flame, width: 3, glow: 10 });
+    if (k > 0) { const lx = VC.X(k), flip = lx > Cc.x + Cc.w - 90; text(g, 'avg ' + fmt(S.run[k - 1], 3), flip ? lx - 10 : lx + 10, VC.Y(S.run[k - 1]) - 10, { color: C.flame, size: fs, align: flip ? 'right' : 'left', weight: 700, bg: 'rgba(0,8,20,.7)' }); }
+    else text(g, L.small ? 'press Run' : 'press Run or Step to draw mini-batches', Cc.x + Cc.w / 2, Cc.y + Cc.h / 2, { color: C.mut, size: 12, align: 'center' });
+  });
+
+  A.hud(() => { const k = P.k; return [{ t: 'draw ' + k }, { t: 'running avg ' + (k ? fmt(S.run[k - 1], 3) : '–'), c: 'r' }, { t: 'mean ' + fmt(S.mean, 4), c: 'g' }, { t: 'variance ' + fmt(S.var, 4), c: 's' }, { t: 'typical miss ' + fmt(S.miss, 3), c: 'm' }]; });
+  A.describe(() => `Three dots with W slopes ${S.sl.join(', ')}. Mini-batches of ${S.m} dots drawn at random. Full gradient ${fmt(S.mean, 4)}, variance ${fmt(S.var, 4)}, typical miss ${fmt(S.miss, 3)}. After ${P.k} draws the running average is ${P.k ? fmt(S.run[P.k - 1], 3) : 'not drawn yet'}.`);
+  A.math(() => {
+    const sl = S.sl, mn = S.mean, k = P.k, d = sl.map(x => x - mn), L = [{ t: 'The full gradient', c: 'hd' }, `(${sl.join(' + ')}) ÷ 3 = ${v(fmt(sl[0] + sl[1] + sl[2]), 'w')} ÷ 3 = ${v(mn, 'gold', 4)}`,
+      { t: 'The variance of one draw', c: 'hd' }, `distances from ${fmt(mn, 4)}: ${d.map(x => v(x, 'w', 3)).join(', ')}`, `squared: ${d.map(x => v(x * x, 'w', 3)).join(', ')}`,
+      `total ${v(d.reduce((s, x) => s + x * x, 0), 'w', 4)} ÷ 3 = ${v(S.var0, 'steel', 4)}`,
+      { t: `With ${S.m} dot${S.m > 1 ? 's' : ''} per batch`, c: 'hd' }, `variance = ${v(S.var0, 'steel', 4)} ÷ ${S.m} = ${v(S.var, 'steel', 4)}`, `typical miss = √${fmt(S.var, 4)} = ${v(S.miss, 'mint', 3)}`];
+    if (S.m === 2) L.push({ t: 'Nine pairs, each equally likely, so the average of the pair is exactly right on average.', c: 'note' });
+    if (k > 0) { const pk = S.picks[k - 1]; L.push({ t: `Draw ${k}`, c: 'hd' }, S.m <= 6 ? `picked dot ${pk.map(t => t + 1).join(', ')}: (${pk.map(t => sl[t]).join(' + ')}) ÷ ${S.m} = ${v(S.avgs[k - 1], 'gold', 4)}` : `${S.m} picks, average ${v(S.avgs[k - 1], 'gold', 4)}`, `running average = ${v(S.run[k - 1], 'flame', 4)}`); }
+    L.push({ t: 'Unbiased: usually off on one draw, right on average. It needs the picks to be random.', c: 'note' });
+    return L;
+  });
+  A.missions([
+    { title: 'Where will the average settle?', text: 'The three W slopes are 0, 0, 6. A mini-batch of <b>one</b> picks a dot at random and never gives the full gradient. Run the draws: where does the running average settle?',
+      setup: () => { S.sl = [0, 0, 6]; S.m = 1; sM.set(1, true); rebuild(); }, number: { answer: 2, tol: 0.3 }, run: true,
+      explain: 'Each dot comes up a third of the time, so the long-run average is (0 + 0 + 6) ÷ 3 = <b>2</b>, the full gradient. Usually off on one draw, right on average: <i>unbiased</i>. (Your 60 draws only come close. The notebook\'s first 60 averaged 2.6; its 60,000 averaged 1.997.)' },
+    { title: 'The cost: variance', text: 'Distances from 2 are 2, 2 and 4. Squared: 4, 4, 16. What is the <b>variance</b> of a batch of one?',
+      setup: () => { S.sl = [0, 0, 6]; S.m = 1; sM.set(1, true); rebuild(); }, number: { answer: 8, tol: 0.05 },
+      explain: '4 + 4 + 16 = 24, and 24 ÷ 3 = <b>8</b>. Squaring means misses above and below cannot cancel.' },
+    { title: 'Two per batch', text: 'Draw two dots, putting each back: 9 equally likely pairs. 4 pairs average 0, 4 pairs average 3, 1 pair averages 6. What is the variance of the pair average?',
+      setup: () => { S.sl = [0, 0, 6]; S.m = 2; sM.set(2, true); rebuild(); }, number: { answer: 4, tol: 0.03 },
+      explain: '(4 × 4 + 4 × 1 + 1 × 16) ÷ 9 = 36 ÷ 9 = <b>4</b>: twice the dots, half the variance. The variance falls like 1 ÷ batch size.' },
+    { title: 'Get the miss down to 1', text: 'With slopes 0, 0, 6, raise the batch size until the <b>typical miss</b> is 1 or less.',
+      setup: () => { S.sl = [0, 0, 6]; S.m = 1; sM.set(1, true); rebuild(); },
+      goal: () => ({ done: S.var0 === 8 && S.miss <= 1.0001, progress: clamp(1 - (S.miss - 1) / 1.83, 0, 0.95), label: `typical miss ${fmt(S.miss, 3)}` }),
+      hint: 'The typical miss is √(8 ÷ batch size).', okTitle: 'A miss of 1 or less. ★', explain: 'Eight dots is the smallest batch that does it. Variance 8, 4, 1 for 1, 2, 8 dots; typical miss ≈ 2.83, 2, 1. Eight times the dots, and the miss did not even drop to a third.' },
+    { title: '100 times the work', text: 'A batch of 100 dots has a typical miss of about 0.28 (√(8 ÷ 100)). A batch of 10,000 is 100 times more work. Predict its typical miss.',
+      setup: () => { S.sl = [0, 0, 6]; S.m = 100; sM.set(100, true); rebuild(); }, choices: ['0.0028', '0.028', '0.14', '0.28'], answer: 1,
+      explain: '√(8 ÷ 10,000) = <b>0.0283</b>, versus 0.2828: 100 times the examples, only <b>10 times</b> more precise. Many quick steps beat a few perfect ones.' },
+    { title: 'Check 2: your own slopes', text: 'Three examples have slopes 0, 3 and 9. The full gradient is 4. What is the <b>variance</b> of a mini-batch of one?',
+      setup: () => { S.sl = [0, 3, 9]; S.m = 1; sM.set(1, true); rebuild(); }, number: { answer: 14, tol: 0.1 },
+      explain: 'Distances 4, 1, 5; squares 16, 1, 25; total 42; 42 ÷ 3 = <b>14</b>. Two per batch halves it to 7, but the typical miss only drops from about 3.7 to about 2.6: not twice as accurate.' }
+  ], { freeText: 'Drag the bars to make three slopes of your own (the episode\'s "try this week"), and check that the average stays put while the spread shrinks with the batch size.' });
+  rebuild();
+}
+
+/* ================= scene 3: still moving at the bottom ================= */
+function jiggle(A) {
+  const an = anim(A), NSTEP = 600, WB = 1.5, BB = 2 / 3;
+  const S = { eta0: 0.05, start: [WB, BB], zoom: true, seed: 10, fixed: [], decay: [], full: [] };
+  const dist = p => Math.hypot(p[0] - WB, p[1] - BB);
+  function sim() {
+    const r = mulberry(S.seed * 977 + 3), picks = []; for (let i = 0; i < NSTEP; i++) picks.push(Math.floor(r() * 3));
+    const run = sched => { let p = S.start.slice(); const out = [p.slice()]; for (let k = 0; k < NSTEP; k++) { const g = dgrad(p[0], p[1])[picks[k]], e = sched(k); p = [p[0] - e * g[0], p[1] - e * g[1]]; out.push(p.slice()); } return out; };
+    S.fixed = run(() => S.eta0); S.decay = run(k => S.eta0 / (1 + k / 100));
+    let p = S.start.slice(); S.full = [p.slice()]; for (let k = 0; k < NSTEP; k++) { const g = gmean(p[0], p[1]); p = [p[0] - S.eta0 * g[0], p[1] - S.eta0 * g[1]]; S.full.push(p.slice()); }
+  }
+  const jig = (arr, k) => { const a = Math.max(0, k - 99); let s = 0, n = 0; for (let i = a; i <= k; i++) { s += dist(arr[i]) ** 2; n++; } return Math.sqrt(s / n); };
+  const st = A.stage({ aspect: 1.45, aspectMobile: 0.7, label: 'The jiggle at the bottom',
+    legend: [{ color: C.flame, label: 'fixed η' }, { color: C.gold, label: 'η shrinking over time' }, { color: '#ffffff', label: 'all the dots at once (full batch)' }, { color: C.steel, label: 'line B, the bottom', square: true }] });
+  const P = A.player({ n: () => NSTEP, rate: () => 100, label: (k, n) => `step ${k} / ${n}` });
+  const rebuild = () => { sim(); P.set(0); };
+  const sEta = A.slider({ label: 'Starting step size η', min: 0.01, max: 0.1, step: 0.005, value: 0.05, fmt: x => x.toFixed(3), onInput: x => { S.eta0 = x; rebuild(); }, help: 'The notebook\'s run used 0.05. Shrinking: η ÷ (1 + step ÷ 100).' });
+  const tZoom = A.toggle({ label: 'Zoom in on line B', value: true, onInput: b => { S.zoom = b; } });
+  A.presets('Where to start', [{ label: 'On line B (the bottom)', s: [WB, BB], z: true }, { label: 'At line A (W = 2, β = 0)', s: [2, 0], z: false }], p => { S.start = p.s.slice(); S.zoom = p.z; tZoom.set(p.z); rebuild(); }, p => Math.abs(S.start[0] - p.s[0]) < 1e-9 && Math.abs(S.start[1] - p.s[1]) < 1e-9);
+  A.buttons([['New random picks', () => { S.seed++; rebuild(); }, 'ghost']]);
+
+  const rng = () => (S.zoom ? { b: [BB - 0.25, BB + 0.25], w: [WB - 0.22, WB + 0.22] } : { b: [-0.3, 1.1], w: [1.1, 2.1] });
+  function lay(w, h) {
+    const small = w < 560, ph = small ? 74 : 86, top = { x: 14, y: 8, w: w - 28, h: ph }, by = ph + 36;
+    if (!small) { const bh = h - by - 40, pw = Math.round((w - 70) * 0.5); return { small, top, plane: { x: 38, y: by, w: pw - 10, h: bh }, trace: { x: 38 + pw + 36, y: by, w: w - 38 - pw - 36 - 14, h: bh } }; }
+    const bh = Math.round((h - by - 90) / 2); return { small, top, plane: { x: 38, y: by, w: w - 54, h: bh }, trace: { x: 38, y: by + bh + 46, w: w - 54, h: bh } };
+  }
+  const planeV = L => { const r = rng(); return view(L.plane, r.b[0], r.b[1], r.w[0], r.w[1]); };
+  st.drag({
+    hit: (x, y) => { const L = lay(st.w, st.h), V = planeV(L); return Math.hypot(x - V.X(S.start[1]), y - V.Y(S.start[0])) < 26 ? 'start' : null; },
+    move: (id, x, y) => { const L = lay(st.w, st.h), V = planeV(L), r = rng(); S.start = [clamp(V.iy(y), r.w[0], r.w[1]), clamp(V.ix(x), r.b[0], r.b[1])]; rebuild(); }
+  });
+
+  st.draw((g, w, h) => {
+    const L = lay(w, h), fs = 11, k = P.k, T = L.top, r = rng();
+    /* the three slopes at line B */
+    g.fillStyle = 'rgba(255,255,255,.04)'; PG.roundRect(g, T.x, T.y, T.w, T.h, 10); g.fill();
+    text(g, L.small ? 'the three W slopes at line B' : 'the three W slopes at line B: they add up to 0, but none is 0', T.x + 10, T.y + 16, { color: C.mut, size: fs, weight: 600 });
+    const sl = [1 / 3, -4 / 3, 1], lab = ['1/3', '−4/3', '1'], mid = T.y + 52, maxLen = T.w / 6 - 10;
+    for (let i = 0; i < 3; i++) {
+      const cx = T.x + T.w * (i + 0.5) / 3, len = sl[i] / (4 / 3) * maxLen, col = sl[i] < 0 ? C.violet : C.steel;
+      g.save(); g.shadowColor = col; g.shadowBlur = 8; g.fillStyle = col; g.fillRect(Math.min(cx, cx + len), mid - 6, Math.abs(len), 12); g.restore();
+      path(g, [[cx, mid - 11], [cx, mid + 11]], { color: '#fff', width: 1.5, alpha: .7 });
+      text(g, `dot ${i + 1}: ${lab[i]}`, cx, T.y + 36, { color: '#fff', size: fs + 1, align: 'center', weight: 700 });
+    }
+    text(g, 'sum = 0', T.x + T.w - 10, T.y + 16, { color: C.mint, size: fs + 1, align: 'right', weight: 800 });
+    /* the plane */
+    const Pn = L.plane, VP = view(Pn, r.b[0], r.b[1], r.w[0], r.w[1]), step = S.zoom ? 0.1 : 0.5;
+    grid(g, VP, { size: fs, xstep: step, ystep: S.zoom ? 0.1 : 0.2, xlabel: 'β', ylabel: 'W' });
+    text(g, 'where the walkers are', Pn.x + 6, Pn.y - 8, { color: C.mut, size: fs, weight: 600 });
+    g.save(); g.beginPath(); g.rect(Pn.x, Pn.y, Pn.w, Pn.h); g.clip();
+    const tail = (arr, col, wd) => { const a = Math.max(0, k - 160); const pts = []; for (let i = a; i <= k; i++) pts.push([VP.X(arr[i][1]), VP.Y(arr[i][0])]); path(g, pts, { color: col, width: wd, alpha: .75, glow: 4 }); };
+    tail(S.fixed, C.flame, 1.6); tail(S.decay, C.gold, 2.2); if (!S.zoom || dist(S.start) > 0.01) tail(S.full, '#ffffff', 2);
+    g.restore();
+    const B = [VP.X(BB), VP.Y(WB)]; g.strokeStyle = C.steel; g.lineWidth = 3; g.beginPath(); g.moveTo(B[0] - 11, B[1]); g.lineTo(B[0] + 11, B[1]); g.moveTo(B[0], B[1] - 11); g.lineTo(B[0], B[1] + 11); g.stroke();
+    text(g, 'line B', B[0] - 14, B[1] + 22, { color: C.steel, size: fs, weight: 700, align: 'right', bg: 'rgba(0,8,20,.6)' });
+    [[S.full[k], '#fff', 7], [S.fixed[k], C.flame, 8], [S.decay[k], C.gold, 8]].forEach(([p, col, rr]) => { const x = clamp(VP.X(p[1]), Pn.x + 4, Pn.x + Pn.w - 4), y = clamp(VP.Y(p[0]), Pn.y + 4, Pn.y + Pn.h - 4); dot(g, x, y, rr, col, { glow: 14 }); });
+    const sx = VP.X(S.start[1]), sy = VP.Y(S.start[0]); g.strokeStyle = '#fff'; g.lineWidth = 2; g.setLineDash([4, 3]); g.beginPath(); g.arc(sx, sy, 13, 0, 7); g.stroke(); g.setLineDash([]);
+    if (k === 0) text(g, 'start (drag me)', sx, sy - 18, { color: '#fff', size: fs, align: 'center', weight: 700, bg: 'rgba(0,8,20,.6)' });
+    /* the trace of W over the steps */
+    const Tc = L.trace, VT = view(Tc, 0, NSTEP, r.w[0], r.w[1]);
+    grid(g, VT, { size: fs, xstep: 200, ystep: S.zoom ? 0.1 : 0.2, xlabel: 'step', ylabel: '' });
+    text(g, 'W over the steps', Tc.x + 6, Tc.y - 8, { color: C.mut, size: fs, weight: 600 });
+    path(g, [[Tc.x, VT.Y(WB)], [Tc.x + Tc.w, VT.Y(WB)]], { color: C.steel, width: 2.5, glow: 6 });
+    g.save(); g.beginPath(); g.rect(Tc.x, Tc.y, Tc.w, Tc.h); g.clip();
+    const line = (arr, col, wd, al) => { const pts = []; const stp = Math.max(1, Math.floor(k / 400)); for (let i = 0; i <= k; i += stp) pts.push([VT.X(i), VT.Y(arr[i][0])]); pts.push([VT.X(k), VT.Y(arr[k][0])]); path(g, pts, { color: col, width: wd, alpha: al }); };
+    line(S.fixed, C.flame, 1.2, .85); line(S.decay, C.gold, 2.4, 1);
+    if (!S.zoom) line(S.full, '#fff', 2, .9);
+    g.restore();
+    if (k > 0) path(g, [[VT.X(k), Tc.y], [VT.X(k), Tc.y + Tc.h]], { color: '#fff', width: 1, alpha: .35, dash: [3, 4] });
+  });
+
+  A.hud(() => { const k = P.k; return [{ t: 'step ' + k }, { t: 'fixed η ' + fmt(S.eta0, 3), c: 'r' }, { t: 'shrinking η ' + fmt(S.eta0 / (1 + k / 100), 3), c: 'g' }, { t: 'jiggle ' + fmt(jig(S.fixed, k), 2) + ' → ' + fmt(jig(S.decay, k), 2), c: 'm' }]; });
+  A.describe(() => `Mini-batch steps of one dot around line B (W 1.5, beta 2/3), step ${P.k} of ${NSTEP}. Typical distance from line B over the last 100 steps: fixed step size ${fmt(jig(S.fixed, P.k), 2)}, shrinking step size ${fmt(jig(S.decay, P.k), 2)}.`);
+  A.math(() => {
+    const e = S.eta0, k = P.k, ek = e / (1 + k / 100);
+    const L = [{ t: 'Line B: W = 1.5, β = 2/3', c: 'hd' }, `errors: −1/6, 1/3, −1/6`, { t: 'Slopes, one dot at a time', c: 'hd' }, `W: ${v('1/3', 'steel')}, ${v('−4/3', 'violet')}, ${v('1', 'steel')}   sum = ${v('0', 'mint')}`, `β: ${v('1/3', 'steel')}, ${v('−2/3', 'violet')}, ${v('1/3', 'steel')}   sum = ${v('0', 'mint')}`,
+      { t: 'Full batch: the average is 0, so it stays. A mini-batch of one is one of these slopes, never 0.', c: 'note' },
+      { t: `A first step from line B, η = ${fmt(e, 3)}`, c: 'hd' }];
+    [['1/3', 1 / 3], ['−4/3', -4 / 3], ['1', 1]].forEach(([nm, s], i) => L.push(`dot ${i + 1}: ΔW = −${fmt(e, 3)} × (${nm}) = ${v((-e * s), 'gold', 3)}`));
+    L.push({ t: 'Shrinking η', c: 'hd' }, `η = ${fmt(e, 3)} ÷ (1 + ${k} ÷ 100) = ${v(ek, 'gold', 3)}`, { t: 'A step is η × slope. If the slope never reaches 0, only a smaller η can quiet the jiggle.', c: 'note' },
+      { t: `Typical distance from line B (last ${Math.min(100, k + 1)} steps)`, c: 'hd' }, `fixed η:   ${v(jig(S.fixed, k), 'flame', 3)}`, `shrinking: ${v(jig(S.decay, k), 'gold', 3)}`, `full batch: ${v(jig(S.full, k), 'w', 3)}`);
+    return L;
+  });
+  A.missions([
+    { title: 'Slopes that cancel', text: 'At line B (W = 1.5, β = 2/3) the three W slopes are 1/3, −4/3 and 1. What do they add up to, and so what is the <b>full gradient</b> for W?',
+      setup: () => { S.start = [WB, BB]; S.zoom = true; tZoom.set(true); rebuild(); }, number: { answer: 0, tol: 0.001 },
+      explain: '1/3 − 4/3 + 1 = <b>0</b>. Line B is the bottom, so nothing should move: and yet none of the three slopes is 0 on its own.' },
+    { title: 'Start exactly on the bottom', text: 'Start on line B and take mini-batch steps of one dot with a fixed η = 0.05. What happens?',
+      setup: () => { S.start = [WB, BB]; S.eta0 = 0.05; sEta.set(0.05, true); S.zoom = true; tZoom.set(true); rebuild(); },
+      choices: ['Nothing: the full gradient is 0, so it stays', 'It leaves the bottom at once and keeps jiggling around it', 'It slides away to a different minimum'], answer: 1, run: true,
+      explain: 'Each step uses just one dot\'s slope, which is not 0. The noise "does not vanish even when we arrive at a minimum" (Goodfellow, Bengio and Courville). The white full-batch walker stays put.' },
+    { title: 'One step, by hand', text: 'On line B, with η = 0.05, suppose the mini-batch is <b>dot 2</b> (W slope −4/3). By how much does W change?',
+      setup: () => { S.start = [WB, BB]; S.eta0 = 0.05; sEta.set(0.05, true); rebuild(); }, number: { answer: 0.2 / 3, tol: 0.004 },
+      explain: 'ΔW = −η × slope = −0.05 × (−4/3) = <b>+0.0667</b>. For dots 1 and 3 it is −0.0167 and −0.05. A step is η × slope.' },
+    { title: 'Quiet the jiggle', text: 'Run all 600 steps. The gold walker\'s η shrinks as η ÷ (1 + step ÷ 100). Make its late jiggle <b>less than half</b> of the red walker\'s.',
+      setup: () => { S.start = [WB, BB]; S.eta0 = 0.05; sEta.set(0.05, true); S.zoom = true; tZoom.set(true); S.seed = 10; rebuild(); },
+      goal: () => { const k = P.k, a = jig(S.decay, k), b = jig(S.fixed, k); return { done: k >= NSTEP && a < b / 2, progress: k / NSTEP * 0.9, label: k >= NSTEP ? `shrinking ${fmt(a, 3)} vs fixed ${fmt(b, 3)}` + (a < b / 2 ? '' : ': not yet, try New random picks') : `step ${k} / ${NSTEP}: press Run` }; },
+      hint: 'Press Run and wait for step 600. The picks are random, so if a run falls short, press New random picks and run again.', okTitle: 'Quiet at last. ★', explain: 'With a fixed η the jiggle never dies down. Shrinking η over time quiets it: that is why the learning rate is lowered during training.' },
+    { title: 'What quiets the noise?', text: 'A mini-batch step is η × slope, and the slope never quite reaches 0. What is the fix?',
+      choices: ['A bigger η', 'Shrinking η over time', 'Adding up the slopes instead of averaging', 'Nothing can quiet it'], answer: 1,
+      explain: 'The only way to shrink a step when the slope will not shrink is to shrink η. Keep it large early to move fast, then lower it to settle.' }
+  ], { freeText: 'Start at line A, press Run, and watch all three walkers fall toward line B. Then try different step sizes and "New random picks".' });
+  rebuild();
+}
+
+PG.start({
+  id: 'ep10', episode: 10, episodeTitle: 'Gradient Descent, Part 2',
+  title: 'Mean or sum? <em>And a spoonful at a time</em>',
+  lead: 'One word, <b>sum</b> instead of <b>mean</b>, turns a calm walk into an explosion. And real models never look at all their data before a step: they taste a random spoonful. Predict first, then press <b>Run</b>.',
+  page: BASE + 'episodes/10/', video: 'https://youtu.be/775cpR2pelw', hub: BASE + 'interactive/',
+  notebook: 'https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb',
+  scenes: [
+    { id: 'meansum', label: '1 · Mean or sum', intro: 'Episode 7\'s three dots (1, 2), (2, 4), (3, 5) and line A (W = 2, β = 0). Take one dot\'s slopes at a time, then combine them: average them, or add them up. Same direction, but the sum is N times longer.', build: meanSum },
+    { id: 'minibatch', label: '2 · Mini-batches', intro: 'A real model has billions of terms. Instead of all of them, each step uses a small random handful. Here the three W slopes on line A are 0, 0 and 6: the full gradient is their average, 2. Drag the bars to try your own.', build: miniBatch },
+    { id: 'jiggle', label: '3 · The jiggle', intro: 'At line B, the best line, the full gradient is exactly 0. But a mini-batch step is one dot\'s slope, and no single dot\'s slope is 0.', build: jiggle }
+  ]
+});
+</script>
+</body></html>

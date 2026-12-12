@@ -10,6 +10,10 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 7 playground](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html): three scenes, *Lines and squares*, *The loss landscape* and *The loss for words*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/07/playground.html"><img src="playground.jpg" width="560" alt="The Episode 7 playground: Lines and squares · The loss landscape · The loss for words"></a>
+
 ## What you'll learn
 
 - What learning changes: the knobs θ (here W and β; millions in a language model), and the difference between training and inference

@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 3 playground](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html): three scenes, *The grid machine*, *The layer* and *Products and stacks*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/03/playground.html"><img src="playground.jpg" width="560" alt="The Episode 3 playground: The grid machine · The layer · Products and stacks"></a>
+
 **En español:** [video en español](https://youtu.be/xzxNgb1iA9s) · [página del episodio en español](../es/Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/)
 
 **Length:** 15:11 · **Part I:** Foundations · **Math:** one product rule, one layer formula · **Code:** NumPy only, runs anywhere

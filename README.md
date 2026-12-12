@@ -3,6 +3,14 @@
 </p>
 
 <p align="center">
+  <b>A free course on how LLMs actually work, from math to transformers, with a runnable notebook for every episode.</b>
+</p>
+
+<p align="center">
+  <a href="https://youtu.be/ZJ4BbrnXBRo"><b>▶ Start here: Episode 1</b></a> (12 minutes) · <a href="https://youtu.be/rXTCgq-qoJA">watch the 4-minute trailer</a> · <a href="https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb">run the Episode 1 notebook, no install</a> · <a href="https://github.com/Kinvecta/how-llms-work/stargazers">⭐ star the repo if it is useful</a>
+</p>
+
+<p align="center">
   <a href="#start-here">start here</a> | <a href="#practice-and-play">practice</a> | <a href="#course">course</a> | <a href="#video-tutorials">videos</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#how-it-works">how it works</a> | <a href="docs/glossary.md">glossary</a> | <a href="#faq">FAQ</a> | <a href="es/README.md">español</a>
 </p>
 
@@ -69,7 +77,7 @@
 - **Plain words first**, with a picture you already know; then a **Math Lab** with the full derivation for anyone who wants it
 - **A companion notebook for every episode** that reproduces every number on screen, with an `assert` on each one, and runs in Colab with no install
 - **A research brief with sources** for every claim, and a [glossary](docs/glossary.md) of the key terms and symbols so far, each fixed once for the whole series
-- **Practice for every episode**: a pencil-and-paper [worksheet and a one-page summary](#practice-and-play) for Episodes 1 to 13, and five [interactive playgrounds](https://kinvecta.github.io/how-llms-work/interactive/) for gradient descent and momentum
+- **Practice for every episode**: a pencil-and-paper [worksheet and a one-page summary](#practice-and-play) for Episodes 1 to 13, and an [interactive playground](https://kinvecta.github.io/how-llms-work/interactive/) inside every episode folder: drag, predict, run and check the episode's own numbers
 - **One running sentence**, "The cat sat on the mat because it was tired.", carried through all thirty-five episodes
 
 </td>
@@ -123,7 +131,7 @@ Watching is not learning. Each published episode comes with things to do.
 | **Not sure where to start?** | Thirteen one-minute checks and three ready-made paths | [Start where you are](docs/start-where-you-are.md) |
 | **Worksheets** | 7 or 8 pencil-and-paper problems per episode, with new numbers, a predict-first problem, a spot-the-mistake problem and full worked answers | `worksheet.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/worksheet.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/worksheet.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/worksheet.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/worksheet.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/worksheet.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/worksheet.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/worksheet.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/worksheet.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/worksheet.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/worksheet.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/worksheet.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/worksheet.md) · [13](Episode%2013%20-%20Generalization/worksheet.md) |
 | **One-page summaries** | The big idea, the rule, the worked example and the mistake to avoid, on one page | `summary.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/summary.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/summary.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/summary.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/summary.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/summary.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/summary.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/summary.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/summary.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/summary.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/summary.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/summary.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/summary.md) · [13](Episode%2013%20-%20Generalization/summary.md) |
-| **Interactive playgrounds** | Change the learning rate or the momentum and watch the walker and the ball: learning rate, stretched bowl, saddle, two valleys, flat stretch (Episodes 9 to 12) | [Open the playgrounds](https://kinvecta.github.io/how-llms-work/interactive/) · [source](docs/interactive/) |
+| **Interactive playgrounds** | One per episode, inside its folder: guided missions where you predict a number, then drag, slide or run to check it, with the arithmetic shown live. Works on a phone | [Open all 13](https://kinvecta.github.io/how-llms-work/interactive/) · play episode [1](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html) · [2](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html) · [3](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html) · [4](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html) · [5](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html) · [6](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html) · [7](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html) · [8](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html) · [9](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html) · [10](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html) · [11](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html) · [12](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html) · [13](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html) |
 | **Read it on the web** | The whole course as a phone-friendly site, one clean link per episode | [kinvecta.github.io/how-llms-work](https://kinvecta.github.io/how-llms-work/) |
 | **En español** | Tráiler y episodios 1 a 6 en español de México: videos, páginas y transcripciones | [Edición en español](es/README.md) · [lista de reproducción](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug) |
 | **Take part** | Post your predictions and worked answers, report a mistake | [Community](docs/community.md) |
@@ -486,7 +494,7 @@ Used the series in a class, a study group, or to build something? Share it in [D
 | [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
 | [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) for Episodes 1–13, and the README's images |
 | [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts, and `check_links.py`, which checks that every relative link points at a real file; `build_site.py` and `build_handouts.py`, which build the course website and the printable worksheet PDFs; `make_releases.sh`, which creates one GitHub release per episode |
-| [`docs/`](docs/) | The glossary, [start where you are](docs/start-where-you-are.md), the [community guide](docs/community.md), [release notes](docs/releases/), and the [interactive playgrounds](docs/interactive/) |
+| [`docs/`](docs/) | The glossary, [start where you are](docs/start-where-you-are.md), the [community guide](docs/community.md), [release notes](docs/releases/), and the [playground hub](docs/interactive/) (each playground lives in its episode folder) |
 | [`es/`](es/) | The Spanish edition: episode pages, transcripts and glossary for the trailer and Episodes 1 to 6 |
 | [`requirements.txt`](requirements.txt) | Pinned versions of everything the notebooks import |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CITATION.cff`](CITATION.cff) | How to report an error, how to report a vulnerability, how to cite the course |

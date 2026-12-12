@@ -12,6 +12,10 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 10 playground](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html): three scenes, *Mean or sum*, *Mini-batches* and *The jiggle*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/10/playground.html"><img src="playground.jpg" width="560" alt="The Episode 10 playground: Mean or sum · Mini-batches · The jiggle"></a>
+
 ## What you'll learn
 
 - Why the slope of an average is the average of the slopes, so the gradient can be found one dot at a time

@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 5 playground](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html): three scenes, *The slope, slowly*, *Slope of surprisal* and *The chain rule*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/05/playground.html"><img src="playground.jpg" width="560" alt="The Episode 5 playground: The slope, slowly · Slope of surprisal · The chain rule"></a>
+
 **En español:** [video en español](https://youtu.be/_1gPsO11-Ek) · [página del episodio en español](../es/Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/)
 
 **Length:** 13:09 · **Part I:** Foundations · **Math:** f′(z), the power rule, the quotient rule and the calculus chain rule · **Code:** NumPy and matplotlib, runs anywhere

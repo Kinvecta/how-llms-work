@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 1 playground](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html): three scenes, *The machine*, *Pick and repeat* and *A whole sentence*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/01/playground.html"><img src="playground.jpg" width="560" alt="The Episode 1 playground: The machine · Pick and repeat · A whole sentence"></a>
+
 **En español:** [video en español](https://youtu.be/bCpj4ApGjfk) · [página del episodio en español](../es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/)
 
 **Length:** 12:20 · **Part I:** Foundations · **Math:** one equation · **Code:** GPT-2 small, runs on a CPU

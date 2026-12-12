@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 2 playground](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html): three scenes, *Cat, mat, tired*, *The dot product* and *Where cosine bends*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/02/playground.html"><img src="playground.jpg" width="560" alt="The Episode 2 playground: Cat, mat, tired · The dot product · Where cosine bends"></a>
+
 **En español:** [video en español](https://youtu.be/-x8oTuH07MQ) · [página del episodio en español](../es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/)
 
 **Length:** 13:05 · **Part I:** Foundations · **Math:** three formulas · **Code:** NumPy only, runs anywhere

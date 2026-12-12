@@ -1,0 +1,1453 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Playground: momentum, by hand | Episode 12 | How Large Language Models Work</title>
+<meta name="description" content="Episode 12 playground: race the ball (momentum) against the walker on a flat stretch, a valley, the stretched bowl, the saddle and two valleys. Missions, live math, works on phones.">
+<meta name="theme-color" content="#0A1A2F">
+<style id="pg-kit">
+:root{--topo:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='900' viewBox='0 0 900 900'%3E%3Cpath d='M248 260 L248 262 L247 265 L245 267 L244 269 L242 270 L240 271 L238 272 L236 274 L235 275 L234 277 L233 279 L232 281 L231 283 L229 285 L227 287 L225 288 L223 289 L220 290 L217 289 L215 289 L213 288 L210 286 L208 285 L206 284 L204 282 L203 281 L201 279 L200 277 L198 275 L198 273 L197 271 L197 268 L197 266 L198 264 L198 262 L198 260 L198 258 L198 256 L197 254 L197 251 L196 249 L196 246 L197 244 L198 241 L199 239 L201 238 L203 236 L206 236 L209 236 L211 236 L214 236 L216 236 L218 236 L220 236 L222 236 L224 235 L227 235 L229 236 L231 236 L233 237 L235 238 L237 240 L239 241 L240 243 L241 245 L243 247 L244 249 L245 251 L247 253 L248 255 L248 258 L248 260Z M275 260 L274 265 L272 269 L269 273 L266 277 L262 280 L258 282 L255 285 L252 287 L250 290 L248 294 L247 298 L244 302 L242 307 L239 311 L235 315 L230 318 L225 320 L220 320 L215 319 L210 318 L205 315 L201 312 L197 309 L193 306 L190 303 L186 300 L183 297 L180 293 L178 290 L176 285 L175 281 L174 277 L174 272 L175 268 L175 264 L175 260 L174 256 L174 252 L173 247 L172 242 L171 237 L172 232 L173 227 L175 222 L178 218 L183 215 L188 214 L193 213 L198 213 L203 213 L207 213 L212 213 L216 213 L220 213 L224 212 L229 211 L233 211 L238 211 L243 211 L247 213 L251 215 L255 218 L258 222 L261 225 L264 229 L266 233 L269 237 L271 241 L273 246 L275 250 L275 255 L275 260Z M301 260 L299 267 L296 273 L292 279 L287 284 L282 289 L277 293 L272 297 L269 301 L266 306 L263 312 L261 318 L258 325 L254 333 L249 339 L243 345 L236 349 L228 351 L220 351 L212 349 L205 346 L198 342 L192 337 L186 332 L181 328 L176 323 L171 319 L166 314 L162 309 L158 304 L155 298 L153 291 L151 285 L151 279 L150 272 L150 266 L150 260 L149 254 L148 247 L147 240 L146 233 L146 225 L147 218 L149 210 L153 204 L158 198 L165 194 L172 192 L180 191 L188 191 L195 191 L202 192 L208 192 L214 191 L220 190 L226 188 L233 186 L240 185 L247 185 L255 186 L262 188 L268 191 L274 196 L279 201 L283 207 L287 213 L290 219 L294 226 L296 232 L299 239 L301 246 L301 253 L301 260Z M325 260 L322 269 L319 277 L313 285 L307 292 L301 298 L296 304 L291 309 L286 316 L283 323 L280 331 L276 340 L272 350 L266 360 L259 368 L251 375 L241 380 L231 382 L220 381 L210 378 L200 373 L191 367 L183 360 L176 354 L169 348 L163 342 L156 336 L150 330 L143 324 L138 317 L133 310 L130 302 L127 294 L125 285 L125 277 L124 268 L123 260 L123 251 L122 243 L120 233 L120 224 L120 213 L122 203 L126 194 L132 186 L139 179 L148 174 L158 172 L168 171 L178 171 L188 171 L196 171 L204 171 L212 169 L220 167 L228 164 L238 160 L247 158 L257 157 L268 158 L277 161 L286 166 L294 172 L300 180 L306 188 L310 197 L314 206 L317 215 L321 223 L323 232 L325 242 L326 251 L325 260Z M347 260 L345 271 L340 281 L335 291 L328 299 L322 307 L315 315 L310 323 L305 331 L301 341 L297 352 L292 363 L287 376 L280 388 L270 398 L259 406 L247 411 L233 413 L220 411 L207 406 L196 399 L185 391 L176 382 L167 374 L159 366 L150 359 L142 353 L134 346 L125 340 L117 332 L111 323 L105 314 L101 303 L99 293 L97 282 L96 271 L96 260 L95 249 L94 238 L94 226 L94 214 L95 202 L98 190 L104 179 L111 169 L121 161 L133 156 L145 153 L157 151 L169 151 L180 151 L191 151 L201 149 L210 147 L220 142 L231 138 L242 133 L255 129 L268 128 L281 129 L293 133 L304 139 L314 148 L322 158 L328 170 L333 181 L337 193 L340 204 L343 215 L346 226 L347 238 L348 249 L347 260Z M369 260 L366 273 L362 285 L357 297 L350 307 L343 317 L336 327 L330 337 L325 348 L320 360 L315 374 L309 388 L302 402 L293 416 L281 428 L267 437 L252 441 L236 442 L220 439 L205 432 L191 423 L179 412 L168 402 L158 392 L148 384 L138 377 L128 370 L117 363 L106 356 L96 347 L87 337 L79 326 L74 313 L70 300 L68 287 L67 273 L67 260 L67 247 L67 233 L67 219 L69 205 L71 191 L76 177 L83 164 L93 153 L105 145 L118 139 L132 135 L147 133 L161 133 L173 132 L185 130 L197 127 L208 123 L220 116 L233 110 L248 104 L263 99 L279 97 L295 99 L310 104 L323 113 L334 124 L343 137 L349 151 L354 166 L358 180 L361 194 L364 208 L366 221 L368 234 L369 247 L369 260Z M390 260 L388 275 L385 289 L380 303 L373 316 L366 328 L359 340 L353 353 L347 366 L341 381 L334 396 L327 413 L318 429 L306 444 L292 457 L275 466 L257 470 L238 469 L220 464 L203 456 L187 444 L174 433 L161 421 L150 410 L138 402 L126 394 L113 387 L100 380 L86 373 L73 363 L61 352 L51 339 L44 324 L40 308 L38 292 L37 276 L38 260 L39 244 L40 228 L42 212 L45 196 L49 180 L56 165 L64 151 L76 139 L89 129 L105 122 L121 118 L136 115 L152 114 L166 112 L179 108 L192 103 L206 97 L220 88 L236 80 L253 72 L272 67 L291 65 L310 68 L327 75 L342 86 L354 100 L363 117 L370 134 L374 152 L377 169 L380 185 L383 201 L386 216 L388 230 L389 245 L390 260Z M411 260 L411 277 L409 293 L405 309 L399 325 L392 340 L384 355 L377 370 L369 385 L362 402 L354 420 L345 438 L333 456 L319 472 L302 485 L282 493 L262 496 L241 494 L220 488 L201 477 L184 465 L169 452 L155 439 L141 428 L128 420 L113 412 L98 406 L81 399 L64 391 L48 381 L33 368 L22 352 L13 335 L8 317 L6 298 L7 279 L9 260 L12 242 L15 224 L19 206 L23 188 L29 171 L37 154 L47 139 L60 126 L75 115 L91 107 L109 101 L126 97 L142 94 L158 90 L173 85 L188 78 L203 69 L220 58 L239 48 L259 39 L281 34 L303 33 L324 37 L343 46 L360 60 L373 78 L382 98 L388 119 L392 139 L395 159 L398 177 L400 194 L404 211 L407 227 L410 243 L411 260Z M434 260 L436 279 L435 298 L432 317 L426 335 L419 353 L411 370 L402 387 L393 405 L384 424 L374 443 L362 462 L348 481 L331 497 L311 510 L289 518 L266 521 L243 517 L220 509 L199 498 L181 484 L164 470 L148 458 L133 447 L117 439 L99 432 L81 426 L61 419 L40 411 L21 399 L4 385 L-9 367 L-19 347 L-23 325 L-24 303 L-22 281 L-18 260 L-13 240 L-8 220 L-2 200 L4 181 L11 163 L20 145 L31 128 L45 113 L61 101 L78 91 L96 83 L114 77 L132 72 L149 66 L166 59 L183 49 L201 38 L220 26 L241 15 L265 5 L290 0 L315 0 L338 6 L359 19 L377 36 L390 57 L399 81 L405 105 L408 128 L411 150 L414 170 L417 188 L421 206 L426 224 L431 242 L434 260Z M716 610 L715 612 L714 614 L713 616 L712 618 L711 620 L710 622 L710 624 L709 626 L709 629 L708 631 L706 633 L705 635 L703 637 L700 638 L698 639 L695 638 L692 638 L690 637 L688 636 L686 635 L684 634 L682 633 L680 632 L678 631 L676 630 L675 628 L673 627 L672 625 L671 624 L670 622 L669 620 L668 618 L667 616 L666 614 L665 612 L663 610 L662 608 L661 605 L661 602 L661 599 L662 597 L663 595 L665 593 L668 591 L670 590 L673 590 L676 590 L678 589 L680 589 L682 589 L684 588 L686 587 L688 586 L690 586 L692 585 L694 585 L697 585 L699 586 L701 586 L703 588 L705 589 L707 590 L708 592 L710 593 L712 595 L713 596 L715 598 L716 601 L717 603 L717 605 L717 608 L716 610Z M741 610 L740 614 L737 618 L735 622 L734 626 L732 630 L731 634 L730 638 L729 643 L728 648 L726 653 L724 658 L720 662 L716 665 L711 667 L705 667 L700 667 L695 665 L690 663 L686 660 L682 658 L678 656 L674 654 L670 652 L667 650 L663 649 L659 646 L656 644 L653 641 L651 638 L648 634 L646 630 L644 627 L642 623 L640 619 L638 615 L636 610 L634 605 L632 600 L632 594 L632 589 L634 584 L637 580 L642 576 L647 574 L652 572 L657 571 L662 570 L667 570 L671 569 L675 568 L678 566 L682 564 L686 562 L690 560 L694 559 L699 558 L704 558 L708 560 L713 561 L717 564 L720 567 L724 570 L727 573 L730 576 L733 580 L736 583 L739 587 L741 591 L742 596 L743 601 L742 605 L741 610Z M766 610 L764 616 L761 623 L759 628 L756 634 L755 640 L753 647 L752 654 L751 661 L749 669 L746 676 L741 683 L736 689 L729 693 L721 695 L713 695 L705 694 L697 691 L690 687 L684 683 L678 680 L672 676 L667 674 L661 672 L656 670 L650 667 L644 665 L639 661 L634 657 L630 652 L626 647 L622 641 L619 636 L616 630 L613 624 L610 617 L607 610 L605 603 L603 595 L603 587 L605 579 L608 572 L613 565 L619 560 L627 557 L634 554 L642 553 L649 552 L656 551 L662 549 L667 547 L672 544 L678 540 L684 537 L690 533 L697 531 L704 530 L711 530 L718 532 L725 536 L731 540 L736 545 L741 550 L745 555 L749 560 L753 566 L757 571 L761 577 L764 583 L766 590 L767 596 L767 603 L766 610Z M790 610 L788 619 L785 627 L783 635 L780 643 L779 651 L777 660 L775 670 L773 680 L770 690 L766 700 L760 709 L751 716 L742 721 L731 723 L720 722 L709 720 L699 715 L690 710 L682 705 L674 700 L667 696 L660 693 L652 691 L645 689 L637 686 L628 683 L621 679 L614 674 L607 668 L602 661 L597 653 L593 645 L589 637 L586 628 L582 619 L579 610 L576 600 L575 590 L576 579 L578 569 L583 560 L590 552 L598 546 L608 541 L618 538 L628 536 L637 534 L645 532 L652 529 L659 525 L666 520 L673 515 L681 510 L690 505 L699 502 L709 500 L719 501 L728 504 L737 509 L744 516 L751 523 L757 530 L762 538 L767 545 L772 552 L777 560 L782 567 L786 575 L789 584 L791 592 L791 601 L790 610Z M815 610 L813 621 L811 631 L809 642 L806 652 L804 663 L802 675 L800 687 L797 700 L792 712 L786 724 L777 735 L767 743 L754 748 L741 750 L727 748 L714 744 L701 738 L690 731 L680 724 L671 719 L662 715 L653 712 L643 710 L633 708 L623 706 L612 703 L601 699 L592 692 L583 685 L576 676 L571 666 L566 655 L561 644 L558 633 L554 622 L551 610 L549 598 L548 585 L550 572 L553 560 L560 549 L568 540 L578 532 L590 526 L602 522 L613 518 L624 516 L633 512 L642 508 L651 502 L659 495 L668 488 L679 481 L690 475 L702 471 L715 470 L727 471 L739 476 L749 483 L758 492 L766 502 L772 512 L778 522 L784 531 L790 540 L796 549 L802 558 L807 568 L811 578 L814 588 L815 599 L815 610Z M841 610 L841 623 L839 636 L836 649 L834 662 L831 676 L828 690 L825 705 L821 720 L814 734 L806 748 L795 760 L781 768 L766 773 L750 774 L733 772 L718 766 L703 759 L690 751 L678 743 L667 738 L657 734 L646 731 L634 730 L621 729 L608 728 L594 724 L581 719 L569 712 L558 702 L550 691 L543 679 L538 665 L534 652 L530 638 L527 624 L525 610 L523 595 L523 581 L526 566 L530 552 L538 539 L548 528 L559 518 L572 511 L586 506 L598 501 L610 496 L621 491 L632 485 L642 477 L652 468 L663 459 L676 450 L690 443 L705 439 L720 438 L735 442 L749 448 L761 458 L771 470 L779 482 L787 495 L793 507 L800 518 L806 529 L813 539 L820 549 L827 560 L833 572 L838 584 L840 597 L841 610Z M869 610 L870 626 L868 641 L866 657 L863 673 L859 689 L855 705 L851 722 L844 739 L836 756 L825 771 L811 783 L795 792 L777 797 L758 797 L739 793 L721 787 L705 778 L690 770 L677 762 L664 757 L652 753 L638 752 L624 752 L608 752 L592 751 L575 747 L559 741 L544 732 L532 720 L523 707 L515 691 L510 675 L507 659 L504 643 L502 626 L500 610 L500 593 L501 577 L503 560 L509 544 L517 529 L528 516 L540 505 L554 496 L569 489 L583 482 L596 476 L609 469 L620 460 L632 450 L644 439 L658 428 L673 418 L690 411 L708 407 L726 408 L743 413 L758 422 L772 434 L783 449 L792 464 L800 479 L807 493 L814 506 L821 518 L830 529 L839 541 L848 553 L856 566 L863 580 L867 595 L869 610Z M900 610 L901 628 L900 647 L897 665 L893 684 L888 702 L882 721 L875 740 L867 759 L856 776 L843 792 L826 805 L808 814 L787 818 L766 818 L745 814 L725 806 L706 797 L690 789 L675 782 L661 777 L646 775 L630 774 L613 776 L594 776 L574 775 L554 772 L536 764 L519 753 L506 739 L495 722 L488 704 L484 685 L481 666 L480 647 L479 628 L478 610 L478 591 L480 573 L483 554 L488 537 L497 520 L508 505 L521 492 L536 481 L551 471 L566 462 L581 454 L594 444 L608 434 L622 422 L636 409 L652 397 L670 386 L690 379 L711 376 L731 378 L750 385 L767 397 L782 413 L794 430 L803 448 L811 465 L819 481 L827 495 L836 508 L847 520 L858 532 L869 545 L880 559 L889 575 L896 592 L900 610Z M788 140 L788 142 L788 145 L787 147 L786 150 L785 152 L784 154 L783 156 L782 158 L780 160 L778 161 L776 163 L773 163 L771 163 L769 163 L766 163 L764 163 L762 162 L760 162 L758 162 L756 162 L754 163 L752 163 L749 164 L746 164 L744 163 L741 162 L739 161 L738 159 L737 156 L736 154 L736 151 L736 149 L736 146 L736 144 L736 142 L736 140 L735 138 L735 136 L735 133 L736 131 L736 129 L737 127 L739 125 L740 123 L742 122 L743 120 L745 119 L747 117 L749 116 L751 114 L753 113 L755 112 L757 111 L760 111 L763 111 L765 112 L767 114 L769 116 L770 118 L771 120 L772 122 L774 124 L775 125 L776 126 L778 127 L780 128 L782 130 L784 131 L786 133 L787 135 L788 138 L788 140Z M818 140 L818 145 L816 150 L815 155 L812 159 L810 163 L808 168 L805 172 L802 175 L799 179 L795 182 L791 184 L786 185 L782 186 L777 186 L772 186 L768 185 L764 185 L760 185 L756 185 L752 186 L747 187 L743 188 L737 188 L732 188 L727 187 L723 185 L719 181 L716 177 L714 172 L713 167 L713 162 L713 157 L713 153 L713 148 L713 144 L712 140 L712 136 L711 131 L711 127 L711 122 L712 118 L714 113 L716 109 L719 106 L723 103 L726 99 L729 96 L733 93 L737 90 L741 87 L745 85 L750 83 L755 82 L760 83 L765 84 L769 86 L773 90 L777 94 L780 98 L782 102 L784 105 L787 108 L790 110 L793 112 L797 114 L801 116 L806 119 L810 122 L813 126 L816 130 L817 135 L818 140Z M848 140 L847 148 L845 155 L841 162 L838 168 L834 174 L830 180 L826 186 L821 191 L816 196 L811 201 L805 204 L799 207 L792 209 L785 209 L779 209 L772 209 L766 209 L760 209 L754 210 L747 211 L741 213 L733 214 L725 214 L718 213 L710 211 L704 207 L699 201 L695 195 L693 187 L692 180 L691 172 L692 165 L692 158 L692 152 L691 146 L690 140 L688 134 L687 127 L686 120 L686 113 L687 106 L689 99 L693 93 L697 87 L702 82 L708 77 L713 73 L719 69 L725 65 L731 61 L738 58 L745 56 L753 55 L760 56 L767 58 L774 62 L780 67 L785 73 L789 78 L793 84 L796 88 L800 92 L805 95 L810 98 L817 100 L824 103 L830 107 L837 112 L842 118 L846 125 L848 132 L848 140Z M879 140 L876 150 L872 160 L867 169 L862 177 L856 185 L851 192 L845 200 L839 207 L833 213 L827 219 L819 225 L811 229 L803 231 L794 233 L785 234 L777 234 L768 234 L760 235 L752 236 L743 238 L733 239 L723 240 L713 240 L703 239 L694 235 L686 229 L679 221 L675 212 L672 201 L671 191 L671 181 L672 172 L672 164 L671 156 L670 148 L667 140 L664 132 L661 123 L660 113 L659 103 L660 93 L663 84 L668 75 L674 68 L681 61 L689 55 L697 49 L705 44 L713 40 L722 35 L731 32 L741 30 L750 29 L760 31 L769 34 L778 39 L785 45 L792 52 L798 59 L803 66 L808 71 L814 76 L821 79 L829 82 L838 86 L847 90 L857 95 L865 102 L872 110 L877 119 L879 130 L879 140Z M908 140 L904 153 L898 164 L891 175 L884 185 L877 194 L870 203 L863 212 L857 221 L850 230 L842 238 L833 245 L824 251 L814 255 L803 258 L792 260 L781 261 L771 262 L760 263 L749 264 L738 266 L726 267 L714 267 L701 266 L689 263 L678 258 L668 249 L661 239 L656 227 L653 215 L653 202 L653 190 L653 179 L653 169 L651 159 L648 150 L644 140 L639 129 L635 118 L632 106 L631 93 L632 80 L636 68 L642 57 L650 48 L659 39 L669 32 L680 26 L691 20 L702 16 L713 11 L725 8 L736 6 L748 5 L760 7 L771 11 L782 17 L791 24 L799 32 L807 40 L814 47 L821 53 L829 58 L838 62 L849 66 L860 70 L873 75 L884 82 L895 91 L903 102 L908 114 L910 127 L908 140Z M146 760 L146 762 L145 764 L145 767 L144 769 L144 771 L143 773 L141 775 L140 776 L138 778 L136 779 L134 780 L132 781 L130 782 L129 784 L127 785 L125 787 L122 788 L120 789 L117 789 L115 789 L113 788 L110 786 L109 784 L107 782 L106 780 L105 778 L104 776 L103 774 L102 773 L101 771 L99 770 L97 768 L96 767 L94 765 L93 762 L92 760 L92 758 L92 755 L93 753 L94 750 L95 748 L96 746 L97 744 L98 742 L100 740 L102 738 L104 737 L106 736 L108 735 L111 735 L113 735 L116 736 L118 737 L120 738 L122 739 L124 739 L126 739 L128 739 L130 739 L132 739 L135 739 L137 739 L140 740 L142 741 L144 743 L145 745 L146 748 L146 750 L146 753 L146 755 L146 758 L146 760Z M170 760 L170 764 L169 769 L169 773 L168 778 L167 782 L165 786 L163 790 L160 793 L156 796 L153 799 L149 801 L145 804 L142 806 L138 809 L134 811 L130 814 L125 816 L120 817 L115 817 L110 816 L105 814 L101 811 L98 807 L95 803 L93 798 L91 794 L89 791 L87 788 L85 785 L81 782 L78 780 L74 777 L70 773 L67 769 L65 765 L63 760 L63 755 L63 750 L65 745 L66 741 L69 736 L71 732 L74 728 L77 724 L81 721 L84 717 L88 715 L93 713 L97 712 L102 711 L107 712 L112 713 L116 715 L120 716 L124 717 L127 718 L131 718 L136 717 L140 717 L145 716 L151 716 L156 717 L161 719 L165 722 L168 726 L170 731 L172 736 L172 741 L172 746 L171 751 L171 756 L170 760Z M193 760 L192 766 L192 773 L192 779 L192 786 L190 793 L188 799 L185 805 L181 811 L176 816 L170 820 L165 824 L159 828 L153 831 L147 835 L141 838 L134 841 L127 844 L120 845 L113 845 L105 843 L99 840 L93 835 L88 829 L84 822 L81 816 L78 810 L75 805 L71 801 L67 797 L62 794 L56 790 L49 786 L44 780 L38 774 L35 767 L32 760 L32 752 L33 745 L36 737 L39 731 L43 724 L48 718 L52 713 L57 707 L62 702 L68 698 L74 694 L80 691 L87 689 L94 689 L101 689 L108 690 L114 692 L120 693 L126 695 L131 695 L138 695 L144 694 L151 693 L159 692 L167 693 L175 695 L182 698 L188 703 L192 709 L195 717 L196 724 L196 732 L196 740 L195 747 L194 754 L193 760Z M214 760 L215 768 L215 777 L216 786 L216 795 L215 804 L212 813 L208 822 L203 830 L197 837 L189 842 L181 848 L173 852 L165 857 L157 861 L148 865 L139 868 L130 871 L120 872 L110 871 L101 868 L92 863 L85 857 L79 849 L73 841 L69 833 L65 826 L60 820 L55 815 L48 810 L41 806 L32 801 L23 795 L15 788 L8 780 L3 770 L1 760 L1 750 L3 739 L7 730 L12 721 L19 713 L25 705 L32 698 L38 692 L45 685 L52 679 L60 674 L68 670 L77 668 L86 666 L95 666 L104 667 L112 668 L120 670 L128 670 L136 671 L144 670 L153 669 L163 668 L173 668 L184 669 L194 672 L203 677 L210 684 L216 693 L219 703 L220 713 L219 724 L218 734 L216 743 L215 752 L214 760Z M236 760 L237 770 L238 781 L240 792 L241 804 L240 816 L238 828 L233 839 L227 850 L218 858 L209 866 L199 872 L188 878 L177 883 L166 887 L155 891 L144 894 L132 896 L120 897 L108 895 L97 891 L86 885 L77 877 L70 868 L63 859 L57 850 L51 842 L45 835 L37 829 L28 824 L18 819 L7 813 L-4 805 L-15 796 L-23 785 L-29 773 L-32 760 L-31 747 L-27 734 L-21 722 L-13 711 L-5 702 L4 693 L13 685 L21 677 L29 669 L38 662 L47 656 L57 650 L67 646 L78 643 L88 642 L99 642 L110 643 L120 644 L130 645 L140 644 L151 644 L163 643 L175 642 L188 642 L201 645 L213 649 L223 657 L232 666 L238 678 L241 690 L242 703 L241 716 L239 728 L237 739 L236 750 L236 760Z M257 760 L259 772 L262 785 L266 799 L268 814 L268 829 L265 844 L260 858 L252 870 L241 881 L229 890 L216 897 L202 903 L189 908 L175 912 L162 915 L148 918 L134 920 L120 920 L106 918 L93 913 L81 906 L70 897 L61 887 L52 877 L45 867 L37 859 L29 851 L19 845 L7 839 L-6 833 L-20 825 L-34 816 L-46 804 L-56 791 L-62 776 L-64 760 L-62 744 L-56 729 L-47 715 L-37 703 L-26 692 L-16 682 L-5 672 L5 663 L14 654 L24 645 L34 637 L45 630 L56 624 L69 620 L82 617 L95 616 L107 616 L120 617 L133 617 L145 617 L159 616 L173 616 L187 616 L202 617 L217 621 L231 628 L243 637 L252 649 L258 663 L261 678 L262 694 L260 709 L258 723 L257 736 L256 748 L257 760Z' fill='none' stroke='%238FB4E8' stroke-opacity='.07' stroke-width='1.2'/%3E%3C/svg%3E");--navy:#0A1A2F;--ink:#000814;--gold:#FFC400;--flame:#FF4D3D;--steel:#8FB4E8;--mint:#43E0A8;--violet:#B69CFF;--mut:#a9b8cf;--line:rgba(255,255,255,.12);--panel:rgba(13,30,52,.78);--panel2:rgba(255,255,255,.04);--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--r:16px}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%;background:var(--ink)}
+body{margin:0;min-height:100vh;color:#fff;font:16px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:radial-gradient(1200px 700px at 78% -10%,rgba(255,196,0,.10),transparent 60%),radial-gradient(900px 600px at 0% 20%,rgba(143,180,232,.10),transparent 60%),linear-gradient(180deg,#0A1A2F 0,#06111f 60%,#000814 100%);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:var(--topo);background-size:900px 900px;z-index:0}
+a{color:var(--steel)}
+.pg{position:relative;z-index:1;max-width:1320px;margin:0 auto;padding:12px 16px 40px}
+.pg-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:6px 0 10px}
+.pg-logo{display:flex;align-items:center;text-decoration:none}
+.pg-logo svg{height:26px;width:auto}
+.pg-crumb{color:var(--mut);font-size:.9rem;min-width:0;overflow-wrap:anywhere}
+.pg-crumb b{color:var(--gold);font-weight:700;letter-spacing:.04em;text-transform:uppercase;font-size:.78rem;border:1px solid rgba(255,196,0,.45);border-radius:999px;padding:3px 10px;margin-right:6px}
+.pg-links{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.pg-chip{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#dfe8f6;text-decoration:none;font-size:.88rem}
+.pg-chip:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+.pg-hero{margin:4px 0 14px}
+.pg-hero h1{font-size:clamp(1.55rem,4.6vw,2.5rem);line-height:1.1;margin:.1em 0 .25em;letter-spacing:-.01em}
+.pg-hero h1 em{font-style:normal;background:linear-gradient(90deg,#FFC400,#FF4D3D);-webkit-background-clip:text;background-clip:text;color:transparent}
+.pg-hero p{margin:0;color:#d5dfee;max-width:74ch}
+.pg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
+.pg-tab{font:inherit;font-size:.92rem;min-height:40px;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);color:#cfdbec;cursor:pointer}
+.pg-tab[aria-selected=true]{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:700}
+.pg-grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){.pg-grid{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);align-items:start}.pg-side{position:sticky;top:12px}}
+.pg-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);min-width:0}
+.pg-card+.pg-card{margin-top:14px}
+.pg-card h2{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:700}
+.pg-stage{padding:10px;position:relative}
+.pg-canvas-wrap{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(120% 120% at 50% 0%,rgba(20,44,74,.9),rgba(2,10,22,.95))}
+.pg-canvas-wrap canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+.pg-canvas-wrap.drag canvas{cursor:grab}
+.pg-canvas-wrap.dragging canvas{cursor:grabbing}
+.pg-hud{display:flex;gap:6px;flex-wrap:wrap;margin:2px 2px 10px;min-height:28px}
+.pg-hud span{font:600 .8rem/1 var(--mono);padding:6px 9px;border-radius:999px;background:rgba(0,8,20,.72);border:1px solid var(--line);color:#e6eefb}
+.pg-hud span.g{color:var(--gold);border-color:rgba(255,196,0,.45)}
+.pg-hud span.r{color:var(--flame);border-color:rgba(255,77,61,.5)}
+.pg-hud span.s{color:var(--steel)}
+.pg-hud span.m{color:var(--mint);border-color:rgba(67,224,168,.45)}
+.pg-hint{position:absolute;right:10px;bottom:10px;font-size:.78rem;color:var(--mut);background:rgba(0,8,20,.6);border-radius:999px;padding:4px 10px;pointer-events:none}
+.pg-legend{display:flex;flex-wrap:wrap;gap:4px 16px;margin:8px 4px 2px;font-size:.86rem;color:var(--mut)}
+.pg-legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.pg-legend i.sq{border-radius:2px}
+.pg-player{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 2px 2px}
+.pg-player .pg-step{margin-left:auto;font:600 .9rem var(--mono);color:var(--mut)}
+.pg-btn{font:inherit;font-size:.95rem;min-height:44px;padding:6px 16px;border-radius:12px;border:1px solid var(--line);background:#12294a;color:#fff;cursor:pointer;display:inline-flex;align-items:center;gap:6px;touch-action:manipulation}
+.pg-btn:hover{background:#1a3a66}
+.pg-btn.pri{background:linear-gradient(180deg,#FFD23D,#FFC400);color:var(--navy);border-color:#FFC400;font-weight:700;box-shadow:0 6px 18px -8px rgba(255,196,0,.7)}
+.pg-btn.pri:hover{filter:brightness(1.05)}
+.pg-btn.ghost{background:transparent;color:var(--steel)}
+.pg-btn[disabled]{opacity:.45;cursor:not-allowed}
+.pg-btn.sm{min-height:38px;padding:4px 12px;font-size:.88rem}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.pg-ctl{margin:2px 0 12px}
+.pg-ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.95rem}
+.pg-ctl output{font:700 .95rem var(--mono);color:var(--gold);white-space:nowrap}
+.pg-ctl small{display:block;color:var(--mut);font-size:.8rem;line-height:1.3;margin-top:-2px}
+.pg-ctl.c-steel output{color:var(--steel)}.pg-ctl.c-mint output{color:var(--mint)}.pg-ctl.c-flame output{color:var(--flame)}.pg-ctl.c-violet output{color:var(--violet)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:38px;background:transparent;margin:0;touch-action:pan-y;--fill:50%;--c:var(--gold)}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px;background:linear-gradient(90deg,var(--c) 0 var(--fill),rgba(255,255,255,.18) var(--fill) 100%)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;border-radius:50%;background:#fff;border:6px solid var(--c);margin-top:-11px;box-shadow:0 2px 10px rgba(0,0,0,.45)}
+input[type=range]::-moz-range-track{height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+input[type=range]::-moz-range-progress{height:8px;border-radius:4px;background:var(--c)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#fff;border:6px solid var(--c)}
+.pg-presets{display:flex;flex-wrap:wrap;gap:6px;margin:-2px 0 12px}
+.pg-presets .pg-btn{min-height:36px;padding:3px 11px;font:600 .85rem var(--mono);border-radius:999px}
+.pg-presets .pg-btn[aria-pressed=true]{background:rgba(255,196,0,.18);border-color:var(--gold);color:var(--gold)}
+.pg-toggle{display:flex;align-items:center;gap:10px;min-height:42px;cursor:pointer;font-size:.95rem}
+.pg-toggle input{width:22px;height:22px;accent-color:var(--gold)}
+.pg-mission{border-color:rgba(255,196,0,.5);background:linear-gradient(180deg,rgba(255,196,0,.09),rgba(13,30,52,.82) 40%)}
+.pg-mhead{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.pg-mhead h2{margin:0;color:var(--gold)}
+.pg-stars{margin-left:auto;font:700 .9rem var(--mono);color:var(--gold);white-space:nowrap}
+.pg-dots{display:flex;gap:6px;margin:2px 0 10px;flex-wrap:wrap}
+.pg-dots button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);font:700 .8rem var(--mono);cursor:pointer;padding:0}
+.pg-dots button.on{border-color:var(--gold);color:var(--gold)}
+.pg-dots button.won{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.pg-mtitle{font-size:1.12rem;font-weight:700;margin:0 0 4px;line-height:1.25}
+.pg-mtext{margin:0 0 10px;color:#e3eaf6}
+.pg-mtext b,.pg-explain b{color:var(--gold)}
+.pg-answer{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0 8px}
+.pg-answer input{width:8.5em;min-height:44px;font:700 1rem var(--mono);color:#fff;background:#0a1d34;border:1px solid var(--line);border-radius:10px;padding:4px 10px}
+.pg-choices{display:grid;gap:6px;margin:4px 0 8px}
+.pg-choices button{text-align:left;font:inherit;min-height:44px;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0f2442;color:#fff;cursor:pointer}
+.pg-choices button[aria-pressed=true]{border-color:var(--gold);background:rgba(255,196,0,.12)}
+.pg-choices button.right{border-color:var(--mint);background:rgba(67,224,168,.15)}
+.pg-choices button.wrong{border-color:var(--flame);background:rgba(255,77,61,.12)}
+.pg-feedback{border-radius:12px;padding:10px 12px;margin:8px 0 6px;font-size:.95rem;display:none}
+.pg-feedback.show{display:block;animation:pgpop .35s ease}
+.pg-feedback.ok{background:rgba(67,224,168,.12);border:1px solid rgba(67,224,168,.5)}
+.pg-feedback.no{background:rgba(255,77,61,.10);border:1px solid rgba(255,77,61,.45)}
+.pg-feedback.info{background:rgba(143,180,232,.10);border:1px solid rgba(143,180,232,.4)}
+.pg-feedback strong{display:block;margin-bottom:2px}
+.pg-explain{color:#dbe5f3;font-size:.93rem;margin-top:4px}
+.pg-mnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pg-goal{display:flex;align-items:center;gap:8px;font:600 .9rem var(--mono);color:var(--mut);margin:4px 0}
+.pg-goal .bar{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.1);overflow:hidden}
+.pg-goal .bar i{display:block;height:100%;background:linear-gradient(90deg,#FFC400,#43E0A8);width:0;transition:width .2s}
+.pg-math{font:500 .92rem/1.55 var(--mono);color:#dfe8f6;overflow-x:auto}
+.pg-math .ln{white-space:pre-wrap;padding:2px 0}
+.pg-math .ln.hd{font:700 .74rem Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:8px}
+.pg-math .ln.hd:first-child{margin-top:0}
+.pg-math .ln.big{font-size:1.02rem}
+.pg-math .ln.note{font:400 .84rem/1.4 Inter,system-ui,sans-serif;color:var(--mut)}
+.v{font-weight:700;border-radius:6px;padding:0 4px;white-space:nowrap}
+.v.gold{color:var(--gold);background:rgba(255,196,0,.10)}.v.steel{color:var(--steel);background:rgba(143,180,232,.10)}.v.flame{color:var(--flame);background:rgba(255,77,61,.10)}.v.mint{color:var(--mint);background:rgba(67,224,168,.10)}.v.violet{color:var(--violet);background:rgba(182,156,255,.10)}.v.w{color:#fff;background:rgba(255,255,255,.08)}
+.pg-foot{margin-top:22px;color:var(--mut);font-size:.88rem;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center}
+.pg-foot a{color:var(--steel)}
+.pg-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pg-confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+@keyframes pgpop{from{transform:scale(.97);opacity:.3}to{transform:none;opacity:1}}
+.pg,.pg-grid>*{min-width:0}
+@media(max-width:560px){.pg{padding:10px 12px 32px}.pg-crumb{flex:1 1 100%;font-size:.84rem}.pg-links{margin-left:0;width:100%}.pg-card{padding:12px}.pg-hud span{font-size:.72rem;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+</style>
+</head><body>
+<noscript>This playground needs JavaScript. The same ideas are worked by hand in the Episode 12 video and worksheet.</noscript>
+<script id="pg-kit">
+/* Kinvecta playground kit: shared chrome, controls, missions, math panel and drawing helpers.
+   Kept in tools/playground-kit/ and copied into every playground by tools/sync_playground_kit.py.
+   Everything runs in the browser; nothing is sent anywhere. */
+'use strict';
+const PG = (() => {
+  const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
+    mut: '#a9b8cf', txt: '#ffffff', grid: 'rgba(255,255,255,.07)', grid2: 'rgba(255,255,255,.16)', axis: 'rgba(255,255,255,.35)' };
+  const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  const LOGO = '<svg role="img" aria-label="Kinvecta" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1918 440"><title>Kinvecta</title><defs><linearGradient id="flame" gradientUnits="userSpaceOnUse" x1="183" y1="300" x2="437.6369" y2="0"><stop stop-color="#FFC400"/><stop offset="1" stop-color="#FF4D3D"/></linearGradient><linearGradient id="night" x1="0%" y1="0%" x2="100%" y2="100%"><stop stop-color="#0A1A2F"/><stop offset="1" stop-color="#000814"/></linearGradient></defs><g transform="translate(40 70)"><path fill="white" d="M0.0000,6.0000 L0.0000,6.0000 A6,6 0 0 1 6.0000,0.0000 L58.0000,0.0000 A6,6 0 0 1 64.0000,6.0000 L64.0000,294.0000 A6,6 0 0 1 58.0000,300.0000 L6.0000,300.0000 A6,6 0 0 1 0.0000,294.0000 Z"/><path fill="white" d="M44.2426,138.2426 L44.2426,138.2426 A6,6 0 0 1 44.2426,129.7574 L132.2426,41.7574 A6,6 0 0 1 136.4853,40.0000 L210.0244,40.0000 A6,6 0 0 1 214.2671,50.2426 L89.4974,175.0122 A6,6 0 0 1 81.0122,175.0122 Z"/><path fill="white" d="M36.2891,97.4848 L36.2891,97.4848 A6,6 0 0 1 45.9073,95.9073 L239.7574,289.7574 A6,6 0 0 1 235.5147,300.0000 L161.9756,300.0000 A6,6 0 0 1 157.7329,298.2426 L13.0471,153.5568 A6,6 0 0 1 11.9141,146.6490 Z"/><path fill="url(#flame)" d="M193.5971,300.0000 L193.5971,300.0000 A6,6 0 0 1 188.4522,290.9130 L361.2522,2.9130 A6,6 0 0 1 366.3971,0.0000 L427.0398,0.0000 A6,6 0 0 1 432.1847,9.0870 L259.3847,297.0870 A6,6 0 0 1 254.2398,300.0000 Z"/><g fill="white" transform="translate(515 257) scale(0.3044654939106901 -0.3044654939106901)"><path transform="translate(0 0)" d="M68 0H205V325L434 0H599L321 376L599 739H434L205 420V739H68Z"/><path transform="translate(600 0)" d="M54 0H187V554H54ZM54 614H187V739H54Z"/><path transform="translate(820 0)" d="M54 0H187V261C187 335 192 367 209 394C230 427 264 445 307 445C342 445 369 433 387 410C405 386 413 345 413 271V0H546V297C546 396 536 444 506 487C470 539 410 567 333 567C269 567 226 549 177 501V554H54Z"/><path transform="translate(1400 0)" d="M224 0H330L553 554H403L277 187L149 554H1Z"/><path transform="translate(1940 0)" d="M603 218C607 238 608 250 608 270C608 441 487 567 322 567C159 567 30 438 30 275C30 113 161 -13 330 -13C421 -13 492 20 550 87C571 113 585 136 594 164H449C415 124 382 109 327 109C248 109 190 151 174 218ZM170 335C191 407 245 445 324 445C406 445 460 406 477 335Z"/><path transform="translate(2560 0)" d="M451 182C418 131 380 109 325 109C233 109 164 181 164 278C164 376 229 445 322 445C382 445 424 420 451 369H601C582 425 564 454 526 489C472 539 399 567 322 567C158 567 30 440 30 277C30 116 162 -13 326 -13C456 -13 555 58 601 182Z"/><path transform="translate(3180 0)" d="M74 0H207V433H287V554H207V739H74V554H9V433H74Z"/><path transform="translate(3460 0)" d="M615 554H493V480C447 541 392 567 312 567C148 567 30 444 30 275C30 108 147 -13 309 -13C387 -13 440 11 493 72V0H615ZM326 445C421 445 489 374 489 273C489 233 473 187 449 159C422 126 379 109 328 109C231 109 164 175 164 272C164 373 231 445 326 445Z"/></g></g></svg>';
+  const nf = new Intl.NumberFormat('en-US');
+
+  /* ---------- small helpers ---------- */
+  function fmt(v, d = 4) {
+    if (v === null || v === undefined) return '–';
+    if (typeof v === 'string') return v;
+    if (v === 0 || Object.is(v, -0)) return '0';
+    if (!isFinite(v)) return v > 0 ? '∞' : v < 0 ? '−∞' : '?';
+    const a = Math.abs(v);
+    let s;
+    if (a >= 1e7 || a < 1e-4) s = v.toExponential(2).replace('e+', 'e');
+    else s = String(Number(v.toPrecision(d)));
+    return s.replace(/^-/, '−');
+  }
+  const fint = n => nf.format(n);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const ease = t => t * t * (3 - 2 * t);
+  function el(tag, attrs, kids) {
+    const e = document.createElement(tag);
+    if (attrs) for (const k in attrs) {
+      const v = attrs[k];
+      if (v === undefined || v === null || v === false) continue;
+      if (k === 'class') e.className = v; else if (k === 'html') e.innerHTML = v; else if (k === 'text') e.textContent = v;
+      else if (k.startsWith('on')) e.addEventListener(k.slice(2), v); else e.setAttribute(k, v === true ? '' : v);
+    }
+    (kids || []).forEach(c => c != null && e.append(c));
+    return e;
+  }
+  /* coloured value for the math panel: v(3.2,'gold') */
+  const v = (x, c = 'gold', d) => `<span class="v ${c}">${typeof x === 'number' ? fmt(x, d) : x}</span>`;
+  const store = {
+    get(k, d) { try { const s = localStorage.getItem(k); return s ? JSON.parse(s) : d; } catch (e) { return d; } },
+    set(k, val) { try { localStorage.setItem(k, JSON.stringify(val)); } catch (e) { /* storage off: fine */ } }
+  };
+
+  /* ---------- drawing ---------- */
+  function view(box, x0, x1, y0, y1) {
+    const V = { box, x0, x1, y0, y1 };
+    V.X = x => box.x + (x - x0) / (x1 - x0) * box.w;
+    V.Y = y => box.y + box.h - (y - y0) / (y1 - y0) * box.h;
+    V.ix = px => x0 + (px - box.x) / box.w * (x1 - x0);
+    V.iy = py => y0 + (box.y + box.h - py) / box.h * (y1 - y0);
+    V.inside = (px, py) => px >= box.x && px <= box.x + box.w && py >= box.y && py <= box.y + box.h;
+    return V;
+  }
+  function niceStep(span, target) {
+    const raw = span / Math.max(1, target), p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p;
+    return (m < 1.5 ? 1 : m < 3.5 ? 2 : m < 7.5 ? 5 : 10) * p;
+  }
+  function grid(g, V, o = {}) {
+    const b = V.box, fs = o.size || 12;
+    const xs = o.xstep || niceStep(V.x1 - V.x0, b.w / 80), ys = o.ystep || niceStep(V.y1 - V.y0, b.h / 55);
+    g.save(); g.lineWidth = 1;
+    for (let x = Math.ceil(V.x0 / xs) * xs; x <= V.x1 + 1e-9; x += xs) {
+      g.strokeStyle = Math.abs(x) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(x)) + .5, b.y); g.lineTo(Math.round(V.X(x)) + .5, b.y + b.h); g.stroke();
+      if (o.labels !== false) text(g, o.xfmt ? o.xfmt(x) : fmt(+x.toFixed(10)), V.X(x), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: 'center' });
+    }
+    for (let y = Math.ceil(V.y0 / ys) * ys; y <= V.y1 + 1e-9; y += ys) {
+      g.strokeStyle = Math.abs(y) < 1e-9 ? C.axis : C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(y)) + .5); g.stroke();
+      if (o.labels !== false) text(g, o.yfmt ? o.yfmt(y) : fmt(+y.toFixed(10)), b.x - 6, V.Y(y) + fs * .35, { color: C.mut, size: fs, align: 'right' });
+    }
+    if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 10, { color: C.mut, size: fs, align: 'right' });
+    if (o.ylabel) text(g, o.ylabel, b.x + 4, b.y + fs + 2, { color: C.mut, size: fs, align: 'left' });
+    g.restore();
+  }
+  function path(g, pts, o = {}) {
+    if (pts.length < 2) return;
+    g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+    if (o.fill) { g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.fillStyle = o.fill; g.fill(); }
+    if (o.glow) { g.shadowColor = o.color || C.steel; g.shadowBlur = o.glow; }
+    g.strokeStyle = o.color || C.steel; g.lineWidth = o.width || 2.5; g.setLineDash(o.dash || []); g.globalAlpha = o.alpha == null ? 1 : o.alpha;
+    g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke();
+    g.restore();
+  }
+  function curve(g, V, f, o = {}) {
+    const b = V.box, n = o.n || Math.max(80, Math.round(b.w)), pts = [];
+    for (let i = 0; i <= n; i++) { const x = lerp(o.from ?? V.x0, o.to ?? V.x1, i / n), y = f(x); if (isFinite(y)) pts.push([V.X(x), V.Y(clamp(y, V.y0 - (V.y1 - V.y0), V.y1 + (V.y1 - V.y0)))]); }
+    if (o.area) { const base = V.Y(o.areaBase ?? V.y0); const a = [[pts[0][0], base], ...pts, [pts[pts.length - 1][0], base]]; const gr = g.createLinearGradient(0, V.box.y, 0, V.box.y + V.box.h); gr.addColorStop(0, o.area); gr.addColorStop(1, 'rgba(0,0,0,0)'); path(g, a, { fill: gr, width: 0, color: 'rgba(0,0,0,0)' }); }
+    path(g, pts, o);
+  }
+  function dot(g, x, y, r, color, o = {}) {
+    g.save();
+    if (o.glow !== false) { g.shadowColor = color; g.shadowBlur = o.glow || r * 1.6; }
+    g.fillStyle = color; g.beginPath();
+    if (o.square) g.rect(x - r * .88, y - r * .88, r * 1.76, r * 1.76); else g.arc(x, y, r, 0, Math.PI * 2);
+    g.fill(); g.shadowBlur = 0;
+    if (o.ring !== false) { g.strokeStyle = o.ring || 'rgba(10,26,47,.95)'; g.lineWidth = 2; g.stroke(); }
+    if (o.hi !== false && !o.square) { g.fillStyle = 'rgba(255,255,255,.45)'; g.beginPath(); g.arc(x - r * .3, y - r * .35, r * .32, 0, Math.PI * 2); g.fill(); }
+    g.restore();
+  }
+  function text(g, s, x, y, o = {}) {
+    g.save(); g.font = `${o.weight || 500} ${o.size || 13}px ${o.mono ? 'ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' : 'Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'}`;
+    g.textAlign = o.align || 'left'; g.textBaseline = o.base || 'alphabetic';
+    if (o.bg) {
+      const m = g.measureText(s), w = m.width, h = (o.size || 13) * 1.25, px = 6;
+      const lx = o.align === 'center' ? x - w / 2 : o.align === 'right' ? x - w : x;
+      g.fillStyle = o.bg; roundRect(g, lx - px, y - h * .8, w + px * 2, h + 4, 7); g.fill();
+    }
+    g.fillStyle = o.color || C.txt; g.fillText(s, x, y); g.restore();
+  }
+  function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
+  function arrow(g, x1, y1, x2, y2, o = {}) {
+    const c = o.color || C.gold, w = o.width || 3, hd = o.head || Math.max(9, w * 3.4), a = Math.atan2(y2 - y1, x2 - x1), L = Math.hypot(x2 - x1, y2 - y1);
+    if (L < 1) return;
+    g.save(); g.strokeStyle = c; g.fillStyle = c; g.lineWidth = w; g.lineCap = 'round';
+    if (o.glow) { g.shadowColor = c; g.shadowBlur = o.glow; }
+    g.setLineDash(o.dash || []);
+    const hx = x2 - Math.cos(a) * hd * .8, hy = y2 - Math.sin(a) * hd * .8;
+    g.beginPath(); g.moveTo(x1, y1); g.lineTo(hx, hy); g.stroke(); g.setLineDash([]);
+    g.beginPath(); g.moveTo(x2, y2); g.lineTo(x2 - Math.cos(a - .42) * hd, y2 - Math.sin(a - .42) * hd); g.lineTo(x2 - Math.cos(a + .42) * hd, y2 - Math.sin(a + .42) * hd); g.closePath(); g.fill();
+    g.restore();
+  }
+  /* height colour ramp: deep navy -> steel -> mint -> gold -> flame */
+  const RAMP = [[0, [16, 40, 78]], [.28, [52, 104, 170]], [.5, [80, 180, 190]], [.72, [255, 196, 0]], [1, [255, 77, 61]]];
+  function ramp(t, a = 1) {
+    t = clamp(t, 0, 1); let i = 0; while (i < RAMP.length - 2 && t > RAMP[i + 1][0]) i++;
+    const [t0, c0] = RAMP[i], [t1, c1] = RAMP[i + 1], u = (t - t0) / (t1 - t0);
+    return `rgba(${Math.round(lerp(c0[0], c1[0], u))},${Math.round(lerp(c0[1], c1[1], u))},${Math.round(lerp(c0[2], c1[2], u))},${a})`;
+  }
+  /* filled contour-style heat map of f over a view (coarse cells, smooth enough) */
+  function heat(g, V, f, o = {}) {
+    const b = V.box, cell = o.cell || 6, zmax = o.zmax || 1, zmin = o.zmin || 0, tf = o.t || (z => (z - zmin) / (zmax - zmin));
+    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
+      const z = f(V.ix(px + cell / 2), V.iy(py + cell / 2)); g.fillStyle = ramp(Math.sqrt(clamp(tf(z), 0, 1)), o.alpha || .55); g.fillRect(px, py, cell + .5, cell + .5);
+    }
+    if (o.levels) {
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.18)'; g.lineWidth = 1;
+      o.levels.forEach(L => { marching(g, V, f, L, cell); });
+      g.restore();
+    }
+  }
+  function marching(g, V, f, L, cell) {
+    const b = V.box; g.beginPath();
+    for (let py = b.y; py < b.y + b.h; py += cell) for (let px = b.x; px < b.x + b.w; px += cell) {
+      const x0 = V.ix(px), x1 = V.ix(px + cell), y0 = V.iy(py), y1 = V.iy(py + cell);
+      const a = f(x0, y0) - L, bb = f(x1, y0) - L, c = f(x1, y1) - L, d = f(x0, y1) - L, pts = [];
+      const e = (p, q, P, Q) => { if ((p < 0) !== (q < 0)) { const t = p / (p - q); pts.push([lerp(P[0], Q[0], t), lerp(P[1], Q[1], t)]); } };
+      e(a, bb, [px, py], [px + cell, py]); e(bb, c, [px + cell, py], [px + cell, py + cell]); e(c, d, [px + cell, py + cell], [px, py + cell]); e(d, a, [px, py + cell], [px, py]);
+      if (pts.length >= 2) { g.moveTo(pts[0][0], pts[0][1]); g.lineTo(pts[1][0], pts[1][1]); if (pts.length === 4) { g.moveTo(pts[2][0], pts[2][1]); g.lineTo(pts[3][0], pts[3][1]); } }
+    }
+    g.stroke();
+  }
+
+  /* ---------- 3D surface (orbit by dragging empty space) ---------- */
+  function surface(o) {
+    const S = { yaw: o.yaw ?? -0.75, pitch: o.pitch ?? 0.95, f: o.f, xr: o.x, yr: o.y, zr: o.z, n: o.n || 42, zscale: o.zscale || 1 };
+    S.project = (x, y, z, w, h) => {
+      const sx = (x - (S.xr[0] + S.xr[1]) / 2) / (S.xr[1] - S.xr[0]), sy = (y - (S.yr[0] + S.yr[1]) / 2) / (S.yr[1] - S.yr[0]);
+      const sz = (clamp(z, S.zr[0], S.zr[1] * 1.6) - S.zr[0]) / (S.zr[1] - S.zr[0]) * 0.55 * S.zscale;
+      const cy = Math.cos(S.yaw), syw = Math.sin(S.yaw), X = sx * cy - sy * syw, Y = sx * syw + sy * cy;
+      const cp = Math.cos(S.pitch), sp = Math.sin(S.pitch), Yr = Y * cp - sz * sp, Zr = Y * sp + sz * cp;
+      const s = Math.min(w, h * 1.45) * 0.78;
+      return [w / 2 + X * s, h * 0.56 - Zr * s, Yr];
+    };
+    S.draw = (g, w, h, extra = {}) => {
+      const n = S.n, P = [], quads = [];
+      for (let j = 0; j <= n; j++) { P[j] = []; for (let i = 0; i <= n; i++) { const x = lerp(S.xr[0], S.xr[1], i / n), y = lerp(S.yr[0], S.yr[1], j / n), z = S.f(x, y); P[j][i] = { p: S.project(x, y, z, w, h), z }; } }
+      for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+        const a = P[j][i], b = P[j][i + 1], c = P[j + 1][i + 1], d = P[j + 1][i];
+        quads.push({ pts: [a.p, b.p, c.p, d.p], depth: (a.p[2] + b.p[2] + c.p[2] + d.p[2]) / 4, z: (a.z + b.z + c.z + d.z) / 4, sh: (b.z - a.z) - (d.z - a.z) });
+      }
+      quads.sort((q1, q2) => q2.depth - q1.depth);
+      const zspan = S.zr[1] - S.zr[0];
+      for (const q of quads) {
+        const t = (q.z - S.zr[0]) / zspan, lit = clamp(.78 + q.sh / zspan * 3, .45, 1.15);
+        g.beginPath(); q.pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath();
+        g.fillStyle = ramp(Math.sqrt(clamp(t, 0, 1)) * lit, .92); g.fill();
+        g.strokeStyle = 'rgba(255,255,255,.06)'; g.lineWidth = 1; g.stroke();
+      }
+      (extra.paths || []).forEach(pp => {
+        const pts = pp.pts.map(([x, y]) => S.project(x, y, S.f(x, y) + zspan * .01, w, h));
+        path(g, pts, { color: pp.color, width: pp.width || 2.5, glow: 8 });
+        if (pp.dots !== false) pts.forEach(p => { g.fillStyle = pp.color; g.beginPath(); g.arc(p[0], p[1], 2.4, 0, 7); g.fill(); });
+      });
+      (extra.balls || []).forEach(bl => { const p = S.project(bl.x, bl.y, S.f(bl.x, bl.y) + zspan * .02, w, h); dot(g, p[0], p[1], bl.r || 9, bl.color, { square: bl.square }); });
+    };
+    S.orbit = (dx, dy) => { S.yaw += dx * 0.008; S.pitch = clamp(S.pitch + dy * 0.006, 0.25, 1.45); };
+    return S;
+  }
+
+  /* ---------- confetti ---------- */
+  function confetti() {
+    if (RM.matches) return;
+    const c = el('canvas', { class: 'pg-confetti', 'aria-hidden': 'true' }); document.body.append(c);
+    const d = devicePixelRatio || 1; c.width = innerWidth * d; c.height = innerHeight * d; const g = c.getContext('2d'); g.scale(d, d);
+    const cols = [C.gold, C.flame, C.mint, C.steel, '#fff'], ps = [];
+    for (let i = 0; i < 90; i++) ps.push({ x: innerWidth * (.3 + Math.random() * .4), y: innerHeight * .35, vx: (Math.random() - .5) * 9, vy: -Math.random() * 9 - 3, r: Math.random() * 6 + 3, c: cols[i % 5], a: Math.random() * 6 });
+    let t0 = performance.now();
+    (function f(t) { const dt = (t - t0) / 16; t0 = t; g.clearRect(0, 0, innerWidth, innerHeight); let alive = 0;
+      ps.forEach(p => { p.vy += .32 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.a += .2 * dt; if (p.y < innerHeight + 20) alive++; g.save(); g.translate(p.x, p.y); g.rotate(p.a); g.fillStyle = p.c; g.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2); g.restore(); });
+      if (alive) requestAnimationFrame(f); else c.remove(); })(t0);
+  }
+
+  /* Read a typed answer: '1,009', '−0.5', '1/3', '2 / 15' and '35%' (read as 35) all work. */
+  function num(v) {
+    const t = String(v ?? '').replace(/[−–]/g, '-').replace(/[,\s]/g, '').replace(/%$/, '');
+    const f = t.match(/^(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)\/(-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?)$/i);
+    if (f) { const q = parseFloat(f[1]) / parseFloat(f[2]); return isFinite(q) ? q : NaN; }
+    return /^-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?$/i.test(t) ? parseFloat(t) : NaN;
+  }
+
+  /* ---------- page chrome ---------- */
+  let CFG = null, ROOT = null, scenes = [], active = null;
+  function start(cfg) {
+    CFG = cfg;
+    document.body.innerHTML = '';
+    const pageHref = cfg.page, logo = LOGO;
+    ROOT = el('div', { class: 'pg' });
+    const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
+      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
+      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
+      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
+      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
+    ]);
+    ROOT.append(el('header', { class: 'pg-top' }, [
+      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
+      el('span', { class: 'pg-crumb', html: `<b>Playground</b> Episode ${cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
+    ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), el('p', { html: cfg.lead || '' })]));
+    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
+    if (cfg.scenes.length > 1) ROOT.append(tabs);
+    const host = el('div'); ROOT.append(host);
+    ROOT.append(el('footer', { class: 'pg-foot' }, [
+      el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
+      pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
+    document.body.append(ROOT);
+    scenes = cfg.scenes.map((sc, i) => {
+      const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
+      tabs.append(t);
+      return { cfg: sc, tab: t, node: null, api: null };
+    });
+    const want = (location.hash || '').slice(1), idx = Math.max(0, scenes.findIndex(s => s.cfg.id === want));
+    show(idx, false);
+    window.addEventListener('hashchange', () => { const i = scenes.findIndex(s => s.cfg.id === location.hash.slice(1)); if (i >= 0 && scenes[i] !== active) show(i, false); });
+    function show(i, push) {
+      scenes.forEach((s, j) => { s.tab.setAttribute('aria-selected', String(i === j)); if (s.node) s.node.hidden = i !== j; if (i !== j && s.api) s.api._pause(); });
+      const s = scenes[i]; active = s;
+      if (!s.node) { s.node = el('div', { role: 'tabpanel', 'aria-labelledby': 'tab-' + s.cfg.id }); host.append(s.node); s.api = sceneApi(s.node, s.cfg); s.cfg.build(s.api); s.api._ready(); }
+      s.node.hidden = false; s.api._redraw();
+      if (push && scenes.length > 1) history.replaceState(null, '', '#' + s.cfg.id);
+    }
+  }
+
+  /* ---------- one scene ---------- */
+  function sceneApi(node, sc) {
+    const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
+    grid.append(main, side); node.append(grid);
+    if (sc.intro) main.append(el('p', { class: 'pg-hero', style: 'margin:0 0 10px;color:#d5dfee', html: sc.intro }));
+    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
+    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
+    const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
+    const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
+    side.append(missionSlot, ctlCard, mathCard);
+    let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [];
+    const A = { node, state: {}, C, fmt, v, el };
+    A.redraw = () => { if (dirty) return; dirty = true; raf = requestAnimationFrame(() => { dirty = false; drawAll(); }); };
+    function drawAll() {
+      drawFns.forEach(f => f());
+      if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
+      if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+      changeFns.forEach(f => f());
+    }
+    A._redraw = () => drawAll();
+    A._pause = () => pauseFns.forEach(f => f());
+    A._ready = () => readyFns.forEach(f => f());
+    A.onChange = f => changeFns.push(f);
+    A.math = f => { mathFn = f; };
+    A.hud = f => { hudFn = f; };
+    A.describe = f => { descFn = f; };
+    A.side = side; A.main = main;
+    A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
+
+    /* stage with a responsive, HiDPI canvas */
+    A.stage = (o = {}) => {
+      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' });
+      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
+      wrap.append(cv);
+      if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
+      stageCard.append(hud, wrap);
+      if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
+      const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
+      const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
+      function size() {
+        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
+        wrap.style.height = h + 'px'; const d = devicePixelRatio || 1;
+        if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+        St.w = w; St.h = h; St.g.setTransform(d, 0, 0, d, 0, 0);
+      }
+      St.draw = fn => drawFns.push(() => { size(); St.g.clearRect(0, 0, St.w, St.h); fn(St.g, St.w, St.h); if (descFn) cv.setAttribute('aria-label', descFn()); });
+      if (window.ResizeObserver) new ResizeObserver(() => A.redraw()).observe(wrap); else addEventListener('resize', A.redraw);
+      /* dragging: St.drag({hit(x,y)->id|null, move(id,x,y), end(id)}) ; empty-space drags go to onOrbit(dx,dy) */
+      let act = null, last = null;
+      const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      St.drag = h => { St.handles.push(h); wrap.classList.add('drag'); };
+      const hitAny = (x, y) => { for (const h of St.handles) { const id = h.hit(x, y); if (id !== null && id !== undefined && id !== false) return { h, id }; } return null; };
+      cv.addEventListener('touchstart', e => { const t = e.touches[0], r = cv.getBoundingClientRect(); if (hitAny(t.clientX - r.left, t.clientY - r.top) || (St.onOrbit && e.touches.length === 1 && o.orbitTouch)) e.preventDefault(); }, { passive: false });
+      cv.addEventListener('pointerdown', e => {
+        const [x, y] = pos(e), hh = hitAny(x, y);
+        if (hh) { act = hh; const hb = A._hud || hud; hb.style.minHeight = hb.offsetHeight + 'px'; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); hh.h.move(hh.id, x, y, true); A.redraw(); }
+        else if (St.onOrbit && (e.pointerType === 'mouse' || o.orbitTouch)) { act = { orbit: true }; last = [x, y]; cv.setPointerCapture(e.pointerId); wrap.classList.add('dragging'); }
+      });
+      cv.addEventListener('pointermove', e => {
+        const [x, y] = pos(e);
+        if (!act) { cv.style.cursor = hitAny(x, y) ? 'pointer' : (St.onOrbit ? 'grab' : ''); return; }
+        if (act.orbit) { St.onOrbit(x - last[0], y - last[1]); last = [x, y]; A.redraw(); return; }
+        act.h.move(act.id, x, y, false); A.redraw();
+      });
+      const up = () => { if (act && !act.orbit && act.h.end) act.h.end(act.id); act = null; wrap.classList.remove('dragging'); A.redraw(); };
+      cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+      return St;
+    };
+
+    /* controls */
+    A.slider = o => {
+      const id = 'c-' + Math.random().toString(36).slice(2, 8), out = el('output', { for: id });
+      const inp = el('input', { type: 'range', id, min: o.min, max: o.max, step: o.step || 'any', value: o.value });
+      const box = el('div', { class: 'pg-ctl ' + (o.color ? 'c-' + o.color : '') }, [el('label', { for: id }, [el('span', { html: o.label }), out]), inp]);
+      if (o.help) box.append(el('small', { html: o.help }));
+      (o.into || ctlCard).append(box);
+      const col = { gold: C.gold, steel: C.steel, mint: C.mint, flame: C.flame, violet: C.violet }[o.color || 'gold'];
+      inp.style.setProperty('--c', col);
+      const S = { el: inp, box, value: +o.value, def: +o.value };
+      const paint = () => { const f = (S.value - o.min) / (o.max - o.min) * 100; inp.style.setProperty('--fill', f + '%'); out.textContent = o.fmt ? o.fmt(S.value) : fmt(S.value); inp.setAttribute('aria-valuetext', out.textContent); };
+      S.set = (val, quiet) => { S.value = clamp(+val, o.min, o.max); inp.value = S.value; paint(); if (!quiet && o.onInput) o.onInput(S.value); A.redraw(); };
+      inp.addEventListener('input', () => { S.value = +inp.value; paint(); o.onInput && o.onInput(S.value); A.redraw(); });
+      paint(); return S;
+    };
+    A.presets = (label, list, onPick, isOn) => {
+      const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
+      if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
+      const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { onPick(p); A.redraw(); } }); box.append(b); return [b, p]; });
+      ctlCard.append(box);
+      if (isOn) A.onChange(() => bs.forEach(([b, p]) => b.setAttribute('aria-pressed', String(!!isOn(p)))));
+      return box;
+    };
+    A.toggle = o => {
+      const inp = el('input', { type: 'checkbox' }); inp.checked = !!o.value;
+      const lab = el('label', { class: 'pg-toggle' }, [inp, el('span', { html: o.label })]); (o.into || ctlCard).append(lab);
+      const T = { el: inp, get value() { return inp.checked; }, set: (b) => { inp.checked = b; o.onInput && o.onInput(b); A.redraw(); } };
+      inp.addEventListener('change', () => { o.onInput && o.onInput(inp.checked); A.redraw(); });
+      return T;
+    };
+    A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
+    A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
+
+    /* step player under the figure */
+    A.player = o => {
+      const P = { k: 0, running: false, doneFns: [], acc: 0 };
+      const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
+      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
+      const lab = el('span', { class: 'pg-step' });
+      stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
+      const N = () => Math.max(0, o.n());
+      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
+      P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
+      let lastT = 0;
+      function tick(t) {
+        if (!P.running) return;
+        const dt = Math.min(100, t - lastT); lastT = t; const n = N();
+        const rate = o.rate ? o.rate(n) : clamp(n / 4, 2.5, 60);
+        P.acc += dt / 1000 * (RM.matches ? Math.min(rate, 3) : rate);
+        const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
+        if (P.running) requestAnimationFrame(tick);
+      }
+      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
+      P.reset = () => { P.stop(); P.set(0); };
+      P.onDone = f => P.doneFns.push(f);
+      bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
+      bRun.onclick = () => (P.running ? P.stop() : P.run());
+      bSkip.onclick = () => { P.stop(); P.set(N()); };
+      bReset.onclick = () => P.reset();
+      pauseFns.push(P.stop); readyFns.push(() => P.set(0));
+      document.addEventListener('visibilitychange', () => { if (document.hidden) P.stop(); });
+      A.player_ = P; return P;
+    };
+
+    /* missions: predict (number or choice) or goal (reach a state) */
+    A.missions = (list, o = {}) => {
+      const key = 'pg:' + (CFG.id || location.pathname) + ':' + sc.id;
+      const won = store.get(key, {});
+      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
+      let i = 0, phase = 'ask', guess = null, goalT = 0;
+      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), stars = el('span', { class: 'pg-stars' }); head.append(stars);
+      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
+      const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
+      function paintDots() {
+        dots.innerHTML = ''; list.forEach((m, j) => dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (won[j] ? 'won' : ''), 'aria-label': `Mission ${j + 1}${won[j] ? ', done' : ''}`, text: won[j] ? '★' : String(j + 1), onclick: () => go(j) })));
+        const n = Object.keys(won).filter(k => won[k]).length; stars.textContent = `★ ${n} / ${list.length}`;
+      }
+      function win() { if (!won[i]) { won[i] = true; store.set(key, won); confetti(); } paintDots(); }
+      function go(j) {
+        i = clamp(j, 0, list.length); phase = 'ask'; guess = null; goalT = 0;
+        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
+        const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
+      }
+      function render(fb) {
+        const m = list[i]; body.innerHTML = '';
+        body.append(el('p', { class: 'pg-mtitle', html: `${i + 1}. ${m.title}` }), el('p', { class: 'pg-mtext', html: m.text }));
+        if (m.goal) {
+          const bar = el('div', { class: 'pg-goal' }, [el('div', { class: 'bar' }, [el('i')]), el('span', { class: 'gv' })]); body.append(bar);
+          A._goalBar = bar;
+        } else if (m.choices) {
+          const box = el('div', { class: 'pg-choices' });
+          m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: c, onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
+          body.append(box);
+        } else if (m.number) {
+          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
+          inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
+          inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
+          body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
+        }
+        const nav = el('div', { class: 'pg-mnav' });
+        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
+        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
+        if (phase === 'done' || (m.goal && won[i])) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
+        else nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Skip', onclick: () => go(i + 1) }));
+        if (m.hint && phase === 'ask') nav.append(el('details', { style: 'width:100%;margin-top:4px;color:var(--mut);font-size:.9rem', html: `<summary style="cursor:pointer;min-height:32px">Hint</summary>${m.hint}` }));
+        const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
+        body.append(f, nav);
+      }
+      function lock() {
+        const m = list[i];
+        if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
+        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(parseFloat(String(guess).replace('−', '-'))))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
+        if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
+        else reveal();
+      }
+      function reveal() {
+        const m = list[i]; phase = 'done'; let ok, msg = '';
+        if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; }
+        else { const g = parseFloat(String(guess).replace('−', '-')), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
+        if (ok) win();
+        render(ok ? { cls: 'ok', title: m.okTitle || 'Spot on! ★', msg } : { cls: 'no', title: m.noTitle || 'Not quite.', msg });
+      }
+      A.onChange(() => {
+        const m = list[i]; if (!m || !m.goal) return;
+        const r = m.goal(A); const p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
+        if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
+        if (p.done && phase !== 'done') { phase = 'done'; win(); render({ cls: 'ok', title: m.okTitle || 'You did it! ★', msg: p.msg || '' }); A._goalBar = null; }
+      });
+      readyFns.push(() => go(0));
+      A.reveal = reveal;
+      return { go };
+    };
+    return A;
+  }
+
+  return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, ramp, heat, surface, confetti, roundRect, store, RM };
+})();
+
+</script>
+<script>
+const { C, fmt, fint, view, grid, path, curve, dot, text, arrow, heat, surface, clamp, lerp, ease } = PG;
+const $v = PG.v;
+const BASE = 'https://kinvecta.github.io/how-llms-work/';
+const WK = C.steel, BL = C.gold;           /* walker = steel square, ball = gold round dot */
+const SUP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹', '-': '⁻' };
+const sup = n => String(n).replace(/./g, c => SUP[c] || c);
+const isPhone = w => w < 520;
+
+/* ---------- cinematic clock: first steps one by one, then faster and faster, so a 10,000-step walk fits in a few seconds ---------- */
+function timeline(n) {
+  const T = { n };
+  if (n <= 60) { T.F = Math.max(n, 1); T.step = f => Math.min(f, n); T.rate = clamp(n / 4, 3, 14); }
+  else { const S = 30, E = 100; T.F = S + E; T.step = f => f >= T.F ? n : f <= S ? f : Math.min(n, Math.round(S * Math.pow(n / S, (f - S) / E))); T.rate = 22; }
+  return T;
+}
+
+/* ---------- smooth motion between steps (in step units; respects reduced motion) ---------- */
+function glide(A) {
+  const G = { from: 0, to: 0, t0: -1e9, dur: 200, last: 0, raf: 0 };
+  G.go = (a, b) => {
+    const now = performance.now(), dur = clamp((now - G.last) * .92, 70, 240); G.last = now;
+    if (PG.RM.matches || Math.abs(b - a) > 1.5 || b < a) { G.from = G.to = b; G.t0 = -1e9; A.redraw(); return; }
+    G.from = a; G.to = b; G.t0 = now; G.dur = dur; cancelAnimationFrame(G.raf);
+    const loop = () => { A.redraw(); if (performance.now() - G.t0 < G.dur) G.raf = requestAnimationFrame(loop); else A.redraw(); };
+    loop();
+  };
+  G.kv = () => { const u = clamp((performance.now() - G.t0) / G.dur, 0, 1); return lerp(G.from, G.to, ease(u)); };
+  return G;
+}
+const at = (a, kv) => { const n = a.length - 1, i = clamp(Math.floor(kv), 0, n), j = Math.min(n, i + 1); return lerp(a[i], a[j], clamp(kv - i, 0, 1)); };
+const at2 = (a, kv) => { const n = a.length - 1, i = clamp(Math.floor(kv), 0, n), j = Math.min(n, i + 1), f = clamp(kv - i, 0, 1); return [lerp(a[i][0], a[j][0], f), lerp(a[i][1], a[j][1], f)]; };
+/* screen points of a trail ending at the (fractional) step kv */
+function trailPts(arr, kv, proj, maxN) {
+  const i1 = Math.min(arr.length - 1, Math.floor(kv)), span = Math.min(i1, 900), stride = Math.max(1, Math.ceil(span / (maxN || 150))), pts = [];
+  for (let i = i1; i >= i1 - span; i -= stride) pts.unshift(proj(arr[i]));
+  const cur = Array.isArray(arr[0]) ? at2(arr, kv) : at(arr, kv); pts.push(proj(cur));
+  return { pts, cur };
+}
+/* a glowing trail that brightens toward the head */
+function glowTrail(g, pts, color, o = {}) {
+  const n = pts.length; if (n < 2) return;
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  const chunks = Math.min(n - 1, 22), per = (n - 1) / chunks;
+  for (let c = 0; c < chunks; c++) {
+    const a = Math.floor(c * per), b = Math.min(n - 1, Math.ceil((c + 1) * per)), u = (c + 1) / chunks;
+    g.beginPath(); g.moveTo(pts[a][0], pts[a][1]); for (let i = a + 1; i <= b; i++) g.lineTo(pts[i][0], pts[i][1]);
+    g.strokeStyle = color; g.globalAlpha = (o.alpha || 1) * (.14 + .86 * u * u); g.lineWidth = (o.width || 3) * (.55 + .45 * u);
+    if (o.glow) { g.shadowColor = color; g.shadowBlur = o.glow * u; }
+    g.setLineDash(o.dash || []); g.stroke();
+  }
+  g.restore();
+}
+/* little pip at each step along a trail (so you can count steps) */
+function pips(g, pts, color, r) { g.save(); g.fillStyle = color; pts.forEach((p, i) => { if (i < pts.length - 1) { g.globalAlpha = .25 + .6 * i / pts.length; g.beginPath(); g.arc(p[0], p[1], r || 2.2, 0, 7); g.fill(); } }); g.restore(); }
+const walkerDot = (g, x, y, r, col) => dot(g, x, y, r, col || WK, { square: true, glow: 18 });
+const ballDot = (g, x, y, r, col) => dot(g, x, y, r, col || BL, { glow: 20 });
+
+/* race scoreboard along the top of the canvas */
+function scoreRow(g, w, items) {
+  let fs = isPhone(w) ? 12 : 12.5, widths, tot;
+  const gap = 8, padX = 10, room = w - 12;
+  g.save();
+  const measure = () => { g.font = `700 ${fs}px ui-monospace,SFMono-Regular,Menlo,monospace`; widths = items.map(it => g.measureText(it.label).width + padX * 2 + 18); tot = widths.reduce((a, b) => a + b, 0) + gap * (items.length - 1); };
+  measure(); while (tot > room && fs > 11) { fs -= .5; measure(); }
+  /* still too wide at 11 px: put the chips on more than one row */
+  const h = fs * 2 + 2, rows = [[]]; let rw = 0;
+  items.forEach((it, i) => { const add = widths[i] + (rows[rows.length - 1].length ? gap : 0); if (rows[rows.length - 1].length && rw + add > room) { rows.push([]); rw = 0; } rows[rows.length - 1].push(i); rw += rows[rows.length - 1].length > 1 ? widths[i] + gap : widths[i]; });
+  rows.forEach((row, r) => {
+    const rt = row.reduce((a, i) => a + widths[i], 0) + gap * (row.length - 1), y = 6 + r * (h + 6); let x = Math.max(6, (w - rt) / 2);
+    row.forEach(i => { const it = items[i];
+      g.fillStyle = 'rgba(0,8,20,.78)'; PG.roundRect(g, x, y, widths[i], h, 9); g.fill(); g.strokeStyle = it.color; g.globalAlpha = .6; g.lineWidth = 1.2; g.stroke(); g.globalAlpha = 1;
+      if (it.square) { g.fillStyle = it.color; g.fillRect(x + padX - 1, y + h / 2 - 5, 10, 10); } else { g.fillStyle = it.color; g.beginPath(); g.arc(x + padX + 4, y + h / 2, 5.5, 0, 7); g.fill(); }
+      g.fillStyle = it.hot ? it.color : '#e6eefb'; g.textBaseline = 'middle'; g.textAlign = 'left'; g.fillText(it.label, x + padX + 17, y + h / 2 + .5); x += widths[i] + gap;
+    });
+  });
+  g.restore(); return rows.length * (h + 6) + 2;
+}
+
+/* offscreen cache for heavy backgrounds (heat maps) */
+const _hc = {};
+function blitCached(g, key, w, h, paint) {
+  const d = devicePixelRatio || 1, k = key + '|' + w + 'x' + h + '|' + d; let c = _hc[key];
+  if (!c || c.k !== k) { const cv = document.createElement('canvas'); cv.width = Math.round(w * d); cv.height = Math.round(h * d); const cg = cv.getContext('2d'); cg.setTransform(d, 0, 0, d, 0, 0); paint(cg); c = _hc[key] = { k, cv }; }
+  g.drawImage(c.cv, 0, 0, w, h);
+}
+
+/* ---------- a 2-knob field: 3D surface or top-down heat map ---------- */
+function makeField(cfg) {
+  const F = { cfg, view3d: true, box: null, V: null, w: 0, h: 0 };
+  F.sf = surface({ f: cfg.f, x: cfg.xr, y: cfg.yr, z: cfg.zr, n: cfg.n || 44, zscale: cfg.zscale || 1, yaw: cfg.yaw, pitch: cfg.pitch });
+  F.layout = (w, h) => {
+    F.w = w; F.h = h; F.h3 = Math.min(h * (cfg.fill3d || .64), w / 1.45 / .78 * .86); F.dy = h * .5 - .56 * F.h3 + h * (cfg.shift || 0);
+    const dw = cfg.xr[1] - cfg.xr[0], dh = cfg.yr[1] - cfg.yr[0], padL = 36, padB = 24, padT = 8, padR = 10;
+    const s = Math.min((w - padL - padR) / dw, (h - padB - padT) / dh), bw = dw * s, bh = dh * s;
+    F.box = { x: padL + (w - padL - padR - bw) / 2, y: padT + (h - padB - padT - bh) / 2, w: bw, h: bh };
+    F.V = view(F.box, cfg.xr[0], cfg.xr[1], cfg.yr[0], cfg.yr[1]);
+  };
+  /* map a point on the landscape to the screen (relative to the field's own origin) */
+  F.P = (x, y) => {
+    x = clamp(x, cfg.xr[0], cfg.xr[1]); y = clamp(y, cfg.yr[0], cfg.yr[1]);
+    if (F.view3d) { const zs = cfg.zr[1] - cfg.zr[0], p = F.sf.project(x, y, cfg.f(x, y) + zs * .012, F.w, F.h3); return [p[0], p[1] + F.dy]; }
+    return [F.V.X(x), F.V.Y(y)];
+  };
+  F.out = (x, y) => x < cfg.xr[0] || x > cfg.xr[1] || y < cfg.yr[0] || y > cfg.yr[1];
+  F.drawBase = (g, tag) => {
+    if (F.view3d) {
+      g.save(); g.translate(0, F.dy); F.sf.draw(g, F.w, F.h3, {}); g.restore();
+    } else {
+      const V = F.V, b = F.box;
+      blitCached(g, 'heat-' + (cfg.id || '') + tag, F.w, F.h, cg => {
+        PG.heat(cg, V, cfg.f, { zmin: cfg.zr[0], zmax: cfg.zr[1], cell: F.w < 520 ? 5 : 6, alpha: .78, levels: cfg.levels });
+      });
+      g.save(); g.strokeStyle = 'rgba(255,255,255,.28)'; g.lineWidth = 1; g.strokeRect(b.x + .5, b.y + .5, b.w, b.h); g.restore();
+      grid(g, V, { size: F.w < 520 ? 11 : 12, xstep: cfg.gridStep || .5, ystep: cfg.gridStep || .5 });
+      text(g, 'z₁ →', b.x + b.w, b.y + b.h + 20, { color: C.mut, size: 12, align: 'right' });
+      text(g, 'z₂ ↑', b.x - 4, b.y - 1, { color: C.mut, size: 12, align: 'left' });
+    }
+  };
+  F.orbit = (dx, dy) => { if (F.view3d) F.sf.orbit(dx, dy); };
+  return F;
+}
+
+/* ---------- a line chart in a box (steps along the bottom) ---------- */
+function lineChart(g, b, o) {
+  const fs = o.fs || 11.5, head = o.title ? fs + 12 : 0, y1 = o.y1 + (o.y1 - o.y0) * head / Math.max(20, b.h - head);
+  const V = view(b, 0, Math.max(o.x1, 1), o.y0, y1);
+  g.save();
+  g.fillStyle = 'rgba(0,8,20,.38)'; PG.roundRect(g, b.x, b.y, b.w, b.h, 10); g.fill();
+  g.beginPath(); g.rect(b.x, b.y, b.w, b.h); g.clip();
+  (o.bands || []).forEach(bd => { g.fillStyle = bd.color; g.fillRect(b.x, V.Y(bd.y1), b.w, V.Y(bd.y0) - V.Y(bd.y1)); if (bd.label) text(g, bd.label, b.x + b.w - 6, V.Y(bd.y1) - 4, { color: bd.lcolor || C.mut, size: fs, align: 'right' }); });
+  (o.vbands || []).forEach(bd => { const x0 = V.X(bd.x0), x1 = V.X(bd.x1); g.fillStyle = bd.color; g.fillRect(x0, b.y, Math.max(2, x1 - x0), b.h); if (bd.label) text(g, bd.label, (x0 + x1) / 2, b.y + b.h - 8, { color: bd.lcolor || C.mut, size: fs, align: 'center', weight: 700 }); });
+  (o.yticks || []).forEach(t => { g.strokeStyle = t.strong ? C.grid2 : C.grid; g.lineWidth = 1; g.setLineDash(t.dash || []); g.beginPath(); g.moveTo(b.x, Math.round(V.Y(t.y)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(t.y)) + .5); g.stroke(); g.setLineDash([]); });
+  (o.xticks || []).forEach(t => { g.strokeStyle = C.grid; g.beginPath(); g.moveTo(Math.round(V.X(t)) + .5, b.y); g.lineTo(Math.round(V.X(t)) + .5, b.y + b.h); g.stroke(); });
+  (o.refs || []).forEach(r => { path(g, [[b.x, V.Y(r.y)], [b.x + b.w, V.Y(r.y)]], { color: r.color || C.flame, width: r.width || 1.6, dash: r.dash === undefined ? [6, 5] : r.dash, alpha: .9 }); });
+  const kv = o.kv;
+  (o.series || []).forEach(s => {
+    if (!s.n && s.n !== 0) return;
+    const last = Math.min(s.n, Math.floor(kv)), stride = Math.max(1, Math.ceil(last / (b.w / 1.5))), pts = [];
+    for (let i = 0; i <= last; i += stride) pts.push([V.X(i), V.Y(clamp(s.y(i), o.y0 - (o.y1 - o.y0), o.y1 + (o.y1 - o.y0)))]);
+    if ((last % stride) !== 0 || pts.length === 0) pts.push([V.X(last), V.Y(clamp(s.y(last), o.y0 - (o.y1 - o.y0), o.y1 + (o.y1 - o.y0)))]);
+    const frac = kv - last; if (frac > 0 && last < s.n) pts.push([V.X(last + frac), V.Y(clamp(lerp(s.y(last), s.y(last + 1), frac), o.y0 - 5 * (o.y1 - o.y0), o.y1 + 5 * (o.y1 - o.y0)))]);
+    path(g, pts, { color: s.color, width: s.width || 2.6, glow: 7, dash: s.dash });
+    const hp = pts[pts.length - 1]; if (hp) { if (s.square) dot(g, hp[0], clamp(hp[1], b.y + 5, b.y + b.h - 5), 6.5, s.color, { square: true, glow: 10 }); else dot(g, hp[0], clamp(hp[1], b.y + 5, b.y + b.h - 5), 6, s.color, { glow: 10 }); }
+  });
+  g.restore();
+  g.save(); g.strokeStyle = 'rgba(255,255,255,.2)'; g.lineWidth = 1; PG.roundRect(g, b.x + .5, b.y + .5, b.w, b.h, 10); g.stroke(); g.restore();
+  (o.yticks || []).forEach(t => { if (t.label !== undefined) text(g, t.label, b.x - 5, V.Y(t.y) + fs * .36, { color: t.color || C.mut, size: fs, align: 'right' }); });
+  (o.xticks || []).forEach(t => text(g, o.xfmt ? o.xfmt(t) : fint(t), V.X(t), b.y + b.h + fs + 4, { color: C.mut, size: fs, align: t === 0 ? 'left' : 'center' }));
+  if (o.title) text(g, o.title, b.x + 8, b.y + fs + 5, { color: '#d5dfee', size: Math.max(11, fs), weight: 600 });
+  if (o.xlabel) text(g, o.xlabel, b.x + b.w, b.y + b.h + fs * 2 + 8, { color: C.mut, size: fs, align: 'right' });
+  return V;
+}
+const xticksFor = n => { if (n <= 12) return Array.from({ length: n + 1 }, (_, i) => i); const st = [1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000, 2000, 2500, 5000, 10000, 20000, 50000, 100000].find(s => n / s <= 6) || n; const a = []; for (let x = 0; x <= n; x += st) a.push(x); return a; };
+const logTicks = (lo, hi) => { const a = []; for (let e = Math.ceil(lo); e <= hi; e++) a.push({ y: e, label: fmt(Math.pow(10, e)), strong: e === 0 }); return a; };
+
+/* build the start() config common to the episodes */
+function sceneIntro(txt) { return txt; }
+
+/* ================= the flat stretch, ball against walker ================= */
+function ballFlat(push, gamma) {
+  const v = [0], T = [0]; let vv = 0, t = 0, k = 0;
+  while (t < 1 - 1e-9 && k < 400000) { vv = gamma * vv + push; t += vv; k++; v.push(vv / push); T.push(t); }
+  return { v, T, n: k };
+}
+function flat12Scene(A) {
+  const ETA = 0.1, S = { gamma: 0.9, slope: 0.001, push: 0.0001, nw: 10000, B: null, veil: false };   /* veil: hide the answers until the run ends or you change something */
+  let TL = timeline(10000);
+  const calc = () => { S.push = ETA * S.slope; S.nw = Math.max(1, Math.ceil(1 / S.push - 1e-6)); S.B = ballFlat(S.push, S.gamma); S.top = 1 / (1 - S.gamma); TL = timeline(S.nw); };
+  const G = glide(A);
+  const st = A.stage({ aspect: 1.3, aspectMobile: .82, label: 'The flat stretch, ball against walker', legend: [{ color: WK, label: 'the walker (γ = 0)', square: true }, { color: BL, label: 'the ball (keeps a share γ of its speed)' }, { color: C.flame, label: 'top speed' }] });
+  const P = A.player({ n: () => TL.F, rate: () => TL.rate, label: k => { if (k >= TL.F) S.veil = false; return `step ${fint(TL.step(k))} / ${fint(S.nw)}`; }, onStep: k => { const s = TL.step(k); G.go(P._s || 0, s); P._s = s; } });
+  P._s = 0;
+  const cur = () => TL.step(P.k);
+  const rebuild = () => { calc(); P._s = 0; P.set(0); };
+  const mine = () => { S.veil = false; };   /* the learner moved something: show everything */
+  const sGamma = A.slider({ label: 'Ball memory γ', min: 0, max: 0.99, step: 0.01, value: 0.9, color: 'mint', fmt: x => x.toFixed(2), onInput: x => { mine(); S.gamma = x; rebuild(); }, help: 'γ = 0 makes the ball the walker. Top speed = push ÷ (1 − γ).' });
+  A.presets('γ from the episode', [0, 0.5, 0.9, 0.99].map(x => ({ label: 'γ = ' + x, g: x })), p => { mine(); S.gamma = p.g; sGamma.set(p.g, true); rebuild(); }, p => S.gamma === p.g);
+  const sSlope = A.slider({ label: 'Slope of the ground', min: 0.0005, max: 0.004, step: 0.0005, value: 0.001, color: 'steel', fmt: x => String(x), onInput: x => { mine(); S.slope = x; rebuild(); }, help: 'η is fixed at 0.1, so the push = 0.1 × slope.' });
+  A.buttons([['+10 steps', () => { P.stop(); P.set(P.k + 10); }], ['+100', () => { P.stop(); P.set(P.k + 100); }, '']]);
+
+  st.draw((g, w, h) => { if (w < 200 || h < 100) return;
+    const kv = G.kv(), s = cur(), phone = isPhone(w), fs = phone ? 11 : 12, B = S.B, sb = Math.min(s, B.n);
+    const dW = Math.min(1, kv * S.push), kb = Math.min(kv, B.n), dB = Math.min(1, at(B.T, kb)), doneB = s >= B.n, doneW = s >= S.nw;
+    const top = scoreRow(g, w, [{ label: doneW ? `walker ✓ ${fint(S.nw)} steps` : `walker step ${fint(s)}`, color: WK, square: true, hot: doneW }, { label: doneB ? `ball ✓ ${fint(B.n)} steps` : `ball step ${fint(sb)}`, color: BL, hot: doneB }]);
+    /* the two lanes */
+    const lx = 14, lw = w - 28, laneH = phone ? 34 : clamp((h - top) * .09, 40, 64), y0 = top + 22;
+    const lane = (y, col, d, name, square, done) => {
+      g.save(); g.fillStyle = 'rgba(255,255,255,.07)'; PG.roundRect(g, lx, y, lw, laneH, laneH / 2); g.fill();
+      const gr = g.createLinearGradient(lx, 0, lx + lw, 0); gr.addColorStop(0, 'rgba(255,255,255,.04)'); gr.addColorStop(1, col);
+      g.beginPath(); g.rect(lx, y, Math.max(2, lw * d), laneH); g.clip(); g.fillStyle = gr; g.globalAlpha = .5; PG.roundRect(g, lx, y, lw, laneH, laneH / 2); g.fill(); g.restore();
+      const px = lx + 14 + (lw - 28) * d; if (square) walkerDot(g, px, y + laneH / 2, laneH * .33, col); else ballDot(g, px, y + laneH / 2, laneH * .36, col);
+      text(g, name, lx + 12, y - 5, { color: col, size: fs, weight: 700 });
+    };
+    lane(y0, WK, dW, 'walker', true, doneW); lane(y0 + laneH + 24, BL, dB, 'ball', false, doneB);
+    /* finish line and ticks */
+    const yb = y0 + laneH * 2 + 24; path(g, [[lx + lw - 14, y0 - 10], [lx + lw - 14, yb + 6]], { color: C.mint, width: 2, dash: [5, 4] });
+    text(g, 'distance 1', lx + lw - 18, y0 - 10, { color: C.mint, size: fs, align: 'right', weight: 700 });
+    text(g, `distance ${fmt(dW, 3)}`, lx + 14, yb + fs + 8, { color: WK, size: fs }); text(g, `distance ${fmt(dB, 3)}`, lx + lw - 18, yb + fs + 8, { color: BL, size: fs, align: 'right' });
+    const speedUp = doneB && S.nw > 0 ? S.nw / B.n : 0;
+    if (doneB && B.n < S.nw) text(g, `the ball is ${fmt(speedUp, 3)}× quicker`, w / 2, yb + fs + 8, { color: C.mint, size: fs + 1, align: 'center', weight: 700 });
+    /* speed bars */
+    const cbY = yb + fs * 2 + 30, cb = { x: 44, y: cbY, w: w - 58, h: Math.max(60, h - cbY - 30) };
+    const M = clamp(Math.ceil(4.6 / (1 - S.gamma)), 12, Math.max(12, B.n)), shown = Math.min(M, B.n), cnt = Math.min(shown, phone ? 40 : 60), stride = Math.max(1, Math.ceil(shown / cnt)), topV = S.top;
+    const ymax = Math.max(topV, 1) * 1.25, V = view(cb, 0, shown + 1, 0, ymax);
+    g.save(); g.fillStyle = 'rgba(0,8,20,.38)'; PG.roundRect(g, cb.x, cb.y, cb.w, cb.h, 10); g.fill(); g.beginPath(); g.rect(cb.x, cb.y, cb.w, cb.h); g.clip();
+    if (!S.veil) path(g, [[cb.x, V.Y(topV)], [cb.x + cb.w, V.Y(topV)]], { color: C.flame, width: 1.8, dash: [6, 5] });
+    const bw = cb.w / (shown + 1) * stride;
+    for (let st0 = 1; st0 <= shown; st0 += stride) {
+      if (st0 > kv + .001) break; const val = B.v[st0], x = V.X(st0), y = V.Y(val), now = st0 <= kv && st0 + stride > kv;
+      g.fillStyle = BL; g.globalAlpha = now ? 1 : .78; g.shadowColor = BL; g.shadowBlur = now ? 10 : 0; g.fillRect(x - bw * .42, y, Math.max(1.5, bw * .84), V.Y(0) - y); g.shadowBlur = 0; g.globalAlpha = 1;
+      if (st0 <= 3 && bw > 22) text(g, fmt(val, 3), x, y - 5, { color: '#fff', size: 11, align: 'center', weight: 700 });
+    }
+    path(g, [[cb.x, V.Y(1)], [cb.x + cb.w, V.Y(1)]], { color: WK, width: 2.4, glow: 6 });
+    g.restore();
+    g.save(); g.strokeStyle = 'rgba(255,255,255,.2)'; PG.roundRect(g, cb.x + .5, cb.y + .5, cb.w, cb.h, 10); g.stroke(); g.restore();
+    const lbl = (t, y, col, al) => text(g, t, cb.x + (al === 'left' ? 8 : cb.w - 8), y, { color: col, size: fs, align: al || 'right', weight: 700, bg: 'rgba(0,8,20,.7)' });
+    if (S.veil) lbl('the ball’s top speed: run to see it', cb.y + fs + 8, C.flame, 'left');
+    else lbl(`top speed = push ÷ (1 − γ) = ${fmt(topV, 3)}`, V.Y(topV) - 6, C.flame, 'left');
+    if (topV > 2.2 || S.gamma === 0) lbl(`walker: always 1 push`, V.Y(1) - 7, WK, 'right');
+    text(g, phone ? `ball speed v, in pushes (first ${fint(shown)} steps)` : `ball speed v after each step, in pushes (first ${fint(shown)} steps)`, cb.x + 8, cb.y + cb.h + fs + 4, { color: C.mut, size: fs });
+    if (!S.veil && V.Y(1) - V.Y(ymax / 1.25) > 14) text(g, fmt(ymax / 1.25, 3), cb.x - 5, V.Y(ymax / 1.25) + 4, { color: C.mut, size: fs, align: 'right' });
+    if (V.Y(0) - V.Y(1) > 14) text(g, '0', cb.x - 5, V.Y(0) + 4, { color: C.mut, size: fs, align: 'right' });
+    text(g, '1', cb.x - 5, V.Y(1) + 4, { color: WK, size: fs, align: 'right' });
+  });
+  A.hud(() => { const s = cur(), B = S.B, sb = Math.min(s, B.n), L = [{ t: 'step ' + fint(s) }, { t: `ball v = ${fmt(B.v[sb], 4)} pushes`, c: 'g' }]; if (!S.veil) L.push({ t: `walker ${fint(S.nw)} · ball ${fint(B.n)}`, c: 'm' }, { t: `top speed ${fmt(S.top, 3)}×`, c: 'r' }); return L; });
+  A.describe(() => `Flat stretch race over a distance of 1. Slope ${S.slope}, eta 0.1, gamma ${S.gamma}. The walker needs ${fint(S.nw)} steps` + (S.veil ? '. ' : ` and the ball needs ${fint(S.B.n)}. `) + `After ${fint(cur())} steps the ball has speed ${fmt(S.B.v[Math.min(cur(), S.B.n)], 3)} pushes.`);
+  A.math(() => {
+    const s = cur(), B = S.B, k = Math.min(Math.max(s, 1), B.n), g = S.gamma, L = [];
+    L.push({ t: 'The push', c: 'hd' }, `η × slope = 0.1 × ${$v(S.slope, 'steel')} = ${$v(S.push, 'gold', 3)}`, { t: 'We count v in pushes, so the push is 1.', c: 'note' });
+    L.push({ t: 'The ball’s rule', c: 'hd' }, { t: 'v ← γ·v + push,  then  z ← z − v', c: 'big' });
+    const vp = B.v[k - 1], vn = B.v[k];
+    L.push({ t: `Step ${k}${s === 0 ? ' (next)' : ''}, in pushes`, c: 'hd' }, `keep γ·v = ${$v(g, 'mint')} × ${$v(vp, 'w', 4)} = ${$v(g * vp, 'violet', 4)}`, `add the push: ${$v(g * vp, 'violet', 4)} + 1 = ${$v(vn, 'gold', 4)}`, `as a decimal: ${$v(vn * S.push, 'steel', 3)}`);
+    if (S.veil) { L.push({ t: 'Where v levels off', c: 'hd' }, `push ÷ (1 − γ) = 1 ÷ ${$v(1 - g, 'mint', 3)} = ${$v('?', 'flame')} pushes`, { t: 'How many steps?', c: 'hd' }, `walker: 1 ÷ ${$v(S.push, 'gold', 3)} = ${$v(fint(S.nw), 'steel')}`, `ball: ${$v('?', 'gold')}`, { t: 'Make your prediction. The rest appears when you run, or move γ or the slope.', c: 'note' }); return L; }
+    L.push({ t: 'Where v levels off', c: 'hd' }, `push ÷ (1 − γ) = 1 ÷ ${$v(1 - g, 'mint', 3)} = ${$v(S.top, 'flame', 4)} pushes`, `= ${$v(S.top * S.push, 'steel', 3)} a step`);
+    L.push({ t: 'How many steps?', c: 'hd' }, `walker: 1 ÷ ${$v(S.push, 'gold', 3)} = ${$v(fint(S.nw), 'steel')}`, `ball: ${$v(fint(B.n), 'gold')}  (about 1 ÷ top speed, plus a few while getting up to speed)`);
+    return L;
+  });
+  const apply = p => { S.veil = !!p.veil; S.gamma = p.gamma === undefined ? 0.9 : p.gamma; S.slope = p.slope || 0.001; sGamma.set(S.gamma, true); sSlope.set(S.slope, true); rebuild(); };
+  A.missions([
+    { title: 'The first three speeds', text: 'Slope 0.001, η = 0.1, γ = 0.9, so the push is 1 (in ten-thousandths). Step 1 gives v = 1, step 2 gives v = 1.9. What is v after <b>step 3</b>?', setup: () => apply({ veil: true }), number: { answer: 2.71, tol: 0.01 },
+      explain: 'Step 3: keep 0.9 × 1.9 = 1.71, add the push 1: v = <b>2.71</b> (0.000271 as a decimal). The gains are +0.9, then +0.81: still growing, but by less each time.' },
+    { title: 'Top speed', text: 'Set <b>γ = 0.5</b>. The ball’s speed levels off. How many times the walker’s step is its top speed? (Step 1: v = 1. Step 2: half of 1, plus 1, is 1.5.)', setup: () => apply({ gamma: 0.5, veil: true }), number: { answer: 2, tol: 0.01 },
+      explain: 'Each step throws away half of v and adds 1. They balance when half of v equals the push: v = 2, so <b>2 ×</b> the walker’s step. In general top speed = push ÷ (1 − γ). For γ = 0.9 that is 10×, for γ = 0.99 it is 100×.' },
+    { title: 'The race', text: 'Back to <b>γ = 0.9</b>. The walker needs 10,000 steps for a distance of 1. About how many does the ball need? Predict, then run.', setup: () => apply({ veil: true }), number: { answer: 1009, tol: 30, placeholder: 'a whole number, e.g. 1,234' }, run: true,
+      explain: 'At top speed (10 pushes a step) a distance of 1 takes 1,000 steps, plus 9 while getting up to speed: <b>1,009</b>, about a tenth of the walker’s 10,000. Nothing about the ground changed: the extra line is memory.' },
+    { title: 'Check 1: a steeper road', text: 'Slope <b>0.002</b>, η = 0.1, γ = 0.5. The push is 2 (ten-thousandths). Step 1: v = 2. Step 2: v = 3. What is v after step 3, as a decimal?', setup: () => apply({ gamma: 0.5, slope: 0.002, veil: true }), number: { answer: 0.00035, tol: 0.000002, placeholder: '0.000…' },
+      explain: 'Step 3: half of 3 is 1.5, plus the push 2 = 3.5 ten-thousandths = <b>0.00035</b>. The top speed: half of v must equal the push, so v = 4 (0.0004), twice the walker’s step.' },
+    { title: 'Under 300 steps', text: 'Slope 0.001, γ = 0.9 gives 1,009 steps. Raise γ so the ball needs <b>fewer than 300 steps</b>.', setup: () => apply({}),
+      goal: () => ({ done: S.slope === 0.001 && S.B.n < 300, progress: S.slope === 0.001 ? clamp(Math.log(1009 / S.B.n) / Math.log(1009 / 300), 0, 1) : 0, label: S.slope === 0.001 ? 'ball: ' + fint(S.B.n) + ' steps' : 'keep the slope at 0.001: change only γ' }),
+      hint: 'More memory, more top speed on a flat stretch. Try γ in the high 0.9s.', explain: 'γ = 0.98 needs 249 steps (top speed 50 pushes), and γ = 0.99 only 184. On a flat stretch a lot of memory is good. But the same γ is a bad idea in other places: see the valley and the stretched bowl.' },
+    { title: 'Does the speed level off?', text: 'Set <b>γ = 0.99</b>. The top speed is 100 pushes, but each step only closes a hundredth of the gap to it. Does the speed level off before the ball reaches the finish?', setup: () => apply({ gamma: 0.99, veil: true }),
+      choices: ['Yes: it levels off well before the finish', 'No: it is still speeding up when it arrives'], answer: 1, run: true,
+      explain: 'The ball covers the distance in 184 steps, with v at about 84 pushes: still speeding up. (That is already about 54 times quicker than the walker’s 10,000.)' }
+  ], { freeText: 'Slide γ from 0 to 0.99 and watch the bars rise toward the dashed line, and the race get shorter. Then try a steeper road.' });
+  calc();
+}
+
+/* ================= the valley z²: the ball coasts past the bottom ================= */
+function pRun(z0, gamma, eta, N) { let z = z0, v = 0; const a = [z], vs = [0], ks = [0], ps = [0]; for (let k = 1; k <= N; k++) { const keep = gamma * v, push = eta * 2 * z; v = keep + push; z -= v; a.push(z); vs.push(v); ks.push(keep); ps.push(push); } return { z: a, v: vs, keep: ks, push: ps }; }
+function pSettle(a) { const e = a[a.length - 1]; for (let j = a.length - 1; j >= 1; j--) { if (!(Math.abs(a[j] - e) <= 0.01)) return j + 1; } return 1; }
+function valley12Scene(A) {
+  const ETA = 0.25, S = { z0: 1, gamma: 0.5, W: null, B: null, sw: 7, sb: 13, n: 15, veil: false };   /* veil: hide the step counts until the run ends or you change something */
+  let TL = timeline(15);
+  function sim() { S.W = pRun(S.z0, 0, ETA, 400); S.B = pRun(S.z0, S.gamma, ETA, 400); S.sw = pSettle(S.W.z); S.sb = pSettle(S.B.z); S.n = Math.max(S.sw, S.sb, 6) + 1; TL = timeline(S.n); }
+  const G = glide(A);
+  const st = A.stage({ aspect: 1.1, aspectMobile: .8, label: 'The valley z squared', legend: [{ color: WK, label: 'the walker', square: true }, { color: BL, label: 'the ball' }, { color: C.violet, label: 'kept share γ·v' }, { color: C.mint, label: 'the push' }] });
+  const P = A.player({ n: () => TL.F, rate: () => TL.rate, label: k => { if (k >= TL.F) S.veil = false; return S.veil ? `step ${fint(TL.step(k))}` : `step ${fint(TL.step(k))} / ${fint(S.n)}`; }, onStep: k => { const s = TL.step(k); G.go(P._s || 0, s); P._s = s; } });
+  P._s = 0;
+  const cur = () => TL.step(P.k);
+  const rebuild = () => { sim(); P._s = 0; P.set(0); };
+  const mine = () => { S.veil = false; };   /* the learner moved something: show everything */
+  const sStart = A.slider({ label: 'Start point z', min: -1.5, max: 1.5, step: 0.05, value: 1, fmt: x => x.toFixed(2), onInput: x => { mine(); S.z0 = x; rebuild(); }, help: 'Or drag the white ring on the curve. The episode starts at 1.' });
+  const sGamma = A.slider({ label: 'Ball memory γ', min: 0, max: 0.95, step: 0.01, value: 0.5, color: 'mint', fmt: x => x.toFixed(2), onInput: x => { mine(); S.gamma = x; rebuild(); }, help: 'η is fixed at 0.25: the push is ½ z.' });
+  A.presets('γ from the episode', [0.5, 0.9, 0.1].map(x => ({ label: 'γ = ' + x, g: x })), p => { mine(); S.gamma = p.g; sGamma.set(p.g, true); rebuild(); }, p => S.gamma === p.g);
+  let VA = null;
+  st.drag({
+    hit: (x, y) => { if (!VA) return null; const b = VA.box, z = VA.ix(x); const px = VA.X(S.z0), py = VA.Y(S.z0 * S.z0); if (Math.hypot(x - px, y - py) < 30) return 's'; return x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h && Math.abs(y - VA.Y(clamp(z, -1.55, 1.55) ** 2)) < 28 ? 's' : null; },
+    move: (id, x) => { mine(); S.z0 = +clamp(Math.round(VA.ix(x) / 0.05) * 0.05, -1.5, 1.5).toFixed(2); sStart.set(S.z0, true); rebuild(); }
+  });
+  st.draw((g, w, h) => { if (w < 200 || h < 100) return;
+    const kv = G.kv(), s = cur(), phone = isPhone(w), fs = phone ? 11 : 12, Wz = S.W.z, Bz = S.B.z;
+    const top = scoreRow(g, w, [{ label: s >= S.sw ? `walker ✓ settles ${S.sw}` : `walker z ${fmt(Wz[Math.min(s, 400)], 3)}`, color: WK, square: true, hot: s >= S.sw }, { label: s >= S.sb ? `ball ✓ settles ${S.sb}` : `ball z ${fmt(Bz[Math.min(s, 400)], 3)}`, color: BL, hot: s >= S.sb }]);
+    const chH = Math.round(clamp((h - top) * .34, 110, 200)), b = { x: 44, y: top + 6, w: w - 58, h: h - top - chH - 54 };
+    const V = view(b, -1.7, 1.7, -0.25, 3.0); VA = V;
+    g.save(); g.fillStyle = 'rgba(0,8,20,.38)'; PG.roundRect(g, b.x, b.y, b.w, b.h, 10); g.fill(); g.beginPath(); g.rect(b.x, b.y, b.w, b.h); g.clip();
+    [-1, 0, 1].forEach(zz => { g.strokeStyle = zz === 0 ? 'rgba(255,255,255,.2)' : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(zz)) + .5, b.y); g.lineTo(Math.round(V.X(zz)) + .5, b.y + b.h); g.stroke(); });
+    curve(g, V, z => z * z, { color: '#e3edff', width: 3.4, glow: 14, area: 'rgba(143,180,232,.28)', areaBase: -0.25, n: Math.round(b.w) });
+    dot(g, V.X(0), V.Y(0), 5.5, C.mint, { glow: 12, hi: false });
+    const proj = z => [V.X(z), V.Y(z * z)];
+    const wt = trailPts(Wz, kv, proj, 80), bt = trailPts(Bz, kv, proj, 80);
+    pips(g, wt.pts, WK, 2.6); glowTrail(g, bt.pts, BL, { width: 2.4, glow: 8, alpha: .8 }); pips(g, bt.pts, BL, 2.6);
+    /* the next step's two ingredients, as arrows above the ball */
+    const i0 = clamp(Math.round(kv), 0, 399), near = 1 - Math.min(1, Math.abs(kv - i0) * 2.2);
+    if (s < S.n && near > .05) {
+      const z = Bz[i0], keep = S.gamma * S.B.v[i0], push = ETA * 2 * z, ppx = (b.w / 3.4), x0 = V.X(z), y0 = V.Y(z * z) - 26;
+      g.save(); g.globalAlpha = near;
+      if (Math.abs(keep) > 1e-4) arrow(g, x0, y0, x0 - keep * ppx, y0, { color: C.violet, width: 3, head: 9, glow: 6 });
+      if (Math.abs(push) > 1e-4) arrow(g, x0 - keep * ppx, y0 - 12, x0 - (keep + push) * ppx, y0 - 12, { color: C.mint, width: 3, head: 9, glow: 6 });
+      g.restore();
+    }
+    const wp = wt.pts[wt.pts.length - 1], bp = bt.pts[bt.pts.length - 1];
+    walkerDot(g, wp[0], wp[1], 10); ballDot(g, bp[0], bp[1], 10);
+    g.restore();
+    const sx = V.X(S.z0), sy = V.Y(S.z0 * S.z0); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2.2; g.beginPath(); g.arc(sx, sy, 13, 0, 7); g.stroke(); g.restore();
+    if (s === 0) text(g, 'drag me', sx, Math.min(b.y + b.h - 6, sy + 30), { color: '#fff', size: 11, align: 'center', bg: 'rgba(0,8,20,.6)' });
+    text(g, 'the bottom, z = 0', V.X(0) + 16, V.Y(0) - 8, { color: C.mint, size: fs, align: 'left', weight: 700, bg: 'rgba(0,8,20,.7)' });
+    text(g, 'f(z) = z²', b.x + 10, b.y + fs + 5, { color: C.mut, size: fs, mono: true });
+    [-1, 0, 1].forEach(zz => text(g, String(zz), V.X(zz), b.y + b.h + fs + 3, { color: C.mut, size: fs, align: 'center' }));
+    /* swings over steps */
+    const cb = { x: 44, y: b.y + b.h + fs + 24, w: w - 58, h: chH - 14 }, nn = S.veil ? Math.max(10, Math.ceil(S.n * 1.6 / 5) * 5) : Math.max(S.n, 1);
+    lineChart(g, cb, { x1: nn, y0: -1.25, y1: 1.25, kv, series: [{ n: Wz.length - 1, y: i => Wz[i], color: WK, square: true }, { n: Bz.length - 1, y: i => Bz[i], color: BL }], yticks: [{ y: 1, label: '1' }, { y: 0, label: '0', strong: true }, { y: -1, label: '−1' }], xticks: xticksFor(nn), title: phone ? 'z against step' : 'z against step: the ball swings past the bottom',
+      refs: [{ y: 0.01, color: 'rgba(255,255,255,.5)', dash: [2, 4], width: 1 }, { y: -0.01, color: 'rgba(255,255,255,.5)', dash: [2, 4], width: 1 }],
+      vbands: [s >= S.sw ? { x0: S.sw - .5, x1: S.sw + .5, color: 'rgba(143,180,232,.30)', label: 'walker ' + S.sw, lcolor: WK } : null, s >= S.sb ? { x0: S.sb - .5, x1: S.sb + .5, color: 'rgba(255,196,0,.26)', label: Math.abs(S.sb - S.sw) > 1 || s < S.sw ? 'ball ' + S.sb : '', lcolor: BL } : null].filter(Boolean) });
+  });
+  A.hud(() => { const s = cur(), L = [{ t: 'step ' + fint(s) }, { t: 'walker z ' + fmt(S.W.z[Math.min(s, 400)], 3), c: 's' }, { t: 'ball z ' + fmt(S.B.z[Math.min(s, 400)], 3), c: 'g' }]; if (!S.veil) L.push({ t: `settle: walker ${S.sw} · ball ${S.sb}`, c: 'm' }); return L; });
+  A.describe(() => `The valley z squared, eta 0.25, gamma ${S.gamma}, start ${S.z0}. After ${cur()} steps the walker is at z ${fmt(S.W.z[Math.min(cur(), 400)], 3)} and the ball at z ${fmt(S.B.z[Math.min(cur(), 400)], 3)}. ` + (S.veil ? '' : `To stay within 0.01 of the bottom the walker needs ${S.sw} steps and the ball needs ${S.sb}.`));
+  A.math(() => {
+    const s = cur(), k = Math.min(Math.max(s, 1), 400), L = [], g = S.gamma, B = S.B, W = S.W;
+    L.push({ t: 'The valley', c: 'hd' }, 'loss z², slope 2z', `push = η × slope = 0.25 × 2z = ${$v('½ z', 'gold')}`);
+    L.push({ t: 'The ball’s two lines', c: 'hd' }, { t: 'v ← γ·v + push', c: 'big' }, { t: 'z ← z − v', c: 'big' });
+    L.push({ t: `Ball, step ${k}${s === 0 ? ' (next)' : ''}`, c: 'hd' }, `keep γ·v = ${$v(g, 'mint')} × ${$v(B.v[k - 1], 'w', 4)} = ${$v(B.keep[k], 'violet', 4)}`, `push = ½ × ${$v(B.z[k - 1], 'w', 4)} = ${$v(B.push[k], 'gold', 4)}`, `v = ${$v(B.v[k], 'gold', 4)}`, `z = ${$v(B.z[k - 1], 'w', 4)} − ${$v(B.v[k], 'gold', 4)} = ${$v(B.z[k], 'mint', 4)}`);
+    L.push({ t: 'Walker, same step', c: 'hd' }, `z = ${$v(W.z[k - 1], 'w', 4)} − ${$v(W.push[k], 'gold', 4)} = ${$v(W.z[k], 'steel', 4)}`);
+    if (S.veil) { L.push({ t: 'Steps to stay within 0.01', c: 'hd' }, `walker: ${$v('?', 'steel')}   ball: ${$v('?', 'gold')}`, { t: 'Make your prediction, then run to see.', c: 'note' }); return L; }
+    L.push({ t: 'Steps to stay within 0.01', c: 'hd' }, `walker: ${$v(S.sw, 'steel')}   ball: ${$v(S.sb, 'gold')}`, { t: S.sb > S.sw ? 'The ball arrives first and settles last: momentum trades smoothness for speed.' : 'Here the ball settles first.', c: 'note' });
+    return L;
+  });
+  const apply = p => { S.veil = !!p.veil; S.z0 = p.z === undefined ? 1 : p.z; S.gamma = p.gamma === undefined ? 0.5 : p.gamma; sStart.set(S.z0, true); sGamma.set(S.gamma, true); rebuild(); };
+  A.missions([
+    { title: 'Past the bottom', text: 'Start at z = 1 with γ = 0.5. The walker goes 1/2, 1/4, 1/8 and never crosses the bottom. Where is the <b>ball after step 2</b>?', setup: () => apply({ veil: true }), number: { answer: 0, tol: 0.001 },
+      explain: 'Step 1: v = 1/2 (just the push), z = 1/2. Step 2: keep 1/4, push 1/4, v = 1/2, z = 1/2 − 1/2 = <b>0</b>. The ball reaches the bottom at step 2, where the walker is still at 1/4.' },
+    { title: 'Coasting', text: 'At the bottom the slope is zero. So where is the ball after <b>step 3</b>?', setup: () => apply({ veil: true }), number: { answer: -0.25, tol: 0.001 },
+      explain: 'The slope at the bottom is zero, so the push is zero, but v is not: keep 1/2 of 1/2 = 1/4, so z = 0 − 1/4 = <b>−1/4</b>. The ball coasts past. Its swings go 1, 1/4, 1/16.' },
+    { title: 'Arrives first, settles last', text: 'To stay within 0.01 of the bottom the walker needs 7 steps. How many does the <b>ball</b> (γ = 0.5) need? Predict, then run.', setup: () => apply({ veil: true }), number: { answer: () => S.sb, tol: 1 }, run: true,
+      explain: '<b>13</b>. In this valley the ball arrives first and settles last: it keeps overshooting by a quarter, then a sixteenth, then a sixty-fourth.' },
+    { title: 'The easy mistake', text: 'Set <b>γ = 0.9</b>. More momentum must be better, right? Where is the ball after <b>step 4</b>? (It started at 1.)', setup: () => apply({ gamma: 0.9, veil: true }), number: { answer: -0.842, tol: 0.003 },
+      explain: 'z goes 0.5, −0.2, −0.73, <b>−0.842</b>: four steps later it is nearly as far from the bottom as at the start, on the other side. The flat stretch wanted a lot of memory; this valley wants very little. The right γ depends on the ground.' },
+    { title: 'Beat the walker', text: 'The walker settles in 7 steps. Find a <b>γ that settles in 6 steps or fewer</b>. (Little memory, not a lot.)', setup: () => apply({ gamma: 0.5 }),
+      goal: () => ({ done: S.sb <= 6, progress: clamp(1 - (S.sb - 6) / 7, 0, 1), label: 'ball settles in ' + S.sb + ' (walker: ' + S.sw + ')' }),
+      hint: 'γ = 0.5 needs 13. Try something around 0.1.', explain: 'A little memory helps here: γ = 0.1 settles in 5 steps, γ = 0.15 in 4, against the walker’s 7. But γ = 0.5 takes 13 and γ = 0.9 takes 86. More is not always faster.' },
+    { title: 'Start on the other side', text: 'Drag the start to <b>z = −1</b> (γ = 0.5). Does the ball still settle in 13 steps?', setup: () => apply({ z: -1, veil: true }), choices: ['Yes, the same 13', 'No, fewer', 'No, more'], answer: 0, run: true,
+      explain: 'The valley is symmetric: z² looks the same from both sides, so the same numbers appear with the signs flipped. Starting from −1 gives 13 steps again.' }
+  ], { freeText: 'Slide γ from 0 up to 0.95 and watch the number of steps to settle: it dips, then climbs.' });
+  sim();
+}
+
+/* ================= the stretched bowl: loss z1² + 50 z2² ================= */
+const bLoss = p => p[0] * p[0] + 50 * p[1] * p[1];
+function bowlRun(eta, gamma, N, start) {
+  let z1 = start[0], z2 = start[1], v1 = 0, v2 = 0; const pts = [[z1, z2]], vs = [[0, 0]], sz = [Math.max(Math.abs(z1), Math.abs(z2))]; let blew = false;
+  for (let k = 1; k <= N; k++) {
+    v1 = gamma * v1 + eta * 2 * z1; v2 = gamma * v2 + eta * 100 * z2; z1 -= v1; z2 -= v2; pts.push([z1, z2]); vs.push([v1, v2]);
+    const s = Math.max(Math.abs(z1), Math.abs(z2)); sz.push(s); if (!(s < 1e6)) { blew = true; break; }
+  }
+  return { pts, vs, sz, blew };
+}
+/* first step from which both knobs stay within tol to the end of the run (null: never) */
+function bowlSettle(r, tol) { const sz = r.sz, N = sz.length - 1; if (r.blew) return null; for (let j = N; j >= 1; j--) { if (!(sz[j] <= tol)) return j === N ? null : j + 1; } return 1; }
+
+function bowl12Scene(A) {
+  const S = { etaW: 1 / 51, etaB: 0.02, gamma: 0.5, start: [1, 1], chart: 'far', W: null, B: null, sw: null, sb: null, n: 100, veil: false };   /* veil: hide the step counts until the run ends or you change something */
+  let TL = timeline(100);
+  function sim() {
+    S.W = bowlRun(S.etaW, 0, 3000, S.start); S.B = bowlRun(S.etaB, S.gamma, 3000, S.start);
+    S.sw = bowlSettle(S.W, 0.01); S.sb = bowlSettle(S.B, 0.01);
+    let L = Math.max(S.sw || 0, S.sb || 0); if (S.sw === null || S.sb === null) L = Math.max(L, Math.min(150, Math.max(S.W.pts.length, S.B.pts.length) - 1));
+    S.n = Math.max(L, 2); TL = timeline(S.n);
+  }
+  const G = glide(A);
+  const F = makeField({ id: 'bowl12', f: (x, y) => x * x + 50 * y * y, xr: [-1.25, 1.25], yr: [-1.25, 1.25], zr: [0, 80], levels: [1, 4, 10, 20, 35, 55], zscale: 1.0, fill3d: .84, shift: .08, n: 44, yaw: -0.55, pitch: 1.12, gridStep: .5 });
+  const st = A.stage({
+    aspect: 1.1, aspectMobile: .8, label: 'The stretched bowl',
+    legend: [{ color: WK, label: 'the walker (no memory)', square: true }, { color: BL, label: 'the ball (momentum)' }, { color: C.mint, label: 'the bottom' }]
+  });
+  const P = A.player({ n: () => TL.F, rate: () => TL.rate, label: k => { if (k >= TL.F) S.veil = false; return S.veil ? `step ${fint(TL.step(k))}` : `step ${fint(TL.step(k))} / ${fint(S.n)}`; }, onStep: k => { const s = TL.step(k); G.go(P._s || 0, s); P._s = s; } });
+  P._s = 0;
+  const cur = () => TL.step(P.k);
+  const rebuild = () => { sim(); P._s = 0; P.set(0); };
+  const mine = () => { S.veil = false; };   /* the learner moved something: show everything */
+  const f51 = x => Math.abs(x - 1 / 51) < 1e-12 ? '0.0196 (1/51)' : x.toFixed(4);
+  const sEtaW = A.slider({ label: 'Walker η', min: 0.002, max: 0.03, step: 0.0001, value: 1 / 51, color: 'steel', fmt: f51, onInput: x => { mine(); S.etaW = x; rebuild(); }, help: 'The walker’s best case is η = 1/51.' });
+  A.button('Walker: best η = 1/51', () => { mine(); S.etaW = 1 / 51; sEtaW.set(S.etaW, true); rebuild(); }, { cls: 'sm' });
+  const sEtaB = A.slider({ label: 'Ball η', min: 0.002, max: 0.04, step: 0.0005, value: 0.02, fmt: x => x.toFixed(4), onInput: x => { mine(); S.etaB = x; rebuild(); }, help: 'The ball uses its own η.' });
+  const sGamma = A.slider({ label: 'Ball memory γ', min: 0, max: 0.95, step: 0.01, value: 0.5, color: 'mint', fmt: x => x.toFixed(2), onInput: x => { mine(); S.gamma = x; rebuild(); }, help: 'γ = 0 would make the ball a walker.' });
+  A.presets('γ to try', [0.5, 0.7, 0.9].map(x => ({ label: 'γ = ' + x, g: x })), p => { mine(); S.gamma = p.g; sGamma.set(p.g, true); rebuild(); }, p => S.gamma === p.g);
+  A.toggle({ label: '3D view (drag to turn). Switch off for the top-down map', value: true, onInput: b => { F.view3d = b; sTurn.box.style.display = b ? '' : 'none'; } });
+  const sTurn = A.slider({ label: 'Turn the 3D view', min: -2.2, max: 0.8, step: 0.02, value: -0.55, color: 'violet', fmt: x => Math.round(x * 57.3) + '°', onInput: x => { F.sf.yaw = x; } });
+  A.presets('Chart under the figure', [{ label: 'distance (log)', k: 'far' }, { label: 'steep knob z₂', k: 'steep' }, { label: 'gentle knob z₁', k: 'gentle' }], p => { S.chart = p.k; }, p => S.chart === p.k);
+  A.buttons([['↺ Start at (1, 1)', () => { mine(); S.start = [1, 1]; rebuild(); }, 'ghost']]);
+  A.note('On the map, drag the ring to try another start.');
+  st.onOrbit = (dx, dy) => F.orbit(dx, dy);
+  let scH = 36;
+  st.drag({
+    hit: (x, y) => { if (F.view3d || !F.box) return null; const p = F.P(S.start[0], S.start[1]); return Math.hypot(x - p[0], y - scH - p[1]) < 28 ? 'start' : null; },
+    move: (id, x, y) => { mine(); const q = v => +clamp(Math.round(v / 0.05) * 0.05, -1.2, 1.2).toFixed(2); S.start = [q(F.V.ix(x)), q(F.V.iy(y - scH))]; rebuild(); }
+  });
+
+  st.draw((g, w, h) => { if (w < 200 || h < 100) return;
+    const kv = G.kv(), s = cur(), phone = isPhone(w), W = S.W, B = S.B;
+    const never = (r, sset) => sset === null;
+    const chip = (nm, sset, col, sq) => ({ label: sset !== null ? (s >= sset ? `${nm} ✓ settled, ${fint(sset)} steps` : `${nm} step ${fint(s)}`) : (s >= S.n ? `${nm} never settles` : `${nm} step ${fint(s)}`), color: col, square: sq, hot: sset !== null && s >= sset });
+    scH = scoreRow(g, w, [chip('walker', S.sw, WK, true), chip('ball', S.sb, BL, false)]);
+    const cbh = Math.round(clamp((h - scH) * .29, 100, 190)), fh = h - scH - cbh - 46;
+    g.save(); g.translate(0, scH); g.beginPath(); g.rect(0, -2, w, fh + 4); g.clip(); F.layout(w, fh); F.drawBase(g, '');
+    const proj = p => F.P(p[0], p[1]), wt = trailPts(W.pts, kv, proj, 130), bt = trailPts(B.pts, kv, proj, 130);
+    glowTrail(g, wt.pts, WK, { width: 2.6, glow: 8, alpha: .9 }); glowTrail(g, bt.pts, BL, { width: 3.2, glow: 10 });
+    if (wt.pts.length < 60) pips(g, wt.pts.slice(0, -1), WK, 2.2); if (bt.pts.length < 60) pips(g, bt.pts.slice(0, -1), BL, 2.2);
+    const bot = F.P(0, 0); dot(g, bot[0], bot[1], 5.5, C.mint, { glow: 12, hi: false });
+    const sp = F.P(S.start[0], S.start[1]); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(sp[0], sp[1], 13, 0, 7); g.stroke(); g.restore();
+    text(g, 'start', sp[0] + 16, sp[1] + 4, { color: '#fff', size: 11, bg: 'rgba(0,8,20,.55)' });
+    const cw = at2(W.pts, kv), cb2 = at2(B.pts, kv), wo = F.out(cw[0], cw[1]), bo = F.out(cb2[0], cb2[1]), wq = wt.pts[wt.pts.length - 1], bq = bt.pts[bt.pts.length - 1];
+    walkerDot(g, wq[0], wq[1], 9.5, wo ? C.flame : WK); ballDot(g, bq[0], bq[1], 9.5, bo ? C.flame : BL);
+    if (wo || bo) text(g, (wo ? 'walker' : 'ball') + ' off the chart: it blows up', w / 2, 14, { color: C.flame, size: 12, weight: 700, align: 'center', bg: 'rgba(0,8,20,.7)' });
+    if (!F.view3d) text(g, 'rings: equal loss, seen from above', F.box.x + 8, F.box.y + F.box.h - 9, { color: '#e6eefb', size: 11, bg: 'rgba(0,8,20,.6)' });
+    g.restore();
+    /* chart */
+    const cb = { x: 46, y: scH + fh + 14, w: w - 60, h: cbh }, nn = S.veil ? Math.max(20, Math.ceil(S.n * 1.6 / 10) * 10) : Math.max(S.n, 1);
+    const ser = (get) => [{ n: W.pts.length - 1, y: i => get(W, i), color: WK, square: true, dash: undefined }, { n: B.pts.length - 1, y: i => get(B, i), color: BL }];
+    if (S.chart === 'far') {
+      lineChart(g, cb, { x1: nn, y0: -4, y1: 1.2, kv, series: ser((r, i) => Math.log10(Math.max(r.sz[i], 1e-6))), yticks: [{ y: 0, label: '1', strong: true }, { y: -1, label: '0.1' }, { y: -2, label: '0.01', color: '#fff', strong: true }, { y: -3, label: '0.001' }, { y: -4, label: '0.0001' }], xticks: xticksFor(nn), title: phone ? 'farther knob, distance (log)' : 'distance of the farther knob from the bottom (log scale)',
+        bands: [{ y0: -4, y1: -2, color: 'rgba(255,196,0,.08)', label: 'within 0.01', lcolor: 'rgba(255,214,90,.9)' }] });
+    } else if (S.chart === 'steep') {
+      lineChart(g, cb, { x1: nn, y0: -1.3, y1: 1.3, kv, series: ser((r, i) => r.pts[i][1]), yticks: [{ y: 1, label: '1' }, { y: 0, label: '0', strong: true }, { y: -1, label: '−1' }], xticks: xticksFor(nn), title: phone ? 'steep knob z₂' : 'the steep knob z₂: the walker bounces, the ball’s swings shrink' });
+    } else {
+      lineChart(g, cb, { x1: nn, y0: -0.15, y1: 1.15, kv, series: ser((r, i) => r.pts[i][0]), yticks: [{ y: 1, label: '1' }, { y: 0.5, label: '0.5' }, { y: 0, label: '0', strong: true }], xticks: xticksFor(nn), title: phone ? 'gentle knob z₁' : 'the gentle knob z₁: the ball builds speed' });
+    }
+  });
+  A.hud(() => { const s = cur(), p = S.W.pts[Math.min(s, S.W.pts.length - 1)], q = S.B.pts[Math.min(s, S.B.pts.length - 1)]; if (S.veil) return [{ t: 'step ' + fint(s) }, { t: 'walker loss ' + fmt(bLoss(p), 3), c: 's' }, { t: 'ball loss ' + fmt(bLoss(q), 3), c: 'g' }]; return [{ t: 'step ' + fint(s) }, { t: `walker settles: ${S.sw === null ? 'never' : fint(S.sw) + ' steps'}`, c: 's' }, { t: `ball settles: ${S.sb === null ? 'never' : fint(S.sb) + ' steps'}`, c: 'g' }, { t: 'ball loss ' + fmt(bLoss(q), 3), c: 'm' }]; });
+  A.describe(() => { const s = cur(), p = S.W.pts[Math.min(s, S.W.pts.length - 1)], q = S.B.pts[Math.min(s, S.B.pts.length - 1)]; return `The stretched bowl z1 squared plus 50 z2 squared from (${S.start[0]}, ${S.start[1]}). After ${s} steps the walker, with eta ${fmt(S.etaW, 3)}, is at (${fmt(p[0], 3)}, ${fmt(p[1], 3)}) and the ball, with eta ${S.etaB} and gamma ${S.gamma}, is at (${fmt(q[0], 3)}, ${fmt(q[1], 3)}). ` + (S.veil ? '' : `Walker settles in ${S.sw === null ? 'never' : S.sw} steps; ball in ${S.sb === null ? 'never' : S.sb}.`); });
+  A.math(() => {
+    const B = S.B, s = cur(), k = Math.min(Math.max(s, 1), B.pts.length - 1), g = S.gamma, eta = S.etaB, L = [];
+    const a = B.pts[k - 1], b = B.pts[k], va = B.vs[k - 1], vb = B.vs[k];
+    L.push({ t: 'The ball’s rule', c: 'hd' }, { t: 'v ← γ·v + η·slope,  then  z ← z − v', c: 'big' });
+    L.push({ t: `Steep knob z₂, step ${k}${s === 0 ? ' (next)' : ''}`, c: 'hd' }, `slope = 100·z₂ = 100 × ${$v(a[1], 'w', 4)} = ${$v(100 * a[1], 'gold', 4)}`, `push = ${$v(eta, 'gold', 3)} × ${$v(100 * a[1], 'gold', 4)} = ${$v(eta * 100 * a[1], 'mint', 4)}`, `keep = ${$v(g, 'mint')} × ${$v(va[1], 'w', 4)} = ${$v(g * va[1], 'violet', 4)}`, `v = ${$v(vb[1], 'gold', 4)};  z₂ = ${$v(a[1], 'w', 4)} − ${$v(vb[1], 'gold', 4)} = ${$v(b[1], 'flame', 4)}`);
+    L.push({ t: `Gentle knob z₁, step ${k}`, c: 'hd' }, `push = ${$v(eta, 'gold', 3)} × 2 × ${$v(a[0], 'w', 4)} = ${$v(eta * 2 * a[0], 'mint', 4)}`, `keep = ${$v(g, 'mint')} × ${$v(va[0], 'w', 4)} = ${$v(g * va[0], 'violet', 4)}`, `v = ${$v(vb[0], 'gold', 4)};  z₁ = ${$v(a[0], 'w', 4)} − ${$v(vb[0], 'gold', 4)} = ${$v(b[0], 'steel', 4)}`);
+    const fa = 1 - 2 * S.etaW, fb = 1 - 100 * S.etaW;
+    L.push({ t: 'The walker’s factors', c: 'hd' }, `z₁: 1 − 2·${$v(fmt(S.etaW, 3), 'gold')} = ${$v(fa, Math.abs(fa) < 1 ? 'mint' : 'flame', 4)}`, `z₂: 1 − 100·${$v(fmt(S.etaW, 3), 'gold')} = ${$v(fb, Math.abs(fb) < 1 ? 'mint' : 'flame', 4)}`, { t: Math.abs(Math.abs(fb) - 1) < 1e-9 ? 'A factor of −1 means it bounces +1, −1 forever.' : Math.abs(fb) > 1 ? 'The steep factor is bigger than 1 in size: every step makes z₂ bigger, so the walker blows up.' : 'Both knobs shrink by their own factor; the one nearer 1 in size sets the speed.', c: 'note' });
+    if (S.veil) { L.push({ t: 'Steps until both knobs stay within 0.01', c: 'hd' }, `walker: ${$v('?', 'steel')}   ball: ${$v('?', 'gold')}`, { t: 'Make your prediction, then run to see.', c: 'note' }); return L; }
+    L.push({ t: 'Steps until both knobs stay within 0.01', c: 'hd' }, `walker: ${$v(S.sw === null ? 'never' : fint(S.sw), 'steel')}   ball: ${$v(S.sb === null ? 'never' : fint(S.sb), 'gold')}`);
+    return L;
+  });
+  const apply = p => { S.veil = !!p.veil; S.etaW = p.etaW || 1 / 51; S.etaB = p.etaB || 0.02; S.gamma = p.gamma === undefined ? 0.5 : p.gamma; S.start = [1, 1]; S.chart = p.chart || 'far'; sEtaW.set(S.etaW, true); sEtaB.set(S.etaB, true); sGamma.set(S.gamma, true); rebuild(); };
+  A.missions([
+    { title: 'Step three, your turn', text: 'The steep knob, with γ = 0.5 and η = 0.02: z₂ goes 1, then −1, then 0 after step 2 (v = −1). The push is 2·z₂. What is z₂ after <b>step 3</b>?', setup: () => apply({ chart: 'steep', veil: true }), number: { answer: 0.5, tol: 0.001 },
+      explain: 'Step 3: keep half of v = −1, which is −0.5. The push is 2 × 0 = 0. So v = −0.5 and z₂ = 0 − (−0.5) = <b>0.5</b>. Then −0.25, −0.125, 0.1875: the swings shrink, because each time the push flips direction the kept half works against it.' },
+    { title: 'How many steps for the ball?', text: 'The walker’s best case (η = 1/51) needs 116 steps to bring both knobs within 0.01 of the bottom for good. The ball has γ = 0.5, η = 0.02. How many steps does it need? Predict, then run.', setup: () => apply({ veil: true }), number: { answer: () => S.sb, tol: 4 }, run: true,
+      explain: '<b>51</b> steps against 116. On the steep knob the swings shrink; on the gentle knob the push keeps pointing the same way, so v builds: 0.04, 0.0584, 0.0653, 0.0661. Ruder: momentum “helps accelerate SGD in the relevant direction and dampens oscillations”.' },
+    { title: 'The walker at the same η', text: 'Give the <b>walker</b> the ball’s η = 0.02 (no memory). What does it do on the steep knob?', setup: () => { apply({ chart: 'steep', veil: true }); S.etaW = 0.02; sEtaW.set(0.02, true); rebuild(); },
+      choices: ['Settles faster than before', 'Settles in about 116 steps', 'Bounces +1, −1 forever', 'Blows up'], answer: 2, run: true,
+      explain: 'The steep factor is 1 − 100 × 0.02 = <b>−1</b>: z₂ goes 1, −1, 1, −1 forever. That is why the comparison is with the walker’s <i>best</i> case, η = 1/51 (factor 49/51 ≈ 0.961, 116 steps). The ball, with the same η, settles.' },
+    { title: 'The common choice', text: 'Set <b>γ = 0.9</b>, the usual choice. Does it beat γ = 0.5 (51 steps)? How many steps does it need? Predict, then run.', setup: () => apply({ gamma: 0.9, veil: true }), number: { answer: () => S.sb, tol: 3 }, run: true,
+      explain: '<b>88</b> steps (about 90): worse than γ = 0.5. It first comes within 0.01 at step 70, then swings back out. Turning γ up because more sounds faster is the easy mistake.' },
+    { title: 'Try γ = 0.7', text: 'The episode’s exercise: set <b>γ = 0.7</b> and predict the steps to settle.', setup: () => apply({ gamma: 0.7, veil: true }), number: { answer: () => S.sb, tol: 3 }, run: true,
+      explain: '<b>28</b> steps: better than 0.5 (51) and than 0.9 (88). So the best γ here is somewhere in between: more is not always faster, and neither is less.' },
+    { title: 'Find the best γ', text: 'γ = 0.7 needs 28 steps. Slide γ (η = 0.02) to get the ball under <b>26 steps</b>.', setup: () => apply({ gamma: 0.7 }),
+      goal: () => { const same = Math.abs(S.etaB - 0.02) < 1e-9; return { done: same && S.sb !== null && S.sb < 26, progress: !same || S.sb === null ? 0 : clamp(1 - (S.sb - 26) / (51 - 26), 0, 1), label: same ? 'ball: ' + (S.sb === null ? 'never' : S.sb + ' steps') : 'keep the ball’s η at 0.02: change only γ' }; },
+      hint: 'It dips around 0.67 to 0.69, then climbs again.', explain: 'Around γ = 0.67 to 0.69 the ball needs 24 steps. Past that it climbs again: 28 at 0.7, 42 at 0.8, 88 at 0.9. The right γ depends on the ground.' }
+  ], { freeText: 'Switch to the steep-knob chart and compare the walker’s bounce with the ball’s shrinking swings. Or drag the start on the map.' });
+  sim();
+}
+
+/* ================= the saddle: loss z1² − z2², from (1, nudge) ================= */
+const NUD = [0, 1e-9, 1e-8, 1e-7, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1];
+const nudTxt = z => z === 0 ? 'exactly 0' : (z >= 1e-4 ? String(z) : '10' + sup(Math.round(Math.log10(z))));
+/* z2 never needs z1: its own little recursion tells when it passes 1 in size */
+function zPass(z2, gamma, eta, cap) {
+  if (z2 === 0) return null;
+  let v = 0, z = z2;
+  for (let k = 1; k <= cap; k++) { v = gamma * v + eta * (-2 * z); z -= v; if (Math.abs(z) > 1) return k; if (!isFinite(z)) return null; }
+  return null;
+}
+function saddleRun(z1, z2, gamma, eta, N) {
+  let v1 = 0, v2 = 0; const pts = [[z1, z2]], vs = [[0, 0]];
+  for (let k = 1; k <= N; k++) {
+    v1 = gamma * v1 + eta * 2 * z1; v2 = gamma * v2 + eta * (-2 * z2); z1 -= v1; z2 -= v2; pts.push([z1, z2]); vs.push([v1, v2]);
+    if (!(Math.abs(z1) < 1e9 && Math.abs(z2) < 1e9)) break;
+  }
+  return { pts, vs };
+}
+const sLoss = p => p[0] * p[0] - p[1] * p[1];
+
+function saddleScene(A, o) {
+  const ball = !!o.ball;
+  const S = { idx: 7, eta: 0.25, gamma: 0.9, z1: 1, chart: 'z2', pw: null, pb: null, veil: false };   /* veil: hide answers until the run ends or you change something */
+  let W, B, n = 40, TL = timeline(40);
+  function sim() {
+    const z2 = NUD[S.idx];
+    S.pw = zPass(z2, 0, S.eta, 60000); S.pb = ball ? zPass(z2, S.gamma, S.eta, 60000) : null;
+    const known = [S.pw, S.pb].filter(x => x !== null);
+    n = known.length ? Math.max(...known) + 2 : 40; TL = timeline(n);
+    W = saddleRun(S.z1, z2, 0, S.eta, n); B = ball ? saddleRun(S.z1, z2, S.gamma, S.eta, n) : null;
+    /* steps that look finished: loss within 0.01 of zero, in a row */
+    let a = -1, b = -1; for (let i = 1; i < W.pts.length; i++) { if (Math.abs(sLoss(W.pts[i])) <= 0.01) { if (a < 0) a = i; b = i; } else if (a >= 0) break; }
+    S.fin = a >= 0 ? [a, b] : null;
+  }
+  const G = glide(A);
+  const F = makeField({
+    id: 'saddle' + o.ep, f: (x, y) => x * x - y * y, xr: [-1.25, 1.25], yr: [-1.7, 1.7], zr: [-2.9, 1.6], levels: [-2, -1, -.3, .3, 1], zscale: 1.2, n: 44, yaw: -0.62, pitch: 0.92, gridStep: .5,
+    fill3d: .88, shift: .07
+  });
+  const st = A.stage({
+    aspect: 1.08, aspectMobile: .8, label: 'The saddle',
+    legend: ball ? [{ color: WK, label: 'the walker', square: true }, { color: BL, label: 'the ball (momentum)' }, { color: C.flame, label: 'the ridge, z₂ = 0' }]
+      : [{ color: WK, label: 'the walker (plain gradient descent)', square: true }, { color: C.flame, label: 'the ridge, z₂ = 0' }]
+  });
+  const P = A.player({ n: () => TL.F, rate: () => TL.rate, label: k => { if (k >= TL.F) S.veil = false; return S.veil ? `step ${fint(TL.step(k))}` : `step ${fint(TL.step(k))} / ${fint(n)}`; }, onStep: k => { const s = TL.step(k); G.go(P._s || 0, s); P._s = s; } });
+  P._s = 0;
+  const cur = () => TL.step(P.k);
+  const rebuild = () => { sim(); P._s = 0; P.set(0); };
+  const mine = () => { S.veil = false; };   /* the learner moved something: show everything */
+
+  /* controls */
+  const sNudge = A.slider({ label: 'Starting nudge z₂', min: 0, max: 9, step: 1, value: 7, fmt: i => nudTxt(NUD[i]), onInput: i => { mine(); S.idx = i; rebuild(); }, help: 'How far above the ridge the start is. The far left is exactly 0: a perfect balance.' });
+  const sEta = A.slider({ label: 'Learning rate η', min: 0.001, max: 0.9, step: 0.001, value: 0.25, color: 'steel', fmt: x => String(+x.toFixed(3)), onInput: x => { mine(); S.eta = x; rebuild(); } });
+  A.presets('Learning rates from the episode', [0.25, 0.5, 0.1, 0.01, 0.001].map(x => ({ label: 'η = ' + x, eta: x })), p => { mine(); S.eta = p.eta; sEta.set(p.eta, true); rebuild(); }, p => S.eta === p.eta);
+  let sGamma = null;
+  if (ball) {
+    sGamma = A.slider({ label: 'Ball memory γ', min: 0, max: 0.95, step: 0.05, value: 0.9, color: 'mint', fmt: x => x.toFixed(2), onInput: x => { mine(); S.gamma = x; rebuild(); }, help: 'γ = 0 would make the ball a walker.' });
+  }
+  const t3 = A.toggle({ label: '3D view (drag to turn). Switch off for the map', value: true, onInput: b => { F.view3d = b; sTurn.box.style.display = b ? '' : 'none'; } });
+  const sTurn = A.slider({ label: 'Turn the 3D view', min: -2.2, max: 0.8, step: 0.02, value: -0.62, color: 'violet', fmt: x => Math.round(x * 57.3) + '°', onInput: x => { F.sf.yaw = x; } });
+  A.presets('Chart under the figure', [{ label: 'z₂ (log scale)', k: 'z2' }, { label: 'loss', k: 'loss' }], p => { S.chart = p.k; }, p => S.chart === p.k);
+  A.buttons([['↺ Start at z₁ = 1', () => { mine(); S.z1 = 1; rebuild(); }, 'ghost']]);
+  A.note('On the map you can drag the ring to move the start along the ridge.');
+  st.onOrbit = (dx, dy) => { F.orbit(dx, dy); };
+
+  let scH = 36;
+  st.drag({
+    hit: (x, y) => { if (F.view3d || !F.box) return null; const p = F.P(S.z1, 0); return Math.hypot(x - p[0], y - scH - p[1]) < 28 ? 'start' : null; },
+    move: (id, x, y) => { mine(); const z = clamp(Math.round(F.V.ix(x) / 0.05) * 0.05, 0.2, 1.2); S.z1 = +z.toFixed(2); rebuild(); }
+  });
+
+  st.draw((g, w, h) => { if (w < 200 || h < 100) return;
+    const kv = G.kv(), s = cur(), phone = isPhone(w), z2s = NUD[S.idx];
+    const wz = at2(W.pts, kv), bz = ball ? at2(B.pts, kv) : null, wi = Math.min(s, W.pts.length - 1);
+    const chips = [{ label: S.pw !== null && s >= S.pw ? 'walker ✓ step ' + S.pw : 'walker z₂ ' + fmt(Math.abs(W.pts[wi][1]), 3), color: WK, square: true, hot: S.pw !== null && s >= S.pw }];
+    if (ball) chips.push({ label: S.pb !== null && s >= S.pb ? 'ball ✓ step ' + S.pb : 'ball z₂ ' + fmt(Math.abs(B.pts[Math.min(s, B.pts.length - 1)][1]), 3), color: BL, hot: S.pb !== null && s >= S.pb });
+    scH = scoreRow(g, w, chips);
+    const cbh = Math.round(clamp((h - scH) * (phone ? .3 : .3), 100, 190)), fh = h - scH - cbh - 46;
+    g.save(); g.translate(0, scH); g.beginPath(); g.rect(0, -2, w, fh + 4); g.clip(); F.layout(w, fh); F.drawBase(g, '');
+    const Pp = (x, y) => F.P(x, y);
+    /* the ridge, z2 = 0 */
+    path(g, [[-1.25, 0], [1.25, 0]].map(p => Pp(p[0], p[1])), { color: C.flame, width: 2.2, dash: [7, 6], glow: 6 });
+    if (!F.view3d) {
+      const V = F.V; [1, -1].forEach(yy => path(g, [[V.X(-1.25), V.Y(yy)], [V.X(1.25), V.Y(yy)]], { color: 'rgba(255,255,255,.35)', width: 1, dash: [2, 5] }));
+      text(g, 'z₂ = 1', V.X(1.25) - 6, V.Y(1) - 7, { color: '#e6eefb', size: 11, align: 'right', bg: 'rgba(0,8,20,.6)' }); text(g, 'the ridge', V.X(-1.25) + 8, V.Y(0) + 20, { color: '#ffb3aa', size: 12, weight: 700, bg: 'rgba(0,8,20,.7)' });
+    } else { const rp = Pp(-0.8, 0); text(g, 'the ridge', rp[0], rp[1] + 22, { color: '#ffb3aa', size: 12, weight: 700, align: 'center', bg: 'rgba(0,8,20,.7)' }); }
+    /* the middle: level in every direction */
+    const mid = Pp(0, 0); g.save(); g.strokeStyle = 'rgba(255,255,255,.85)'; g.lineWidth = 1.6; g.setLineDash([3, 3]); g.beginPath(); g.arc(mid[0], mid[1], 8, 0, 7); g.stroke(); g.restore();
+    text(g, 'middle: slopes 0', mid[0] - 14, mid[1] + 4, { color: '#e6eefb', size: 11, align: 'right', bg: 'rgba(0,8,20,.55)' });
+    /* start ring */
+    const sp = Pp(S.z1, 0); g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.arc(sp[0], sp[1], 13, 0, 7); g.stroke(); g.restore();
+    text(g, 'start', sp[0], sp[1] + 28, { color: '#fff', size: 11, align: 'center', bg: 'rgba(0,8,20,.55)' });
+    /* trails and runners */
+    const proj = p => Pp(p[0], p[1]), wt = trailPts(W.pts, kv, proj, 120);
+    glowTrail(g, wt.pts, WK, { width: 3.2, glow: 10 }); if (wt.pts.length < 40) pips(g, wt.pts.slice(0, -1), WK, 2.4);
+    if (ball) { const bt = trailPts(B.pts, kv, proj, 120); glowTrail(g, bt.pts, BL, { width: 3.2, glow: 10 }); if (bt.pts.length < 40) pips(g, bt.pts.slice(0, -1), BL, 2.4); const q = bt.pts[bt.pts.length - 1]; ballDot(g, q[0], q[1], 9); }
+    const wq = wt.pts[wt.pts.length - 1]; walkerDot(g, wq[0], wq[1], 9.5, F.out(wz[0], wz[1]) ? C.flame : WK);
+    if (F.out(wz[0], wz[1]) || (ball && F.out(bz[0], bz[1]))) text(g, 'z₂ keeps growing: off the map', F.view3d ? w - 10 : F.box.x + F.box.w / 2, F.view3d ? fh - 10 : F.box.y + F.box.h - 30, { color: C.flame, size: 12, weight: 700, align: F.view3d ? 'right' : 'center', bg: 'rgba(0,8,20,.75)' });
+    if (!F.view3d && F.box) text(g, 'drag the ring to move the start', F.box.x + 8, F.box.y + F.box.h - 9, { color: '#e6eefb', size: 11, bg: 'rgba(0,8,20,.6)' });
+    g.restore();
+    /* chart */
+    const cb = { x: 46, y: scH + fh + 14, w: w - 60, h: cbh }, nn = S.veil ? Math.max(10, Math.ceil(n * 1.6 / 10) * 10) : Math.max(n, 1);
+    if (S.chart === 'z2') {
+      const lo = z2s > 0 ? Math.floor(Math.log10(z2s)) - .3 : -3, lg = p => Math.max(lo, Math.log10(Math.max(Math.abs(p[1]), 1e-300)));
+      const ser = [{ n: W.pts.length - 1, y: i => lg(W.pts[i]), color: WK, square: true }]; if (ball) ser.push({ n: B.pts.length - 1, y: i => lg(B.pts[i]), color: BL });
+      lineChart(g, cb, { x1: nn, y0: lo, y1: Math.max(1.3, Math.log10(Math.max(...W.pts.map(p => Math.abs(p[1])).slice(-1), 2))), kv, series: ser, yticks: logTicks(lo, 1), xticks: xticksFor(nn), title: phone ? 'size of z₂ (log scale)' : 'size of z₂, log scale: it passes 1 at the dashed line', refs: [{ y: 0 }] });
+    } else {
+      const ser = [{ n: W.pts.length - 1, y: i => sLoss(W.pts[i]), color: WK, square: true }]; if (ball) ser.push({ n: B.pts.length - 1, y: i => sLoss(B.pts[i]), color: BL });
+      const fe = S.fin ? Math.min(S.fin[1], Math.floor(kv)) : -1, vb = S.fin && fe - S.fin[0] >= 1 ? [{ x0: S.fin[0] - .5, x1: fe + .5, color: 'rgba(67,224,168,.16)', label: fe - S.fin[0] >= 2 ? 'looks finished' : '', lcolor: C.mint }] : [];
+      lineChart(g, cb, { x1: nn, y0: -3.2, y1: 1.3, kv, series: ser, yticks: [{ y: 1, label: '1' }, { y: 0, label: '0', strong: true }, { y: -1, label: '−1' }, { y: -2, label: '−2' }, { y: -3, label: '−3' }], xticks: xticksFor(nn), title: phone ? 'loss = z₁² − z₂²' : 'loss = z₁² − z₂²  (flat near zero is not the bottom)', bands: [{ y0: -.01, y1: .01, color: 'rgba(67,224,168,.3)' }], vbands: vb });
+    }
+  });
+
+  A.hud(() => {
+    const s = cur(), wi = Math.min(s, W.pts.length - 1), p = W.pts[wi], L = [{ t: 'step ' + fint(s) }, { t: `walker z = (${fmt(p[0], 3)}, ${fmt(p[1], 3)})`, c: 's' }, { t: 'loss ' + fmt(sLoss(p), 3), c: 'g' }];
+    if (ball) { const q = B.pts[Math.min(s, B.pts.length - 1)]; L[2] = { t: `ball z = (${fmt(q[0], 3)}, ${fmt(q[1], 3)})`, c: 'g' }; }
+    return L;
+  });
+  A.describe(() => { const s = cur(), p = W.pts[Math.min(s, W.pts.length - 1)]; return `The saddle z1 squared minus z2 squared, learning rate ${fmt(S.eta)}, nudge ${nudTxt(NUD[S.idx])}. After ${s} steps the walker is at z1 ${fmt(p[0], 3)}, z2 ${fmt(p[1], 3)}.` + (S.veil ? '' : S.pw !== null ? ` Walker z2 passes 1 at step ${S.pw}.` : ' z2 never leaves 0.') + (ball ? (S.pb !== null ? ` Ball passes at step ${S.pb}.` : '') : ''); });
+
+  A.math(() => {
+    const s = cur(), eta = S.eta, f1 = 1 - 2 * eta, f2 = 1 + 2 * eta, z2s = NUD[S.idx], k = Math.min(Math.max(s, 1), n), wi = Math.min(k, W.pts.length - 1), L = [];
+    const a = W.pts[wi - 1], b = W.pts[wi];
+    L.push({ t: 'The slopes, one per knob', c: 'hd' }, 'slope of z₁ = 2·z₁', 'slope of z₂ = −2·z₂');
+    L.push({ t: 'The factors', c: 'hd' }, `z₁: 1 − 2·${$v(eta, 'gold')} = ${$v(f1, 'steel')}`, `z₂: 1 + 2·${$v(eta, 'gold')} = ${$v(f2, 'flame')}`, { t: 'The z₂ factor is bigger than 1 for every η above 0: on a hill no step is small enough. A smaller η only waits longer.', c: 'note' });
+    L.push({ t: `Walker, step ${k}${s === 0 ? ' (next)' : ''}`, c: 'hd' });
+    L.push(`z₁: slope = 2·${$v(a[0], 'w', 4)} = ${$v(2 * a[0], 'gold', 4)}`, `z₁ = ${$v(a[0], 'w', 4)} − ${$v(eta, 'gold')}·${$v(2 * a[0], 'gold', 4)} = ${$v(b[0], 'steel', 4)}`);
+    L.push(`z₂: slope = −2·${$v(a[1], 'w', 4)} = ${$v(-2 * a[1], 'gold', 4)}`, `z₂ = ${$v(a[1], 'w', 4)} − ${$v(eta, 'gold')}·${$v(-2 * a[1], 'gold', 4)} = ${$v(b[1], 'steel', 4)}`);
+    L.push(`loss = ${$v(b[0], 'w', 3)}² − ${$v(b[1], 'w', 3)}² = ${$v(sLoss(b), 'gold', 4)}`);
+    if (ball) {
+      const bi = Math.min(k, B.pts.length - 1), pa = B.pts[bi - 1], pb = B.pts[bi], vp = B.vs[bi - 1][1], vn = B.vs[bi][1], g = S.gamma;
+      L.push({ t: `Ball, step ${k}: z₂ knob`, c: 'hd' }, `keep γ·v = ${$v(g, 'mint')}·${$v(vp, 'w', 4)} = ${$v(g * vp, 'violet', 4)}`, `push η·slope = ${$v(eta, 'gold')}·${$v(-2 * pa[1], 'gold', 4)} = ${$v(eta * -2 * pa[1], 'gold', 4)}`,
+        `v = ${$v(vn, 'steel', 4)};  z₂ = ${$v(pa[1], 'w', 4)} − ${$v(vn, 'steel', 4)} = ${$v(pb[1], 'flame', 4)}`);
+    }
+    L.push({ t: 'When does z₂ pass 1?', c: 'hd' });
+    if (z2s === 0) L.push({ t: 'Exactly on the ridge: slope 0, push 0' + (ball ? ', v = 0' : '') + `, and ${fmt(f2, 4)} × 0 = 0. It never leaves. Only a perfect balance stays.`, c: 'note' });
+    else {
+      const zeros = Math.round(-Math.log10(z2s)), per = Math.LN10 / Math.log(f2);
+      const hid = S.veil ? '?' : null;
+      L.push(`from ${$v(nudTxt(z2s), 'w')} to 1 is ${$v(zeros, 'w')} zeros; the walker gains a zero about every ${$v(per, 'gold', 3)} steps`, `walker: z₂ passes 1 at step ${$v(hid || (S.pw === null ? '?' : S.pw), 'steel')}` + (ball ? `<br>ball: z₂ passes 1 at step ${$v(hid || (S.pb === null ? '?' : S.pb), 'mint')}` : ''));
+      if (S.veil) L.push({ t: 'Make your prediction, then run to see the exact step.', c: 'note' });
+    }
+    return L;
+  });
+
+  /* ---------- missions ---------- */
+  const apply = p => { S.veil = !!p.veil; S.z1 = 1; S.idx = p.idx === undefined ? 7 : p.idx; S.eta = p.eta || 0.25; S.gamma = p.gamma === undefined ? 0.9 : p.gamma; S.chart = p.chart || 'z2'; sNudge.set(S.idx, true); sEta.set(S.eta, true); if (sGamma) sGamma.set(S.gamma, true); rebuild(); };
+  const iOf = x => NUD.indexOf(x);
+  const missions = ball ? [
+    { title: 'Ball against walker', text: 'Nudge 0.001, η = 0.25, γ = 0.9. The walker takes 18 steps to push z₂ past 1. How many steps does the <b>ball</b> need? Predict, then run.',
+      setup: () => apply({ veil: true }), number: { answer: () => S.pb, tol: 1 }, run: true,
+      explain: 'The ball needs <b>11</b>, the walker 18. In thousandths: step 1 is just the push, v = −0.5, z₂ = 1.5. Step 2: keep 0.9 × (−0.5) = −0.45, push −0.75, v = −1.2, z₂ = 2.7 (the walker has 2.25). Step 3: v = −2.43, z₂ = 5.13. On a hill the push grows every step, and the ball keeps most of each one.' },
+    { title: 'Step two, by hand', text: 'Same settings. Count z₂ in thousandths: it starts at 1. After step 1 the ball has z₂ = 1.5 and v = −0.5. What is z₂ after <b>step 2</b>, as a decimal? (Keep 0.9 of v, add the push, subtract v.)',
+      setup: () => apply({ veil: true }), number: { answer: 0.0027, tol: 0.00006, placeholder: '0.00…' },
+      explain: 'Keep 0.9 × (−0.5) = −0.45. The push is 0.25 × (−2 × 1.5) = −0.75. So v = −0.45 + (−0.75) = −1.2, and z₂ = 1.5 − (−1.2) = <b>2.7</b> thousandths, 0.0027. The walker is at only 2.25.' },
+    { title: 'Exactly on the ridge', text: 'Set the nudge to <b>exactly 0</b> and run. Does the ball (γ = 0.9) get off the ridge?',
+      setup: () => apply({ idx: 0, veil: true }), choices: ['Yes, much faster than the walker', 'Yes, but it needs a few more steps', 'No: it never leaves'], answer: 2, run: true,
+      explain: 'The slope is 0, so the push is 0, v starts at 0, and 0.9 × 0 = 0. Zero slope, zero velocity, nothing to keep. z₂ stays 0 forever, with or without momentum. Momentum makes a small nudge grow faster; it can’t make a nudge out of nothing.' },
+    { title: 'A nudge of one millionth', text: 'Nudge <b>10⁻⁶</b>. The walker needs 35 steps. How many does the ball (γ = 0.9) need? Predict, then run.',
+      setup: () => apply({ idx: iOf(1e-6), veil: true }), number: { answer: () => S.pb, tol: 2 }, run: true,
+      explain: 'The ball needs <b>22</b>, the walker 35. A smaller nudge only delays the escape, ball or not, and the ball still gets there sooner.' },
+    { title: 'Leave in 9 steps or fewer', text: 'Start with nudge 0.001 (the ball needs 11 steps). Change <b>only the nudge</b> so the ball’s z₂ passes 1 in <b>9 steps or fewer</b>.',
+      setup: () => apply({}), goal: () => { const p = S.pb, same = S.eta === 0.25 && S.gamma === 0.9; return { done: same && p !== null && p <= 9, progress: !same || p === null ? 0 : clamp(1 - (p - 9) / (30 - 9), 0, 1), label: same ? 'ball: ' + (p === null ? 'never' : 'step ' + p) : 'keep η = 0.25 and γ = 0.9: change only the nudge' }; },
+      hint: 'A bigger nudge means fewer zeros to gain. Slide it to the right.', explain: 'From nudge 0.01 the ball needs 8 steps (the walker 12). Each missing zero saves about 6 steps for the walker, a bit under 4 for the ball.' },
+    { title: 'Half the memory', text: 'Set <b>γ = 0.5</b> (nudge 0.001). How many steps does the ball need now? Predict, then run.',
+      setup: () => apply({ gamma: 0.5, veil: true }), number: { answer: () => S.pb, tol: 1 }, run: true,
+      explain: 'γ = 0.5 passes z₂ = 1 at step <b>14</b>, γ = 0.9 at 11, and γ = 0 (the walker) at 18. On a hill, the more of each push the ball keeps, the faster it leaves.' }
+  ] : [
+    { title: 'Does it look finished?', text: 'The chart now shows the <b>loss</b>. With nudge 0.001 and η = 0.25, the loss sits within 0.01 of zero for a stretch of steps. How many steps in a row <b>look finished</b>? Predict, then run.',
+      setup: () => apply({ chart: 'loss', veil: true }), number: { answer: () => S.fin ? S.fin[1] - S.fin[0] + 1 : 0, tol: 0 }, run: true,
+      explain: 'Steps 4 to 11 are all within 0.01 of zero: <b>8 steps</b> that look finished. But z₂ never stopped growing: 0.0051 at step 4, 0.0865 at step 11, 17 times bigger. By step 18 the loss is −2.18. A flat curve says the steps stopped helping, not why. Check whether the knobs are still moving. (Toy note: a real loss can’t go below zero; read this one as height.)' },
+    { title: 'The escape step', text: 'Back to η = 0.25 and nudge 0.001. At which step does z₂ first pass 1? Hint: z₂ is multiplied by 1.5 every step, and 1.5 six times over is about 11.',
+      setup: () => apply({ veil: true }), number: { answer: () => S.pw, tol: 2 }, run: true,
+      explain: '1.5⁶ = 11.39, call it 10: every 6 steps z₂ gains a zero. 0.001 needs three zeros to reach 1, and 3 × 6 = 18. The exact count is <b>18</b> (step 17: 0.985, step 18: 1.48).' },
+    { title: 'Shrink η to stay safe?', text: 'Which learning rate keeps the walker on the ridge? Try the presets if you like.',
+      setup: () => apply({}), choices: ['η = 0.1', 'η = 0.01', 'η = 0.001', 'None: any η above 0 still escapes'], answer: 3,
+      explain: 'The z₂ factor is 1 + 2η, bigger than 1 for every η above 0. Steps to pass 1 from 0.001: η = 0.25 takes 18, 0.1 takes 38, 0.01 takes 349, 0.001 takes 3,458. A smaller η only makes the escape slower.' },
+    { title: 'Leave in 12 steps or fewer', text: 'Nudge 0.001 takes 18 steps. Change <b>only η</b> so z₂ passes 1 in <b>12 steps or fewer</b>.',
+      setup: () => apply({}), goal: () => { const p = S.pw, same = S.idx === 7; return { done: same && p !== null && p <= 12, progress: !same || p === null ? 0 : clamp(1 - (p - 12) / (18 - 12), 0, 1), label: same ? 'walker: ' + (p === null ? 'never' : 'step ' + p) : 'keep the nudge at 0.001: change only η' }; },
+      hint: 'The z₂ factor is 1 + 2η. You need a factor near 1.8 or more, so η near 0.4.', explain: 'At η = 0.4 the factor is 1.8 and z₂ passes 1 at step 12. Here the bigger step left the saddle faster (Check 1 used η = 0.5). Don’t push it: at η = 1 Episode 9’s valley bounces forever.' },
+    { title: 'Exactly on the ridge', text: 'Set the nudge to <b>exactly 0</b>, run, and watch. What does the walker do?',
+      setup: () => apply({ idx: 0, veil: true }), choices: ['It leaves around step 18, like before', 'It never leaves: 1.5 × 0 = 0', 'It leaves, but much later'], answer: 1, run: true,
+      explain: 'z₂ = 0 gives slope 0, a step of 0, and 1.5 × 0 = 0 forever, while z₁ halves toward the middle. At the middle both slopes are 0, but the ground falls away along z₂: slope zero is not a valley. Any nudge at all gets you off; only a perfect balance stays.' },
+    { title: 'A nudge of one millionth', text: 'Nudge <b>10⁻⁶</b>. How many steps until z₂ passes 1? Estimate with the zeros trick, then run to check.',
+      setup: () => apply({ idx: iOf(1e-6), veil: true }), number: { answer: () => S.pw, tol: 2 }, run: true,
+      explain: 'Six zeros to gain at about 6 steps each is about 36. The exact count is <b>35</b>. (From 10⁻⁹ it is 52.) A smaller nudge only delays things.' }
+  ];
+  A.missions(missions, { freeText: ball ? 'Try nudge 10⁻⁹, or γ = 0.95, or drag the start along the ridge on the map: does the ball’s escape step change? (It doesn’t depend on z₁.)' : 'Drag the start along the ridge on the map: does the escape step change? It doesn’t: z₂ is multiplied by 1.5 whatever z₁ is. Or try η = 0.5 from the Check 1 start, nudge 0.01.' });
+  sim();
+}
+
+/* ================= two valleys: loss 3z⁴ + 4z³ − 12z² + 32 ================= */
+const vLoss = z => 3 * z ** 4 + 4 * z ** 3 - 12 * z * z + 32;
+const vSlope = z => 12 * z * (z - 1) * (z + 2);
+function vRun(z0, gamma, eta, N) {
+  let z = z0, v = 0; const a = [z], vs = [0];
+  for (let k = 1; k <= N; k++) { v = gamma * v + eta * vSlope(z); z -= v; a.push(z); vs.push(v); if (!(Math.abs(z) < 1e6)) break; }
+  return { z: a, v: vs };
+}
+function vKind(z) { if (!(Math.abs(z) < 1e5)) return 'X'; if (Math.abs(z - 1) < 0.02) return 'S'; if (Math.abs(z + 2) < 0.02) return 'D'; if (Math.abs(z) < 0.02) return 'H'; return 'X'; }
+function vSettle(a) { const e = a[a.length - 1]; if (!(Math.abs(e) < 1e5)) return null; for (let j = a.length - 1; j >= 1; j--) { if (!(Math.abs(a[j] - e) <= 0.01)) return j === a.length - 1 ? null : j + 1; } return 1; }
+const VCOL = { D: C.mint, S: C.violet, H: '#ffffff', X: C.flame };
+const VNAME = { D: 'the deep valley (loss 0)', S: 'the shallow valley (loss 27)', H: 'the hilltop (loss 32)', X: 'nowhere: it runs away or keeps moving' };
+
+function valleysScene(A, o) {
+  const ball = !!o.ball;
+  const S = { z0: o.z0 === undefined ? 2 : o.z0, eta: 0.01, gamma: 0.8, showW: true, W: null, B: null, n: 5, sw: 1, sb: 1, basinW: [], basinB: [], cW: {}, cB: {}, veil: false };   /* veil: hide where it ends until the run ends or you change something */
+  const ZR = [-3.3, 2.4], NB = 150;
+  let TL = timeline(5);
+  function pad(a, n) { return a.length > n + 1 ? a : a.concat(Array(n + 1 - a.length).fill(a[a.length - 1])); }
+  function sim() {
+    S.W = vRun(S.z0, 0, S.eta, 3000); S.B = ball ? vRun(S.z0, S.gamma, S.eta, 3000) : null;
+    S.sw = vSettle(S.W.z); S.sb = ball ? vSettle(S.B.z) : null;
+    const known = [S.sw, S.sb].filter(x => x !== null);
+    S.n = known.length === (ball ? 2 : 1) ? Math.max(5, ...known) : 60;
+    TL = timeline(S.n); S.Wz = pad(S.W.z, S.n); S.Bz = ball ? pad(S.B.z, S.n) : null;
+    S.endW = vKind(S.W.z[S.W.z.length - 1]); S.endB = ball ? vKind(S.B.z[S.B.z.length - 1]) : null;
+  }
+  function basins() {
+    S.basinW = []; S.basinB = []; S.cW = { D: 0, S: 0, H: 0, X: 0 }; S.cB = { D: 0, S: 0, H: 0, X: 0 };
+    for (let i = 0; i < NB; i++) { const z = lerp(-3, 2, (i + .5) / NB); S.basinW.push(vKind(vRun(z, 0, S.eta, 3000).z.slice(-1)[0])); if (ball) S.basinB.push(vKind(vRun(z, S.gamma, S.eta, 3000).z.slice(-1)[0])); }
+    for (let i = 0; i <= 50; i++) { const z = Math.round((-3 + i * 0.1) * 10) / 10; S.cW[vKind(vRun(z, 0, S.eta, 3000).z.slice(-1)[0])]++; if (ball) S.cB[vKind(vRun(z, S.gamma, S.eta, 3000).z.slice(-1)[0])]++; }
+  }
+  const G = glide(A);
+  const st = A.stage({
+    aspect: 1.15, aspectMobile: .8, label: 'Two valleys',
+    legend: [{ color: WK, label: 'the walker', square: true }].concat(ball ? [{ color: BL, label: 'the ball (momentum)' }] : []).concat([{ color: C.mint, label: 'deep valley (0)' }, { color: C.violet, label: 'shallow valley (27)' }, { color: '#fff', label: 'stuck on the hilltop' }, { color: C.flame, label: 'runs away' }])
+  });
+  const P = A.player({ n: () => TL.F, rate: () => TL.rate, label: k => { if (k >= TL.F) S.veil = false; return S.veil ? `step ${fint(TL.step(k))}` : `step ${fint(TL.step(k))} / ${fint(S.n)}`; }, onStep: k => { const s = TL.step(k); G.go(P._s || 0, s); P._s = s; } });
+  P._s = 0;
+  const cur = () => TL.step(P.k);
+  const rebuild = () => { sim(); P._s = 0; P.set(0); };
+  const rebuildAll = () => { basins(); rebuild(); };
+  const mine = () => { S.veil = false; };   /* the learner moved something: show everything */
+
+  const sStart = A.slider({ label: 'Start point z', min: -3, max: 2, step: 0.05, value: S.z0, fmt: x => x.toFixed(2), onInput: x => { mine(); S.z0 = x; rebuild(); }, help: 'Or drag the white ring along the curve. Each valley’s strip shows where every start ends up.' });
+  const sEta = A.slider({ label: 'Learning rate η', min: 0.001, max: 0.06, step: 0.0005, value: 0.01, color: 'steel', fmt: x => x.toFixed(4).replace(/0+$/, '').replace(/\.$/, ''), onInput: x => { mine(); S.eta = x; rebuildAll(); }, help: 'The episode uses η = 0.01.' });
+  A.presets('Learning rates', [0.01, 0.02, 0.025, 0.05].map(x => ({ label: 'η = ' + x, eta: x })), p => { mine(); S.eta = p.eta; sEta.set(p.eta, true); rebuildAll(); }, p => Math.abs(S.eta - p.eta) < 1e-9);
+  let sGamma = null;
+  if (ball) {
+    sGamma = A.slider({ label: 'Ball memory γ', min: 0, max: 0.95, step: 0.05, value: 0.8, color: 'mint', fmt: x => x.toFixed(2), onInput: x => { mine(); S.gamma = x; rebuildAll(); }, help: 'γ = 0 would make the ball a walker.' });
+    A.toggle({ label: 'Also show the walker (γ = 0) from the same start', value: true, onInput: b => { S.showW = b; } });
+  }
+  A.presets('Starts from the episode', [2, 0.5, -0.5, -3, 0].map(x => ({ label: 'z = ' + x, z: x })), p => { mine(); S.z0 = p.z; sStart.set(p.z, true); rebuild(); }, p => S.z0 === p.z);
+
+  let box = null, Vx = null, scH = 36;
+  st.drag({
+    hit: (x, y) => {
+      if (!Vx) return null; const b = Vx.box, z = Vx.ix(x), py = Vx.Y(Math.min(vLoss(S.z0), Vx.y1)), sx = Vx.X(S.z0);
+      if (Math.hypot(x - sx, y - py) < 30) return 'start';
+      if (x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h && Math.abs(y - Vx.Y(Math.min(vLoss(clamp(z, -3, 2)), Vx.y1))) < 30) return 'start'; return null;
+    },
+    move: (id, x, y) => { mine(); const z = clamp(Math.round(Vx.ix(x) / 0.05) * 0.05, -3, 2); S.z0 = +z.toFixed(2); sStart.set(S.z0, true); rebuild(); }
+  });
+
+  st.draw((g, w, h) => { if (w < 200 || h < 100) return;
+    const kv = G.kv(), s = cur(), phone = isPhone(w), fs = phone ? 11 : 12;
+    const wi = Math.min(s, S.Wz.length - 1), zw = S.Wz[wi], zb = ball ? S.Bz[Math.min(s, S.Bz.length - 1)] : null;
+    const label = (nm, z, sett, fin) => nm + ' ' + ((sett !== null && s >= sett) ? '→ settles at z = ' + fmt(Math.round(fin * 100) / 100, 3) : s >= S.n && !(Math.abs(fin) < 1e5) ? '→ runs away' : 'z ' + fmt(z, 3));
+    const chips = []; if (!ball || S.showW) chips.push({ label: label('walker', zw, S.sw, S.W.z[S.W.z.length - 1]), color: WK, square: true }); if (ball) chips.push({ label: label('ball', zb, S.sb, S.B.z[S.B.z.length - 1]), color: BL });
+    scH = scoreRow(g, w, chips);
+    const rows = ball && S.showW ? 2 : 1, stripH = rows * 24 + 4, chartH = Math.round(clamp((h - scH) * (phone ? .27 : .22), phone ? 110 : 90, 150));
+    const ph = h - scH - 4 - (fs + 10) - stripH - 10 - chartH - 26;
+    const b = { x: 40, y: scH + 4, w: w - 52, h: ph }, V = view(b, ZR[0], ZR[1], phone ? -22 : -14, 72); Vx = V; box = b;
+    g.save(); g.fillStyle = 'rgba(0,8,20,.38)'; PG.roundRect(g, b.x, b.y, b.w, b.h, 10); g.fill(); g.restore();
+    g.save(); g.beginPath(); g.rect(b.x, b.y, b.w, b.h); g.clip();
+    for (let zz = -3; zz <= 2; zz++) { g.strokeStyle = zz === 0 ? 'rgba(255,255,255,.12)' : C.grid; g.beginPath(); g.moveTo(Math.round(V.X(zz)) + .5, b.y); g.lineTo(Math.round(V.X(zz)) + .5, b.y + b.h); g.stroke(); }
+    [0, 20, 40, 60].forEach(yy => { g.strokeStyle = C.grid; g.beginPath(); g.moveTo(b.x, Math.round(V.Y(yy)) + .5); g.lineTo(b.x + b.w, Math.round(V.Y(yy)) + .5); g.stroke(); });
+    curve(g, V, vLoss, { color: '#e3edff', width: 3.4, glow: 14, area: 'rgba(143,180,232,.26)', areaBase: V.y0, n: Math.round(b.w) });
+    /* the three level places */
+    [[-2, 0, 'deep valley · 0', 'D', 0], [0, 32, 'hilltop · 32', 'H', -1], [1, 27, 'shallow valley · 27', 'S', 1]].forEach(([zz, yy, nm, k, side]) => {
+      dot(g, V.X(zz), V.Y(yy), 5.5, VCOL[k], { glow: 12, hi: false });
+      const tx = side === 0 ? Math.max(b.x + 66, V.X(zz)) : side === -1 ? V.X(zz) : Math.min(b.x + b.w - 70, V.X(zz) + 30);
+      text(g, nm, tx, V.Y(yy) + (k === 'H' ? -12 : 22), { color: VCOL[k], size: fs, align: 'center', weight: 700, bg: 'rgba(0,8,20,.6)' });
+    });
+    /* start ring */
+    const sx = V.X(S.z0), sy = V.Y(Math.min(vLoss(S.z0), V.y1));
+    /* trails */
+    const proj = z => [V.X(clamp(z, ZR[0], ZR[1])), V.Y(Math.min(vLoss(clamp(z, ZR[0], ZR[1])), V.y1 + 4))];
+    const showW = !ball || S.showW;
+    if (showW) { const t = trailPts(S.Wz, kv, proj, 90); pips(g, t.pts, WK, 2.4); }
+    if (ball) { const t = trailPts(S.Bz, kv, proj, 90); glowTrail(g, t.pts, BL, { width: 2.4, glow: 8, alpha: .8 }); pips(g, t.pts, BL, 2.4); }
+    g.restore();
+    g.save(); g.strokeStyle = '#fff'; g.lineWidth = 2.2; g.beginPath(); g.arc(sx, sy, 13, 0, 7); g.stroke(); g.restore();
+    if (s === 0 && Math.min(Math.abs(S.z0 + 2), Math.abs(S.z0), Math.abs(S.z0 - 1)) > (phone ? .6 : .35)) text(g, 'drag me', clamp(sx, b.x + 30, b.x + b.w - 30), Math.min(b.y + b.h - 8, sy + 32), { color: '#fff', size: 11, align: 'center', bg: 'rgba(0,8,20,.7)' });
+    /* the steps ahead: arrows */
+    const arrowFor = (zArr, vArr, color, dy) => {
+      const k0 = Math.min(Math.floor(kv + 1e-6), zArr.length - 1), z = at(zArr, kv), sl = vSlope(z), stp = ball && color === BL ? 0 : S.eta * sl;
+      return null;
+    };
+    const drawRunner = (arr, color, isBall, off) => {
+      const z = at(arr, kv), zc = clamp(z, ZR[0], ZR[1]), x = V.X(zc), y = V.Y(Math.min(vLoss(zc), V.y1 + 4)), out = z < ZR[0] || z > ZR[1] || vLoss(zc) > V.y1 + 2;
+      /* next-step arrow */
+      if (s < S.n && !isBall) { const stp = S.eta * vSlope(z), L = clamp(Math.abs(stp) * b.w / (ZR[1] - ZR[0]), 8, 130); if (Math.abs(stp) > 1e-5) arrow(g, x, y - 20, x + (stp > 0 ? -L : L), y - 20, { color: C.gold, width: 2.4, head: 9, glow: 6 }); }
+      if (isBall) ballDot(g, x, y, 9.5, out ? C.flame : color); else walkerDot(g, x, y, 10, out ? C.flame : color);
+    };
+    g.save(); g.beginPath(); g.rect(b.x - 12, b.y - 12, b.w + 24, b.h + 24); g.clip();
+    if (showW) drawRunner(S.Wz, WK, false); if (ball) drawRunner(S.Bz, BL, true);
+    g.restore();
+    /* axes labels */
+    [-3, -2, -1, 0, 1, 2].forEach(zz => text(g, String(zz), V.X(zz), b.y + b.h + fs + 3, { color: C.mut, size: fs, align: 'center' }));
+    [0, 20, 40, 60].forEach(yy => text(g, String(yy), b.x - 6, V.Y(yy) + 4, { color: C.mut, size: fs, align: 'right' }));
+    text(g, phone ? 'loss against z' : 'loss against z (the knob)', b.x + 12, b.y + fs + 6, { color: '#d5dfee', size: fs, bg: 'rgba(0,8,20,.75)' });
+    /* strips: where does every start end? */
+    let sy0 = b.y + b.h + fs + 8;
+    const strip = (arr, lab, col) => {
+      text(g, S.veil ? lab + ' (shown after you run)' : lab, b.x, sy0 + 9, { color: col, size: 11, weight: 700 });
+      const yy = sy0 + 14, hh = 9; arr.forEach((k, i) => { g.fillStyle = S.veil ? 'rgba(255,255,255,.18)' : VCOL[k]; g.globalAlpha = .85; g.fillRect(V.X(lerp(-3, 2, i / arr.length)), yy, b.w / arr.length * (5 / (ZR[1] - ZR[0])) + .6, hh); g.globalAlpha = 1; });
+      g.strokeStyle = '#fff'; g.lineWidth = 2; g.beginPath(); g.moveTo(sx, yy - 3); g.lineTo(sx, yy + hh + 3); g.stroke(); sy0 += 24;
+    };
+    if (showW) strip(S.basinW, 'where a start ends: walker', WK); if (ball) strip(S.basinB, 'where a start ends: ball', BL);
+    /* trace chart */
+    const cb = { x: 40, y: h - chartH - 22, w: w - 52, h: chartH }, nn = Math.max(S.n, 1);
+    const ser = []; if (showW) ser.push({ n: S.Wz.length - 1, y: i => S.Wz[i], color: WK, square: true }); if (ball) ser.push({ n: S.Bz.length - 1, y: i => S.Bz[i], color: BL });
+    lineChart(g, cb, { x1: nn, y0: -3.4, y1: 2.5, kv, series: ser, yticks: [{ y: -2, label: '−2', color: C.mint }, { y: 0, label: '0', color: '#fff' }, { y: 1, label: '1', color: C.violet }], xticks: xticksFor(nn), title: 'z against step',
+      refs: [{ y: -2, color: C.mint, dash: [5, 5] }, { y: 0, color: 'rgba(255,255,255,.7)', dash: [3, 5], width: 1.2 }, { y: 1, color: C.violet, dash: [5, 5] }] });
+  });
+
+  A.hud(() => {
+    const s = cur(), L = [{ t: 'step ' + fint(s) }];
+    if (!ball || S.showW) L.push({ t: 'walker z = ' + fmt(S.Wz[Math.min(s, S.Wz.length - 1)], 3), c: 's' });
+    if (ball) L.push({ t: 'ball z = ' + fmt(S.Bz[Math.min(s, S.Bz.length - 1)], 3), c: 'g' });
+    const z = ball ? S.Bz[Math.min(s, S.Bz.length - 1)] : S.Wz[Math.min(s, S.Wz.length - 1)]; L.push({ t: 'loss ' + fmt(vLoss(z), 3), c: 'm' });
+    return L;
+  });
+  A.describe(() => `Two valleys curve. Start z = ${S.z0}. After ${cur()} steps the walker is at z ${fmt(S.Wz[Math.min(cur(), S.Wz.length - 1)], 3)}` + (ball ? `, the ball at z ${fmt(S.Bz[Math.min(cur(), S.Bz.length - 1)], 3)}.` : '.') + (S.veil ? '' : ` The walker ends in ${VNAME[S.endW]}` + (ball ? `; the ball ends in ${VNAME[S.endB]}.` : '.')));
+
+  A.math(() => {
+    const s = cur(), k = Math.min(Math.max(s, 1), S.n), eta = S.eta, L = [];
+    const zp = S.Wz[Math.min(k - 1, S.Wz.length - 1)], zn = S.Wz[Math.min(k, S.Wz.length - 1)], sl = vSlope(zp);
+    L.push({ t: 'The loss and its slope', c: 'hd' }, '3z⁴ + 4z³ − 12z² + 32', { t: 'slope = 12z · (z − 1) · (z + 2)', c: 'big' }, { t: 'A product is zero as soon as one piece is: the slope is 0 at z = −2, 0 and 1. Their heights, 0, 32 and 27, tell valley from hilltop.', c: 'note' });
+    L.push({ t: `Walker, step ${k}${s === 0 ? ' (next)' : ''}`, c: 'hd' }, `12·${$v(zp, 'w', 4)} = ${$v(12 * zp, 'w', 4)}`, `(z − 1) = ${$v(zp - 1, 'w', 4)},  (z + 2) = ${$v(zp + 2, 'w', 4)}`, `slope = ${$v(sl, 'gold', 4)}`, `step = ${$v(eta, 'gold', 4)} × ${$v(sl, 'gold', 4)} = ${$v(eta * sl, 'steel', 4)}`, `z = ${$v(zp, 'w', 4)} − ${$v(eta * sl, 'steel', 4)} = ${$v(zn, 'steel', 4)}`);
+    if (ball) {
+      const i = Math.min(k, S.B.z.length - 1), bp = S.Bz[i - 1], bn = S.Bz[i], vp = S.B.v[Math.min(i - 1, S.B.v.length - 1)], vn = S.B.v[Math.min(i, S.B.v.length - 1)], g = S.gamma;
+      L.push({ t: `Ball, step ${k}`, c: 'hd' }, `keep γ·v = ${$v(g, 'mint')}·${$v(vp, 'w', 4)} = ${$v(g * vp, 'violet', 4)}`, `push = ${$v(eta, 'gold', 4)} × ${$v(vSlope(bp), 'gold', 4)} = ${$v(eta * vSlope(bp), 'gold', 4)}`, `v = ${$v(vn, 'gold', 4)}`, `z = ${$v(bp, 'w', 4)} − ${$v(vn, 'gold', 4)} = ${$v(bn, 'mint', 4)}`);
+    }
+    L.push({ t: 'Where it ends', c: 'hd' }); if (S.veil) { L.push({ t: 'Make your prediction, then run to see.', c: 'note' }); return L; } const nm = k => `<span class="v ${k === 'D' ? 'mint' : k === 'S' ? 'violet' : k === 'H' ? 'w' : 'flame'}">${{ D: 'deep valley, loss 0', S: 'shallow valley, loss 27', H: 'hilltop, loss 32', X: 'runs away' }[k]}</span>`;
+    L.push(`walker: ${nm(S.endW)}`); if (ball) L.push(`ball: ${nm(S.endB)}`);
+    return L;
+  });
+
+  /* ---------- missions ---------- */
+  const apply = p => { S.veil = !!p.veil; S.z0 = p.z === undefined ? 2 : p.z; S.eta = p.eta || 0.01; S.gamma = p.gamma === undefined ? 0.8 : p.gamma; sStart.set(S.z0, true); sEta.set(S.eta, true); if (sGamma) sGamma.set(S.gamma, true); rebuildAll(); };
+  const missions = ball ? [
+    { title: 'Where does the ball end?', text: 'Start at <b>z = 2</b> with γ = 0.8. The walker lands at 1.04 and settles in the shallow valley. Where does the <b>ball</b> end up? Predict, then run.',
+      setup: () => apply({ z: 2, veil: true }), choices: ['The shallow valley, z = 1 (loss 27)', 'The deep valley, z = −2 (loss 0)', 'Stuck on the hilltop'], answer: 1, run: true,
+      explain: 'Step 1 is the walker’s step (v = 0.96, z = 1.04). Step 2: keep 0.8 × 0.96 = 0.768, push about 0.0152, v = 0.7832, z = 0.2568. Step 3: z = −0.318, <b>over the hilltop</b>. It settles at z = −2, loss 0, while the walker stops at 1 with loss 27.' },
+    { title: 'Step two, by hand', text: 'Same start. After step 1 the ball is at z = 1.04 with v = 0.96. The slope there is about 1.52, so the push is about 0.0152. Where is the ball after <b>step 2</b>?',
+      setup: () => apply({ z: 2, veil: true }), number: { answer: 0.2568, tol: 0.003 },
+      explain: 'Keep 0.8 × 0.96 = 0.768, add the push 0.0152: v = 0.7832. Then z = 1.04 − 0.7832 = <b>0.2568</b>. Almost all of that v is memory: the slope there is tiny, but the ball keeps rolling.' },
+    { title: 'The twist: start at −3', text: 'Now start at <b>z = −3</b>, where the walker ends in the deep valley (loss 0). Where does the ball (γ = 0.8) end?',
+      setup: () => apply({ z: -3, veil: true }), choices: ['The deep valley, z = −2 (loss 0)', 'The shallow valley, z = 1 (loss 27)', 'Stuck on the hilltop'], answer: 1, run: true,
+      explain: 'The first step lands at −1.56, already past the valley floor at −2, and the ball keeps going: −0.619, −0.032, +0.43. Over the hilltop at step 4. It settles at z = 1, loss 27. From the good side, momentum made things worse: it doesn’t know which valley is better.' },
+    { title: 'When does it cross the hilltop?', text: 'Still from z = −3. At which step is the ball first on the <b>other side of the hilltop</b> (z above 0)?',
+      setup: () => apply({ z: -3, veil: true }), number: { answer: 4, tol: 0 }, run: true,
+      explain: 'z goes −3, −1.56, −0.619, −0.032, then <b>+0.43 at step 4</b>. At step 3 it is only 0.03 short of the top, but with speed it carries on.' },
+    { title: 'Rescue the ball', text: 'Start at z = −3 with γ = 0.8 (the ball ends in the shallow valley). Change <b>only γ</b> so the ball ends in the <b>deep valley</b> (loss 0).',
+      setup: () => apply({ z: -3 }), goal: () => ({ done: S.z0 === -3 && S.eta === 0.01 && S.endB === 'D', progress: S.z0 === -3 && S.eta === 0.01 && S.endB === 'D' ? 1 : 0, label: S.z0 !== -3 || S.eta !== 0.01 ? 'keep z = −3 and η = 0.01: change only γ' : 'ball ends: ' + ({ D: 'deep valley', S: 'shallow valley', H: 'hilltop', X: 'nowhere' }[S.endB]) }),
+      hint: 'Less memory means less overshoot past the deep valley. Try γ below 0.7.', explain: 'γ = 0.7 or less keeps the ball in the deep valley; γ = 0.75 and 0.8 carry it over the hilltop; at 0.85 and up it ends in the deep valley again. Where the ball lands is luck, not a plan.' },
+    { title: 'How much memory to cross?', text: 'Start at <b>z = 2</b>. The walker (γ = 0) stays in the shallow valley. γ moves in steps of 0.05. What is the <b>smallest γ</b> at which the ball ends in the deep valley?',
+      setup: () => apply({ z: 2, gamma: 0 }), number: { answer: 0.6, tol: 0.001, placeholder: 'γ = ?' }, hint: 'Slide γ up and watch the ball’s strip and its end point. Try 0.5, 0.55, 0.6.',
+      explain: 'γ = 0.55 and below stay in the shallow valley; <b>γ = 0.6</b> is the first that carries the ball over the hilltop into the deep valley.' }
+  ] : [
+    { title: 'Which valley?', text: 'Start at <b>z = 0.5</b> with η = 0.01. Which valley does the walker end in? Predict, then run.',
+      setup: () => apply({ z: 0.5, veil: true }), choices: ['The deep valley, z = −2 (loss 0)', 'The shallow valley, z = 1 (loss 27)', 'It stays on the hilltop'], answer: 1, run: true,
+      explain: '12 × 0.5 = 6; 6 × (0.5 − 1) = −3; −3 × (0.5 + 2) = <b>−7.5</b>. Negative slope: downhill is to the right. The step is 0.01 × 7.5 = 0.075, to 0.575, and the walk settles at z = 1, loss 27: not the better valley.' },
+    { title: 'The other side', text: 'Now start at <b>z = −0.5</b>, a distance of 1 from the last start. Where does the <b>first step</b> land?',
+      setup: () => apply({ z: -0.5, veil: true }), number: { answer: -0.635, tol: 0.003 },
+      explain: '12 × (−0.5) = −6; −6 × (−1.5) = 9; 9 × 1.5 = <b>13.5</b>. Positive slope: downhill is to the left. One hundredth of 13.5 is 0.135, so −0.5 → −0.635, and the walk settles at z = −2, loss 0. Downhill points away from 0 on both sides: that is what makes 0 a hilltop.' },
+    { title: 'Check 2: one step from 2', text: 'Start at <b>z = 2</b>. Where does one step land? (Slope: 12 × 2 × 1 × 4. Step: one hundredth of it.)',
+      setup: () => apply({ z: 2, veil: true }), number: { answer: 1.04, tol: 0.006 },
+      explain: '12 × 2 = 24; 24 × 1 × 4 = <b>96</b>. One hundredth is 0.96, so it lands at 1.04, right beside the shallow valley, and that is where it settles: loss 27.' },
+    { title: 'Jump the hilltop by luck', text: 'Start at z = 2, where the walker settles at loss 27. Change <b>only η</b> so the walker ends in the <b>deep valley</b>. (Luck, not a plan.)',
+      setup: () => apply({ z: 2 }), goal: () => ({ done: S.z0 === 2 && S.endW === 'D', progress: S.z0 === 2 && S.endW === 'D' ? 1 : 0, label: S.z0 !== 2 ? 'keep the start at z = 2: change only η' : 'walker ends: ' + ({ D: 'deep valley', S: 'shallow valley', H: 'hilltop', X: 'nowhere' }[S.endW]) }),
+      hint: 'A bigger step might jump right over z = 0. Try η = 0.025.', explain: 'At η = 0.025 the first landing is −0.40, over the hilltop, and it settles at z = −2, loss 0. At η = 0.02 it lands at 0.08 and still settles at 1. At η = 0.05 the walk runs away. A step that happens to jump the hilltop is luck, not a plan.' },
+    { title: 'Exactly on the hilltop', text: 'Set the start to <b>z = 0</b> exactly and run. What does the walker do?',
+      setup: () => apply({ z: 0, veil: true }), choices: ['It rolls into the deep valley', 'It rolls into the shallow valley', 'It never moves: the slope there is 0'], answer: 2, run: true,
+      explain: 'The slope 12z(z − 1)(z + 2) is 0 at z = 0, so the step is 0. Slope zero, but not a valley: it is a hilltop (loss 32). Move the start by even 0.05 and it rolls off.' },
+    { title: 'Count the starts', text: 'Take 51 starts, from −3 to 2 in steps of 0.1, all with η = 0.01. How many of them end in the <b>deep valley</b>? Look at the colours of the strip, then estimate.',
+      setup: () => apply({ z: 2 }), number: { answer: 30, tol: 3 },
+      hint: 'The hilltop at 0 splits the range: the left part (−3 to 0) is 30 starts long, the right part is 20.', explain: '<b>30</b> end in the deep valley (loss 0), 20 in the shallow valley (loss 27), and 1 (z = 0) stays balanced on the hilltop. The start decides the ending.' }
+  ];
+  A.missions(missions, { freeText: ball ? 'Compare the two strips: the ball’s pattern is different from the walker’s, not better. Of 51 starts from −3 to 2 (steps of 0.1), count the deep-valley colour at γ = 0.8.' : 'Drag the white ring along the curve and watch where each start ends. Then raise η and see the strip break up: big steps jump hilltops by luck.' });
+  basins(); sim();
+}
+
+PG.start({
+  id: 'ep12', episode: 12, episodeTitle: 'Momentum, by Hand',
+  title: 'Momentum, <em>by hand</em>',
+  lead: 'Plain gradient descent is the walker: feel the slope, step, forget. Momentum is the ball: it keeps a share γ of its last step. Same ground, one extra line in the rule. Predict first, then press <b>Run</b>.',
+  page: BASE + 'episodes/12/', video: 'https://youtu.be/NdmZ15SWEsU', hub: BASE + 'interactive/',
+  notebook: 'https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb',
+  scenes: [
+    { id: 'flat-stretch', label: '1 · The flat stretch', intro: 'Same slope (0.001), same η (0.1), one extra line in the rule: <b>v ← γ·v + η × slope</b>, then <b>z ← z − v</b>. The walker needs 10,000 steps for a distance of 1. How many does the ball need with γ = 0.9? Try the missions, then press <b>Run</b>.',
+      build: A => flat12Scene(A) },
+    { id: 'valley', label: '2 · The valley', intro: 'In the valley z² the walker never crosses the bottom. The ball does: at the bottom the slope is zero, but v is not. It arrives first and settles last.',
+      build: A => valley12Scene(A) },
+    { id: 'stretched-bowl', label: '3 · The stretched bowl', intro: 'Episode 9’s bowl z₁² + 50z₂². The steep knob makes the walker bounce; the ball’s kept half calms the bounce and builds speed on the gentle knob.',
+      build: A => bowl12Scene(A) },
+    { id: 'saddle', label: '4 · The saddle', intro: 'Episode 11’s saddle again. On a hill the push grows every step and the ball keeps most of each one, so it leaves the ridge sooner. On an exact ridge there is nothing to keep.',
+      build: A => saddleScene(A, { ball: true, ep: 12 }) },
+    { id: 'two-valleys', label: '5 · Two valleys', intro: 'Momentum can carry the ball over the hilltop. Whether that leads to the better valley is luck: it does not know which one is deeper.',
+      build: A => valleysScene(A, { ball: true }) }
+  ]
+});
+
+</script>
+</body></html>

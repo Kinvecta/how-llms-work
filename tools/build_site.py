@@ -16,10 +16,11 @@ What it builds (everything is found at build time; a missing file is simply skip
     Episode NN - Title/README.md   -> episodes/NN/
       worksheet.md, summary.md, research-brief.md -> episodes/NN/worksheet/, summary/, brief/
       thumbnail.png, slides.pdf, worksheet.pdf, summary.pdf, transcript/ are copied beside them
+      playground.html (the episode's interactive playground) and playground.jpg -> episodes/NN/
     es/README.md, es/glosario.md   -> es/, es/glosario/      (Spanish edition, lang="es-MX")
     es/Episodio NN - .../README.md -> es/NN/                 (with hreflang links to episodes/NN/)
     docs/assets/                   -> assets/
-    docs/interactive/              -> interactive/           (copied as is)
+    docs/interactive/              -> interactive/           (the playground hub and redirects from old links)
     plus practice/ (an index of worksheets and summaries), sitemap.xml, robots.txt, 404.html.
 
 Links between markdown files are rewritten to the generated URLs, and links to the public site itself
@@ -347,7 +348,8 @@ class Site:
         for f in sorted(folder.rglob("*")):
             rf = f.relative_to(folder).as_posix()
             top = rf.split("/")[0]
-            if f.is_file() and f.suffix.lower() in COPY_EXT and ("/" not in rf or top in ("transcript", "transcripcion")):
+            media = f.suffix.lower() in COPY_EXT and ("/" not in rf or top in ("transcript", "transcripcion"))
+            if f.is_file() and (media or rf == "playground.html"):   # playground.html: the episode's playground, as is
                 self.copy_file(f, url + rf)
 
     def discover_es(self, es: Path) -> None:
@@ -625,7 +627,8 @@ class Site:
         return nf
 
     def interactive_urls(self) -> list[str]:
-        files = sorted(v for v in self.file_map.values() if v.startswith("interactive/") and v.endswith(".html"))
+        files = sorted(v for v in self.file_map.values()
+                       if (v.startswith("interactive/") and v.endswith(".html")) or v.endswith("/playground.html"))
         return [("interactive/" if f == "interactive/index.html" else f) for f in files]
 
     def build(self) -> None:

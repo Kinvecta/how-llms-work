@@ -12,6 +12,10 @@ Last episode ended with a promise: a low training loss, on its own, proves very 
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 25 minutes) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 13 playground](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html): three scenes, *Held-out sentences*, *Three dots* and *The charge*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/13/playground.html"><img src="playground.jpg" width="560" alt="The Episode 13 playground: Held-out sentences · Three dots · The charge"></a>
+
 ## What you'll learn
 
 - Why a low training loss, on its own, proves very little

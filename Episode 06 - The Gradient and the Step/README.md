@@ -6,6 +6,10 @@
 
 **Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 6 playground](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html): three scenes, *The gradient*, *Directions* and *The step*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/06/playground.html"><img src="playground.jpg" width="560" alt="The Episode 6 playground: The gradient · Directions · The step"></a>
+
 **En español:** [video en español](https://youtu.be/SQzDj2jtptc) · [página del episodio en español](../es/Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/)
 
 **Length:** 11:31 · **Part I:** Foundations · **Math:** ∂f/∂z₁, ∇f, ∇f · a = ‖∇f‖ cos φ and z − η∇f · **Code:** NumPy and matplotlib, runs anywhere

@@ -10,6 +10,10 @@ Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take 
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
+**Play with it:** [open the Episode 8 playground](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html): three scenes, *Two roads, one number*, *Logs and the four moves* and *The bell curve*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
+
+<a href="https://kinvecta.github.io/how-llms-work/episodes/08/playground.html"><img src="playground.jpg" width="560" alt="The Episode 8 playground: Two roads, one number · Logs and the four moves · The bell curve"></a>
+
 ## What you'll learn
 
 - What the likelihood is: the probability the model gives to the data that actually happened, with the data fixed and the knobs θ turned

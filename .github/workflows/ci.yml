@@ -74,6 +74,8 @@ jobs:
           python-version: "3.12"
       - name: Check that every relative link points at a real path
         run: python tools/check_links.py
+      - name: Check that every playground has the current shared kit
+        run: python tools/sync_playground_kit.py --check
 
   lint:
     name: Lint (ruff)
