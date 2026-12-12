@@ -8,6 +8,8 @@
 
 Three dots on a grid. Two straight lines through them. One line misses a single dot by one; the other misses all three, but only a little. Which line is better? You probably have a gut feeling. A computer needs a number, and not just "better": how much better. Episode 6 learned to step downhill; this episode, part 1 of What Learning Means, names the height we step down on: the loss. Every step is worked by hand: the mean squared error of two lines (1/3 and 1/18, six times smaller), a third line for good measure, cross-entropy for a word that collapses to one term, ln 0.30 from ln 3 and ln 10, and a two-word loss of 0.857 nats. Then the myth: a model that is right can still pay.
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
 ## What you'll learn
 
 - What learning changes: the knobs θ (here W and β; millions in a language model), and the difference between training and inference
@@ -27,11 +29,49 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 - The loss for words is the mean surprisal, L(θ) = (1/N) Σ −ln p_θ(observed token). Perplexity is e^L: push one down and the other follows.
 - The loss is a penalty that training pushes down. It is not a count of mistakes: a right answer at 0.45 still pays 0.799 nats.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (24 chapters)</summary>
+
+- [0:00](https://youtu.be/ia7aFhn_20k?t=0) Intro, then: two lines, which is better?
+- [0:35](https://youtu.be/ia7aFhn_20k?t=35) The height of what? The loss
+- [1:01](https://youtu.be/ia7aFhn_20k?t=61) Three parts
+- [1:28](https://youtu.be/ia7aFhn_20k?t=88) A model is a function with knobs
+- [1:48](https://youtu.be/ia7aFhn_20k?t=108) Training vs inference
+- [2:11](https://youtu.be/ia7aFhn_20k?t=131) Three examples
+- [2:37](https://youtu.be/ia7aFhn_20k?t=157) Line A by hand: predictions and errors
+- [3:06](https://youtu.be/ia7aFhn_20k?t=186) Square, add, divide: MSE = 1/3
+- [3:34](https://youtu.be/ia7aFhn_20k?t=214) Line B by hand
+- [4:07](https://youtu.be/ia7aFhn_20k?t=247) Line B’s loss: 1/18
+- [4:31](https://youtu.be/ia7aFhn_20k?t=271) A little off everywhere wins (least squares, line C)
+- [5:09](https://youtu.be/ia7aFhn_20k?t=309) Darts: a picture for squared error
+- [5:30](https://youtu.be/ia7aFhn_20k?t=330) The loss for words
+- [5:55](https://youtu.be/ia7aFhn_20k?t=355) Cross-entropy: only one term survives
+- [6:27](https://youtu.be/ia7aFhn_20k?t=387) −ln 0.30 by hand = 1.204 nats
+- [7:00](https://youtu.be/ia7aFhn_20k?t=420) One term vs the loss: 0.857
+- [7:37](https://youtu.be/ia7aFhn_20k?t=457) Loss and perplexity
+- [7:54](https://youtu.be/ia7aFhn_20k?t=474) A bet: the penalty for words
+- [8:27](https://youtu.be/ia7aFhn_20k?t=507) Myth: the loss counts wrong answers
+- [8:58](https://youtu.be/ia7aFhn_20k?t=538) Recap
+- [9:29](https://youtu.be/ia7aFhn_20k?t=569) Your turn
+- [9:51](https://youtu.be/ia7aFhn_20k?t=591) The answer
+- [10:25](https://youtu.be/ia7aFhn_20k?t=625) Try this week
+- [10:53](https://youtu.be/ia7aFhn_20k?t=653) Next: why these two losses?
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **The data and the model.** Three examples (u, y): (1, 2), (2, 4), (3, 5), so N = 3. The model: ŷ = Wu + β, two knobs.
 
+<sub>Watch this part: [1:28 A model is a function with knobs](https://youtu.be/ia7aFhn_20k?t=88) · [2:11 Three examples](https://youtu.be/ia7aFhn_20k?t=131)</sub>
+
 **Line A: W = 2, β = 0.**
+
+<sub>Watch this part: [2:37 Line A by hand: predictions and errors](https://youtu.be/ia7aFhn_20k?t=157) · [3:06 Square, add, divide: MSE = 1/3](https://youtu.be/ia7aFhn_20k?t=186)</sub>
 
 | u | Label y | Prediction ŷ | Error y − ŷ | Square |
 |:--:|:--:|:--:|:--:|:--:|
@@ -43,6 +83,8 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 
 **Line B: W = 1.5, β = 2/3** (the least-squares fit).
 
+<sub>Watch this part: [3:34 Line B by hand](https://youtu.be/ia7aFhn_20k?t=214) · [4:07 Line B’s loss: 1/18](https://youtu.be/ia7aFhn_20k?t=247)</sub>
+
 | u | Label y | Prediction ŷ | Error y − ŷ | Square |
 |:--:|:--:|:--:|:--:|:--:|
 | 1 | 2 | 1.5 + 2/3 = 13/6 | −1/6 | 1/36 |
@@ -53,7 +95,11 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 
 Line B misses every dot, and its loss is six times smaller than line A's. No other W and β does better. One more: **line C**, W = 1.5, β = 1/2, predicts 2, 3.5 and 5; the errors are 0, 1/2 and 0, and the MSE is **1/12 ≈ 0.083**, still worse than line B.
 
+<sub>Watch this part: [4:31 A little off everywhere wins (least squares, line C)](https://youtu.be/ia7aFhn_20k?t=271)</sub>
+
 **The loss for words** (after "The cat sat on the"; Episode 1's probabilities are illustrative; the observed word is mat).
+
+<sub>Watch this part: [5:55 Cross-entropy: only one term survives](https://youtu.be/ia7aFhn_20k?t=355) · [6:27 −ln 0.30 by hand = 1.204 nats](https://youtu.be/ia7aFhn_20k?t=387) · [7:00 One term vs the loss: 0.857](https://youtu.be/ia7aFhn_20k?t=420) · [7:37 Loss and perplexity](https://youtu.be/ia7aFhn_20k?t=457)</sub>
 
 | Step | Work | Result |
 |---|---|---|
@@ -64,6 +110,8 @@ Line B misses every dot, and its loss is six times smaller than line A's. No oth
 | Perplexity | e^0.857 | **≈ 2.36** |
 
 **The bet, the myth and the check question.**
+
+<sub>Watch this part: [7:54 A bet: the penalty for words](https://youtu.be/ia7aFhn_20k?t=474) · [8:27 Myth: the loss counts wrong answers](https://youtu.be/ia7aFhn_20k?t=507) · [9:29 Your turn](https://youtu.be/ia7aFhn_20k?t=569) · [9:51 The answer](https://youtu.be/ia7aFhn_20k?t=591)</sub>
 
 | Step | Work | Result |
 |---|---|---|

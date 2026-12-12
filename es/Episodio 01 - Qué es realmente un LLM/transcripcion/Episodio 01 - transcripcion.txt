@@ -1,0 +1,71 @@
+Aquí va una oración, en inglés: "The cat sat on the." O sea: "El gato se sentó en el..." Cinco palabras... y luego, un hueco.
+
+Le di esas cinco palabras a un modelo de lenguaje pequeño, uno que puedes descargar y correr tú mismo, y le hice una sola pregunta: ¿qué sigue? No me contestó con una palabra. Me contestó con una lista. Floor, piso: 7.6%. Bed, cama: 6.5%. Couch, sillón: 5.4%. Ground, suelo: 5.2%. Y siguió, bajando por 50,000 posibles siguientes pedazos de texto, con un número junto a cada uno.
+
+Mat, tapete, la palabra que seguramente esperabas, está muy abajo en la lista. En el lugar 31. Menos de 0.5%.
+
+Luego escoge una, la agrega a la oración y vuelve a hacer la misma pregunta. Traducido del inglés: "El gato se sentó en el piso, y el gato seguía dormido."
+
+Entonces... ¿de dónde salieron esos números? En ese modelo no hay ninguna lista de oraciones sobre gatos guardada en ningún lado. No se buscó nada. Al final de este episodio vas a saber exactamente qué pasó ahí adentro, y vas a tener la idea sobre la que se construyen los próximos 29 episodios.
+
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 1: qué es realmente un LLM.
+
+Empecemos con la respuesta más literal posible. Si descargas un modelo abierto, digamos Llama 2 de 70 mil millones, lo que cae en tu disco son dos archivos.
+
+Uno es grande. Unos 140 gigabytes. No es más que números. 70 mil millones de ellos, cada uno guardado en 2 bytes. Esos números son los parámetros, y en esta serie los vamos a escribir todos juntos con una sola letra griega: θ.
+
+El otro archivo es pequeño. Andrej Karpathy, que dirigió IA en Tesla y fue miembro fundador de OpenAI, lo explica en su charla introductoria de 2023: el código para correr la red son unas 500 líneas de C, sin ninguna otra dependencia. Todo lo que el modelo "sabe" está en los números, no en el código.
+
+Así que esta es la imagen que hay que guardar. Un LLM es una función. Entra el texto que llevamos hasta ahora. Sale una probabilidad para cada posible siguiente pedazo de texto. Los parámetros, θ, son las perillas dentro de esa función. El entrenamiento es el proceso que ajustó las perillas. Correr el modelo, que es lo que haces cuando chateas con uno, nada más le da vuelta a la manivela.
+
+Dos palabras de vocabulario antes de las matemáticas, porque nos van a acompañar durante 30 episodios. Primero, el modelo no ve palabras. Ve tokens: pedacitos de texto, normalmente una palabra o un pedazo de palabra, con todo y el espacio pegado. Nuestra oración en inglés son 11 tokens, y el punto final es uno de ellos.
+
+Segundo, el conjunto de todos los tokens que el modelo puede producir se llama el vocabulario, y lo escribimos con una V mayúscula. Para el modelo que corrí, V mayúscula contiene 50,257 tokens. Por eso la lista del principio era tan larga: un número para cada uno.
+
+Ahora sí, la ecuación. Es la única del episodio, y todo lo demás está a su servicio.
+
+Numeramos los tokens de una oración: x₁, x₂, hasta xₜ. Todo lo que está antes de la posición t lo escribimos como x<t: el prefijo. Y la salida del modelo es una probabilidad para el siguiente token, dado el prefijo. Aquí está. p_θ(xₜ | x<t).
+
+Léela en voz alta: "la probabilidad, según las perillas θ, del token t, dado todo lo que viene antes." Ese es el modelo completo. No es una metáfora del modelo. Es el modelo mismo.
+
+Mírala en acción con nuestra oración. Después de "The cat sat", el modelo le da a "on" un 22%. Después de "The cat sat on", le da a "the" un 45%. Después de "because", le da a "it" un 22%, y después de "it", le da a "was" un 32%. Cada vez, el prefijo creció un token y toda la distribución se volvió a calcular desde cero.
+
+La generación es esa misma ecuación corriendo en un ciclo. Predecir la distribución. Escoger un token de ella. Agregar el token al prefijo. Repetir. "Escoger un token de la distribución" lo escribimos con una pequeña tilde, la de la eñe: xₜ ~ p_θ. Cuatro pasos, una y otra vez, es todo lo que pasa cuando un chatbot "escribe" su respuesta.
+
+Y como la elección es aleatoria, no siempre obtienes el mismo texto. Aquí van tres continuaciones que me dio el mismo modelo a partir de las mismas cinco palabras; me las dio en inglés, así que te las traduzco. "El gato se sentó del otro lado de la puerta con la cabeza." "El gato se sentó en la banca." Y mi favorita: "El gato se sentó en el techo cuando se murió, dijo Lew Gold." Mismas perillas, mismo prefijo, distintos sorteos.
+
+Una línea más para el Laboratorio de matemáticas, y terminamos con las ecuaciones. Si quieres la probabilidad de una oración completa, multiplicas las probabilidades de cada token: la probabilidad del primer token, por la probabilidad del segundo dado el primero, por la del tercero dados los dos primeros, y así sucesivamente. Eso es simplemente la regla de la cadena de la probabilidad, y la vamos a ver bien en el episodio 4. Para nuestra oración del gato, GPT-2 small da un número de alrededor de 10⁻¹⁷. Diminuto, porque cada oración es una entre un número astronómico de oraciones posibles. Más adelante vamos a aprender a convertir un número así en una puntuación que de verdad podamos comparar.
+
+A estas alturas, una persona razonable pregunta: ¿predecir la siguiente palabra? ¿Eso es todo? Eso suena a autocompletar.
+
+Sí es autocompletar. Lo sorprendente es cuánto tienes que saber para hacerlo bien. En 1951, Claude Shannon midió qué tan predecible es el inglés poniendo a personas a adivinar la siguiente letra de un texto. Su estimación: con un contexto largo, el inglés lleva entre 0.6 y 1.3 bits por letra, o sea que más o menos tres cuartas partes de las letras son, en principio, predecibles a partir de lo que vino antes.
+
+Pero para hacer de verdad esas predicciones, necesitas gramática, porque a "el gato se sentó en" le sigue una frase nominal. Necesitas conocer hechos, porque "la capital de Texas es" tiene una sola buena continuación. Necesitas seguirle el hilo a una historia, porque "it", en nuestra oración, se refiere al gato. Y necesitas saber que a una pregunta normalmente le sigue una respuesta. La predicción es el objetivo. Todo lo demás es lo que ese objetivo obliga al modelo a aprender.
+
+¿Cómo se ajustan las perillas? En tres etapas, y vamos a dedicarle una parte completa de la serie a cada una.
+
+La etapa 1 es el preentrenamiento. Toma una pila enorme de texto, y en cada posición, pídele al modelo que prediga el siguiente token. El propio texto trae sus respuestas, así que nadie tiene que etiquetar nada. Las conjeturas del modelo empiezan siendo aleatorias, y a lo largo de semanas de cómputo las perillas giran hasta que las conjeturas son buenas. Eso es de los episodios 6 al 14, más el 23.
+
+La etapa 2 es el postentrenamiento. Un modelo preentrenado continúa texto; no sigue instrucciones. El artículo de InstructGPT de OpenAI, de 2022, marcó la pauta para arreglar eso. Contrata a unas 40 personas para escribir buenas respuestas a unos 13,000 prompts, y afina el modelo con ellas. Luego muéstrales las respuestas del modelo a esas mismas personas, pídeles que ordenen entre 4 y 9 candidatas por prompt, y entrena un segundo modelo para predecir ese orden. Después deja que el primer modelo practique contra la puntuación del segundo, con unos 31,000 prompts más. Eso es el episodio 26.
+
+Los modelos más nuevos agregan una tercera etapa: aprendizaje por refuerzo con problemas de respuestas verificables, como matemáticas y código. El artículo de R1 de DeepSeek reportó que, solo con esta etapa, la puntuación de su modelo en un benchmark de matemáticas de competencia pasó de alrededor de 16% a 71%. Tómalo como un avance de 2025, no como una receta universal.
+
+Y luego viene la inferencia, que es la etapa que tú usas. Correr las perillas ya terminadas, un token a la vez. Todas las etapas anteriores existen para que esos tokens salgan buenos.
+
+Tres cosas que la gente dice de estos modelos. Para cada una te voy a dar la evidencia más fuerte de los dos lados, porque ninguna está resuelta.
+
+Mito 1: es una base de datos que copia texto. Lo que es cierto: el modelo sí reproduce palabra por palabra parte del texto de entrenamiento. La memorización es real, y el episodio 29 trata de eso. Lo que está mal: ahí adentro no hay un corpus para consultar. 140 gigabytes de números no pueden guardar el internet. El entrenamiento comprimió patrones en perillas, y a veces un patrón reproduce exactamente aquello de donde salió. Acuérdate de "mat" en el lugar 31. Si nuestra oración estuviera guardada en algún lado, habría salido de vuelta.
+
+Mito 2: no entiende nada. Esta es la evidencia de que algo está pasando por dentro. Investigadores de Harvard, del MIT y de Northeastern entrenaron un GPT pequeño con transcripciones de partidas de Othello: solo listas de jugadas, sin reglas, sin tablero. Luego miraron por dentro. A partir de las activaciones internas del modelo, una sonda podía reconstruir el tablero actual con 1.7% de error, contra alrededor de 26% en una red sin entrenar. El modelo construyó un tablero que nunca le mostraron. Un estudio posterior encontró que si etiquetas cada casilla como "mía" o "tuya" en lugar de negra o blanca, el tablero queda codificado de forma tan simple que puedes editarlo con aritmética de vectores, y la siguiente jugada del modelo cambia para coincidir.
+
+Y esta es la evidencia del otro lado. Un equipo de Harvard, del MIT y de Cornell entrenó transformers con indicaciones de manejo, vuelta por vuelta, para taxis en Manhattan. La predicción de la siguiente vuelta era prácticamente perfecta. Pero cuando reconstruyeron el mapa de calles que los modelos habían aprendido de forma implícita, se parecía muy poco a Manhattan, y agregar pequeños desvíos al azar hacía que el desempeño se desplomara. Entonces: los modelos pueden construir una estructura interna real solo a partir de texto. Y una predicción excelente no garantiza un modelo coherente del mundo.
+
+Mito 3: piensa como una persona. El caso más conocido en contra es el artículo de 2021 que acuñó la frase "loro estocástico". Sus autores describen un modelo de lenguaje como un sistema que cose al azar secuencias de formas lingüísticas que ha observado en sus datos de entrenamiento, según información probabilística sobre cómo se combinan, pero sin ninguna referencia al significado. Esa es una postura seria. El resultado de Othello es una respuesta seria. La fluidez no es pensamiento, y si estos sistemas entienden algo es una pregunta que los investigadores todavía discuten. No te la voy a resolver en el episodio 1. Te voy a dar las matemáticas para que tú mismo puedas sopesar los argumentos.
+
+Entonces, ¿qué es un LLM? Un archivo de perillas y un poco de código. Una función que va del texto que llevamos a una probabilidad para cada token del vocabulario. La generación es esa función en un ciclo: predecir, escoger, agregar, repetir. Las perillas se ajustan en tres etapas: preentrenamiento, postentrenamiento y una etapa más nueva de razonamiento. Y ninguno de los tres mitos sobrevive completo al contacto con la evidencia.
+
+Una pregunta para que te la lleves. Si un modelo se entrena solo para predecir el siguiente token, ¿por qué podría aprender, aun así, a responder preguntas? Pausa el video aquí si quieres pensarlo.
+
+Esta es mi respuesta. El texto está lleno de preguntas seguidas de respuestas. La forma más barata de predecir lo que viene después de una pregunta, a lo largo de millones de ellas, es aprender la estructura que produce buenas respuestas. La predicción es el objetivo. La capacidad es lo que ese objetivo recompensa.
+
+La próxima vez, episodio 2. Tomamos la palabra "gato" y la convertimos en una lista de números, y vemos por qué "cerca en el espacio" puede significar "parecido en significado". De eso tratan los vectores, y es la primera pieza de matemáticas de verdad en la serie. En la descripción hay un notebook, o cuaderno, complementario para este episodio, con el código exacto que produjo cada número que viste hoy. Suscríbete o sígueme para que no te pierdas el episodio 2, y ahí nos vemos.

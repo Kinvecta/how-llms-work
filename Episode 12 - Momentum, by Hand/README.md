@@ -10,6 +10,10 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 
 > **How this episode teaches.** This one is built for a pencil. Eight times, the video asks a question, shows everything you need on screen, and pauses for a few seconds so you can predict the answer before it is revealed. Two longer checks, one after Part 1 and one after Part 3, ask you to pause and work a full problem. The notebook marks the same moments with **Predict first**.
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
+**Play with it:** [the flat stretch](https://kinvecta.github.io/how-llms-work/interactive/flat-stretch.html) · [the stretched bowl](https://kinvecta.github.io/how-llms-work/interactive/stretched-bowl.html) · [the saddle](https://kinvecta.github.io/how-llms-work/interactive/saddle.html) · [two valleys](https://kinvecta.github.io/how-llms-work/interactive/two-valleys.html) (interactive playgrounds: change one setting and watch what happens)
+
 ## What you'll learn
 
 - The momentum rule, in two lines, and why plain gradient descent is the same rule with γ = 0
@@ -39,11 +43,62 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 - The twist: the same ball from z = −3, where the walker ends at −2 with loss 0. The first step lands at −1.56, already past the valley floor, and the ball keeps going: −0.619, −0.032, +0.43, over the hilltop at step 4. It settles at z = 1, loss 27. Momentum doesn't know which valley is better.
 - What momentum can't do: leave an exact ridge; pick the better valley; and too much γ bounces, because more memory means more overshoot. The right γ depends on ground we can't see (Episode 9's hikers in the fog). What it does do: it speeds up long, gentle slopes, and it calms a steep back-and-forth.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (37 chapters)</summary>
+
+- [0:00](https://youtu.be/NdmZ15SWEsU?t=0) Same slope, one extra line: how many steps?
+- [0:42](https://youtu.be/NdmZ15SWEsU?t=42) About one thousand: the extra line is memory
+- [1:05](https://youtu.be/NdmZ15SWEsU?t=65) Episode 12: momentum, by hand
+- [1:34](https://youtu.be/NdmZ15SWEsU?t=94) The words: loss, slope, eta, z
+- [2:06](https://youtu.be/NdmZ15SWEsU?t=126) Part 1: picture a rolling ball
+- [2:39](https://youtu.be/NdmZ15SWEsU?t=159) The whole rule, in two lines
+- [3:18](https://youtu.be/NdmZ15SWEsU?t=198) The flat stretch, by hand
+- [4:02](https://youtu.be/NdmZ15SWEsU?t=242) Does v level off? Guess
+- [4:29](https://youtu.be/NdmZ15SWEsU?t=269) It levels off at ten times
+- [5:07](https://youtu.be/NdmZ15SWEsU?t=307) Top speed = push ÷ (1 − gamma)
+- [5:37](https://youtu.be/NdmZ15SWEsU?t=337) A valley: will the ball cross the bottom?
+- [6:06](https://youtu.be/NdmZ15SWEsU?t=366) It coasts past, step by step
+- [6:47](https://youtu.be/NdmZ15SWEsU?t=407) Arrives first, settles last
+- [7:27](https://youtu.be/NdmZ15SWEsU?t=447) The easy mistake: more momentum
+- [7:56](https://youtu.be/NdmZ15SWEsU?t=476) Check 1
+- [8:22](https://youtu.be/NdmZ15SWEsU?t=502) Check 1: the answer
+- [8:57](https://youtu.be/NdmZ15SWEsU?t=537) Part 2: Episode 9's stretched bowl
+- [9:34](https://youtu.be/NdmZ15SWEsU?t=574) The steep knob, by hand
+- [10:13](https://youtu.be/NdmZ15SWEsU?t=613) Your turn: step three
+- [10:32](https://youtu.be/NdmZ15SWEsU?t=632) Step three: the swings shrink
+- [11:12](https://youtu.be/NdmZ15SWEsU?t=672) The gentle knob: the speed builds
+- [11:49](https://youtu.be/NdmZ15SWEsU?t=709) Guess: how many steps for the ball?
+- [12:09](https://youtu.be/NdmZ15SWEsU?t=729) 51 steps, and two honest notes
+- [12:52](https://youtu.be/NdmZ15SWEsU?t=772) Part 3: the saddle again. Guess
+- [13:25](https://youtu.be/NdmZ15SWEsU?t=805) 11 steps instead of 18
+- [13:55](https://youtu.be/NdmZ15SWEsU?t=835) Step two: the ball pulls ahead
+- [14:28](https://youtu.be/NdmZ15SWEsU?t=868) Exactly on the ridge: nothing to keep
+- [14:53](https://youtu.be/NdmZ15SWEsU?t=893) The two valleys: stay or cross?
+- [15:30](https://youtu.be/NdmZ15SWEsU?t=930) The ball crosses the hilltop
+- [16:08](https://youtu.be/NdmZ15SWEsU?t=968) Let's test that fix
+- [16:30](https://youtu.be/NdmZ15SWEsU?t=990) Out of the deep valley, into the shallow one
+- [17:09](https://youtu.be/NdmZ15SWEsU?t=1029) Check 2: true or false?
+- [17:33](https://youtu.be/NdmZ15SWEsU?t=1053) Check 2: all three are false
+- [17:56](https://youtu.be/NdmZ15SWEsU?t=1076) What momentum can't do
+- [18:26](https://youtu.be/NdmZ15SWEsU?t=1106) Recap
+- [18:57](https://youtu.be/NdmZ15SWEsU?t=1137) Try this week
+- [19:24](https://youtu.be/NdmZ15SWEsU?t=1164) Next: generalization
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **The rule.** v ← γ·v + η × slope, then z ← z − v. v starts at 0.
 
+<sub>Watch this part: [2:39 The whole rule, in two lines](https://youtu.be/NdmZ15SWEsU?t=159)</sub>
+
 **The flat stretch.** Slope 0.001, η = 0.1, γ = 0.9. The push is 0.1 × 0.001 = 0.0001. Count in ten-thousandths, so the push is 1.
+
+<sub>Watch this part: [3:18 The flat stretch, by hand](https://youtu.be/NdmZ15SWEsU?t=198)</sub>
 
 | Step | Nine tenths of the old v | Add the push | v | As a decimal |
 |:--:|:--:|:--:|:--:|:--:|
@@ -53,9 +108,15 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 
 **Where it levels off.** Each step throws away one tenth of v and adds 1. They balance when v ÷ 10 = 1, so v = 10. Check: 0.9 × 10 + 1 = 10. In decimals: v = 0.9v + 0.0001, so 0.1v = 0.0001, so v = 0.001, ten times the walker's step.
 
+<sub>Watch this part: [4:29 It levels off at ten times](https://youtu.be/NdmZ15SWEsU?t=269)</sub>
+
 **Top speed = push ÷ (1 − γ).** 1 ÷ (1 − 0.9) = 10. A distance of 1 takes 1,000 steps at top speed, plus 9 while getting up to speed: **1,009**, against the walker's **10,000**.
 
+<sub>Watch this part: [5:07 Top speed = push ÷ (1 − gamma)](https://youtu.be/NdmZ15SWEsU?t=307)</sub>
+
 **The valley.** Loss z², slope 2z, η = 0.25, γ = 0.5, start z = 1. The push is ¼ × 2z = ½ z.
+
+<sub>Watch this part: [6:06 It coasts past, step by step](https://youtu.be/NdmZ15SWEsU?t=366) · [6:47 Arrives first, settles last](https://youtu.be/NdmZ15SWEsU?t=407)</sub>
 
 | Step | Keep half of v | Push = ½ z | v | z |
 |:--:|:--:|:--:|:--:|:--:|
@@ -71,9 +132,15 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 
 **The same valley with γ = 0.9.** z = 0.5, −0.2, −0.73, −0.842.
 
+<sub>Watch this part: [7:27 The easy mistake: more momentum](https://youtu.be/NdmZ15SWEsU?t=447)</sub>
+
 **Check 1.** Constant slope 0.002, η = 0.1, γ = 0.5. The push is 0.1 × 0.002 = 0.0002, which is 2 ten-thousandths. Step 1: nothing to keep, so v = 2. Step 2: ½ × 2 + 2 = 3. Step 3: ½ × 3 + 2 = 3.5. As decimals: 0.0002, 0.0003, 0.00035. The top speed: half of v must equal the push, v ÷ 2 = 2, so v = 4 (0.0004, twice the walker's step).
 
+<sub>Watch this part: [7:56 Check 1](https://youtu.be/NdmZ15SWEsU?t=476) · [8:22 Check 1: the answer](https://youtu.be/NdmZ15SWEsU?t=502)</sub>
+
 **The stretched bowl, steep knob.** Loss z₁² + 50 z₂², γ = 0.5, η = 0.02. The slope for z₂ is 100 z₂, so the push is 0.02 × 100 z₂ = 2 z₂.
+
+<sub>Watch this part: [9:34 The steep knob, by hand](https://youtu.be/NdmZ15SWEsU?t=574) · [10:13 Your turn: step three](https://youtu.be/NdmZ15SWEsU?t=613) · [10:32 Step three: the swings shrink](https://youtu.be/NdmZ15SWEsU?t=632)</sub>
 
 | Step | Keep half of v | Push = 2 z₂ | v | z₂ |
 |:--:|:--:|:--:|:--:|:--:|
@@ -86,6 +153,8 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 
 **The stretched bowl, gentle knob.** The slope for z₁ is 2 z₁, so the push is 0.02 × 2 z₁ = 0.04 z₁.
 
+<sub>Watch this part: [11:12 The gentle knob: the speed builds](https://youtu.be/NdmZ15SWEsU?t=672)</sub>
+
 | Step | v | z₁ |
 |:--:|:--:|:--:|
 | 1 | 0.04 | 0.96 |
@@ -95,7 +164,11 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 
 **The count.** The ball: **51** steps. The walker's best case (η = 1/51, factor 49/51 ≈ 0.961): **116**. With γ = 0.9 at η = 0.02: about 90 (88 to settle).
 
+<sub>Watch this part: [11:49 Guess: how many steps for the ball?](https://youtu.be/NdmZ15SWEsU?t=709) · [12:09 51 steps, and two honest notes](https://youtu.be/NdmZ15SWEsU?t=729)</sub>
+
 **The saddle.** Loss z₁² − z₂², η = 0.25, γ = 0.9, start (1, 0.001). Count z₂ in thousandths, so it starts at 1. The slope is −2z₂, so the push is ¼ × (−2z₂) = −½ z₂.
+
+<sub>Watch this part: [12:52 Part 3: the saddle again. Guess](https://youtu.be/NdmZ15SWEsU?t=772) · [13:25 11 steps instead of 18](https://youtu.be/NdmZ15SWEsU?t=805) · [13:55 Step two: the ball pulls ahead](https://youtu.be/NdmZ15SWEsU?t=835)</sub>
 
 | Step | Keep nine tenths of v | Push = −½ z₂ | v | z₂ | As a decimal |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -107,6 +180,8 @@ After two steps the walker has 2.25. z₂ passes 1 at step **11** for the ball a
 
 **The two valleys, from z = 2.** Loss 3z⁴ + 4z³ − 12z² + 32, slope 12z (z − 1)(z + 2), η = 0.01, γ = 0.8.
 
+<sub>Watch this part: [14:53 The two valleys: stay or cross?](https://youtu.be/NdmZ15SWEsU?t=893) · [15:30 The ball crosses the hilltop](https://youtu.be/NdmZ15SWEsU?t=930)</sub>
+
 | Step | Keep 0.8 × v | Push | v | z |
 |:--:|:--:|:--:|:--:|:--:|
 | 1 | 0 | slope 96, push 0.96 | 0.96 | **1.04** |
@@ -117,7 +192,11 @@ At step 2 almost all of v is memory. The ball is over the hilltop at step 3 and 
 
 **The two valleys, from z = −3.** The first step: v = −1.44, and it lands at −1.56, already past the valley floor at −2. Then −0.619, −0.032, +0.43: over the hilltop at step 4. It settles at z = 1, loss 27. The walker from −3 ends at −2, loss 0.
 
+<sub>Watch this part: [16:08 Let's test that fix](https://youtu.be/NdmZ15SWEsU?t=968) · [16:30 Out of the deep valley, into the shallow one](https://youtu.be/NdmZ15SWEsU?t=990)</sub>
+
 **Check 2.** True or false, with a reason. (1) "Momentum always finds the deeper valley." False: from −3 the ball rolled out of the deep valley and ended at 27. (2) "Momentum gets a point off an exact ridge." False: the slope is 0 and v is 0, so z₂ never moves. (3) "A bigger γ is always faster." False: on the stretched bowl γ = 0.5 took 51 steps, and γ = 0.9 about 90.
+
+<sub>Watch this part: [17:09 Check 2: true or false?](https://youtu.be/NdmZ15SWEsU?t=1029) · [17:33 Check 2: all three are false](https://youtu.be/NdmZ15SWEsU?t=1053)</sub>
 
 ## Key terms
 

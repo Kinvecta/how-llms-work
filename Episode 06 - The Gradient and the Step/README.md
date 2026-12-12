@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/5emurxC67Mw"><img src="thumbnail.png" width="560" alt="Watch Episode 6: The Gradient and the Step"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/SQzDj2jtptc) · [página del episodio en español](../es/Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/)
+
 **Length:** 11:31 · **Part I:** Foundations · **Math:** ∂f/∂z₁, ∇f, ∇f · a = ‖∇f‖ cos φ and z − η∇f · **Code:** NumPy and matplotlib, runs anywhere
 
 You stand in a valley shaped like a bowl, at height 3. You take one step, straight downhill, and land at height 19. Same direction, just a bigger step. Episode 5 found one slope, −0.70 for mat's score; a real model has millions of numbers. This episode, part 2 of Calculus for Learning, puts all their slopes into one arrow, the gradient, steps against it, and finds exactly when that step backfires. Every step is worked by hand: the four-word softmax gradient, a gradient and three directions on a bowl, two steps, one down to 1.36 and one up to 19, and the curve 3 − 20η + 36η² derived line by line. Then the myth: the steepest way down misses the bottom by 18.4°.
@@ -31,6 +35,8 @@ You stand in a valley shaped like a bowl, at height 3. You take one step, straig
 
 **The four-word softmax gradient** (slope of mat's surprisal with respect to each score; Episode 1's probabilities are illustrative).
 
+Watch this part: [1:44 Your first real gradient: softmax scores](https://youtu.be/5emurxC67Mw?t=104)
+
 | Word | Probability | Target | Slope |
 |---|---|---|---|
 | mat | 0.30 | 1 | 0.30 − 1 = **−0.70** |
@@ -40,6 +46,8 @@ You stand in a valley shaped like a bowl, at height 3. You take one step, straig
 | Sum | | | **0** |
 
 **The bowl f(z₁, z₂) = z₁² + 2z₂² at (1, 1).**
+
+Watch this part: [2:39 By hand: the gradient at (1, 1)](https://youtu.be/5emurxC67Mw?t=159) · [3:11 By hand: slopes in three directions](https://youtu.be/5emurxC67Mw?t=191)
 
 | Step | Work | Result |
 |---|---|---|
@@ -51,6 +59,8 @@ You stand in a valley shaped like a bowl, at height 3. You take one step, straig
 | Direction (2, 4)/√20 | (2 × 2 + 4 × 4) ÷ 4.47 = 20 ÷ 4.47 | **4.47**, steeper than both |
 
 **Two steps, and the curve behind them.**
+
+Watch this part: [4:43 By hand: a small step (η = 0.1)](https://youtu.be/5emurxC67Mw?t=283) · [5:14 By hand: a greedy step (η = 1)](https://youtu.be/5emurxC67Mw?t=314) · [6:11 Deriving 3 − 20η + 36η²](https://youtu.be/5emurxC67Mw?t=371) · [7:03 By hand: the limit 0.556 and the best step 0.278](https://youtu.be/5emurxC67Mw?t=423) · [8:05 Myth check: the gradient points to the bottom?](https://youtu.be/5emurxC67Mw?t=485) · [8:45 Why it misses: stretched contours](https://youtu.be/5emurxC67Mw?t=525)
 
 | Step | Work | Result |
 |---|---|---|
@@ -77,6 +87,39 @@ You stand in a valley shaped like a bowl, at height 3. You take one step, straig
 | Step size, η | How far each step moves against the gradient; Episode 9 calls it the learning rate |
 | Curvature | How fast the slope itself changes; in f(η) = 3 − 20η + 36η² it is the 36η² term that makes big steps go uphill |
 | Gradient descent | Taking gradient steps over and over |
+
+## Chapters
+
+<details>
+<summary>23 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/5emurxC67Mw?t=0) Intro, then: one step downhill, land higher?
+- [0:32](https://youtu.be/5emurxC67Mw?t=32) From one slope to millions
+- [0:59](https://youtu.be/5emurxC67Mw?t=59) Three parts
+- [1:25](https://youtu.be/5emurxC67Mw?t=85) Partial derivatives and the gradient
+- [1:44](https://youtu.be/5emurxC67Mw?t=104) Your first real gradient: softmax scores
+- [2:17](https://youtu.be/5emurxC67Mw?t=137) A stretched bowl
+- [2:39](https://youtu.be/5emurxC67Mw?t=159) By hand: the gradient at (1, 1)
+- [3:11](https://youtu.be/5emurxC67Mw?t=191) By hand: slopes in three directions
+- [3:50](https://youtu.be/5emurxC67Mw?t=230) Why the gradient points uphill
+- [4:24](https://youtu.be/5emurxC67Mw?t=264) The gradient step
+- [4:43](https://youtu.be/5emurxC67Mw?t=283) By hand: a small step (η = 0.1)
+- [5:14](https://youtu.be/5emurxC67Mw?t=314) By hand: a greedy step (η = 1)
+- [5:35](https://youtu.be/5emurxC67Mw?t=335) Curvature sets the limit
+- [6:11](https://youtu.be/5emurxC67Mw?t=371) Deriving 3 − 20η + 36η²
+- [7:03](https://youtu.be/5emurxC67Mw?t=423) By hand: the limit 0.556 and the best step 0.278
+- [7:40](https://youtu.be/5emurxC67Mw?t=460) The hiker in the fog
+- [8:05](https://youtu.be/5emurxC67Mw?t=485) Myth check: the gradient points to the bottom?
+- [8:45](https://youtu.be/5emurxC67Mw?t=525) Why it misses: stretched contours
+- [9:10](https://youtu.be/5emurxC67Mw?t=550) Recap
+- [9:41](https://youtu.be/5emurxC67Mw?t=581) One question
+- [10:02](https://youtu.be/5emurxC67Mw?t=602) The answer
+- [10:31](https://youtu.be/5emurxC67Mw?t=631) Try this week
+- [11:01](https://youtu.be/5emurxC67Mw?t=661) Next: what learning means
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 

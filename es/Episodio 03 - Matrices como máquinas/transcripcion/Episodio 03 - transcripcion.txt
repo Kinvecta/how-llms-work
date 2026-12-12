@@ -1,0 +1,99 @@
+Aquí hay una cuadrícula, y una flecha dentro de ella. Ahora le voy a entregar la flecha a cuatro números. Solo cuatro, acomodados en un cuadrito. Fíjate en la cuadrícula.
+
+Se dobla. Se estira. Cada línea sigue siendo una línea recta, las líneas siguen espaciadas de manera uniforme, y el centro nunca se movió. Cuatro números acaban de mover cada punto del plano, todos a la vez, con una sola regla.
+
+Ese cuadro de números es una matriz. Y por esto importa para esta serie: cada capa de cada transformer es una de estas. Entran números, salen números transformados, con una regla escrita como cuadrícula. Al terminar este episodio vas a multiplicar matrices a mano, vas a saber por qué sus formas tienen que coincidir, y vas a ver por qué apilar dos de ellas, sin nada en medio, no te da absolutamente nada.
+
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 3: matrices como máquinas.
+
+Cuatro partes. Una matriz como una regla que mueve vectores, y qué significan sus columnas. El producto de matrices, y la regla de las formas que te dice cuándo siquiera existe. La capa lineal, h = Wu + β, y por qué esa pequeña β importa más de lo que parece. Y luego, apilar tokens en filas, que es como un transformer maneja una oración completa a la vez, más un mito sobre la profundidad. Todo esto está en el notebook, o cuaderno, complementario. El enlace está en la descripción.
+
+Parte 1. ¿Qué hace que una transformación sea lineal? La prueba informal de Essence of linear algebra, de Grant Sanderson: después del movimiento, cada línea recta sigue siendo una línea recta, y el origen se queda exactamente donde estaba. Sin curvas, sin desplazamientos.
+
+Una matriz describe uno de esos movimientos, y sus columnas te lo dicen todo. La primera columna es donde cae la primera flecha de la base. La segunda columna es donde cae la segunda flecha de la base. Lee las columnas, y sabes a dónde va cada punto, porque cada punto está hecho de esas dos flechas.
+
+Eso te da gratis la matriz por vector. Toma la primera coordenada del vector, y escala la primera columna por ella. Toma la segunda coordenada, y escala la segunda columna. Suma los resultados. La salida es una mezcla ponderada de las columnas, y los pesos son las coordenadas de la entrada.
+
+Hay una segunda forma de leer la misma aritmética, y es la que más vamos a usar. Cada componente de la salida es un producto punto. La componente i de Wu es la fila i de W, en producto punto con u. Es el cálculo del episodio 2, multiplicar las entradas que se corresponden y sumar, hecho una vez por fila.
+
+Dos cosas que el dibujo puede esconder. Primera, una matriz no tiene que ser cuadrada. Una matriz con dos filas y tres columnas recibe un vector de tres números y te regresa un vector de dos números. Entran tres, salen dos. Cambió la dimensión.
+
+Segunda, lo que un mapa lineal (también llamado transformación lineal) no puede hacer. El origen se queda fijo, así que un mapa lineal nunca puede desplazar un vector hacia un lado. Puede rotar, estirar, aplastar, voltear. No puede deslizar. Guarda esa idea, porque desplazar va a ser trabajo de alguien más.
+
+Parte 2: multiplicar dos matrices. Esta es la definición. (AB)ᵢⱼ = Σₖ Aᵢₖ Bₖⱼ. La fila i de A, en producto punto con la columna j de B. Un producto punto por entrada.
+
+Esa suma sobre k solo funciona si los tamaños se alinean. La matriz A tiene que tener tantas columnas como filas tiene B. Los tamaños de adentro coinciden, y el resultado se queda con los tamaños de afuera. A es de m×k, B es de k×r, y el producto AB es de m×r.
+
+Hagamos uno a mano, despacio, porque casi nadie lo ha hecho de verdad. La matriz A es de 2×3: la fila 1 es 1, 0, 1. La fila 2 es 0, 2, 0. La matriz B es de 3×2: filas 1, 0; 0, 1; 1, 1. Tamaños de adentro: A tiene 3 columnas, B tiene 3 filas. Coinciden, así que AB existe, y es de 2×2. Cuatro entradas por llenar.
+
+Entrada fila 1, columna 1. Toma la fila 1 de A: 1, 0, 1. Toma la columna 1 de B: 1, 0, 1. Multiplica por pares. 1 × 1 es 1. 0 × 0 es 0. 1 × 1 es 1. Ahora suma: 1 + 0 + 1. 2. Esa es la entrada de arriba a la izquierda.
+
+Entrada fila 1, columna 2. La misma fila de A: 1, 0, 1. Ahora la columna 2 de B: 0, 1, 1. 1 × 0 es 0. 0 × 1 es 0. 1 × 1 es 1. Súmalos: 0 + 0 + 1. 1.
+
+Segunda fila. La fila 2 de A es 0, 2, 0. Columna 1 de B: 1, 0, 1. 0 × 1, 2 × 0, 0 × 1. Puros ceros, así que la suma es 0. Y la fila 2 con la columna 2: 0, 1, 1. 0 × 0 es 0. 2 × 1 es 2. 0 × 1 es 0. 2.
+
+Así que AB es: 2, 1 arriba; 0, 2 abajo. Cuatro productos punto, cuatro entradas. Ese es todo el método, y el notebook comprueba cada una.
+
+Tres comprobaciones rápidas. Una de 2×3, multiplicada por una de 3×2: los 3 de adentro coinciden, así que el producto existe, y es de 2×2. Una de 3×2, multiplicada por una de 2×3: los 2 de adentro coinciden, y ahora la respuesta es de 3×3. Las mismas dos matrices, en orden contrario, forma distinta.
+
+¿Y una de 2×3, multiplicada por otra de 2×3? Tamaños de adentro: 3 y 2. No coinciden. Ese producto no está definido. No es cero. No es un error que puedas arreglar. Simplemente no existe. Y eso ya te dice algo: la multiplicación de matrices no es conmutativa. AB y BA pueden ser distintos, y uno de los dos podría ni siquiera estar definido.
+
+Entonces, ¿qué significa un producto? Multiplicar dos matrices es composición: haces una transformación, y luego la otra. Y el orden se lee de derecha a izquierda, porque la matriz más cercana al vector actúa primero. ABu significa: aplica B a u, y luego aplica la matriz A al resultado.
+
+Aquí hay una rotación, y luego un estiramiento. Y aquí está primero el estiramiento, y luego la rotación. Imágenes distintas. El orden cambia el resultado, y la regla de las formas es apenas la primera pista.
+
+Parte 3: la capa lineal. Esta es la línea con la que se construye toda red neuronal. h = Wu + β. u es la entrada, un vector de dimensión d. W es la matriz de pesos, de tamaño d_out × d. β es el sesgo, en inglés bias, un vector de dimensión d_out. h es la salida.
+
+¿Por qué β y no b? Porque b fue un vector en el episodio 2, y x y y también están ocupadas. Goodfellow, Bengio y Courville escriben exactamente esta línea como z = Wx + b, en su libro de texto. La misma idea, con nuestras letras.
+
+Y esto es lo que hace β. Recuerda lo que un mapa lineal no puede hacer: no puede desplazar. W mueve cada punto con una regla, con el origen fijo. Luego β le suma el mismo vector a cada salida, y eso desliza toda la imagen. W dobla la cuadrícula. β la mueve.
+
+En sentido estricto, una vez que β está ahí, el mapa es afín, no lineal. Todo el mundo sigue diciendo "capa lineal", y yo también, pero ahora ya sabes la palabra honesta. En una capa oculta real, pasa una cosa más después de esto: un doblez fijo, aplicado a cada entrada de h. Ese doblez es el episodio 11. Hoy son solo W y β.
+
+Esta es la imagen con la que yo me quedaría. Una consola de mezcla. Tres canales de entrada a la izquierda, digamos gato, tapete y cansado. Dos buses de salida a la derecha. Y en cada cruce, una perilla. Dos filas de perillas, tres en cada fila. Esa cuadrícula de perillas es W. Cada bus de salida es una suma ponderada de las entradas, y las perillas son los pesos.
+
+Ahora, un hueco honesto. Una consola real no tiene una perilla que le sume una cantidad fija a una salida sin importar lo que entre. Así que imagina una perilla de ajuste en cada bus que hace exactamente eso. Ese ajuste es el sesgo. Y otra cosa en la que la analogía falla: en esta consola, las perillas se pusieron a mano. En un modelo, las pone el entrenamiento. Eso es el episodio 7.
+
+Laboratorio de matemáticas. Todos los números están escogidos a mano, para que los podamos comprobar. W tiene 2 filas y 3 columnas: la fila 1 es 1, 0, 0. La fila 2 es 0, 2, 1. β es (0, 1).
+
+Apila como filas las tres palabras del episodio 2: gato es (1, 1, 0). Tapete es (1, 0, 0). Cansado es (0, 0, 1). Ahora aplica W a gato, una fila a la vez. Fila 1 en producto punto con gato: 1 × 1, + 0, + 0. 1. Fila 2 en producto punto con gato: 0, + 2 × 1, + 1 × 0. 2. W·gato es (1, 2). Entran tres números, salen dos.
+
+El mismo movimiento con las otras dos. W·tapete: la fila 1 da 1, la fila 2 da 0. (1, 0). W·cansado: la fila 1 da 0, la fila 2 da 1. (0, 1).
+
+Ahora súmale β, que es (0, 1), a cada una. Gato se vuelve (1, 3). Tapete se vuelve (1, 1). Cansado se vuelve (0, 2). Esos tres pares son las salidas de la capa. Tres palabras entraron con tres números cada una, y salieron con dos números cada una, desplazadas por el mismo sesgo.
+
+Parte 4. Un transformer no procesa una palabra a la vez. Toma toda la oración de un jalón. Así que apila los vectores de entrada como las filas de una sola matriz, llamémosla U, una fila por token. Las notas de introducción al aprendizaje automático del MIT usan la misma convención: la fila i es el token i. U es de n×d: n tokens, d números cada uno.
+
+Para pasar todas las filas por la capa en un solo producto, multiplicas U por Wᵀ. ¿Por qué la transpuesta? La fila i de UWᵀ es lo mismo que W aplicada a uᵢ, escrita como fila. La regla de las formas cuadra: (n×d)(d×d_out) da n×d_out. Un producto, todos los tokens.
+
+Mira cómo pasa. Wᵀ tiene 3 filas y 2 columnas: 1, 0; 0, 2; 0, 1. U son nuestras tres palabras apiladas, de 3×3. (3×3)(3×2): los 3 de adentro coinciden, y el resultado es de 3×2.
+
+Fila 1, columna 1: la fila 1 de U, que es gato, (1, 1, 0), en producto punto con la columna 1 de Wᵀ, (1, 0, 0). 1 × 1, 1 × 0, 0 × 0. 1 + 0 + 0. 1. Fila 1, columna 2: (1, 1, 0), en producto punto con (0, 2, 1). 1 × 0, 1 × 2, 0 × 1. 0 + 2 + 0. 2. Así que la fila 1 es (1, 2). W aplicada a gato, exactamente como antes.
+
+Los mismos dos productos punto para cada fila que queda. Fila 2, tapete: (1, 0). Fila 3, cansado: (0, 1). Exactamente los tres resultados del Laboratorio de matemáticas, en una sola multiplicación. Súmale β a cada fila, y tienes la salida de la capa para toda la oración. Una advertencia para cuando leas las notas de otras personas: unos escriben la entrada como columna y la multiplican por W, otros la escriben como fila y la multiplican por Wᵀ. El mismo mapa. Distinta contabilidad.
+
+Si la regla de las formas te acaba de hacer clic, este es el momento: suscríbete o sígueme. El resto de la serie se apoya en este episodio todo el tiempo.
+
+Ahora, el adelanto que prepara el mito. Agrega una segunda capa después de la primera: W′, una sola fila, [1, 1], sin sesgo. Aplícala a la salida de gato, que era (1, 2). 1 + 2. 3.
+
+Ahora, en lugar de eso, multiplica primero las dos matrices. W′W es una sola fila: [1, 2, 1]. Haz el producto punto de eso directamente con gato: 1 + 2 + 0. 3. La misma respuesta. Y no es coincidencia. W′(Wu + β) = (W′W)u + W′β. Distributividad y asociatividad, nada más. Dos capas, una matriz.
+
+Así que este es el mito: más capas lineales significan más poder. La intuición es razonable. Cada capa agrega parámetros, así que una pila de ellas debería hacer más que una sola.
+
+Pero acabas de ver cómo dos capas se colapsan en una sola matriz. El libro de Goodfellow presenta el argumento general: si una capa es lineal, toda la red sigue siendo una función lineal de su entrada. Para describir cualquier cosa más allá de eso, en sus palabras, debemos usar una función no lineal. Una pila de mapas lineales sigue siendo un solo mapa lineal. El doblez tiene que venir de otro lado.
+
+Eso no hace inútiles a las capas lineales. La nuestra cambió la dimensión, de 3 a 2, y mezcló las entradas. Eso es trabajo real. Solo que no se acumula.
+
+Y otra exageración que hay que retirar: "cada capa es una multiplicación de matrices". Una capa oculta es un mapa afín seguido de una no linealidad. Y en la atención, el paso que convierte puntuaciones en pesos es un softmax aplicado a cada fila, que no es un producto de matrices para nada. Las matrices hacen el trabajo pesado. No lo hacen todo.
+
+Vamos a juntarlo todo. Una matriz es un mapa lineal: sus columnas dicen dónde caen las flechas de la base, y cada componente de la salida es un producto punto. Multiplicar matrices es composición, de derecha a izquierda, y solo existe cuando los tamaños de adentro coinciden, con los tamaños de afuera como resultado. Una capa es h = Wu + β, y β es lo que le permite desplazar. Las entradas apiladas van en filas, un producto para toda la oración. Y dos capas lineales sin nada entre ellas son una sola.
+
+Una pregunta para que te la lleves. Una capa recibe entradas de 3 números y regresa salidas de 2. Primera: ¿qué forma tiene W? Segunda: si se apilan 10 vectores de tokens como filas, ¿qué forma tiene la salida en lote? Tercera: dos capas lineales van una tras otra, sin ninguna no linealidad entre ellas. ¿Por qué una sola matriz hace el mismo trabajo? Pausa el video aquí si quieres resolverlo.
+
+Aquí está la respuesta. W es de 2×3: d_out × d. La salida en lote es de 10×2: 10 filas, una por token, 2 números cada una. Y las dos capas se colapsan porque sus matrices se multiplican en una sola matriz, así que la pila calcula el mismo mapa que una sola capa. Si te salieron las tres, puedes leer la forma de cualquier capa en cualquier modelo.
+
+Esto es lo que puedes probar esta semana. Uno: escribe una matriz de 2×3 y una de 3×2, tuyas, y multiplícalas en los dos órdenes. Revisa las formas antes de revisar los números. Dos: en el notebook, cambia una perilla de W y fíjate qué salidas se mueven. Tres: arma tu propio colapso, W′W, y compruébalo con gato. El error que hay que evitar: contar una pila de capas lineales como profundidad. Sin un doblez entre ellas, es una sola capa disfrazada.
+
+La próxima vez, episodio 4. La capa nos entrega números, y necesitamos que se vuelvan probabilidades, como las que vimos en el episodio 1. Eso es el softmax. Luego medimos qué tan sorprendido está un modelo por lo que lee, que es la entropía, y el número que reporta cada laboratorio, la perplejidad.
+
+Así que cuéntame en los comentarios: ¿qué se te complica más, acordarte de la regla de las formas, o acordarte de que el orden importa? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 4, y ahí nos vemos.

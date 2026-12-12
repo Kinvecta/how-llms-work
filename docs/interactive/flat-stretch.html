@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The flat stretch: building speed | How Large Language Models Work</title>
+<meta name="description" content="Episodes 11 and 12 playground: a flat stretch and the top speed of momentum.">
+<style>
+:root{--gold:#FFC400;--steel:#8FB4E8;--coral:#FF4D3D;--mut:#b4c2d6;--line:rgba(255,255,255,.17);--panel:rgba(255,255,255,.045)}
+*{box-sizing:border-box}
+html{color-scheme:dark;-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:#fff;background:#0A1A2F;background:linear-gradient(180deg,#0A1A2F,#000814);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:14px 14px 40px}
+h1{font-size:clamp(1.45rem,5.5vw,2.1rem);line-height:1.15;margin:.2em 0 .35em}
+h2{font-size:1.05rem;margin:0 0 .55em}
+p{margin:.4em 0}
+.kick{margin:0;color:var(--gold);font-size:.82rem;letter-spacing:.05em;text-transform:uppercase}
+.lead{color:#e8eefa;max-width:68ch;margin:.2em 0 1em}
+section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-width:0}
+.predict{border-color:rgba(255,196,0,.55);margin-bottom:14px}
+.predict input{width:7.5em;min-height:40px;font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#fff;background:#0b2038;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.layout{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1.55fr) minmax(310px,1fr);grid-template-areas:"fig ctl" "fig ro";align-items:start}.figure{grid-area:fig}.controls{grid-area:ctl}.readout{grid-area:ro}}
+.figure{padding:10px}
+canvas{display:block;width:100%;height:auto;border-radius:8px;background:rgba(0,8,20,.55)}
+canvas+canvas{margin-top:10px}
+#main{aspect-ratio:16/10}#trace{aspect-ratio:16/6}
+@media(max-width:560px){#main{aspect-ratio:4/3}#trace{aspect-ratio:16/9}}
+.ctl{margin:0 0 12px}
+.ctl label{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.95rem}
+.ctl output{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--gold);white-space:nowrap}
+.ctl.w output{color:var(--steel)}
+.ctl small{display:block;color:var(--mut);font-size:.82rem;line-height:1.3}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:36px;background:transparent;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:var(--gold);border:2px solid #0A1A2F;margin-top:-11px}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(255,255,255,.3)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:var(--gold);border:2px solid #0A1A2F}
+.ctl.w input[type=range]::-webkit-slider-thumb{background:var(--steel)}
+.ctl.w input[type=range]::-moz-range-thumb{background:var(--steel)}
+.chk{display:flex;align-items:center;gap:10px;min-height:40px}
+.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+button{font:inherit;min-height:44px;padding:6px 16px;border-radius:10px;border:1px solid var(--line);background:#12294a;color:#fff;cursor:pointer}
+button:hover{background:#1a3a66}
+button.pri{background:var(--gold);color:#0A1A2F;border-color:var(--gold);font-weight:600}
+button.pri:hover{background:#ffd23d}
+button.lnk{background:transparent;min-height:40px;font-size:.9rem;color:var(--steel)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;margin:0;font-size:.95rem}
+dt{color:var(--mut)}
+dd{margin:0;text-align:right;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+dt.sw,dd.sw{color:var(--steel)}dt.sb,dd.sb{color:var(--gold)}
+dd.warn{color:var(--coral)}
+.sep{grid-column:1/-1;border-top:1px solid var(--line);margin:4px 0}
+.tries{margin-top:14px}
+.tries ol{margin:0;padding-left:1.3em}
+.tries li{margin:0 0 14px}
+.tries details{margin-top:6px;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 10px}
+.tries summary{cursor:pointer;color:var(--steel);min-height:32px;display:flex;align-items:center}
+.tries button{min-height:40px;font-size:.92rem;padding:4px 12px;margin-top:4px}
+footer{margin-top:18px;color:var(--mut);font-size:.92rem}
+footer a,.lead a,.idx a{color:var(--steel)}
+footer ul{list-style:none;padding:0;margin:.4em 0;display:flex;flex-wrap:wrap;gap:6px 18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 0;font-size:.88rem;color:var(--mut)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}html{background:#000814}body{background:linear-gradient(180deg,#0A1A2F 0,#071629 520px,#000814 100%)}.predict.ask{border-color:var(--gold);box-shadow:0 0 0 3px rgba(255,196,0,.25)}.nudge{color:var(--gold);font-weight:600}.verdict{margin-top:6px;padding:8px 12px;border-radius:8px;background:rgba(255,196,0,.12);color:#fff}.nudge:empty,.verdict:empty{display:none}.figure .btns{margin:10px 2px 2px}.legend .sq{border-radius:2px}.legend .dash{display:inline-block;width:18px;border-top:2px dashed currentColor;vertical-align:4px;margin-right:5px}dl{column-gap:0;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}dt{padding-right:12px}.legend i.dash{height:0;border-radius:0;width:18px;background:none}dt.gap,dd.gap{border-top:1px solid var(--line);padding-top:6px;margin-top:4px}dd.warn{font-weight:600}.presets{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}.presets button{min-height:40px;padding:4px 12px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.9rem}.presets button[aria-pressed=true]{border-color:var(--gold);color:var(--gold)}.ctl small{color:var(--mut)}
+#main{aspect-ratio:16/5}@media(max-width:560px){#main{aspect-ratio:16/7}}</style></head><body><div class="wrap">
+<header><p class="kick">Interactive figure &middot; Episodes 11 and 12</p><h1>The flat stretch: building speed</h1>
+<p class="lead"><strong>What to try:</strong> slope 0.001 everywhere, η = 0.1, distance 1. Move γ and watch the ball’s speed v build toward push ÷ (1 − γ).</p></header>
+<section class="predict" aria-labelledby="ph"><h2 id="ph">Predict first</h2><p>The walker needs 10,000 steps. With γ = 0.9, how many does the ball need, and how many times the walker’s step is its top speed? Type the ball’s step count, then press Run.</p>
+<p><label>Your guess <input id="guess" type="number" step="any" inputmode="decimal"></label></p><p id="nudge" class="nudge" aria-live="polite"></p><p id="guessout" class="verdict" aria-live="polite"></p></section>
+<div class="layout">
+<section class="figure" aria-label="The figure"><canvas id="main" role="img" aria-label="Figure"></canvas><canvas id="trace" role="img" aria-label="Bar chart of the ball’s speed v over the first steps"></canvas>
+<div class="legend"><span><i class="sq" style="background:#8FB4E8"></i>walker (square; its step = the push = 1, blue line)</span><span><i style="background:#FFC400"></i>ball: speed v as bars</span><span><i class="dash" style="color:#FF4D3D"></i>top speed (dashed)</span></div><div class="btns" role="group" aria-label="Play the steps"><button id="bStep" type="button">Step</button><button id="bRun" type="button" class="pri" aria-pressed="false">Run</button><button id="bSkip" type="button">Skip to the end</button><button id="bReset" type="button">Reset</button></div></section>
+<section class="controls" aria-labelledby="ch"><h2 id="ch">Settings</h2><div class="ctl "><label for="c-gamma"><span>Ball memory γ</span><output aria-live="off" id="o-gamma" for="c-gamma"></output></label><input id="c-gamma" type="range" min="0" max="0.99" step="0.01"><small>The walker is γ = 0. Slope 0.001, η = 0.1, distance 1: the push is 0.0001.</small></div>
+<div class="btns"><button id="bDef" type="button" class="lnk">Restore default settings</button></div>
+<p id="status" class="sr" role="status"></p></section>
+<section class="readout" aria-labelledby="rh"><h2 id="rh">Live numbers</h2><dl><dt class="">Step</dt><dd id="r-step" class="">-</dd><dt class="sw">Walker distance</dt><dd id="r-wdist" class="sw">-</dd><dt class="sb">Ball distance</dt><dd id="r-bdist" class="sb">-</dd><dt class="sb">Ball speed v now</dt><dd id="r-v" class="sb">-</dd><dt class=" gap">Top speed (push ÷ (1 − γ))</dt><dd id="r-top" class=" gap">-</dd><dt class="">Compared with the walker</dt><dd id="r-ratio" class="">-</dd><dt class="sw">Walker steps for distance 1</dt><dd id="r-wsteps" class="sw">-</dd><dt class="sb">Ball steps for distance 1</dt><dd id="r-bsteps" class="sb">-</dd></dl></section>
+</div>
+<section class="tries" aria-labelledby="th"><h2 id="th">Things to try</h2><p>Set it up, guess what happens, then open the result.</p><ol><li>Set γ = 0.5. What is the top speed, and about how many steps for a distance of 1?<br><button type="button" data-set='{"gamma":0.5}'>Set it up</button><details><summary>Show what happens</summary><p>The top speed is push ÷ (1 − 0.5) = 2 × the walker’s step, so a bit over 5,000 steps (5,001 in this run).</p></details></li><li>Set γ = 0.99. Does the bar chart level off sooner or later than at 0.9?<br><button type="button" data-set='{"gamma":0.99}'>Set it up</button><details><summary>Show what happens</summary><p>Later: here it never levels off before the finish. The top speed is 100 × the push, but each step closes only a hundredth of the gap to it. The ball covers the distance of 1 in 184 steps, still speeding up, with v at about 84 pushes.</p></details></li><li>Set γ = 0. What does the ball turn into?<br><button type="button" data-set='{"gamma":0}'>Set it up</button><details><summary>Show what happens</summary><p>The walker: v is just the push every step, and 10,000 steps are needed. With γ = 0.9 it is 1,009, about a tenth.</p></details></li></ol></section>
+<footer><ul><li><a href="https://github.com/Kinvecta/how-llms-work/tree/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck">Back to the Episode 11 page</a></li><li><a href="https://youtu.be/eEh0VeqEbX4" target="_blank" rel="noopener">Watch Episode 11 on YouTube</a></li><li><a href="https://github.com/Kinvecta/how-llms-work/tree/main/Episode%2012%20-%20Momentum%2C%20by%20Hand">Back to the Episode 12 page</a></li><li><a href="https://youtu.be/NdmZ15SWEsU" target="_blank" rel="noopener">Watch Episode 12 on YouTube</a></li><li><a href="index.html">All the playgrounds</a></li></ul>
+<p>Part of <em>How Large Language Models Work: From Math to Transformers</em>. Everything runs in your browser. Nothing is sent anywhere.</p></footer>
+</div><script>
+'use strict';
+const $=s=>document.querySelector(s),nf=new Intl.NumberFormat('en-US');
+const COL={gold:'#FFC400',steel:'#8FB4E8',coral:'#FF4D3D',mut:'#b4c2d6',grid:'rgba(255,255,255,.13)',txt:'#ffffff'};
+const RM=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):null;
+function fmt(v,d){d=d||4;if(v===0||Object.is(v,-0))return '0';if(!isFinite(v))return v>0?'huge':v<0?'-huge':'?';const a=Math.abs(v);
+ if(a>=1e7||a<1e-4)return v.toExponential(2).replace('e+','e');return Number(v.toPrecision(d)).toString();}
+const fint=n=>nf.format(n);
+function sizeCanvas(c){const r=c.getBoundingClientRect(),d=window.devicePixelRatio||1,w=Math.max(10,Math.round(r.width*d)),h=Math.max(10,Math.round(r.height*d));
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h;}const x=c.getContext('2d');x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,r.width,r.height);return {x:x,w:r.width,h:r.height};}
+function mk(b){return {X:v=>b.x+(v-b.x0)/(b.x1-b.x0)*b.w,Y:v=>b.y+b.h-(v-b.y0)/(b.y1-b.y0)*b.h};}
+function T(x,s,px,py,col,al,sz){x.fillStyle=col||'#fff';x.textAlign=al||'left';x.font=(sz||12)+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';x.fillText(s,px,py);}
+function frame(x,b){x.strokeStyle=COL.grid;x.lineWidth=1;x.strokeRect(b.x+.5,b.y+.5,b.w,b.h);}
+function line(x,pts,col,lw,dash){x.strokeStyle=col;x.lineWidth=lw||2;x.setLineDash(dash||[]);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();x.setLineDash([]);}
+function dot(x,px,py,r,col,ring){x.fillStyle=col;x.beginPath();x.arc(px,py,r,0,7);x.fill();if(ring){x.strokeStyle='#0A1A2F';x.lineWidth=2;x.stroke();}}
+/* the walker is drawn as a square, the ball as a round dot, so they differ by shape as well as colour */
+function sq(x,px,py,r,col){x.fillStyle=col;x.beginPath();x.rect(px-r*.85,py-r*.85,r*1.7,r*1.7);x.fill();x.strokeStyle='#0A1A2F';x.lineWidth=2;x.stroke();}
+const CLAMP=v=>Math.max(-1e4,Math.min(1e4,v));
+const S={},DEF={},CT={},P={k:0,n:0,run:false,last:0,acc:0,hold:0,raf:0,sim:null,draw:null,end:null,asked:false};
+function ctl(key,def,o){o=o||{};const el=$('#c-'+key);CT[key]={el:el,o:o};DEF[key]=def;S[key]=def;
+ el.addEventListener('input',()=>{S[key]=o.from?o.from(el.value):parseFloat(el.value);show(key);rebuild();});}
+function show(key){const c=CT[key],o=c.o;c.el.value=o.to?o.to(S[key]):S[key];const out=$('#o-'+key);
+ if(out){out.textContent=o.fmt?o.fmt(S[key]):fmt(S[key]);c.el.setAttribute('aria-valuetext',out.textContent);}}
+function setAll(obj){Object.assign(S,obj);for(const k in CT)show(k);rebuild();}
+function isDef(){for(const k in DEF)if(S[k]!==DEF[k])return false;return true;}
+function stop(){P.run=false;cancelAnimationFrame(P.raf);const b=$('#bRun');b.textContent='Run';b.setAttribute('aria-pressed','false');}
+function setK(k){P.k=Math.max(0,Math.min(P.n,Math.round(k)));P.draw(P.k);const done=P.k>=P.n&&P.n>0;
+ if(done){const g=P.end();$('#status').textContent=g.msg||'';cmpGuess(g);}else{$('#status').textContent='';$('#guessout').textContent='';}}
+function cmpGuess(g){const o=$('#guessout'),v=$('#guess').value.trim();if(v===''){o.textContent='';return;}
+ if(!isDef()){o.textContent='Your guess was for the starting settings. Press “Restore default settings”, then “Skip to the end”, to check it.';return;}
+ const a=parseFloat(v),b=g.val;if(isNaN(a)){o.textContent='Type a number to compare with the run.';return;}
+ if(b==null){o.textContent='You guessed '+fmt(a)+'. '+(g.msg||'');return;}
+ const ok=Math.abs(a-b)<=Math.max(g.tol||0,Math.abs(b)*0.05);o.textContent='You guessed '+fmt(a)+'. The run gives '+fmt(b)+'. '+(ok?'Spot on, or close.':'Not this time: look at the live numbers to see why.');}
+function gate(){if(P.asked||$('#guess').value.trim()!==''||!isDef())return true;P.asked=true;
+ $('#nudge').textContent='Make your guess first: type it in the box. Or press the button again to just watch.';$('.predict').classList.add('ask');
+ $('.predict').scrollIntoView({block:'nearest'});$('#guess').focus({preventScroll:true});return false;}
+function tick(t){if(!P.run)return;const dt=Math.min(100,t-P.last);P.last=t;P.acc+=dt*Math.max(3,P.n/10)/1000;
+ if(RM&&RM.matches){P.hold+=dt;if(P.hold<300){P.raf=requestAnimationFrame(tick);return;}P.hold=0;}
+ const w=Math.floor(P.acc);P.acc-=w;if(w>0)setK(P.k+w);if(P.k>=P.n){stop();return;}P.raf=requestAnimationFrame(tick);}
+function rebuild(){stop();P.sim=simulate(S);P.n=P.sim.n;P.k=0;setK(0);}
+function bind(){
+ $('#bStep').onclick=()=>{if(!gate())return;stop();setK(P.k+1);};
+ $('#bRun').onclick=()=>{if(P.run){stop();return;}if(!gate())return;if(P.k>=P.n)setK(0);P.run=true;P.acc=0;P.hold=0;P.last=performance.now();$('#bRun').textContent='Pause';$('#bRun').setAttribute('aria-pressed','true');P.raf=requestAnimationFrame(tick);};
+ $('#bSkip').onclick=()=>{if(!gate())return;stop();setK(P.n);};
+ $('#bReset').onclick=()=>{stop();setK(0);};
+ $('#bDef').onclick=()=>{setAll(Object.assign({},DEF));};
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{setAll(JSON.parse(b.dataset.set));$('#main').scrollIntoView({block:'nearest'});});
+ $('#guess').addEventListener('input',()=>{$('#nudge').textContent='';$('.predict').classList.remove('ask');$('#guessout').textContent='';if(P.k>=P.n)setK(P.k);});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+ const redraw=()=>P.draw&&P.draw(P.k);
+ if(window.ResizeObserver){const ro=new ResizeObserver(redraw);ro.observe($('#main'));ro.observe($('#trace'));}
+ else window.addEventListener('resize',redraw);
+}
+
+
+const PUSH=1,DIST=10000,TOL=1e-9; // units of one ten-thousandth
+function flatRun(gamma){const v=[0],T=[0];let vv=0,t=0,k=0;while(t<DIST-TOL&&k<400000){vv=gamma*vv+PUSH;t+=vv;k++;v.push(vv);T.push(t);}return {v:v,T:T,n:k};}
+function simulate(s){const b=flatRun(s.gamma);return {b:b,wn:DIST,n:Math.max(b.n,DIST)};}
+ctl('gamma',0.9,{fmt:v=>v.toFixed(2)});
+const dec=u=>fmt(u*1e-4,3);
+P.draw=function(k){
+ const B=P.sim.b,bk=Math.min(k,B.n),g=S.gamma,top=PUSH/(1-g);
+ let c=sizeCanvas($('#main')),x=c.x,w=c.w,h=c.h,fs=Math.max(11,Math.min(13,w/40));
+ const lx=60,lw=w-lx-14;
+ const lane=(y,col,dist,name,shape)=>{x.fillStyle='rgba(255,255,255,.08)';x.fillRect(lx,y,lw,22);x.fillStyle=col;x.globalAlpha=.55;x.fillRect(lx,y,lw*Math.min(1,dist/DIST),22);x.globalAlpha=1;const px=lx+lw*Math.min(1,dist/DIST);if(shape)sq(x,px,y+11,9,col);else dot(x,px,y+11,9,col,true);T(x,name,lx-8,y+16,col,'right',fs);};
+ const y0=Math.max(fs+14,h/2-44);T(x,'distance 0',lx,y0-8,COL.mut,'left',fs);T(x,'1',lx+lw,y0-8,COL.mut,'right',fs);
+ lane(y0,COL.steel,Math.min(k,DIST),'walker',1);lane(y0+40,COL.gold,B.T[bk],'ball',0);
+ T(x,'Walker: one push per step. Ball: builds speed.',lx,y0+86,COL.mut,'left',fs);
+ // bars
+ c=sizeCanvas($('#trace'));x=c.x;w=c.w;h=c.h;
+ const t={x:40,y:12,w:w-54,h:h-40,x0:0,x1:1,y0:0,y1:Math.max(top*1.18,1.3)},u=mk(t);
+ const W=g>0?Math.min(B.n,Math.ceil(5/(1-g))):40,cnt=Math.min(W,60),stride=Math.max(1,Math.ceil(W/cnt)),bw=t.w/cnt;
+ line(x,[[t.x,u.Y(top)],[t.x+t.w,u.Y(top)]],COL.coral,1.5,[6,5]);
+ for(let j=0;j<cnt;j++){const st=1+j*stride;if(st>k||st>B.n)break;const val=B.v[st];x.fillStyle=COL.gold;x.fillRect(t.x+j*bw+1,u.Y(val),Math.max(1,bw-2),u.Y(0)-u.Y(val));}
+ frame(x,t);
+ [0,top].forEach(q=>T(x,fmt(q,3),t.x-5,u.Y(q)+4,COL.mut,'right',fs));T(x,'1',t.x-5,u.Y(1)+4,COL.steel,'right',fs);
+ if(top>=1.6)T(x,'top speed = push ÷ (1 − γ) = '+fmt(top,3),t.x+t.w-4,u.Y(top)-5,COL.coral,'right',fs);
+ line(x,[[t.x,u.Y(1)],[t.x+t.w,u.Y(1)]],COL.steel,2);{const lab=top<1.6?'top speed '+fmt(top,3)+' (dashed), walker’s step 1':'walker’s step = the push = 1',ly=u.Y(1)-6;x.font=fs+'px system-ui,sans-serif';const tw=x.measureText(lab).width;x.fillStyle='rgba(0,8,20,.85)';x.fillRect(t.x+2,ly-fs,tw+8,fs+4);T(x,lab,t.x+6,ly,COL.steel,'left',fs);}
+ T(x,'ball’s speed v at steps 1, '+(1+stride)+', … (in pushes)',t.x+t.w/2,t.y+t.h+18,COL.mut,'center',fs);
+ const v=B.v[bk];
+ $('#r-step').textContent=fint(k);$('#r-wdist').textContent=dec(Math.min(k,DIST));$('#r-bdist').textContent=dec(B.T[bk]);
+ $('#r-v').textContent=fmt(v,4)+(v===1?' push = ':' pushes = ')+fmt(v*1e-4,3);$('#r-top').textContent=fmt(top,4)+' × the push';
+ $('#r-ratio').textContent=fmt(top,3)+' × the walker’s step';
+ $('#r-wsteps').textContent=k>=DIST?fint(DIST):'not there yet';$('#r-bsteps').textContent=k>=B.n?fint(B.n):'not there yet';
+ $('#main').setAttribute('aria-label','Race over a distance of 1. Walker at '+dec(Math.min(k,DIST))+', ball at '+dec(B.T[bk])+' after '+k+' steps.');
+};
+P.end=function(){const b=P.sim.b;return {val:b.n,tol:1,msg:'The walker needed 10,000 steps. The ball needed '+fint(b.n)+'.'};};
+bind();setAll({});
+
+</script></body></html>

@@ -1,0 +1,89 @@
+Tres palabras. Gato. Tapete. Cansado. ¿Cuáles dos se parecen más?
+
+Seguramente dijiste gato y tapete. Dos cosas que puedes tocar, una encima de la otra. Cansado es un sentimiento. Ahora hazle la misma pregunta a un modelo de lenguaje. No tiene una entrada de diccionario para "parecerse". No tiene una definición de "gato". Lo que tiene es una lista de números para cada palabra, y un cálculo que convierte dos de esas listas en una sola puntuación.
+
+Al terminar este episodio vas a poder hacer ese cálculo a mano, decir exactamente qué mide, y saber los dos lugares donde te miente sin que te des cuenta.
+
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 2: vectores.
+
+Hoy son cuatro partes. Qué es un vector, y las dos formas de leerlo. El producto punto y la norma, las dos medidas sobre las que se construye todo lo demás. La similitud coseno, la puntuación que dice "se parecen". Y luego, dónde se rompe: una analogía famosa que es menos confiable de lo que parece, y un mito sobre estar "cerca en el espacio". Cada número que vas a ver está en un notebook, o cuaderno, complementario que puedes correr tú mismo. El enlace está en la descripción.
+
+Parte 1. Un vector es una lista ordenada de números. Esa es toda la definición. Vamos a escribir los vectores con letras minúsculas, a y b, y la cantidad de entradas es la dimensión, que escribimos d.
+
+Aquí está nuestro gato. Tres números: 1, 1, 0. Esa lista se puede leer de dos formas. Como un punto: avanza un paso sobre el primer eje, uno sobre el segundo, nada sobre el tercero, y marca el lugar. O como una flecha, desde el origen hasta ese punto. Los mismos números, dos imágenes. El punto te dice dónde vive la palabra. La flecha te dice hacia dónde apunta, y vamos a usar las dos.
+
+Tapete es 1, 0, 0: un paso sobre el primer eje y nada más. Cansado es 0, 0, 1: todo sobre el tercer eje. Tres palabras, tres flechas, y d = 3.
+
+Antes de seguir, una advertencia honesta. Nuestro gato tiene tres números, y los escogí a mano para que los dibujos quepan en la pantalla. Los vectores de palabras reales no se parecen en nada a eso. El artículo de word2vec, de 2013, probó vectores desde 20 dimensiones hasta 1,000. Los modelos de los que oyes hablar, BERT, GPT-2, usan 768 números por token.
+
+Y nadie escribe esos números a mano. Se aprenden del texto, con el proceso de entrenamiento que vamos a construir en los próximos diez episodios. Así que cada flecha que dibujo hoy es un apoyo didáctico. No existe una imagen de 768 dimensiones. La aritmética, eso sí, es exactamente la misma, solo que con listas más largas.
+
+Parte 2: el producto punto. Toma dos vectores del mismo largo. Multiplica las entradas que se corresponden, primera con primera, segunda con segunda, tercera con tercera. Luego suma los resultados. Eso es todo. Escrito: a · b = Σᵢ aᵢ bᵢ.
+
+Gato es 1, 1, 0. Tapete es 1, 0, 0. 1 × 1 es 1. 1 × 0 es 0. 0 × 0 es 0. Súmalos: gato · tapete es 1.
+
+Ahora gato y cansado. Cansado es 0, 0, 1. 1 × 0, 1 × 0, 0 × 1. Puros ceros. Gato · cansado es 0. Ya hay una diferencia. Quédate con esos dos números.
+
+Entonces, ¿qué significa ese número? Aquí está la versión geométrica de la misma fórmula. Si φ es el ángulo entre las dos flechas, entonces a · b = ‖a‖ ‖b‖ cos φ: el largo de a, por el largo de b, por el coseno de φ.
+
+Léelo como una proyección. Deja caer una flecha en línea recta sobre la otra. El producto punto es hasta dónde llega esa sombra a lo largo de la primera flecha, por el largo de la primera flecha. Y el signo te dice la relación. Si apuntan más o menos hacia el mismo lado: positivo. Perpendiculares: cero. Si apuntan en sentidos contrarios: negativo. Cuando lleguemos a la atención, en el episodio 17, esa sola frase es todo el mecanismo.
+
+Esta es la imagen que tengo en la cabeza. Saca las dos flechas afuera, al mediodía. El sol está tan lejos que sus rayos llegan paralelos, así que cada punto cae en línea recta al suelo. Acuesta la primera flecha sobre el suelo. La segunda flecha proyecta una sombra sobre ella.
+
+La sombra es la proyección. Su largo, con signo más o menos según hacia dónde caiga, por el largo de la flecha que está en el suelo, es el producto punto. ¿Por qué el sol y no una linterna? Una linterna es un punto de luz, así que sus sombras se estiran entre más lejos la sostengas. Las del sol no. La luz paralela es lo que mantiene honesta la geometría, y el producto punto es luz paralela.
+
+Una medida más: la norma. La norma de un vector es su largo, y el producto punto te la da gratis. Haz el producto punto de un vector consigo mismo y saca la raíz cuadrada. ‖a‖ = √(a · a).
+
+Gato: 1² + 1² + 0² = 2. Raíz cuadrada de 2, más o menos 1.41. Tapete: 1, 0, 0. Norma 1. Cansado: norma 1. Tres flechas, dos largos. Y ese largo está a punto de causar un problema.
+
+Parte 3: la similitud coseno. El producto punto mezcla dos cosas: dirección y largo. Si solo quieres la dirección, quita los largos dividiendo. cos φ = a · b / (‖a‖ ‖b‖).
+
+El resultado siempre cae entre −1 y 1. 1 significa que las flechas apuntan hacia el mismo lado. 0 significa perpendiculares. −1 significa opuestas. Y ya no le importa qué tan larga sea cada flecha.
+
+Nuestros números. Gato y tapete: 1 / (1.41 × 1). Más o menos 0.71. Eso es un ángulo de 45°. Gato y cansado: 0 dividido entre lo que sea es 0. 90°. Gato y tapete se inclinan uno hacia el otro. Gato y cansado están en ángulo recto.
+
+Ahora, la prueba que muestra por qué importa la división. Hagamos un vector nuevo, gato prima (gato′): 3, 3, 0. Apunta exactamente hacia donde apunta gato. Solo es tres veces más largo. Tal vez la palabra apareció más seguido en el entrenamiento. Tal vez es otra escala. No importa.
+
+gato′ · tapete: 3 × 1, 3 × 0, 0. 3. El producto punto se triplicó. Nada del significado cambió, y la puntuación se triplicó. Si el producto punto fuera nuestra puntuación de similitud, una flecha más larga parecería un significado más cercano.
+
+Ahora el coseno. 3, dividido entre la norma de gato′, que es 3√2, por 1. 3 / 3√2. 0.71. Exactamente lo que era. El coseno vio la misma dirección y dio la misma respuesta. Esa es toda la razón por la que el coseno, y no el producto punto tal cual, se volvió la forma estándar de preguntar "qué tanto se parecen".
+
+Entonces, esto es lo que nos dice el Laboratorio de matemáticas. Gato y tapete comparten un eje, el eje de "cosa concreta" que yo inventé, así que sus flechas se inclinan hacia el mismo lado y su coseno es alto. Gato y cansado no comparten ningún eje, así que quedan en ángulo recto, coseno 0.
+
+Pero recuerda, yo les puse nombre a esos ejes. Un modelo real nunca lo hace. Aprende unos cuantos cientos de direcciones a partir del texto, y nada las etiqueta como "ser vivo" o "sentimiento". Las direcciones son simplemente lo que haya servido para predecir el siguiente token. Eso es lo que hace notable la siguiente parte, y también lo que la hace frágil.
+
+Si esta es la explicación más clara del producto punto que has visto, suscríbete o sígueme. Toda la serie está construida así, una pieza a la vez.
+
+Parte 4: ¿de dónde sale la estructura, y dónde se rompe? La idea detrás de los vectores de palabras aprendidos es sesenta años más vieja que los modelos. El lingüista Zellig Harris propuso en 1954 que las palabras que aparecen en contextos parecidos tienden a tener significados parecidos. Se llama la hipótesis distribucional.
+
+Los modelos de vectores son esa hipótesis convertida en números. Las palabras que siguen apareciendo en la misma compañía terminan apuntando hacia el mismo lado. Una revisión de 2010, de Turney y Pantel, reporta que la forma más popular de comparar dos de estos vectores es, justamente, el coseno. Y cuando los autores de word2vec listan los vecinos más cercanos de una palabra, también los ordenan por coseno. Así que los vecinos de gato son las palabras que siguieron apareciendo donde aparecía gato.
+
+Luego llegó el resultado que todos recuerdan. En 2013, Mikolov, Yih y Zweig, con palabras en inglés, tomaron el vector de rey, le restaron hombre, le sumaron mujer, y encontraron que el resultado cae muy cerca de reina. Imagina un paralelogramo. La flecha de hombre a mujer, deslizada para que empiece en rey, apunta a reina.
+
+El método es sencillo: calcula mujer − hombre + rey, y luego devuelve la palabra cuyo vector tenga el coseno más alto con ese punto. Se basa en un supuesto. Cada par de palabras que comparte una relación, de masculino a femenino, está separado más o menos por el mismo desplazamiento. Y recuerda: esto es una caricatura en 2-D de vectores que tienen cientos de dimensiones.
+
+Ahora, la letra chiquita, porque este resultado se exagera. Incluso en el artículo original, el modelo contestó bien casi el 40% de 8,000 preguntas sintácticas. Impresionante para 2013. No es magia.
+
+Trabajos posteriores cuestionaron la prueba misma. Tal Linzen argumentó en 2016 que la prueba basada en el coseno mezcla dos cosas: si los desplazamientos de verdad son consistentes, y qué palabras resultan ser vecinas del objetivo. Y en 2017, Rogers, Drozd y Li argumentaron que el método del desplazamiento se apoya en la simple similitud entre vectores, así que parte de lo que parece razonamiento sobre relaciones es la similitud haciendo el trabajo. El paralelogramo es un patrón real. No es una ley.
+
+Lo que nos lleva al mito: vectores cercanos quieren decir significados parecidos. Los argumentos a favor son todo lo que acabamos de ver. Contextos parecidos, vectores parecidos, el coseno encuentra a los vecinos.
+
+Ahora, los argumentos en contra. Kawin Ethayarajh se asomó dentro de GPT-2 en 2019 y encontró que en su última capa, dos palabras al azar tienen, en promedio, una similitud coseno casi perfecta. Palabras al azar.
+
+En 2021, Timkey y van Schijndel descubrieron por qué. Un número pequeño de dimensiones rebeldes, muchas veces solo de 1 a 3 de 768, dominan la medida. Unas cuantas coordenadas enormes aplastan todo lo demás, y el coseno lee dos palabras sin relación como casi idénticas.
+
+Así que la similitud coseno es una regla de medir útil, pero en algunos modelos unas cuantas coordenadas grandes la pueden doblar. Estar cerca es una tendencia. No es una garantía.
+
+Vamos a juntarlo todo. Las palabras se vuelven vectores: listas ordenadas de números, que se leen como puntos o flechas. El producto punto multiplica las entradas que se corresponden y suma, y mide la alineación escalada por el largo. La norma es el largo de un vector, la raíz cuadrada de su producto punto consigo mismo. La similitud coseno quita los largos dividiendo y se queda solo con la dirección.
+
+Los contextos parecidos tienden a producir vectores parecidos, y de ahí sale el resultado de la analogía. Y el coseno es una aproximación con fallas conocidas, así que toma una puntuación alta como una pista, no como un veredicto. Todo lo demás en esta serie, incluida la atención, va a regresar a una de estas cuatro ideas.
+
+Una pregunta para que te la lleves, con nuestros vectores de juguete. Primera: ¿qué par tiene el coseno más grande, gato y tapete, o gato y cansado? Segunda: si cambiamos gato por gato′, (3, 3, 0), ¿qué cantidad cambia: el producto punto con tapete, o el coseno con tapete? Pausa el video aquí si quieres resolverlo. Tienes todo lo que necesitas: los tres vectores, el producto punto, la norma y la fórmula del coseno.
+
+Aquí está la respuesta. Gato y tapete, 0.71 contra 0. Y cuando gato se vuelve gato′, el producto punto con tapete cambia, de 1 a 3. El coseno se queda en 0.71. Si te salieron las dos, ya entiendes el cálculo sobre el que se construye cada búsqueda por similitud, cada base de datos de embeddings, o vectores de representación, y cada cabeza de atención.
+
+Esto es lo que puedes probar esta semana. Uno: haz en papel los tres productos punto de hoy, sin calculadora. Dos: abre el notebook complementario y cambia un eje de gato. Fíjate qué números se mueven y cuáles no. Tres: busca dos palabras que dirías que no tienen relación y dales vectores que aun así saquen un coseno alto. Es más fácil de lo que debería, y esa es la lección. El error que hay que evitar: leer una puntuación de coseno como una puntuación de significado. Es un ángulo. Nada más.
+
+La próxima vez, episodio 3. Tomamos todos los vectores de palabras de una oración y los apilamos en una tabla. Esa tabla es una matriz, y una matriz es una máquina: entran números, salen números transformados. Cada capa de un transformer es una de esas máquinas.
+
+Así que cuéntame en los comentarios: ¿qué dos palabras probarías primero, y qué coseno esperas? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 3, y ahí nos vemos.

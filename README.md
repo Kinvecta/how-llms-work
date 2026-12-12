@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#start-here">start here</a> | <a href="#course">course</a> | <a href="#video-tutorials">videos</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#how-it-works">how it works</a> | <a href="docs/glossary.md">glossary</a> | <a href="#faq">FAQ</a>
+  <a href="#start-here">start here</a> | <a href="#practice-and-play">practice</a> | <a href="#course">course</a> | <a href="#video-tutorials">videos</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#how-it-works">how it works</a> | <a href="docs/glossary.md">glossary</a> | <a href="#faq">FAQ</a> | <a href="es/README.md">español</a>
 </p>
 
 <br>
@@ -35,6 +35,7 @@
 
 - [hello](#hello)
 - [start here](#start-here)
+- [practice and play](#practice-and-play)
 - [course](#course)
 - [how it works](#how-it-works)
   - [the series at a glance](#the-series-at-a-glance)
@@ -68,6 +69,7 @@
 - **Plain words first**, with a picture you already know; then a **Math Lab** with the full derivation for anyone who wants it
 - **A companion notebook for every episode** that reproduces every number on screen, with an `assert` on each one, and runs in Colab with no install
 - **A research brief with sources** for every claim, and a [glossary](docs/glossary.md) of the key terms and symbols so far, each fixed once for the whole series
+- **Practice for every episode**: a pencil-and-paper [worksheet and a one-page summary](#practice-and-play) for Episodes 1 to 12, and five [interactive playgrounds](https://kinvecta.github.io/how-llms-work/interactive/) for gradient descent and momentum
 - **One running sentence**, "The cat sat on the mat because it was tired.", carried through all thirty-five episodes
 
 </td>
@@ -111,6 +113,20 @@ Each episode page has the key terms, the worked examples and check questions wit
 </td>
 </tr>
 </table>
+
+## practice and play
+
+Watching is not learning. Each published episode comes with things to do.
+
+| | What it is | Where |
+|---|---|---|
+| **Not sure where to start?** | Twelve one-minute checks and three ready-made paths | [Start where you are](docs/start-where-you-are.md) |
+| **Worksheets** | 7 or 8 pencil-and-paper problems per episode, with new numbers, a predict-first problem, a spot-the-mistake problem and full worked answers | `worksheet.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/worksheet.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/worksheet.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/worksheet.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/worksheet.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/worksheet.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/worksheet.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/worksheet.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/worksheet.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/worksheet.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/worksheet.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/worksheet.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/worksheet.md) |
+| **One-page summaries** | The big idea, the rule, the worked example and the mistake to avoid, on one page | `summary.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/summary.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/summary.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/summary.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/summary.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/summary.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/summary.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/summary.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/summary.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/summary.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/summary.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/summary.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/summary.md) |
+| **Interactive playgrounds** | Change the learning rate or the momentum and watch the walker and the ball: learning rate, stretched bowl, saddle, two valleys, flat stretch (Episodes 9 to 12) | [Open the playgrounds](https://kinvecta.github.io/how-llms-work/interactive/) · [source](docs/interactive/) |
+| **Read it on the web** | The whole course as a phone-friendly site, one clean link per episode | [kinvecta.github.io/how-llms-work](https://kinvecta.github.io/how-llms-work/) |
+| **En español** | Tráiler y episodios 1 a 6 en español de México: videos, páginas y transcripciones | [Edición en español](es/README.md) · [lista de reproducción](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug) |
+| **Take part** | Post your predictions and worked answers, report a mistake | [Community](docs/community.md) |
 
 ## course
 
@@ -368,7 +384,7 @@ python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipy
 # PASS  Episode 01 - What an LLM Really Is/notebook.ipynb
 ```
 
-`check_notebooks.py` runs each notebook top to bottom. Every number that appears in an episode is checked with an `assert`, so a pass means the code still reproduces the video. `--fast` skips the notebooks that download model weights or data (Episode 1 and Episodes 15–20); CI runs those on every push to `main` and once a week.
+`check_notebooks.py` runs each notebook top to bottom. Every number that appears in an episode is checked with an `assert`, so a pass means the code still reproduces the video. `--fast` skips the notebooks that download model weights or data (Episode 1 and Episodes 15–20); CI runs those once a week and on demand.
 
 | Next step | Where |
 |---|---|
@@ -434,6 +450,12 @@ Yes. The course content is CC BY 4.0, so you can present, adapt and share it wit
 Probably not. A library update can shift a probability in the last decimal place. Check your versions against [requirements.txt](requirements.txt). If it still fails, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose) with the output.
 </details>
 
+<details>
+<summary><b>Is AI used to make the course?</b></summary>
+
+Yes, and it is disclosed on every video. The episodes are narrated in Mark's own voice through an AI voice clone (ElevenLabs). Scripts, animation and research are produced with AI assistance and checked against the sources listed in each research brief. The worksheets, summaries, playgrounds and this site were built the same way: drafted with AI assistance, then reviewed, with every number recomputed in code.
+</details>
+
 ## built with this course
 
 Used the series in a class, a study group, or to build something? Share it in [Discussions → Show and tell](https://github.com/Kinvecta/how-llms-work/discussions/categories/show-and-tell). Please don't post secrets or anyone's personal data. The repository isn't actively maintained, so posts are read on a best-effort basis.
@@ -453,7 +475,9 @@ Used the series in a class, a study group, or to build something? Share it in [D
 | [`notebooks/`](notebooks/) | Companion notebooks for Episodes 13–20, ready ahead of their videos |
 | [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
 | [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) for Episodes 1–12, and the README's images |
-| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts, and `check_links.py`, which checks that every relative link points at a real file |
+| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts, and `check_links.py`, which checks that every relative link points at a real file; `build_site.py` and `build_handouts.py`, which build the course website and the printable worksheet PDFs; `make_releases.sh`, which creates one GitHub release per episode |
+| [`docs/`](docs/) | The glossary, [start where you are](docs/start-where-you-are.md), the [community guide](docs/community.md), [release notes](docs/releases/), and the [interactive playgrounds](docs/interactive/) |
+| [`es/`](es/) | The Spanish edition: episode pages, transcripts and glossary for the trailer and Episodes 1 to 6 |
 | [`requirements.txt`](requirements.txt) | Pinned versions of everything the notebooks import |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CITATION.cff`](CITATION.cff) | How to report an error, how to report a vulnerability, how to cite the course |
 
@@ -479,7 +503,7 @@ This repository accompanies the videos. Episodes are added as they are released,
 - **Pull requests and issues may not get a response.** Fork the repository if you need changes.
 - **The notebooks download public model weights** from the Hugging Face Hub. Load weights only from sources you trust.
 
-Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks on every push to `main` and once a week), a check of every relative link, a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks once a week and on demand), a check of every relative link, a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## license
 

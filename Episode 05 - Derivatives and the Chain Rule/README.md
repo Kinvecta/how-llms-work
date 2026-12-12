@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/gYxNFd3bLk8"><img src="thumbnail.png" width="560" alt="Watch Episode 5: Derivatives and the Chain Rule"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/_1gPsO11-Ek) · [página del episodio en español](../es/Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/)
+
 **Length:** 13:09 · **Part I:** Foundations · **Math:** f′(z), the power rule, the quotient rule and the calculus chain rule · **Code:** NumPy and matplotlib, runs anywhere
 
 A hiker stands on a mountainside in thick fog. No map, no view of the valley, only the tilt of the ground under her boots. That one feeling, the tilt, is how a language model learns, and it has a name: the derivative. Episode 4 left mat's surprisal at 1.204 nats; this episode, part 1 of Calculus for Learning, finds which way to nudge the model to make it smaller, and by how much. Every step is worked by hand: a slope the slow way, the power rule proved instead of memorized, the quotient rule written out, and the calculus chain rule pushed all the way through a real softmax to a slope of −0.70.
@@ -32,6 +36,8 @@ A hiker stands on a mountainside in thick fog. No map, no view of the valley, on
 
 **A slope the slow way: f(z) = z² at z = 3** (f(3) = 9).
 
+Watch this part: [2:22 By hand: a slope the slow way](https://youtu.be/gYxNFd3bLk8?t=142)
+
 | Step | New value | Change | Slope | = 2z + step |
 |---|---|---|---|---|
 | 1 | f(4) = 16 | 16 − 9 = 7 | 7 ÷ 1 = **7** | 6 + 1 |
@@ -41,11 +47,19 @@ A hiker stands on a mountainside in thick fog. No map, no view of the valley, on
 
 **The power rule, proved.** (z + Δ)² = z² + 2zΔ + Δ². Subtract z²: the change is 2zΔ + Δ². Divide by Δ: **2z + Δ**. As Δ → 0, the slope is 2z; at z = 3, 6.
 
+Watch this part: [3:11 Proof in 3 lines: why z² has slope 2z](https://youtu.be/gYxNFd3bLk8?t=191)
+
 Surprisal's slope at p = 0.30 is −1 ÷ 0.30 = −3.33. Nudge p to 0.32: the prediction 1.204 − 0.02 × 3.33 ≈ 1.137; the true −ln 0.32 = 1.139. Off by 0.002.
+
+Watch this part: [4:22 The slope of surprisal, −ln p](https://youtu.be/gYxNFd3bLk8?t=262) · [4:43 Predict, then measure](https://youtu.be/gYxNFd3bLk8?t=283)
 
 **The calculus chain rule.** Tiny example first: g(z) = 3z, f(u) = u², at z = 1, so g = 3, g′ = 3, f′(3) = 6, and 6 × 3 = **18**. The long way: f(g(z)) = 9z², derivative 18z, at 1: 18.
 
+Watch this part: [5:13 The calculus chain rule](https://youtu.be/gYxNFd3bLk8?t=313) · [5:53 By hand: a tiny chain](https://youtu.be/gYxNFd3bLk8?t=353)
+
 **Math Lab: through softmax.** z is the score for mat; R = 0.20 + 0.15 + 0.35 = 0.70 is held fixed; g(z) = eᶻ ÷ (eᶻ + R) and f(p) = −ln p. Start at z = ln 0.30, so g = 0.30 (Episode 1's probabilities are illustrative).
+
+Watch this part: [7:07 Math Lab: the outer and inner links](https://youtu.be/gYxNFd3bLk8?t=427) · [7:36 Where p(1 − p) comes from: the quotient rule](https://youtu.be/gYxNFd3bLk8?t=456) · [9:28 Multiply the links: −0.70](https://youtu.be/gYxNFd3bLk8?t=568) · [10:04 Testing the prediction, small and big](https://youtu.be/gYxNFd3bLk8?t=604)
 
 | Link | Work | Result |
 |---|---|---|
@@ -71,6 +85,40 @@ Surprisal's slope at p = 0.30 is −1 ÷ 0.30 = −3.33. Nudge p to 0.32: the pr
 | Calculus chain rule | d/dz f(g(z)) = f′(g(z)) · g′(z): multiply the effects along a chain. Not the chain rule of probability |
 | Surprisal slope | d/dp (−ln p) = −1/p |
 | Softmax slope, p(1 − p) | The slope of a softmax probability with respect to its own score |
+
+## Chapters
+
+<details>
+<summary>24 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/gYxNFd3bLk8?t=0) Intro, then: a hiker in the fog
+- [0:35](https://youtu.be/gYxNFd3bLk8?t=35) The tilt has a name: the derivative
+- [1:05](https://youtu.be/gYxNFd3bLk8?t=65) Two parts
+- [1:30](https://youtu.be/gYxNFd3bLk8?t=90) A speedometer: rate of change right now
+- [1:59](https://youtu.be/gYxNFd3bLk8?t=119) A derivative is a slope
+- [2:22](https://youtu.be/gYxNFd3bLk8?t=142) By hand: a slope the slow way
+- [3:11](https://youtu.be/gYxNFd3bLk8?t=191) Proof in 3 lines: why z² has slope 2z
+- [4:04](https://youtu.be/gYxNFd3bLk8?t=244) The power rule and the log rule
+- [4:22](https://youtu.be/gYxNFd3bLk8?t=262) The slope of surprisal, −ln p
+- [4:43](https://youtu.be/gYxNFd3bLk8?t=283) Predict, then measure
+- [5:13](https://youtu.be/gYxNFd3bLk8?t=313) The calculus chain rule
+- [5:53](https://youtu.be/gYxNFd3bLk8?t=353) By hand: a tiny chain
+- [6:24](https://youtu.be/gYxNFd3bLk8?t=384) The real chain: score → probability → surprisal
+- [7:07](https://youtu.be/gYxNFd3bLk8?t=427) Math Lab: the outer and inner links
+- [7:36](https://youtu.be/gYxNFd3bLk8?t=456) Where p(1 − p) comes from: the quotient rule
+- [8:16](https://youtu.be/gYxNFd3bLk8?t=496) Plug in, cancel, get 0.21
+- [8:57](https://youtu.be/gYxNFd3bLk8?t=537) It is just p(1 − p)
+- [9:28](https://youtu.be/gYxNFd3bLk8?t=568) Multiply the links: −0.70
+- [10:04](https://youtu.be/gYxNFd3bLk8?t=604) Testing the prediction, small and big
+- [10:46](https://youtu.be/gYxNFd3bLk8?t=646) Recap
+- [11:16](https://youtu.be/gYxNFd3bLk8?t=676) One question
+- [11:38](https://youtu.be/gYxNFd3bLk8?t=698) The answer
+- [12:07](https://youtu.be/gYxNFd3bLk8?t=727) Try this week
+- [12:41](https://youtu.be/gYxNFd3bLk8?t=761) Next: Part 2, the gradient
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 

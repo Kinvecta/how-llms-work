@@ -9,7 +9,9 @@ huggingface_hub==2.4.0
 safetensors==0.8.0
 tiktoken==0.14.0
 scikit-learn==1.9.1
-# Not pinned here: pandas and pyarrow. Only the Episode 20 get-ahead notebook uses them, and it installs them itself.
+# Used only by the Episode 20 get-ahead notebook (it reads the WikiText data file)
+pandas==3.1.2
+pyarrow==26.0.1
 # Run the notebooks from the command line (tools/check_notebooks.py)
 nbclient==0.11.0
 nbformat==5.11.1

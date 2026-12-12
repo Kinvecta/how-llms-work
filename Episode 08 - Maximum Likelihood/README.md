@@ -8,6 +8,8 @@
 
 Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take minus the log: 1.715. Divide by two: 0.857. That is exactly the loss Episode 7 found by averaging surprisals, but by a completely different road. It's not a coincidence: it's the reason the loss exists. Episode 7 met two losses, squared error for numbers and cross-entropy for words, and they looked like two separate choices. This episode, part 2 of What Learning Means, shows they are one idea wearing two outfits: maximum likelihood. Every step is worked by hand: the likelihood from the chain rule, why a computer can't just multiply (0.5¹⁰⁷⁵ rounds to zero), the four moves from likelihood to loss, the bell curve that hides the square in squared error (0.919, 1.419, and 3.257 versus 2.840 for Episode 7's two lines), and the fine print behind it all.
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
 ## What you'll learn
 
 - What the likelihood is: the probability the model gives to the data that actually happened, with the data fixed and the knobs θ turned
@@ -29,9 +31,44 @@ Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take 
 - One principle, two losses. Only the assumed distribution changes: Gaussian for a real number, categorical (the softmax output) for a word.
 - Dividing by N doesn't change the winner, but it sets the size of the loss and its gradient, which is why the step size η is set against the mean.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (23 chapters)</summary>
+
+- [0:00](https://youtu.be/u1bSbpKfF6g?t=0) Intro, then: two roads, one number
+- [0:38](https://youtu.be/u1bSbpKfF6g?t=38) Two losses, one idea
+- [0:57](https://youtu.be/u1bSbpKfF6g?t=57) Three parts
+- [1:23](https://youtu.be/u1bSbpKfF6g?t=83) The likelihood: how probable was what happened?
+- [1:43](https://youtu.be/u1bSbpKfF6g?t=103) The chain rule does the work: 0.18
+- [2:05](https://youtu.be/u1bSbpKfF6g?t=125) A second model: higher likelihood, lower loss
+- [2:30](https://youtu.be/u1bSbpKfF6g?t=150) Products shrink, logs add
+- [3:02](https://youtu.be/u1bSbpKfF6g?t=182) The log keeps the winner
+- [3:28](https://youtu.be/u1bSbpKfF6g?t=208) Divide by N, flip the sign: 0.857
+- [3:56](https://youtu.be/u1bSbpKfF6g?t=236) Negative log-likelihood is cross-entropy
+- [4:17](https://youtu.be/u1bSbpKfF6g?t=257) Numbers: the Gaussian noise assumption
+- [4:38](https://youtu.be/u1bSbpKfF6g?t=278) Where the square hides in the bell curve
+- [5:06](https://youtu.be/u1bSbpKfF6g?t=306) τ = 1 by hand: 0.919 and 1.419
+- [5:33](https://youtu.be/u1bSbpKfF6g?t=333) All three points: 3.257 vs 2.840
+- [6:06](https://youtu.be/u1bSbpKfF6g?t=366) One principle, two losses
+- [6:38](https://youtu.be/u1bSbpKfF6g?t=398) The fine print: four assumptions
+- [7:14](https://youtu.be/u1bSbpKfF6g?t=434) Myth: a low training loss means a good model
+- [7:37](https://youtu.be/u1bSbpKfF6g?t=457) Why ÷ N matters for the gradient
+- [8:05](https://youtu.be/u1bSbpKfF6g?t=485) Recap
+- [8:33](https://youtu.be/u1bSbpKfF6g?t=513) Your turn
+- [8:58](https://youtu.be/u1bSbpKfF6g?t=538) The answer
+- [9:33](https://youtu.be/u1bSbpKfF6g?t=573) Try this week
+- [10:07](https://youtu.be/u1bSbpKfF6g?t=607) Next: gradient descent
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **Two roads, one number** (Episode 7's two observed words, probabilities illustrative).
+
+<sub>Watch this part: [1:23 The likelihood: how probable was what happened?](https://youtu.be/u1bSbpKfF6g?t=83) · [1:43 The chain rule does the work: 0.18](https://youtu.be/u1bSbpKfF6g?t=103)</sub>
 
 | Road | Work | Result |
 |---|---|---|
@@ -39,6 +76,8 @@ Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take 
 | 2: average surprisals | (1.204 + 0.511) / 2 | **0.857** |
 
 **The likelihood, two models.**
+
+<sub>Watch this part: [2:05 A second model: higher likelihood, lower loss](https://youtu.be/u1bSbpKfF6g?t=125)</sub>
 
 | Model | Probabilities of the two words | Likelihood | Loss (Episode 7) |
 |:--:|:--:|:--:|:--:|
@@ -49,6 +88,8 @@ Higher likelihood, lower loss.
 
 **From likelihood to loss.**
 
+<sub>Watch this part: [2:30 Products shrink, logs add](https://youtu.be/u1bSbpKfF6g?t=150) · [3:02 The log keeps the winner](https://youtu.be/u1bSbpKfF6g?t=182) · [3:28 Divide by N, flip the sign: 0.857](https://youtu.be/u1bSbpKfF6g?t=208) · [3:56 Negative log-likelihood is cross-entropy](https://youtu.be/u1bSbpKfF6g?t=236)</sub>
+
 | Step | Work | Result |
 |---|---|---|
 | The problem | 0.5¹⁰⁰⁰ · 0.5¹⁰⁷⁵ in float64 | **≈ 9.33 × 10⁻³⁰²** (about 10⁻³⁰¹) · **0** |
@@ -58,6 +99,8 @@ Higher likelihood, lower loss.
 | Move 4: flip the sign | −(−0.857) | **0.857 = the loss** |
 
 **The Gaussian case, τ = 1** (Episode 7's dots (1, 2), (2, 4), (3, 5)).
+
+<sub>Watch this part: [4:17 Numbers: the Gaussian noise assumption](https://youtu.be/u1bSbpKfF6g?t=257) · [4:38 Where the square hides in the bell curve](https://youtu.be/u1bSbpKfF6g?t=278) · [5:06 τ = 1 by hand: 0.919 and 1.419](https://youtu.be/u1bSbpKfF6g?t=306) · [5:33 All three points: 3.257 vs 2.840](https://youtu.be/u1bSbpKfF6g?t=333)</sub>
 
 | Step | Work | Result |
 |---|---|---|
@@ -72,12 +115,16 @@ The constant is the same for both lines; only half the sum of squared errors dif
 
 **Two losses, one principle.**
 
+<sub>Watch this part: [6:06 One principle, two losses](https://youtu.be/u1bSbpKfF6g?t=366)</sub>
+
 | Output | Assumed distribution | Maximum likelihood gives |
 |---|---|---|
 | A real number | Gaussian noise, fixed τ | Mean squared error |
 | A word from the vocabulary | Categorical (the softmax output) | Cross-entropy |
 
 **Sum or mean.** The two-word sum, 1.715, has a gradient twice as big as the mean, 0.857 (N = 2). With millions of words, the sum's gradient would be millions of times bigger.
+
+<sub>Watch this part: [7:37 Why ÷ N matters for the gradient](https://youtu.be/u1bSbpKfF6g?t=457)</sub>
 
 ## Key terms
 

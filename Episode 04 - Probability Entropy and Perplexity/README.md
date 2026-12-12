@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/WAzPH6pRwUc"><img src="thumbnail.png" width="560" alt="Watch Episode 4: Probability, Entropy and Perplexity"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/eG2uJ_21SJU) · [página del episodio en español](../es/Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/)
+
 **Length:** 18:33 · **Part I:** Foundations · **Math:** softmax, −Σ p ln p, e to the average surprise · **Code:** NumPy and matplotlib, runs anywhere
 
 Two models finish "The cat sat on the…". One says mat 30%, floor 20%, sofa 15%. The other says sofa 97%. Both have a tallest bar, but one is far more sure of itself. In 1948 Claude Shannon defined the number that measures how sure, and language models are still graded with it. Episode 4 works every step by hand: the chain rule with GPT-2's real probabilities, softmax four times with every exponential written out, entropy term by term for three models, and perplexity for one token, two tokens and a whole sentence. Then the myth: a model can be 97% sure and still score a perplexity of 100.
@@ -33,6 +37,8 @@ Two models finish "The cat sat on the…". One says mat 30%, floor 20%, sofa 15%
 
 **Softmax of h = (0, 1, 2).**
 
+Watch this part: [4:20 By hand: softmax of (0, 1, 2)](https://youtu.be/WAzPH6pRwUc?t=260) · [5:34 The shift check: add 5 to every score](https://youtu.be/WAzPH6pRwUc?t=334) · [6:10 How real code does it](https://youtu.be/WAzPH6pRwUc?t=370)
+
 | Step | Work | Result |
 |---|---|---|
 | Exponentiate | e⁰ = 1 · e¹ = 2.718 · e² = 7.389 | |
@@ -43,6 +49,8 @@ Two models finish "The cat sat on the…". One says mat 30%, floor 20%, sofa 15%
 
 **Entropy, term by term** (probability × surprisal; Episode 1's probabilities are illustrative).
 
+Watch this part: [9:05 By hand: entropy, three models](https://youtu.be/WAzPH6pRwUc?t=545)
+
 | Model | Terms | H (nats) | H (bits) |
 |---|---|---|---|
 | Four equal outcomes | 4 × (0.25 × 1.386 = 0.347) | **1.386** | 2 |
@@ -50,6 +58,8 @@ Two models finish "The cat sat on the…". One says mat 30%, floor 20%, sofa 15%
 | Model B: sofa 0.97, the rest 0.01 | 0.030 + 3 × 0.046 | **≈ 0.17** | 0.24 |
 
 **Perplexity.**
+
+Watch this part: [12:48 By hand: perplexity of one token](https://youtu.be/WAzPH6pRwUc?t=768) · [13:50 By hand: GPT-2 on "on the"](https://youtu.be/WAzPH6pRwUc?t=830) · [14:26 The whole sentence: perplexity 48](https://youtu.be/WAzPH6pRwUc?t=866)
 
 | Text | Average surprisal | Perplexity |
 |---|---|---|
@@ -75,6 +85,45 @@ The GPT-2 small probabilities were measured in the [Episode 1 notebook](../Episo
 | Cross-entropy, H(q, p) | −Σ qᵢ ln pᵢ: surprise measured with the model's probabilities, averaged over what really happens |
 | KL divergence, D_KL(q ‖ p) | H(q, p) − H(q); never negative, zero only when p = q |
 | Perplexity | e to the average per-token cross-entropy of the observed text; 2^H in bits |
+
+## Chapters
+
+<details>
+<summary>29 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/WAzPH6pRwUc?t=0) Intro, then: two models, which is more sure?
+- [0:39](https://youtu.be/WAzPH6pRwUc?t=39) One number for uncertainty
+- [1:02](https://youtu.be/WAzPH6pRwUc?t=62) Four parts
+- [1:32](https://youtu.be/WAzPH6pRwUc?t=92) Probability: numbers that add to one
+- [2:07](https://youtu.be/WAzPH6pRwUc?t=127) The chain rule: a sentence is a product
+- [2:29](https://youtu.be/WAzPH6pRwUc?t=149) By hand: multiply two real factors
+- [3:06](https://youtu.be/WAzPH6pRwUc?t=186) Why we use logs
+- [3:33](https://youtu.be/WAzPH6pRwUc?t=213) Scores are not probabilities
+- [3:52](https://youtu.be/WAzPH6pRwUc?t=232) Softmax: exponentiate, then divide
+- [4:20](https://youtu.be/WAzPH6pRwUc?t=260) By hand: softmax of (0, 1, 2)
+- [5:34](https://youtu.be/WAzPH6pRwUc?t=334) The shift check: add 5 to every score
+- [6:10](https://youtu.be/WAzPH6pRwUc?t=370) How real code does it
+- [6:41](https://youtu.be/WAzPH6pRwUc?t=401) Softmax of ln p gives p back
+- [7:26](https://youtu.be/WAzPH6pRwUc?t=446) Surprisal: rare means surprising
+- [8:08](https://youtu.be/WAzPH6pRwUc?t=488) Nats and bits
+- [8:34](https://youtu.be/WAzPH6pRwUc?t=514) Entropy: average surprise
+- [9:05](https://youtu.be/WAzPH6pRwUc?t=545) By hand: entropy, three models
+- [11:08](https://youtu.be/WAzPH6pRwUc?t=668) The lumped bucket
+- [11:34](https://youtu.be/WAzPH6pRwUc?t=694) The weather forecast
+- [12:09](https://youtu.be/WAzPH6pRwUc?t=729) Cross-entropy: model versus target
+- [12:48](https://youtu.be/WAzPH6pRwUc?t=768) By hand: perplexity of one token
+- [13:28](https://youtu.be/WAzPH6pRwUc?t=808) Perplexity: e to the average surprise
+- [13:50](https://youtu.be/WAzPH6pRwUc?t=830) By hand: GPT-2 on "on the"
+- [14:26](https://youtu.be/WAzPH6pRwUc?t=866) The whole sentence: perplexity 48
+- [15:00](https://youtu.be/WAzPH6pRwUc?t=900) Myth check: perplexity = number of choices?
+- [16:13](https://youtu.be/WAzPH6pRwUc?t=973) Recap
+- [16:38](https://youtu.be/WAzPH6pRwUc?t=998) One question, and the answer
+- [17:28](https://youtu.be/WAzPH6pRwUc?t=1048) Try this week
+- [17:59](https://youtu.be/WAzPH6pRwUc?t=1079) Next: calculus for learning
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 

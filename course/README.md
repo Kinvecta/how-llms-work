@@ -2,7 +2,7 @@
 
 **How Large Language Models Work: From Math to Transformers** is a free video course in 35 episodes and six parts. It starts with "what is an LLM?" and builds every piece from the math up, to a working transformer and how models are trained, scaled and evaluated.
 
-[YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [series trailer](https://youtu.be/rXTCgq-qoJA) · [glossary and notation](../docs/glossary.md) · [back to the README](../README.md)
+[YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [series trailer](https://youtu.be/rXTCgq-qoJA) · [glossary and notation](../docs/glossary.md) · [start where you are](../docs/start-where-you-are.md) · [practice and playgrounds](../README.md#practice-and-play) · [en español](../es/README.md) · [back to the README](../README.md)
 
 **Where things stand:** Episodes 1 to 12 are out, each with its own page, slides, transcript, research brief and notebook. The notebooks for Episodes 13–20 are ready ahead of their videos. Episodes 21–35 are planned.
 

@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/RwVAxe58lqE"><img src="thumbnail.png" width="560" alt="Watch Episode 3: Matrices as Machines"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/xzxNgb1iA9s) · [página del episodio en español](../es/Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/)
+
 **Length:** 15:11 · **Part I:** Foundations · **Math:** one product rule, one layer formula · **Code:** NumPy only, runs anywhere
 
 Four numbers, arranged in a square, move every point in the plane at once. Lines stay lines, the origin stays put. That square is a matrix, and every layer of every transformer is one: numbers in, transformed numbers out, by a rule written as a grid. Episode 3 multiplies matrices by hand, entry by entry, learns the shape rule that says when a product even exists, writes the one line every neural network is built from, and shows why two linear layers with nothing between them collapse into one.
@@ -32,6 +36,8 @@ Four numbers, arranged in a square, move every point in the plane at once. Lines
 
 **The product AB.** A = [[1, 0, 1], [0, 2, 0]] (2×3) and B = [[1, 0], [0, 1], [1, 1]] (3×2), so AB is 2×2.
 
+Watch this part: [3:32 By hand: all four entries of AB](https://youtu.be/RwVAxe58lqE?t=212)
+
 | Entry | Row of A · column of B | Sum |
 |---|---|---|
 | (1, 1) | 1·1 + 0·0 + 1·1 | **2** |
@@ -43,7 +49,11 @@ AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 
 **The shape rule, three checks.** (2×3)(3×2) gives 2×2. (3×2)(2×3) gives 3×3. (2×3)(2×3) is undefined, because the inner sizes differ.
 
+Watch this part: [5:09 Three shape checks](https://youtu.be/RwVAxe58lqE?t=309)
+
 **The toy layer.** W = [[1, 0, 0], [0, 2, 1]], β = (0, 1), inputs from Episode 2 (hand-built teaching values). Each output is a row of W dotted with the input. For cat: (1·1 + 0·1 + 0·0, 0·1 + 2·1 + 1·0) = (1, 2).
+
+Watch this part: [8:02 Math Lab: apply W, then add the bias](https://youtu.be/RwVAxe58lqE?t=482)
 
 | Word | u | W u | W u + β |
 |---|---|---|---|
@@ -53,7 +63,11 @@ AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 
 **Batched.** U Wᵀ with Wᵀ = [[1, 0], [0, 2], [0, 1]] gives the W u column in one product. Row 1 by hand: cat · column 1 = 1·1 + 1·0 + 0·0 = 1, and cat · column 2 = 1·0 + 1·2 + 0·1 = 2, so row 1 is (1, 2).
 
+Watch this part: [9:53 U Wᵀ, row one by hand](https://youtu.be/RwVAxe58lqE?t=593)
+
 **Two layers collapse.** Second layer W′ = [1, 1]: W′(W cat) = W′(1, 2) = 3. The single matrix W′W = [1, 2, 1] gives [1, 2, 1] · (1, 1, 0) = 3, the same answer.
+
+Watch this part: [11:15 Two layers, one matrix](https://youtu.be/RwVAxe58lqE?t=675)
 
 ## Key terms
 
@@ -70,6 +84,39 @@ AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 | Affine | Linear plus a shift; the honest word for a layer with a bias |
 | Transpose, Aᵀ | Rows become columns: (Aᵀ)ᵢⱼ = Aⱼᵢ |
 | Batched layer | U Wᵀ + β, one row per token; shape (n×d)(d×d_out) = n×d_out |
+
+## Chapters
+
+<details>
+<summary>23 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/RwVAxe58lqE?t=0) Intro, then: four numbers move every point
+- [0:32](https://youtu.be/RwVAxe58lqE?t=32) A matrix is a machine
+- [0:55](https://youtu.be/RwVAxe58lqE?t=55) Four parts
+- [1:29](https://youtu.be/RwVAxe58lqE?t=89) Lines stay lines: the column picture
+- [1:59](https://youtu.be/RwVAxe58lqE?t=119) Matrix × vector, two ways
+- [2:30](https://youtu.be/RwVAxe58lqE?t=150) What a matrix can't do
+- [3:01](https://youtu.be/RwVAxe58lqE?t=181) The matrix product and the shape rule
+- [3:32](https://youtu.be/RwVAxe58lqE?t=212) By hand: all four entries of AB
+- [5:09](https://youtu.be/RwVAxe58lqE?t=309) Three shape checks
+- [5:46](https://youtu.be/RwVAxe58lqE?t=346) Composition, right to left
+- [6:14](https://youtu.be/RwVAxe58lqE?t=374) The linear layer: h = Wu + β
+- [6:47](https://youtu.be/RwVAxe58lqE?t=407) W bends the grid, β moves it
+- [7:22](https://youtu.be/RwVAxe58lqE?t=442) The mixing board
+- [8:02](https://youtu.be/RwVAxe58lqE?t=482) Math Lab: apply W, then add the bias
+- [9:11](https://youtu.be/RwVAxe58lqE?t=551) Stack the sentence as rows
+- [9:53](https://youtu.be/RwVAxe58lqE?t=593) U Wᵀ, row one by hand
+- [10:40](https://youtu.be/RwVAxe58lqE?t=640) The whole sentence in one product
+- [11:15](https://youtu.be/RwVAxe58lqE?t=675) Two layers, one matrix
+- [11:56](https://youtu.be/RwVAxe58lqE?t=716) Myth check: more linear layers, more power?
+- [12:56](https://youtu.be/RwVAxe58lqE?t=776) Recap
+- [13:24](https://youtu.be/RwVAxe58lqE?t=804) One question, and the answer
+- [14:12](https://youtu.be/RwVAxe58lqE?t=852) Try this week
+- [14:42](https://youtu.be/RwVAxe58lqE?t=882) Next: probability, entropy, perplexity
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 

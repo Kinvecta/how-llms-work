@@ -1,0 +1,127 @@
+"""Render each episode's worksheet.md and summary.md to a printable PDF, next to the source file.
+
+    python3 tools/build_handouts.py            # every worksheet and summary found
+    python3 tools/build_handouts.py 3 5        # only Episodes 3 and 5
+
+Output: worksheet.pdf and summary.pdf in the same folder as worksheet.md and summary.md
+(English episode folders and, when present, the Spanish ones under es/). Run tools/build_site.py
+afterwards: the site copies the PDFs and links them from the episode pages and the Practice page.
+
+The PDFs use the site's own print stylesheet (tools/site/style.css): US Letter, no navigation,
+every <details> expanded, the answers on a new page, and a footer with the episode title,
+"How Large Language Models Work · kinvecta" and the page number. A summary must fit on one page:
+the script says so and exits with 1 if one does not (tune the print CSS, not the content).
+
+The files are reproducible: Chromium runs in UTC and the creation and modification dates written
+into each PDF are set to a fixed value, so the same sources give the same bytes on the same
+Chromium version, and an unchanged handout does not show up as a change in git.
+
+Requirements (run locally by the maintainer, not in CI): the packages in requirements-site.txt and
+Playwright for Python with Chromium:
+    pip install -r requirements-site.txt playwright && playwright install chromium
+"""
+from __future__ import annotations
+
+import functools
+import html
+import os
+import re
+import sys
+import tempfile
+import threading
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_site  # after the sys.path line above
+
+ROOT = build_site.ROOT
+FOOTER_RIGHT = "How Large Language Models Work · kinvecta"
+MARGINS = {"top": "15mm", "bottom": "17mm", "left": "16mm", "right": "16mm"}
+FIXED_DATE = b"D:20000101000000"   # replaces Chromium's build time in /CreationDate and /ModDate
+
+
+class Quiet(SimpleHTTPRequestHandler):
+    """Static file server that does not log every request."""
+
+    def log_message(self, *args):
+        pass
+
+
+def footer(left: str) -> str:
+    """Chromium footer template: episode title on the left, course name and page number on the right."""
+    return (
+        '<div style="box-sizing:border-box;width:100%;padding:0 16mm;font-family:system-ui,Arial,sans-serif;font-size:8.5px;color:#555;'
+        'display:flex;justify-content:space-between;gap:12px;">'
+        f"<span>{html.escape(left)}</span>"
+        f'<span>{html.escape(FOOTER_RIGHT)} · <span class="pageNumber"></span>/<span class="totalPages"></span></span></div>'
+    )
+
+
+def make_reproducible(pdf: Path) -> int:
+    """Overwrite the build timestamps (same length, so the xref table stays valid); return the page count."""
+    data = pdf.read_bytes()
+    data = re.sub(rb"(/(?:CreationDate|ModDate) \()D:\d{14}", lambda m: m.group(1) + FIXED_DATE, data)
+    pdf.write_bytes(data)
+    return len(re.findall(rb"/Type\s*/Page(?![s\w])", data))
+
+
+def render(browser, port: int, site: build_site.Site, page: build_site.Page) -> tuple[Path, int]:
+    """Print one worksheet or summary page of the temporary site to PDF; return (path, pages)."""
+    out = (ROOT / page.src).with_suffix(".pdf")
+    tab = browser.new_page()
+    tab.goto(f"http://127.0.0.1:{port}/{page.url}", wait_until="networkidle")
+    tab.emulate_media(media="print")
+    tab.evaluate("document.querySelectorAll('details').forEach(d => { d.open = true; })")
+    # links in the PDF go to the public site, not to this temporary server
+    tab.evaluate("""site => document.querySelectorAll('a[href]').forEach(a => {
+        const local = location.origin + '/';
+        if (a.href.startsWith(local)) a.href = site + a.href.slice(local.length);
+    })""", build_site.SITE_URL)
+    tab.evaluate("Promise.all([...document.images].map(i => i.complete ? 0 : "
+                 "new Promise(r => { i.onload = i.onerror = r; })))")
+    overview = site.series[page.lang].get(page.ep, {}).get("")
+    tab.pdf(path=str(out), format="Letter", print_background=True, display_header_footer=True,
+            header_template="<span></span>", footer_template=footer(overview.title if overview else page.title),
+            margin=MARGINS)
+    tab.close()
+    return out, make_reproducible(out)
+
+
+def main(argv: list[str]) -> int:
+    only = {int(a) for a in argv if a.isdigit()}
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print("Playwright is not installed: pip install playwright && playwright install chromium")
+        return 1
+    problems = []
+    with tempfile.TemporaryDirectory(prefix="handouts-") as tmp:
+        site = build_site.Site("/", build_site.SITE_URL, Path(tmp))
+        site.build()
+        targets = [p for p in site.pages if p.sub in build_site.HANDOUTS and p.src and (not only or p.ep in only)]
+        if not targets:
+            print("No worksheet.md or summary.md found: nothing to do.")
+            return 0
+        server = ThreadingHTTPServer(("127.0.0.1", 0), functools.partial(Quiet, directory=tmp))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as pw:
+                browser = pw.chromium.launch(env={**os.environ, "TZ": "UTC"})
+                for page in targets:
+                    out, pages = render(browser, server.server_address[1], site, page)
+                    print(f"  wrote {out.relative_to(ROOT)}  ({pages} page{'s' if pages != 1 else ''}, "
+                          f"{out.stat().st_size // 1024} KB)")
+                    if page.sub == "summary" and pages != 1:
+                        problems.append(f"{out.relative_to(ROOT)} has {pages} pages; a summary must fit on one")
+                browser.close()
+        finally:
+            server.shutdown()
+    for p in problems:
+        print(f"  ERROR: {p}")
+    print(f"Handouts: {len(targets)} PDF(s) written" + (f", {len(problems)} problem(s)" if problems else ""))
+    return 1 if problems else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

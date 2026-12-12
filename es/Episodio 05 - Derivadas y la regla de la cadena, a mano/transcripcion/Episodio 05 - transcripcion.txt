@@ -1,0 +1,84 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 5: Derivadas y la regla de la cadena, a mano
+Narrado por Mark (clon de IA de su propia voz).
+
+Imagina a una excursionista en la ladera de una montaña, en una neblina tan espesa que no ve ni un paso adelante. Sin mapa. Sin vista del valle. Quiere bajar. Lo único que tiene es el suelo bajo sus botas. Siente hacia dónde se inclina, y qué tan empinado está.
+
+¿Le alcanza con eso para encontrar el camino de bajada? Sorprendentemente, muchas veces sí. Y esa sola sensación, la inclinación bajo tus pies, es exactamente como aprende un modelo de lenguaje.
+
+Esa inclinación tiene nombre: la derivada. En el episodio anterior, la sorpresa del modelo ante "tapete" fue de 1.204 nats. Hoy vamos a descubrir hacia dónde empujar al modelo para que ese número baje, y cuánto. Es un tema grande, así que lo vamos a ver en dos episodios. Hoy, el primero: la derivada y la regla de la cadena. Al terminar este episodio vas a poder encontrar una pendiente a mano, demostrar una regla en lugar de memorizarla, y llevar la regla de la cadena de punta a punta a través de un softmax real, paso por paso.
+
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 5: derivadas y la regla de la cadena, a mano.
+
+Dos partes. Qué es una derivada: cómo encontrarla a mano, y cómo demostrar la regla en lugar de memorizarla. Y la regla de la cadena del cálculo, de punta a punta a través del softmax del episodio 4, con cada paso por escrito. Cada número está en un notebook, o cuaderno, complementario. El enlace está en la descripción.
+
+Empecemos con algo que ya conoces. El velocímetro de tu carro marca 60 kilómetros por hora. Eso no quiere decir que vas a manejar 60 kilómetros. Quiere decir: ahorita, en este instante, tu distancia está creciendo a 60 kilómetros por cada hora. Una razón de cambio, en un solo momento.
+
+Eso es todo lo que es una derivada. Qué tan rápido cambia la salida, por cada unidad de entrada, justo en un punto. Para un carro: kilómetros por hora. Para un modelo: cuánto cambia la sorpresa, por cada unidad que cambia una puntuación.
+
+Primera parte. La derivada de f en z, que se escribe f′(z), es la pendiente de f en ese punto. Qué tan rápido cambia la salida cuando le das un empujoncito a la entrada. Y eso te da una predicción. Mueve la entrada una cantidad pequeña, Δ, y la salida cambia aproximadamente Δ por la pendiente. f(z + Δ) ≈ f(z) + Δ·f′(z).
+
+Vamos a encontrar una pendiente a mano, por el camino lento. Toma f(z) = z², en z = 3. f(3) = 9. Avanza una unidad completa, hasta 4: f vale 16. El cambio es 7, en un paso de 1. Pendiente: 7.
+
+Ahora un paso más chico, hasta 3.1. 3.1² es 9.61. El cambio es 0.61, entre 0.1. 6.1. Más chico todavía, hasta 3.01: 9.0601. Cambio: 0.0601, entre 0.01: 6.01. 7, 6.1, 6.01. Las pendientes se van acercando a 6.
+
+¿Por qué la pendiente de z² es exactamente 2z? Vamos a demostrarlo a mano. Solo toma tres líneas. Avanza de z a z + Δ. El nuevo valor es (z + Δ)². Desarróllalo: z² + 2zΔ + Δ².
+
+Réstale el valor anterior, z². El cambio es 2zΔ + Δ². Divide entre el paso, Δ. 2z + Δ. Ahora deja que el paso se encoja hacia cero. La Δ del final desaparece, y lo que queda es 2z. En z = 3, 6.
+
+Y regresa a ver nuestra tabla. El 7 era 2z + 1. El 6.1 era 2z + 0.1. El 6.01 era 2z + 0.01. Ese pedacito extra siempre fue el tamaño del paso.
+
+No tienes que hacer eso cada vez, porque hay reglas. La regla de la potencia: la derivada de z² es 2z. En 3, eso da 6. Justo hacia donde iban nuestros números. Y la que necesitamos para la sorpresa: la derivada de ln z es 1/z.
+
+Entonces aquí está la sorpresa, −ln p, como curva. Su pendiente es −1/p. En p = 0.30, eso es −1 ÷ 0.30. −3.33. Sube un poquito la probabilidad de tapete, y la sorpresa baja unas 3.33 veces más rápido.
+
+Vamos a comprobarlo. Mueve p de 0.30 a 0.32, un empujoncito de 0.02. La predicción: 1.204 − 0.02 × 3.33 ≈ 1.137. El valor real, −ln 0.32, es 1.139. Una diferencia de dos milésimas. Para un empujoncito pequeño, la pendiente es muy buena guía.
+
+Segunda parte: la regla de la cadena del cálculo. La mayoría de las funciones reales son cadenas. Primero g actúa sobre z, luego f actúa sobre el resultado. La regla: la derivada de f(g(z)) es f′(g(z)) · g′(z).
+
+Léela como causa y efecto. Mueve z, y g cambia g′ veces tu empujoncito. Ese cambio en g mueve a su vez a f: f′ veces ese cambio. Multiplica los dos efectos. Y una advertencia: esta no es la regla de la cadena de la probabilidad del episodio 4, la que multiplica probabilidades condicionales. Mismo nombre. Otra regla.
+
+Un ejemplo chiquito, a mano. Sea g(z) = 3z, y f(u) = u². En z = 1: g vale 3. g′ vale 3. f′(u) es 2u, así que en 3, da 6. Regla de la cadena: 6 × 3. 18.
+
+Ahora compruébalo por el camino largo. f(g(z)) es (3z)²: 9z². Su derivada es 18z. En 1, 18. La misma respuesta. La regla de la cadena solo lo hizo por partes.
+
+Ahora sí, lo de verdad. En el episodio 4, el softmax convirtió puntuaciones en probabilidades. Sea z la puntuación de tapete. Deja todo lo demás fijo, y junta las otras tres palabras en un solo peso, R. R es 0.20 + 0.15 + 0.35 = 0.70.
+
+Entonces la probabilidad de tapete es g(z) = e^z ÷ (e^z + R). Empieza en z = ln 0.30, y g da exactamente 0.30, el número del episodio 4. Luego la sorpresa es f(p) = −ln p. Dos eslabones en una cadena: de puntuación a probabilidad, y de probabilidad a sorpresa.
+
+Laboratorio de matemáticas. Primero, el eslabón externo. f′(p) es −1/p. En 0.30: −3.33.
+
+El eslabón interno. Aplica la regla del cociente y la pendiente de la probabilidad del softmax queda preciosamente sencilla: p(1 − p). 0.30 × 0.70. 0.21. Cada pedacito del empujón a la puntuación que llega a la probabilidad de tapete se escala por 0.21.
+
+Ahora, ¿de dónde sale ese p(1 − p)? Vamos despacio, porque este es el paso que casi todas las explicaciones se saltan. p es una fracción. Arriba: e^z. Abajo: e^z + R.
+
+Para una fracción, hay una regla que se llama la regla del cociente. La pendiente de arriba entre abajo es igual a: la pendiente de arriba por lo de abajo, menos lo de arriba por la pendiente de abajo, todo dividido entre lo de abajo al cuadrado. Necesitamos dos pendientes. La pendiente de e^z es e^z misma. Eso es lo que hace especial a e. Y abajo tenemos e^z + R. R no cambia, así que la pendiente de abajo también es e^z.
+
+Ahora sustituye. La pendiente de arriba por lo de abajo: e^z · (e^z + R). Menos lo de arriba por la pendiente de abajo: e^z · e^z.
+
+Fíjate lo que pasa. Los dos productos tienen e^z · e^z, y se cancela. Lo que queda arriba es R · e^z. Así que g′ = R · e^z ÷ (e^z + R)².
+
+Ahora los números. En nuestro punto de partida, e^z es 0.30. Lo de abajo es 0.30 + 0.70, que da 1. Así que g′ es 0.70 × 0.30 ÷ 1². 0.21.
+
+Y aquí viene lo bonito. e^z entre lo de abajo es simplemente p. R entre lo de abajo es 1 − p. Así que toda esa expresión es p(1 − p). 0.30 × 0.70. 0.21 otra vez. La misma respuesta, por dos caminos distintos.
+
+Esa es la pendiente de una probabilidad del softmax con respecto a su propia puntuación, y vas a ver p(1 − p) una y otra vez en esta serie. Si con esto ya te cayó el veinte, este es el momento: suscríbete o sígueme, donde sea que estés viendo esto.
+
+Ahora multiplica los eslabones. −1/0.30 × 0.21. 0.21 ÷ 0.30 = 0.70. −0.70. Esa es la derivada de la sorpresa de tapete con respecto a la puntuación de tapete.
+
+Y fíjate en el atajo que trae escondido: (1/p) · p(1 − p) es simplemente 1 − p. Así que la pendiente es −(1 − p): −0.70. Sube la puntuación de tapete, y su sorpresa baja siete décimas por cada unidad que sube la puntuación.
+
+Pongamos a prueba la predicción. Sube la puntuación 0.1. Predicción: la sorpresa baja 0.1 × 0.70 = 0.070. Al hacerlo de verdad, la probabilidad de tapete pasa de 0.300 a 0.321, y la sorpresa, de 1.204 a 1.135. Una bajada de 0.069. Una milésima de diferencia.
+
+Ahora un paso grande, 1.0 completo. La predicción en línea recta dice una bajada de 0.70. La bajada real es 0.584. La pendiente es un dato local. Si das un paso grande, la curva se aparta de ella.
+
+Juntemos todo. Una derivada es una razón de cambio en un punto, una pendiente, y predice cambios pequeños: f(z + Δ) ≈ f(z) + Δ × la pendiente. Demostramos la regla de la potencia en lugar de memorizarla. La regla de la cadena del cálculo multiplica los efectos a lo largo de una cadena. Y a través del softmax, el eslabón externo dio −3.33, el interno dio p(1 − p) = 0.21, y juntos: −0.70.
+
+Una pregunta para llevarte. Supón que la probabilidad de tapete fuera 0.50 en lugar de 0.30. Primero: ¿cuál es la pendiente de la sorpresa con respecto a p? Segundo: ¿cuánto vale el eslabón interno, p(1 − p)? Tercero: ¿cuál es la pendiente de la sorpresa con respecto a la puntuación de tapete? Ponle pausa aquí si quieres resolverlo.
+
+Aquí va la respuesta. El eslabón externo es −1/0.50 = −2. El interno es 0.50 × 0.50 = 0.25. Multiplica: −2 × 0.25. −0.50. Y el atajo coincide: −(1 − p) = −0.50. Si te salieron las tres, ya puedes empujar un cambio a través de un softmax a mano.
+
+Esto es lo que puedes intentar esta semana. 1: encuentra la pendiente de z³ en 2 por el camino lento, con pasos de 1, 0.1 y 0.01. Luego demuestra la regla como lo hicimos con z². 2: en el notebook, mueve la puntuación de tapete 0.1 y confirma la bajada de unos 0.07. 3: rehaz la regla del cociente con p = 0.50, todo en papel. El único error que debes evitar: tomar una pendiente como una promesa para pasos grandes. Es una guía local, y la curva se aparta de ella.
+
+La próxima vez, episodio 6: el gradiente y el paso, a mano. Un modelo real tiene millones de números, no uno. Vamos a juntar todas sus pendientes en una sola flecha, dar un paso cuesta abajo, y ver cómo un paso demasiado grande nos manda cuesta arriba, de 3 hasta 19.
+
+Cuéntame en los comentarios: ¿qué paso fue nuevo para ti, demostrar la regla de la potencia, o la regla del cociente a través del softmax? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 6, y nos vemos ahí.

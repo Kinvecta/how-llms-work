@@ -1,0 +1,72 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 6: El gradiente y el paso, a mano
+Narrado por Mark (clon de IA de su propia voz).
+
+Estás en un valle con forma de tazón, a una altura de 3. Quieres bajar. Así que das un paso, directo cuesta abajo. Y caes a una altura de 19.
+
+Más alto que donde empezaste. Misma dirección, cuesta abajo. Solo un paso más grande. ¿Cómo es que un paso cuesta abajo te lleva hacia arriba? Esa pregunta es justo lo que entrenar un modelo de lenguaje tiene que resolver bien, millones de veces.
+
+En el episodio anterior, encontramos la pendiente de la sorpresa de tapete con respecto a su puntuación: −0.70. Una puntuación, una pendiente. Pero un modelo tiene millones de números. Hoy vamos a juntar todas sus pendientes en una sola flecha, el gradiente, dar un paso en contra de ella, y encontrar exactamente cuándo ese paso nos sale al revés. Al terminar este episodio vas a poder calcular un gradiente a mano, probar direcciones a mano, dar dos pasos, y deducir la curva que explica el salto a 19.
+
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 6: el gradiente y el paso, a mano.
+
+Tres partes. Las derivadas parciales y el gradiente. Por qué el gradiente apunta hacia la subida más empinada. Y el paso de gradiente, con la curva que te dice cuándo un paso ya es demasiado grande. Además, un mito sobre hacia dónde apunta el gradiente. Cada número está en un notebook, o cuaderno, complementario. El enlace está en la descripción.
+
+Primera parte: el gradiente. Un modelo tiene muchos números, no uno. Así que necesitamos pendientes en muchas direcciones a la vez. La derivada parcial con respecto a z₁ mide cómo cambia f cuando solo se mueve z₁, con todo lo demás congelado. Junta todas las derivadas parciales en un solo vector, y eso es el gradiente.
+
+Aquí está tu primer gradiente de verdad, del softmax del episodio anterior. No puedes subir una sola probabilidad por sí sola. Con el softmax, si tapete sube, las demás tienen que bajar, para que el total siga siendo 1. Así que la perilla que giramos es la puntuación. Haz este cálculo para las cuatro palabras y las pendientes son: tapete, −0.70. Piso, +0.20. Sofá, +0.15. Otro, +0.35. Suman cero. Ten en mente ese patrón. Regresa en el episodio 14, como retropropagación (backpropagation).
+
+Nuestro terreno de prueba es un tazón. f(z₁, z₂) = z₁² + 2z₂². Por la regla de la potencia, la parcial en z₁ es 2z₁. La parcial en z₂ es 4z₂, por ese 2 de adelante.
+
+Visto desde arriba, las curvas de nivel son elipses alrededor del fondo, en (0, 0). Un tazón, estirado en una dirección.
+
+Párate en el punto (1, 1). La altura: 1² + 2 × 1². 1 + 2. 3. La parcial en z₁: 2 × 1 = 2. La parcial en z₂: 4 × 1 = 4. Así que el gradiente es (2, 4).
+
+¿Qué tan empinado está? La longitud del gradiente: √(2² + 4²). 4 + 16 = 20. √20, aproximadamente 4.47. Esa es la pendiente en la dirección más empinada.
+
+Antes de la teoría, vamos a probarlo a mano. La pendiente en cualquier dirección unitaria, el vector a, es el producto punto del gradiente con el vector a. Ve derecho a lo largo de z₁: a = (1, 0). 2 × 1 + 4 × 0. 2. Ve derecho a lo largo de z₂: a = (0, 1). 2 × 0 + 4 × 1. 4.
+
+Ahora ve a lo largo del gradiente mismo: (2, 4), reducido a longitud 1 al dividirlo entre √20, aproximadamente 4.47. El producto punto: 2 × 2 + 4 × 4 = 20. Entre 4.47. 4.47. Más empinada que las otras dos. Veamos por qué.
+
+Segunda parte. ¿Por qué la más empinada? La pendiente en cualquier dirección unitaria, el vector a, es el producto punto del gradiente con el vector a. Y desde el episodio 2 sabemos que un producto punto es igual a las dos longitudes multiplicadas por el coseno del ángulo entre los vectores. Es máximo cuando el ángulo es cero. Así que el gradiente apunta directo cuesta arriba, y −∇f apunta hacia la bajada más empinada.
+
+Tres condiciones en letra chiquita. La función tiene que ser suave ahí. El gradiente no puede ser cero: en un punto plano no tiene ninguna dirección, y los puntos silla también son planos. Y "más empinada" supone la distancia ordinaria, la euclidiana.
+
+Tercera parte. El paso de gradiente: pasar de z a z − η∇f. η es el tamaño del paso. El episodio 9 lo va a llamar tasa de aprendizaje. Goodfellow, Bengio y Courville lo dicen sin rodeos: esto baja la función si el paso es lo bastante pequeño.
+
+Así que demos uno pequeño. η = 0.1, desde (1, 1). η∇f = (0.2, 0.4). Resta: 1 − 0.2 = 0.8. 1 − 0.4 = 0.6.
+
+La nueva altura: 0.8² = 0.64. 2 × 0.6² = 2 × 0.36 = 0.72. Súmalos: 1.36. Bajamos desde 3. Ese es un buen paso.
+
+Ahora pongámonos ambiciosos. η = 1. (1, 1) − (2, 4). Eso cae en (−1, −3). Altura: (−1)² = 1. 2 × (−3)² = 2 × 9 = 18. 19. Empezamos en 3. Un paso en contra del gradiente, y fuimos cuesta arriba. Y mucho.
+
+Aquí está el porqué. A lo largo de esta línea, la altura es exactamente 3 − 20η + 36η². El 20 es el producto punto del gradiente consigo mismo, el jalón cuesta abajo. El 36η² es la curvatura, y crece rápido. La altura baja para cualquier η entre 0 y 0.556. El mejor paso es aproximadamente 0.278, que baja hasta aproximadamente 0.222. La advertencia de Goodfellow, en palabras de los autores: cuando el término de curvatura es demasiado grande, el paso de descenso de gradiente de hecho puede moverse cuesta arriba. Pequeño quiere decir pequeño comparado con la curvatura.
+
+¿Y de dónde sale esa curva? Vamos a deducirla a mano. Después de un paso de tamaño η desde (1, 1), el punto es: (1 − 2η, 1 − 4η). La altura es el primero al cuadrado, más dos veces el segundo al cuadrado.
+
+Desarrolla el primero: 1 − 4η + 4η². Desarrolla el segundo: 1 − 8η + 16η², y al doble eso da 2 − 16η + 32η². Súmalos. 3 − 20η + 36η².
+
+Compruébalo. η = 0.1: 3 − 2 + 0.36. 1.36. η = 1: 3 − 20 + 36. 19. Los dos pasos, con una sola fórmula.
+
+Y ahora los límites salen solitos, a mano. ¿Cuándo vuelve a subir la altura a 3? Cuando 36η² = 20η. Divide entre η: η = 20/36. 0.556. Cualquier paso más largo que eso cae más alto de donde empezaste.
+
+El mejor paso queda justo a la mitad, en 20/72, aproximadamente 0.278. La altura ahí: 3 − 5.56 + 2.78. Aproximadamente 0.222. Si en este momento el salto hacia arriba por fin cobró sentido, aprovecha: suscríbete o sígueme, donde sea que estés viendo esto.
+
+Acuérdate de nuestra excursionista. En la neblina, siente la inclinación y da un paso cuesta abajo. Los pasos pequeños funcionan: cada uno la deja más abajo. Pero si da un salto gigante en la dirección de bajada, pasa volando por encima del fondo del valle y cae más arriba, en la ladera de enfrente. Y su mapa del mundo nunca es más que el suelo bajo sus botas. Eso es un paso de gradiente. Conocimiento local, y un tamaño de paso que tiene que respetarlo.
+
+Así que este es el mito: el gradiente apunta hacia el fondo. Suena lógico. Cerca de cualquier punto, dar un paso en contra del gradiente sí te lleva hacia abajo.
+
+Pero revisa nuestro tazón. En (1, 1), la flecha de bajada, −∇f, es (−2, −4). La dirección hacia el fondo es (−1, −1). A mano: su producto punto es 2 + 4 = 6. Sus longitudes son √20 y √2, que multiplicadas dan √40, aproximadamente 6.325. 6 ÷ 6.325 = 0.949. Eso es un ángulo de unos 18.4°. Hasta en un tazón sencillo, la bajada más empinada no le atina al fondo.
+
+Las elipses son la razón: la bajada más empinada siempre es perpendicular a la curva de nivel, y estas curvas están estiradas. Súmale dos límites más. El gradiente es local: conoce la pendiente aquí, no la forma detrás de la siguiente colina. Y en un punto plano no da ninguna dirección. El gradiente te dice hacia dónde es cuesta abajo desde aquí. No te dice dónde está el fondo.
+
+Juntemos todo. El gradiente reúne todas las derivadas parciales en una sola flecha. Apunta hacia la subida más empinada, porque la pendiente en la dirección a es la longitud del gradiente por el coseno del ángulo. −∇f apunta hacia la bajada más empinada. Un paso en contra de él baja solo si es pequeño comparado con la curvatura. En nuestro tazón: cualquier paso menor que 0.556, y el mejor en 0.278. Y el gradiente te dice hacia dónde es cuesta abajo desde aquí, no dónde está el fondo.
+
+Una pregunta para llevarte. El mismo tazón, z₁² + 2z₂², pero ahora en el punto (2, 1). Primero: ¿cuál es el gradiente? Segundo: ¿qué dirección unitaria baja f más rápido? Tercero: más o menos, ¿cuánto baja f por cada unidad de distancia que te mueves en esa dirección? Ponle pausa aquí si quieres resolverlo.
+
+Aquí va la respuesta. El gradiente es 2 × 2 = 4, y 4 × 1 = 4. (4, 4). La bajada más rápida es la dirección opuesta, (−1, −1), dividida entre √2 para que tenga longitud 1. Y f baja aproximadamente la longitud del gradiente por unidad de distancia: √(16 + 16) = √32, aproximadamente 5.66. Si te salieron las tres, puedes leer la pendiente de cualquier superficie a partir de su gradiente.
+
+Esto es lo que puedes intentar esta semana. 1: desde (1, 1), prueba η = 0.5 y η = 0.6 con la fórmula, y fíjate de qué lado de 3 cae cada uno. 2: en el notebook, corre el descenso de gradiente con tu propio tamaño de paso y mira cómo se asienta, o cómo se dispara. 3: encuentra a mano la pendiente en la dirección (1, 1)/√2. El único error que debes evitar: suponer que un paso más grande significa aprender más rápido. Pasado el límite de la curvatura, significa ir cuesta arriba.
+
+La próxima vez, episodio 7: qué significa realmente aprender. La sorpresa de tapete es un solo término. El entrenamiento promedia miles de ellos en un solo número, la pérdida, y vamos a ver por qué minimizarla es todo el juego.
+
+Cuéntame en los comentarios: ¿qué te sorprendió más, que un paso de tamaño 1 nos mandara de 3 a 19, o que la bajada más empinada no le atinara al fondo? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 7, y nos vemos ahí.

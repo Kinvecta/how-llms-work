@@ -12,6 +12,10 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 
 > **Momentum moved.** Episode 10 promised momentum for this episode as well. Worked by hand it needed room, so it gets the next episode to itself: [Episode 12, Momentum, by Hand](../Episode%2012%20-%20Momentum%2C%20by%20Hand/).
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
+**Play with it:** [the saddle](https://kinvecta.github.io/how-llms-work/interactive/saddle.html) · [two valleys](https://kinvecta.github.io/how-llms-work/interactive/two-valleys.html) · [the flat stretch](https://kinvecta.github.io/how-llms-work/interactive/flat-stretch.html) (interactive playgrounds: change one setting and watch what happens)
+
 ## What you'll learn
 
 - Why slope zero does not mean you are at the bottom
@@ -39,11 +43,68 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 - The myth: "gradient descent always reaches the best answer." False, but there is a real case for it. Ruder: batch gradient descent is "guaranteed to converge to the global minimum for convex error surfaces". Converge means settle; convex means one bowl, no other dips. The case against is this episode.
 - How bad is it for real models? Ruder reports that Dauphin and colleagues argue the difficulty comes "not from local minima but from saddle points". Goodfellow, Bengio and Courville (2016) start from the worry, that local minima "can be problematic if they have high cost in comparison to the global minimum", and then offer some comfort: experts, they wrote, "now suspect" that for large enough networks "most local minima have a low cost function value". Suspect is not a proof.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (43 chapters)</summary>
+
+- [0:00](https://youtu.be/eEh0VeqEbX4?t=0) Is this training finished?
+- [0:38](https://youtu.be/eEh0VeqEbX4?t=38) It was balanced on a ridge
+- [1:03](https://youtu.be/eEh0VeqEbX4?t=63) A second puzzle: two hikers
+- [1:26](https://youtu.be/eEh0VeqEbX4?t=86) Episode 11: where gradient descent gets stuck
+- [2:04](https://youtu.be/eEh0VeqEbX4?t=124) Three words: loss, slope, eta
+- [2:46](https://youtu.be/eEh0VeqEbX4?t=166) Part 1: the saddle
+- [3:24](https://youtu.be/eEh0VeqEbX4?t=204) The slopes, one per knob
+- [4:05](https://youtu.be/eEh0VeqEbX4?t=245) One shrinks, one grows
+- [4:32](https://youtu.be/eEh0VeqEbX4?t=272) One step, by hand
+- [5:16](https://youtu.be/eEh0VeqEbX4?t=316) Your turn: step two
+- [5:34](https://youtu.be/eEh0VeqEbX4?t=334) Step two: where we land
+- [5:57](https://youtu.be/eEh0VeqEbX4?t=357) Guess: how many steps?
+- [6:19](https://youtu.be/eEh0VeqEbX4?t=379) Why it takes 18 steps
+- [6:41](https://youtu.be/eEh0VeqEbX4?t=401) The loss column, and one caution
+- [7:13](https://youtu.be/eEh0VeqEbX4?t=433) Start exactly on the ridge
+- [7:29](https://youtu.be/eEh0VeqEbX4?t=449) Never: slope zero is not a valley
+- [8:03](https://youtu.be/eEh0VeqEbX4?t=483) The easy mistake: flat is not finished
+- [8:34](https://youtu.be/eEh0VeqEbX4?t=514) The flat stretch: your turn
+- [8:54](https://youtu.be/eEh0VeqEbX4?t=534) 10,000 steps
+- [9:28](https://youtu.be/eEh0VeqEbX4?t=568) Check 1
+- [9:58](https://youtu.be/eEh0VeqEbX4?t=598) Check 1: the answer
+- [10:42](https://youtu.be/eEh0VeqEbX4?t=642) Part 2: two valleys
+- [11:16](https://youtu.be/eEh0VeqEbX4?t=676) The slope, piece by piece
+- [11:58](https://youtu.be/eEh0VeqEbX4?t=718) Where is the slope zero?
+- [12:18](https://youtu.be/eEh0VeqEbX4?t=738) Three level places
+- [12:47](https://youtu.be/eEh0VeqEbX4?t=767) Their heights, by hand
+- [13:32](https://youtu.be/eEh0VeqEbX4?t=812) Deep valley, hilltop, shallow valley
+- [13:50](https://youtu.be/eEh0VeqEbX4?t=830) Predict: which valley?
+- [14:08](https://youtu.be/eEh0VeqEbX4?t=848) The walk from 0.5
+- [14:51](https://youtu.be/eEh0VeqEbX4?t=891) Your turn: the other side
+- [15:11](https://youtu.be/eEh0VeqEbX4?t=911) The walk from -0.5
+- [15:47](https://youtu.be/eEh0VeqEbX4?t=947) Global minimum and local minimum
+- [16:19](https://youtu.be/eEh0VeqEbX4?t=979) Check 2
+- [16:46](https://youtu.be/eEh0VeqEbX4?t=1006) Check 2: the answer
+- [17:25](https://youtu.be/eEh0VeqEbX4?t=1045) Part 3: what noise does
+- [17:58](https://youtu.be/eEh0VeqEbX4?t=1078) Noise: both sides
+- [18:32](https://youtu.be/eEh0VeqEbX4?t=1112) True or false?
+- [18:46](https://youtu.be/eEh0VeqEbX4?t=1126) The myth: the case for
+- [19:16](https://youtu.be/eEh0VeqEbX4?t=1156) The myth: the case against
+- [20:01](https://youtu.be/eEh0VeqEbX4?t=1201) No memory vs a rolling ball
+- [20:31](https://youtu.be/eEh0VeqEbX4?t=1231) Recap
+- [21:00](https://youtu.be/eEh0VeqEbX4?t=1260) Try this week
+- [21:29](https://youtu.be/eEh0VeqEbX4?t=1289) Next: momentum, by hand
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **The saddle.** Loss z₁² − z₂², slopes 2z₁ and −2z₂, η = 0.25, start (1, 0.001).
 
+<sub>Watch this part: [2:46 Part 1: the saddle](https://youtu.be/eEh0VeqEbX4?t=166) · [3:24 The slopes, one per knob](https://youtu.be/eEh0VeqEbX4?t=204)</sub>
+
 **Step 1.**
+
+<sub>Watch this part: [4:32 One step, by hand](https://youtu.be/eEh0VeqEbX4?t=272)</sub>
 
 | Knob | Slope | A quarter of it | New value |
 |:--:|:--:|:--:|:--:|
@@ -53,6 +114,8 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 The new loss is 0.5² = 0.25 (z₂ is far too small to matter): from 1, down to a quarter. Step 2: z₁ = 0.25, z₂ = 0.00225, loss 0.25² = 1/16 ≈ 0.06.
 
 **The whole run.** z₁ is halved and z₂ is multiplied by 1.5, every step.
+
+<sub>Watch this part: [6:41 The loss column, and one caution](https://youtu.be/eEh0VeqEbX4?t=401)</sub>
 
 | Step | z₁ | z₂ | Loss |
 |:--:|:--:|:--:|:--:|
@@ -73,7 +136,11 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 
 **Why 18.** 1.5 × 1.5 × 1.5 × 1.5 × 1.5 × 1.5 ≈ 11, call it 10: every 6 steps, z₂ gains a zero. 0.001 → 0.01 → 0.1 → 1 is three zeros, and 3 × 6 = 18.
 
+<sub>Watch this part: [6:19 Why it takes 18 steps](https://youtu.be/eEh0VeqEbX4?t=379)</sub>
+
 **The start decides the wait.**
+
+<sub>Watch this part: [7:13 Start exactly on the ridge](https://youtu.be/eEh0VeqEbX4?t=433)</sub>
 
 | Starting z₂ | Zeros to gain | Steps until z₂ passes 1 |
 |:--:|:--:|:--:|
@@ -83,9 +150,15 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 
 **The flat stretch.** Slope 0.001 everywhere, η = 0.1: one step = 0.1 × 0.001 = 0.0001, so a distance of 1 takes **10,000** steps. With η = 0.05: **20,000**.
 
+<sub>Watch this part: [8:34 The flat stretch: your turn](https://youtu.be/eEh0VeqEbX4?t=514) · [8:54 10,000 steps](https://youtu.be/eEh0VeqEbX4?t=534)</sub>
+
 **Check 1.** Same saddle, η = 0.5, start (1, 0.01). For z₁, take away η × 2z₁: 0.5 × 2 = 1, so all of it goes and the factor is 0. For z₂, all of it is added and the factor is 2. z₁ lands on 0 in a single step. z₂ doubles: 0.01, 0.02, 0.04, 0.08 after three steps. With η = 0.25, the same three steps reach only about 0.03. Here the bigger step left the saddle faster; don't push it, though: at η = 1, Episode 9's valley bounces forever.
 
+<sub>Watch this part: [9:28 Check 1](https://youtu.be/eEh0VeqEbX4?t=568) · [9:58 Check 1: the answer](https://youtu.be/eEh0VeqEbX4?t=598)</sub>
+
 **Two valleys: the slope, piece by piece.** The loss is 3z⁴ + 4z³ − 12z² + 32. The pattern from Episode 5: bring the power down to the front, and lower the power by one.
+
+<sub>Watch this part: [11:16 The slope, piece by piece](https://youtu.be/eEh0VeqEbX4?t=676) · [11:58 Where is the slope zero?](https://youtu.be/eEh0VeqEbX4?t=718)</sub>
 
 | Piece | Its slope |
 |:--:|:--:|
@@ -98,6 +171,8 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 
 **Their heights.**
 
+<sub>Watch this part: [12:47 Their heights, by hand](https://youtu.be/eEh0VeqEbX4?t=767) · [13:32 Deep valley, hilltop, shallow valley](https://youtu.be/eEh0VeqEbX4?t=812)</sub>
+
 | z | Work | Loss | What it is |
 |:--:|---|:--:|---|
 | −2 | 3 × 16 = 48; 4 × (−8) = −32; 12 × 4 = 48 (subtract); 48 − 32 = 16; 16 − 48 = −32; −32 + 32 | **0** | deep valley (global minimum) |
@@ -105,6 +180,8 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 | 1 | 3 + 4 = 7; 7 − 12 = −5; −5 + 32 | **27** | shallow valley (local minimum) |
 
 **The first step of each walk, η = 0.01.**
+
+<sub>Watch this part: [14:08 The walk from 0.5](https://youtu.be/eEh0VeqEbX4?t=848) · [15:11 The walk from -0.5](https://youtu.be/eEh0VeqEbX4?t=911)</sub>
 
 | Start | 12z | × (z − 1) | × (z + 2) = slope | Downhill | Step | Lands at | Settles at |
 |:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
@@ -114,6 +191,8 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 Downhill points away from 0 on both sides. That is what makes 0 a hilltop.
 
 **Check 2.** Start at z = 2, η = 0.01. 12 × 2 = 24; z − 1 = 1; z + 2 = 4; 24 × 4 = 96. One hundredth of 96 is 0.96, so the step lands at 1.04, right beside the shallow valley, and that is where it settles: loss 27. To reach loss 0: a different starting point; a bigger step that happens to jump the hilltop (luck, not a plan); or something that carries us over the hilltop instead of stopping at the first level place. Whether it carries us to the right valley is another question.
+
+<sub>Watch this part: [16:19 Check 2](https://youtu.be/eEh0VeqEbX4?t=979) · [16:46 Check 2: the answer](https://youtu.be/eEh0VeqEbX4?t=1006)</sub>
 
 ## Key terms
 

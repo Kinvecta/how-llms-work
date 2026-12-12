@@ -40,7 +40,8 @@ jobs:
 
   notebooks-full:
     name: All notebooks, with GPT-2 small (Python 3.12)
-    if: ${{ github.event_name != 'pull_request' }}
+    # Downloads about 548 MB of model weights plus a dataset, so it runs weekly and on demand, not on every push.
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:

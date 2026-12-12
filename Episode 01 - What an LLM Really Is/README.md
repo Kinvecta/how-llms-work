@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/ZJ4BbrnXBRo"><img src="thumbnail.png" width="560" alt="Watch Episode 1: What an LLM Really Is"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/bCpj4ApGjfk) · [página del episodio en español](../es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/)
+
 **Length:** 12:20 · **Part I:** Foundations · **Math:** one equation · **Code:** GPT-2 small, runs on a CPU
 
 I gave a small language model five words, "The cat sat on the", and asked what comes next. It didn't answer with a word. It answered with a probability for every one of its 50,257 tokens, and "mat" came in at rank 31. Episode 1 opens the box: what an LLM is on your disk, the one equation it computes, the loop that turns probabilities into text, how the dials get set, and what the evidence says about three common claims.
@@ -86,6 +90,36 @@ Nothing in this episode is worked by hand: every number except the file-size sum
 | Pretraining | Learning next-token prediction on a very large corpus; the text supplies its own answers |
 | Post-training | Adapting a pretrained model to follow instructions, for example with human-written and human-ranked answers |
 | Inference | Running the trained model to generate text |
+
+## Chapters
+
+<details>
+<summary>20 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/ZJ4BbrnXBRo?t=0) The cat sat on the…
+- [1:27](https://youtu.be/ZJ4BbrnXBRo?t=87) What is on your disk?
+- [2:09](https://youtu.be/ZJ4BbrnXBRo?t=129) An LLM is a function
+- [2:29](https://youtu.be/ZJ4BbrnXBRo?t=149) Tokens and vocabulary
+- [3:05](https://youtu.be/ZJ4BbrnXBRo?t=185) The one equation
+- [3:46](https://youtu.be/ZJ4BbrnXBRo?t=226) A growing prefix
+- [4:11](https://youtu.be/ZJ4BbrnXBRo?t=251) The generation loop
+- [4:32](https://youtu.be/ZJ4BbrnXBRo?t=272) Random draws
+- [4:57](https://youtu.be/ZJ4BbrnXBRo?t=297) A whole sentence
+- [5:36](https://youtu.be/ZJ4BbrnXBRo?t=336) Why prediction is difficult
+- [6:35](https://youtu.be/ZJ4BbrnXBRo?t=395) How the dials get set
+- [7:05](https://youtu.be/ZJ4BbrnXBRo?t=425) Post-training
+- [7:41](https://youtu.be/ZJ4BbrnXBRo?t=461) Reasoning and inference
+- [8:14](https://youtu.be/ZJ4BbrnXBRo?t=494) Three claims checked
+- [8:57](https://youtu.be/ZJ4BbrnXBRo?t=537) Othello: an internal board
+- [9:41](https://youtu.be/ZJ4BbrnXBRo?t=581) The taxi map counterexample
+- [10:13](https://youtu.be/ZJ4BbrnXBRo?t=613) Fluency and understanding
+- [10:55](https://youtu.be/ZJ4BbrnXBRo?t=655) Recap
+- [11:24](https://youtu.be/ZJ4BbrnXBRo?t=684) Pause and think
+- [11:55](https://youtu.be/ZJ4BbrnXBRo?t=715) Next: vectors
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 

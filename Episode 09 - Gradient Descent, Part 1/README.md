@@ -8,6 +8,10 @@
 
 Three hikers stand at the top of the same foggy hill. All three feel the same slope and walk the same way. The first takes tiny steps and is still near the top at sunset. The second takes giant leaps and is flung up the far side. The third takes steps that are just right, and is at the bottom in five. The only difference is the size of the stride, and when a language model learns, that stride has a name: the learning rate. Episode 6 took one step down a bowl (from height 3 to 1.36 with a step of 0.1, up to 19 with a step of 1). Training takes thousands. This episode, part 1 of Gradient Descent, repeats the step by hand: the update rule read piece by piece, a valley with one knob where every step multiplies your distance from the bottom by the same factor, 1 − 2ηκ, six learning rates that slide in, land in one step, hop, bounce and blow up, and the bowl from Episode 6, where the steepest direction sets the speed limit and the best repeated step is 1/3, not Episode 6's 0.278.
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
+**Play with it:** [learning rate](https://kinvecta.github.io/how-llms-work/interactive/learning-rate.html) · [the stretched bowl](https://kinvecta.github.io/how-llms-work/interactive/stretched-bowl.html) (interactive playgrounds: change one setting and watch what happens)
+
 ## What you'll learn
 
 - How to read the update rule θ ← θ − η ∇_θ L(θ), piece by piece, and why the steps shrink by themselves near the bottom
@@ -30,9 +34,54 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 - A stretched bowl is slow for every η. Stretched 50 to 1, the best factor is 0.961 and it takes 116 steps; Episode 7's loss for the three dots is stretched about 46 to 1 (best factor 0.958, about 107 steps). Goodfellow et al.: ill-conditioning can leave SGD "stuck".
 - Not every loss is a bowl. On mat's surprisal, bigger η was faster in every run checked: the loss keeps falling toward zero and never reaches it, so there is no bottom to fly past.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (33 chapters)</summary>
+
+- [0:00](https://youtu.be/9H0EDfR4wFo?t=0) Intro, then: three hikers, one slope
+- [0:44](https://youtu.be/9H0EDfR4wFo?t=44) The stride decides everything
+- [1:06](https://youtu.be/9H0EDfR4wFo?t=66) One step, then thousands
+- [1:32](https://youtu.be/9H0EDfR4wFo?t=92) Three parts
+- [2:05](https://youtu.be/9H0EDfR4wFo?t=125) A quick reminder: what a gradient is
+- [2:31](https://youtu.be/9H0EDfR4wFo?t=151) The update rule, one piece at a time
+- [3:01](https://youtu.be/9H0EDfR4wFo?t=181) Again and again: steps shrink by themselves
+- [3:24](https://youtu.be/9H0EDfR4wFo?t=204) Two ways to fail
+- [3:52](https://youtu.be/9H0EDfR4wFo?t=232) The simplest valley: f(z) = κz²
+- [4:23](https://youtu.be/9H0EDfR4wFo?t=263) One step, slowly: the factor 1 − 2ηκ
+- [4:53](https://youtu.be/9H0EDfR4wFo?t=293) What the factor means
+- [5:21](https://youtu.be/9H0EDfR4wFo?t=321) η = 0.1 by hand: slowly
+- [5:52](https://youtu.be/9H0EDfR4wFo?t=352) η = 0.25: halving
+- [6:16](https://youtu.be/9H0EDfR4wFo?t=376) η = 0.5: one step
+- [6:44](https://youtu.be/9H0EDfR4wFo?t=404) η = 0.75: hop and shrink
+- [7:13](https://youtu.be/9H0EDfR4wFo?t=433) η = 1: bounce forever
+- [7:34](https://youtu.be/9H0EDfR4wFo?t=454) η = 1.25: blow up
+- [7:59](https://youtu.be/9H0EDfR4wFo?t=479) The whole story: one number line for η
+- [8:29](https://youtu.be/9H0EDfR4wFo?t=509) How slow is safe? Counting steps
+- [8:55](https://youtu.be/9H0EDfR4wFo?t=535) The bowl: two knobs, two steepnesses
+- [9:23](https://youtu.be/9H0EDfR4wFo?t=563) Each knob, its own factor: 1.36
+- [10:02](https://youtu.be/9H0EDfR4wFo?t=602) The steepest direction sets the limit
+- [10:36](https://youtu.be/9H0EDfR4wFo?t=636) One good step isn’t enough
+- [11:09](https://youtu.be/9H0EDfR4wFo?t=669) The best repeated step: η = 1/3
+- [11:54](https://youtu.be/9H0EDfR4wFo?t=714) Stretched bowls are slow
+- [12:25](https://youtu.be/9H0EDfR4wFo?t=745) A skateboarder in a half-pipe
+- [12:50](https://youtu.be/9H0EDfR4wFo?t=770) Not every loss is a bowl
+- [13:33](https://youtu.be/9H0EDfR4wFo?t=813) Myth: a smaller learning rate is always safer
+- [14:08](https://youtu.be/9H0EDfR4wFo?t=848) Recap
+- [14:37](https://youtu.be/9H0EDfR4wFo?t=877) Your turn
+- [15:03](https://youtu.be/9H0EDfR4wFo?t=903) The answer
+- [15:41](https://youtu.be/9H0EDfR4wFo?t=941) Try this week
+- [16:13](https://youtu.be/9H0EDfR4wFo?t=973) Next: mean vs sum, and mini-batches
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **The update rule, piece by piece.**
+
+<sub>Watch this part: [2:31 The update rule, one piece at a time](https://youtu.be/9H0EDfR4wFo?t=151)</sub>
 
 | Piece | Meaning |
 |---|---|
@@ -43,7 +92,11 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 
 **One step in the valley f(z) = κz².** The slope is 2κz, so the new z is z − η · 2κz = **(1 − 2ηκ) · z**. The bracket is the factor.
 
+<sub>Watch this part: [4:23 One step, slowly: the factor 1 − 2ηκ](https://youtu.be/9H0EDfR4wFo?t=263) · [4:53 What the factor means](https://youtu.be/9H0EDfR4wFo?t=293)</sub>
+
 **Six learning rates** (κ = 1, start at z = 1).
+
+<sub>Watch this part: [5:21 η = 0.1 by hand: slowly](https://youtu.be/9H0EDfR4wFo?t=321) · [5:52 η = 0.25: halving](https://youtu.be/9H0EDfR4wFo?t=352) · [6:16 η = 0.5: one step](https://youtu.be/9H0EDfR4wFo?t=376) · [6:44 η = 0.75: hop and shrink](https://youtu.be/9H0EDfR4wFo?t=404) · [7:13 η = 1: bounce forever](https://youtu.be/9H0EDfR4wFo?t=433) · [7:34 η = 1.25: blow up](https://youtu.be/9H0EDfR4wFo?t=454)</sub>
 
 | η | Factor 1 − 2η | z after steps 1, 2, 3 | What happens |
 |:--:|:--:|---|---|
@@ -56,6 +109,8 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 
 **Steps to get within 0.01 of the bottom** (κ = 1, from z = 1).
 
+<sub>Watch this part: [8:29 How slow is safe? Counting steps](https://youtu.be/9H0EDfR4wFo?t=509)</sub>
+
 | η | 0.01 | 0.25 | 0.5 |
 |---|:--:|:--:|:--:|
 | Steps | **228** | **7** | **1** |
@@ -63,6 +118,8 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 For small η, the count is roughly 2.3 / η.
 
 **The bowl f = z₁² + 2z₂²**, start (1, 1), height 3. The gradient is (2z₁, 4z₂); the factors are 1 − 2η for z₁ and 1 − 4η for z₂.
+
+<sub>Watch this part: [8:55 The bowl: two knobs, two steepnesses](https://youtu.be/9H0EDfR4wFo?t=535) · [9:23 Each knob, its own factor: 1.36](https://youtu.be/9H0EDfR4wFo?t=563) · [10:02 The steepest direction sets the limit](https://youtu.be/9H0EDfR4wFo?t=602) · [10:36 One good step isn’t enough](https://youtu.be/9H0EDfR4wFo?t=636)</sub>
 
 | η | Heights after 0, 1, 2, 3 steps | |
 |:--:|---|---|
@@ -75,7 +132,11 @@ For small η, the count is roughly 2.3 / η.
 
 **The best repeated step.** Make both factors the same size: 1 − 2η = −(1 − 4η), so **η = 1/3**.
 
+<sub>Watch this part: [11:09 The best repeated step: η = 1/3](https://youtu.be/9H0EDfR4wFo?t=669)</sub>
+
 **Mat's surprisal** (Episode 5: slope −0.70, so each step raises mat's score by 0.70 × η). One step from p(mat) = 0.30:
+
+<sub>Watch this part: [12:50 Not every loss is a bowl](https://youtu.be/9H0EDfR4wFo?t=770)</sub>
 
 | η | 0.1 | 1 | 5 |
 |---|:--:|:--:|:--:|
@@ -89,8 +150,8 @@ For small η, the count is roughly 2.3 / η.
 | Learning rate, η (eta) | The step size: how far each step goes. Goodfellow et al. write it with another Greek letter; this series uses η, like Ruder |
 | Steepness, κ (kappa) | How steep the valley f(z) = κz² is; κ > 0 |
 | The factor, 1 − 2ηκ | What every step multiplies the distance from the bottom by |
-| Converge (settle) | The steps close in on the bottom: |factor| < 1 |
-| Diverge | The numbers run away and grow without end: |factor| > 1 |
+| Converge (settle) | The steps close in on the bottom: the factor is smaller than 1 in size |
+| Diverge | The numbers run away and grow without end: the factor is larger than 1 in size |
 | Stretched bowl (ill-conditioned) | A bowl much steeper in one direction than another; the steep direction sets the limit and the gentle one pays for it |
 
 ## Run the notebook

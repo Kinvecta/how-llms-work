@@ -10,6 +10,8 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 
 > **How this episode teaches.** This one is built for a pencil. Before each result, the video asks a question, shows everything you need on screen, and pauses for a few seconds so you can predict the answer before it is revealed. Two longer checks, one at the end of each part, ask you to pause and work a full problem. The notebook marks the same moments with **Predict first**.
 
+**Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
+
 ## What you'll learn
 
 - Why the slope of an average is the average of the slopes, so the gradient can be found one dot at a time
@@ -34,11 +36,60 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 - The cost is noise. The variance of one draw is 8; with two per batch it is 4; with eight it is 1. The variance falls like 1/batch size, but the typical miss is its square root: about 2.8, then 2, then 1. Goodfellow, Bengio and Courville: 100× more examples cut the standard error only 10×. Many quick steps beat a few perfect ones.
 - At the best line, line B, the full gradient is 0, but no single dot's slope is. A mini-batch step still moves at the bottom, and the noise "does not vanish even when we arrive at a minimum" (Goodfellow et al.), so the learning rate is lowered over time.
 
+## Chapters
+
+<details>
+<summary>Jump to a part of the video (37 chapters)</summary>
+
+- [0:00](https://youtu.be/775cpR2pelw?t=0) Intro, then: an experiment. Take a guess
+- [0:45](https://youtu.be/775cpR2pelw?t=45) One word, and the loss explodes
+- [1:08](https://youtu.be/775cpR2pelw?t=68) Second puzzle: a chef tasting stew
+- [1:39](https://youtu.be/775cpR2pelw?t=99) Two parts today
+- [2:11](https://youtu.be/775cpR2pelw?t=131) Reminder: the steeper the valley, the smaller the safe step
+- [2:46](https://youtu.be/775cpR2pelw?t=166) Part 1: the slope of an average
+- [3:20](https://youtu.be/775cpR2pelw?t=200) The slope for one dot, piece by piece
+- [3:59](https://youtu.be/775cpR2pelw?t=239) Dot 3 by hand: 6 for W, 2 for β
+- [4:32](https://youtu.be/775cpR2pelw?t=272) Your turn: dot 1
+- [4:44](https://youtu.be/775cpR2pelw?t=284) One gradient per dot
+- [5:06](https://youtu.be/775cpR2pelw?t=306) Mean vs sum: same direction, 3× longer
+- [5:37](https://youtu.be/775cpR2pelw?t=337) One step with the mean: a calm step
+- [6:03](https://youtu.be/775cpR2pelw?t=363) Your turn: the sum step
+- [6:23](https://youtu.be/775cpR2pelw?t=383) The sum step by hand: we flew over the valley
+- [6:59](https://youtu.be/775cpR2pelw?t=419) Why it exploded: a valley N times as steep
+- [7:36](https://youtu.be/775cpR2pelw?t=456) The rule: η on the sum = N × η on the mean
+- [8:01](https://youtu.be/775cpR2pelw?t=481) A teacher and the class average
+- [8:35](https://youtu.be/775cpR2pelw?t=515) In real code, and the common mistake
+- [8:58](https://youtu.be/775cpR2pelw?t=538) Check 1: four copies of one valley
+- [9:25](https://youtu.be/775cpR2pelw?t=565) Check 1: the answer
+- [9:59](https://youtu.be/775cpR2pelw?t=599) Part 2: billions of terms
+- [10:25](https://youtu.be/775cpR2pelw?t=625) Stir, spoonful, step: the mini-batch
+- [10:54](https://youtu.be/775cpR2pelw?t=654) Wrong direction? Quick steps, leaning downhill
+- [11:28](https://youtu.be/775cpR2pelw?t=688) A mini-batch of one, by hand
+- [12:00](https://youtu.be/775cpR2pelw?t=720) 60 draws: the average settles on 2
+- [12:16](https://youtu.be/775cpR2pelw?t=736) Unbiased, and why the chef has to stir
+- [12:42](https://youtu.be/775cpR2pelw?t=762) The cost: variance, by hand
+- [13:15](https://youtu.be/775cpR2pelw?t=795) Your turn: two dots per batch
+- [13:37](https://youtu.be/775cpR2pelw?t=817) Nine pairs: half the variance
+- [14:16](https://youtu.be/775cpR2pelw?t=856) The typical miss shrinks slowly
+- [14:39](https://youtu.be/775cpR2pelw?t=879) 100× the work for 10× the precision
+- [14:59](https://youtu.be/775cpR2pelw?t=899) Check 2: your turn again
+- [15:21](https://youtu.be/775cpR2pelw?t=921) Check 2: the answer
+- [15:53](https://youtu.be/775cpR2pelw?t=953) A surprise at the bottom: the jiggle never stops
+- [16:31](https://youtu.be/775cpR2pelw?t=991) Recap
+- [16:58](https://youtu.be/775cpR2pelw?t=1018) Try this week
+- [17:24](https://youtu.be/775cpR2pelw?t=1044) Next: where gradient descent gets stuck
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## Worked by hand
 
 **The data.** Dots (1, 2), (2, 4), (3, 5), so N = 3. The model is ŷ = W·u + β. Line A is W = 2, β = 0: its errors are 0, 0, −1, and its loss is 1/3.
 
 **One dot's slopes on line A.** Error = the dot's height − the line's height.
+
+<sub>Watch this part: [3:20 The slope for one dot, piece by piece](https://youtu.be/775cpR2pelw?t=200) · [3:59 Dot 3 by hand: 6 for W, 2 for β](https://youtu.be/775cpR2pelw?t=239)</sub>
 
 | Dot | Line says | Dot is at | Error | W slope: −2 × input × error | β slope: −2 × error |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -48,12 +99,16 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 
 **Combine them, both ways.**
 
+<sub>Watch this part: [5:06 Mean vs sum: same direction, 3× longer](https://youtu.be/775cpR2pelw?t=306)</sub>
+
 | | W | β |
 |---|:--:|:--:|
 | Mean | (0 + 0 + 6)/3 = **2** | (0 + 0 + 2)/3 = **2/3** |
 | Sum | **6** | **2** |
 
 **One step, η = 0.1, both ways.** The score is kept as the average of the squared errors both times.
+
+<sub>Watch this part: [5:37 One step with the mean: a calm step](https://youtu.be/775cpR2pelw?t=337) · [6:23 The sum step by hand: we flew over the valley](https://youtu.be/775cpR2pelw?t=383)</sub>
 
 | | New W | New β | Errors | Loss |
 |---|---|---|---|---|
@@ -64,6 +119,8 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 
 **Why.**
 
+<sub>Watch this part: [6:59 Why it exploded: a valley N times as steep](https://youtu.be/775cpR2pelw?t=419) · [7:36 The rule: η on the sum = N × η on the mean](https://youtu.be/775cpR2pelw?t=456)</sub>
+
 | | Safe limit for η | η = 0.1 |
 |---|:--:|---|
 | Mean | ≈ 0.18 | settles |
@@ -71,7 +128,11 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 
 **Check 1.** The sum of four copies of 3z² is 12z², so κ = 12 and the safe limit is 1/12 ≈ 0.083. At η = 0.1: 2 × 0.1 × 12 = 2.4, and 1 − 2.4 = −1.4. Each step lands on the other side, 1.4 times farther out.
 
+<sub>Watch this part: [8:58 Check 1: four copies of one valley](https://youtu.be/775cpR2pelw?t=538) · [9:25 Check 1: the answer](https://youtu.be/775cpR2pelw?t=565)</sub>
+
 **The variance of a mini-batch of one** (W slopes 0, 0, 6; full gradient 2).
+
+<sub>Watch this part: [12:42 The cost: variance, by hand](https://youtu.be/775cpR2pelw?t=762)</sub>
 
 | Draw | Distance from 2 | Squared |
 |:--:|:--:|:--:|
@@ -83,6 +144,8 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 
 **Two per batch** (put the dot back: 3 × 3 = 9 equally likely pairs).
 
+<sub>Watch this part: [13:15 Your turn: two dots per batch](https://youtu.be/775cpR2pelw?t=795) · [13:37 Nine pairs: half the variance](https://youtu.be/775cpR2pelw?t=817)</sub>
+
 | Average of the pair | 0 | 3 | 6 |
 |---|:--:|:--:|:--:|
 | Number of pairs | 4 | 4 | 1 |
@@ -91,6 +154,8 @@ The mean is still 2. The variance is (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = **4*
 
 **Batch size against noise.**
 
+<sub>Watch this part: [14:16 The typical miss shrinks slowly](https://youtu.be/775cpR2pelw?t=856) · [14:39 100× the work for 10× the precision](https://youtu.be/775cpR2pelw?t=879)</sub>
+
 | Dots per batch | 1 | 2 | 8 |
 |---|:--:|:--:|:--:|
 | Variance | 8 | 4 | 1 |
@@ -98,7 +163,11 @@ The mean is still 2. The variance is (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = **4*
 
 **Check 2.** Slopes 0, 3, 9: the average is 4; the distances are 4, 1, 5; the squares 16, 1, 25 add up to 42; 42 ÷ 3 = 14. Two per batch halves the variance, to 7, but the typical miss only drops from about 3.7 to about 2.6.
 
+<sub>Watch this part: [14:59 Check 2: your turn again](https://youtu.be/775cpR2pelw?t=899) · [15:21 Check 2: the answer](https://youtu.be/775cpR2pelw?t=921)</sub>
+
 **Line B** (W = 1.5, β = 2/3). The per-dot W slopes are 1/3, −4/3 and 1. They add up to 0, yet none of them is 0 on its own.
+
+<sub>Watch this part: [15:53 A surprise at the bottom: the jiggle never stops](https://youtu.be/775cpR2pelw?t=953)</sub>
 
 ## Key terms
 

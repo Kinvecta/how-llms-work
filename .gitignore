@@ -24,3 +24,4 @@ video/
 wikitext_data/
 *.parquet
 .ruff_cache/
+_site/

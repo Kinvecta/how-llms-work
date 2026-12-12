@@ -4,6 +4,10 @@
 
 <a href="https://youtu.be/onxRHQlY-TI"><img src="thumbnail.png" width="560" alt="Watch Episode 2: Numbers as Geometry: Vectors"></a>
 
+**Practice and review:** [Worksheet](worksheet.md) (pencil and paper, with answers) · [Episode on one page](summary.md)
+
+**En español:** [video en español](https://youtu.be/-x8oTuH07MQ) · [página del episodio en español](../es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/)
+
 **Length:** 13:05 · **Part I:** Foundations · **Math:** three formulas · **Code:** NumPy only, runs anywhere
 
 Three words: cat, mat, tired. Which two are more alike? You can answer that. A language model can't look it up: it has a list of numbers for every word and one calculation that turns two lists into a single score. Episode 2 does that calculation by hand, says exactly what it measures, and shows the two places where it quietly misleads you.
@@ -30,6 +34,8 @@ Three words: cat, mat, tired. Which two are more alike? You can answer that. A l
 ## Worked by hand
 
 **The toy vectors.** cat = (1, 1, 0), mat = (1, 0, 0), tired = (0, 0, 1). Hand-built for the episode (axes named by the narrator: 1 = concrete thing, 2 = living, 3 = feeling or state). They are teaching values, not learned ones.
+
+Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=162) · [4:40 The norm](https://youtu.be/onxRHQlY-TI?t=280) · [5:11 Cosine similarity](https://youtu.be/onxRHQlY-TI?t=311) · [5:58 The scaling test](https://youtu.be/onxRHQlY-TI?t=358)
 
 | Step | Work | Result |
 |---|---|---|
@@ -64,6 +70,35 @@ Three words: cat, mat, tired. Which two are more alike? You can answer that. A l
 | Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings (Harris, 1954) |
 | Vector offset | The analogy method: woman − man + king, then the word with the highest cosine |
 | Rogue dimensions | A few coordinates so large that they dominate cosine similarity (Timkey and van Schijndel, 2021) |
+
+## Chapters
+
+<details>
+<summary>19 chapters, with links to each moment in the video</summary>
+
+- [0:00](https://youtu.be/onxRHQlY-TI?t=0) Intro, then: cat, mat, tired
+- [0:44](https://youtu.be/onxRHQlY-TI?t=44) Four parts
+- [1:16](https://youtu.be/onxRHQlY-TI?t=76) A vector: a list, a point, an arrow
+- [2:03](https://youtu.be/onxRHQlY-TI?t=123) One honest warning: real vectors are long
+- [2:42](https://youtu.be/onxRHQlY-TI?t=162) The dot product, by hand
+- [3:24](https://youtu.be/onxRHQlY-TI?t=204) What the number means: length × length × cos φ
+- [4:00](https://youtu.be/onxRHQlY-TI?t=240) Shadows at noon: the sun test
+- [4:40](https://youtu.be/onxRHQlY-TI?t=280) The norm
+- [5:11](https://youtu.be/onxRHQlY-TI?t=311) Cosine similarity
+- [5:58](https://youtu.be/onxRHQlY-TI?t=358) The scaling test
+- [6:57](https://youtu.be/onxRHQlY-TI?t=417) What the lab says
+- [7:39](https://youtu.be/onxRHQlY-TI?t=459) Similar contexts, similar vectors (Harris, 1954)
+- [8:22](https://youtu.be/onxRHQlY-TI?t=502) king − man + woman ≈ queen
+- [9:04](https://youtu.be/onxRHQlY-TI?t=544) The fine print
+- [9:45](https://youtu.be/onxRHQlY-TI?t=585) Myth check: random words, rogue dimensions
+- [10:39](https://youtu.be/onxRHQlY-TI?t=639) Recap
+- [11:18](https://youtu.be/onxRHQlY-TI?t=678) One question, and the answer
+- [12:05](https://youtu.be/onxRHQlY-TI?t=725) Try this week
+- [12:36](https://youtu.be/onxRHQlY-TI?t=756) Next: matrices as machines
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
+</details>
 
 ## Run the notebook
 
