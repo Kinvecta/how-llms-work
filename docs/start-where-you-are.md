@@ -1,6 +1,6 @@
 # Start where you are
 
-You do not have to begin at Episode 1. Each episode builds on the one before it, so the question is simply: where is the first thing you cannot do yet? This page gives you twelve short checks, one per episode, so you can find that spot in about ten minutes with a pencil.
+You do not have to begin at Episode 1. Each episode builds on the one before it, so the question is simply: where is the first thing you cannot do yet? This page gives you thirteen short checks, one per episode, so you can find that spot in about ten minutes with a pencil.
 
 ## How to use it
 
@@ -8,11 +8,11 @@ You do not have to begin at Episode 1. Each episode builds on the one before it,
 2. Open the answer. If you got it, or you were right apart from rounding, go on to the next. If you guessed, or got stuck, stop.
 3. Read the rule below.
 
-**The rule: start at the first episode whose check you could not do.** If you could do all twelve, skip ahead: the [get-ahead notebooks](../notebooks/) for Episodes 13 to 20 are ready.
+**The rule: start at the first episode whose check you could not do.** If you could do all thirteen, skip ahead: the [get-ahead notebooks](../notebooks/) for Episodes 14 to 20 are ready.
 
 Every check uses numbers from that episode's own page, so the page shows the same work in full. If you want the whole course in order, or only a short slice of it, jump to [the three ready-made paths](#three-ready-made-paths).
 
-## The twelve checks
+## The thirteen checks
 
 ### 1. What the model outputs (Episode 1)
 
@@ -182,13 +182,27 @@ The push is 0.1 × 0.001 = 0.0001, which is **1** in ten-thousandths. v goes 0.9
 
 Could not do it? Start at [Episode 12](../Episode%2012%20-%20Momentum%2C%20by%20Hand/). It teaches keeping part of the last step, and the top speed push ÷ (1 − γ).
 
+### 13. Training loss versus new data (Episode 13)
+
+**The question.** Can you work out a held-out loss, and say why a low training loss is not enough?
+
+**Try it (about a minute).** The memorizer's training loss is 0.016 and the learner's is 1.204. Now take a held-out set of two sentences, one ending in mat and one in floor. The learner's surprisals on them are 1.204 and 1.609; the memorizer's are 0.016 and 5.388. Find both held-out losses. Which model would you use on new text?
+
+<details><summary>Answer</summary>
+
+Learner: (1.204 + 1.609) ÷ 2 = 2.813 ÷ 2 ≈ **1.41**. Memorizer: (0.016 + 5.388) ÷ 2 = 5.404 ÷ 2 ≈ **2.70**. Use **the learner**: the memorizer's tiny training loss was measured on the one sentence it trained on, and on new text it does worse. A low training loss, on its own, proves very little.
+
+</details>
+
+Could not do it? Start at [Episode 13](../Episode%2013%20-%20Generalization/). It teaches measuring on data the model has never seen, and the training, validation and test sets.
+
 ## Three ready-made paths
 
 Video lengths are from each episode's page. They do not include the time you spend on the pencil work, which is the part that makes it stick.
 
 ### Brand new
 
-Start at Episode 1 and go in order, all of Part I (Episodes 1 to 6, foundations) before Part II. The videos add up to about 3 hours 2 minutes for Episodes 1 to 12. In each episode, watch, then do the page's **Try it** and **Check your understanding**, then run the notebook. Take it a few episodes at a time.
+Start at Episode 1 and go in order, all of Part I (Episodes 1 to 6, foundations) before Part II. The videos add up to about 3 hours 23 minutes for Episodes 1 to 13. In each episode, watch, then do the page's **Try it** and **Check your understanding**, then run the notebook. Take it a few episodes at a time.
 
 | Episodes | What you build |
 |---|---|
@@ -198,10 +212,11 @@ Start at Episode 1 and go in order, all of Part I (Episodes 1 to 6, foundations)
 | [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/), [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) | The derivative, then the gradient and the step |
 | [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/), [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) | The loss, then maximum likelihood |
 | [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) to [Episode 12](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) | Gradient descent, mini-batches, getting stuck, momentum |
+| [Episode 13](../Episode%2013%20-%20Generalization/) | Generalization: measuring on data the model has never seen |
 
 ### I know the math, show me the learning part
 
-Start at [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/). Episodes 7 to 12 are the learning part: the loss, maximum likelihood, the learning rate, mean versus sum and mini-batches, where gradient descent gets stuck, and momentum. The videos add up to about 1 hour 38 minutes. They lean on softmax, the gradient and the chain rule from Episodes 4 to 6; if a term is unfamiliar, look it up in the [glossary](glossary.md), or do checks 4 to 6 above to see what is assumed.
+Start at [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/). Episodes 7 to 13 are the learning part: the loss, maximum likelihood, the learning rate, mean versus sum and mini-batches, where gradient descent gets stuck, momentum, and generalization. The videos add up to about 1 hour 59 minutes. They lean on softmax, the gradient and the chain rule from Episodes 4 to 6; if a term is unfamiliar, look it up in the [glossary](glossary.md), or do checks 4 to 6 above to see what is assumed.
 
 ### I only have an hour
 

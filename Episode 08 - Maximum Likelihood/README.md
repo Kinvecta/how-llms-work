@@ -213,6 +213,6 @@ The one mistake to avoid: treating a low training loss as proof the model is goo
 
 **Next:** [Episode 9, Gradient Descent, Part 1: The Learning Rate, by Hand](https://youtu.be/9H0EDfR4wFo) · [episode page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/). We have a loss and a gradient. Now the model takes thousands of steps, and we meet the learning rate, the one knob that decides whether it settles or blows up.
 
-**Note:** generalization, called "episode ten" in this video, is now [Episode 13](../course/README.md#episodes): gradient descent became three episodes, 9, 10 and 11, and momentum got an episode of its own, Episode 12.
+**Note:** generalization, called "episode ten" in this video, is now [Episode 13](../Episode%2013%20-%20Generalization/): gradient descent became three episodes, 9, 10 and 11, and momentum got an episode of its own, Episode 12.
 
 [← Back to the course](../README.md)

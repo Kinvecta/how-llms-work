@@ -4,7 +4,7 @@
 
 [YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [series trailer](https://youtu.be/rXTCgq-qoJA) · [glossary and notation](../docs/glossary.md) · [start where you are](../docs/start-where-you-are.md) · [practice and playgrounds](../README.md#practice-and-play) · [en español](../es/README.md) · [back to the README](../README.md)
 
-**Where things stand:** Episodes 1 to 12 are out, each with its own page, slides, transcript, research brief and notebook. The notebooks for Episodes 13–20 are ready ahead of their videos. Episodes 21–35 are planned.
+**Where things stand:** Episodes 1 to 13 are out, each with its own page, slides, transcript, research brief and notebook. The notebooks for Episodes 14–20 are ready ahead of their videos. Episodes 21–35 are planned.
 
 ## How every episode works
 
@@ -44,7 +44,7 @@ Click a title for the episode page. The video lengths are on each page and in th
 | 10 | II | **[Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)**<br><sub>The gradient one dot at a time, why the same η settles on a mean and explodes on a sum, and mini-batches: unbiased, with noise that falls like 1/batch size</sub> | [notebook](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) | [video](https://youtu.be/775cpR2pelw) |
 | 11 | II | **[Where Gradient Descent Gets Stuck](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)**<br><sub>Slope zero is not always the bottom: the saddle, the flat stretch, two valleys where the start decides the ending, what mini-batch noise does, and the myth that gradient descent always reaches the best answer</sub> | [notebook](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) | [video](https://youtu.be/eEh0VeqEbX4) |
 | 12 | II | **[Momentum, by Hand](../Episode%2012%20-%20Momentum%2C%20by%20Hand/)**<br><sub>The momentum rule in two lines, a ball that keeps part of its last step: where its speed levels off on the flat stretch, why it overshoots a valley, how it calms the steep knob of the stretched bowl and speeds up the gentle one, and what it can't do on the saddle and the two valleys</sub> | [notebook](../Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) | [video](https://youtu.be/NdmZ15SWEsU) |
-| 13 | II | **Generalization: Overfitting, Validation, Regularization**<br><sub>Practice score vs exam score; held-out data; keeping models honest</sub> | [notebook](../notebooks/Episode%2013%20-%20Generalization.ipynb) | video in production |
+| 13 | II | **[Generalization: Overfitting, Validation, Regularization](../Episode%2013%20-%20Generalization/)**<br><sub>Why a low training loss, on its own, proves very little: the held-out loss by hand, a curve with a perfect training score that loses on a new dot, underfitting and overfitting, the training, validation and test sets, early stopping, and a charge on big knobs (weight decay)</sub> | [notebook](../Episode%2013%20-%20Generalization/notebook.ipynb) | [video](https://youtu.be/PQ_nZeg30SM) |
 | 14 | II | **Turning Text into Training Examples**<br><sub>How one page of text becomes many next-token questions</sub> | [notebook](../notebooks/Episode%2014%20-%20Training%20Examples.ipynb) | video in production |
 | 15 | II | **Tokens and Embeddings**<br><sub>Byte-pair encoding and the embedding table</sub> | [notebook](../notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) | video in production |
 | 16 | III | **The Artificial Neuron and Activation Functions**<br><sub>Weighted sums, biases and the bend (ReLU, GELU) that makes depth useful</sub> | [notebook](../notebooks/Episode%2016%20-%20Neuron%20and%20Activations.ipynb) | video in production |
@@ -56,7 +56,7 @@ Click a title for the episode page. The video lengths are on each page and in th
 | 28–31 | V | **Building and Scaling a Model**<br><sub>Pretraining, scaling laws, training at scale, and post-training (instruction tuning, human feedback, reasoning RL)</sub> | with each episode | planned |
 | 32–35 | VI | **Beyond the Basics**<br><sub>New architectures, LLM systems, how LLMs fail (memorization included), and evaluation and governance</sub> | with each episode | planned |
 
-Episode topics and order after Episode 20 may change during production. The notebooks for Episodes 13–20 are published ahead of the videos; their numbers match the episode research, and the videos will follow.
+Episode topics and order after Episode 20 may change during production. The notebooks for Episodes 14–20 are published ahead of the videos; their numbers match the episode research, and the videos will follow.
 
 **If you saw an earlier version of this syllabus,** the numbers have moved. Four topics grew so that every step could be worked by hand, and each split pushed the later episodes up:
 

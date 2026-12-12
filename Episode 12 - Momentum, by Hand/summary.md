@@ -35,4 +35,4 @@ Full definitions: [glossary, Episode 12](../docs/glossary.md#episode-12).
 
 ## Where to go next
 
-Episode 13, Generalization: why a low training loss, on its own, proves very little. Coming next; the [get-ahead notebook](../notebooks/Episode%2013%20-%20Generalization.ipynb) is ready.
+[Episode 13, Generalization](../Episode%2013%20-%20Generalization/): why a low training loss, on its own, proves very little. [Watch it](https://youtu.be/PQ_nZeg30SM).

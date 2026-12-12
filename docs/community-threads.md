@@ -1,6 +1,6 @@
 # Ready-to-paste opening posts
 
-These are twelve opening posts for the **Episode work** discussion category, one per episode. Creating a discussion needs someone signed in to GitHub, so the repository owner pastes them in by hand. For each one: open [Discussions](https://github.com/Kinvecta/how-llms-work/discussions) → **New discussion** → category **Episode work**, copy the title into the title box, copy everything in the block into the body box, and post. The category must exist first, and it must be named exactly "Episode work" so that the [form](../.github/DISCUSSION_TEMPLATE/episode-work.yml) is used.
+These are thirteen opening posts for the **Episode work** discussion category, one per episode. Creating a discussion needs someone signed in to GitHub, so the repository owner pastes them in by hand. For each one: open [Discussions](https://github.com/Kinvecta/how-llms-work/discussions) → **New discussion** → category **Episode work**, copy the title into the title box, copy everything in the block into the body box, and post. The category must exist first, and it must be named exactly "Episode work" so that the [form](../.github/DISCUSSION_TEMPLATE/episode-work.yml) is used.
 
 Each body asks for a prediction first and keeps the answer folded away, so that readers can try before they look. All numbers come from the episode's own page.
 
@@ -456,6 +456,44 @@ your steps here
 <details><summary>The answer on the episode page (open after you have predicted)</summary>
 
 v goes 1, 1.9, 2.71 (that is, 0.0001, 0.00019, 0.000271). It levels off at push ÷ (1 − γ) = 10, ten times the walker's step. A distance of 1 takes 1,009 steps, against 10,000 for the walker.
+
+</details>
+````
+
+## Episode 13
+
+**Title:** `Episode 13: Generalization. Show your work`
+
+**Body:**
+
+````markdown
+Episode 13 is [Generalization](https://youtu.be/PQ_nZeg30SM) ([episode page](https://github.com/Kinvecta/how-llms-work/tree/main/Episode%2013%20-%20Generalization/), [notebook](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb)).
+
+This thread is for your worked answers and your predictions. Predict first, then check.
+
+**Predict first**
+
+Ten training steps on one sentence that ends in "mat" take the training loss from 1.204 to 0.016. Before the ten steps, the loss on twenty new sentences that start the same way was 1.335. Predict: after the ten steps, is the loss on those twenty sentences lower, about the same, or higher?
+
+**How to reply**
+
+1. Write your prediction as a reply before you open the answer. A wrong prediction is useful.
+2. Then post your worked answer, with the steps, even if it is short.
+3. Say where you got stuck, if you did. That helps the next reader most.
+
+Please put anything that gives away an answer inside a folded block, so others can try first:
+
+```
+<details><summary>My answer</summary>
+
+your steps here
+
+</details>
+```
+
+<details><summary>The answer on the episode page (open after you have predicted)</summary>
+
+Higher: 3.624, more than two and a half times where it started. The model learned one sentence by heart. By hand, the products for the twenty sentences add up to about 72.5, and 72.5 ÷ 20 = 3.625 (3.624 unrounded). A low training loss, on its own, proves very little.
 
 </details>
 ````

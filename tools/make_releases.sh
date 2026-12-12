@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create one GitHub release per episode (Episodes 1 to 12), using the GitHub CLI.
+# Create one GitHub release per episode (Episodes 1 to 13), using the GitHub CLI.
 #
 # Run it ONCE, by hand, as the repository maintainer. It does nothing unless you pass --go.
 #
@@ -16,7 +16,7 @@ set -euo pipefail
 
 REPO="Kinvecta/how-llms-work"
 FIRST=1
-LAST=12
+LAST=13
 GO=0
 COMMIT=""
 

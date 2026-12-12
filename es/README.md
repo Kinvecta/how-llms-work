@@ -3,7 +3,7 @@
 **Edición en español (México)** · un curso gratuito en video de Kinvecta · [English README](../README.md)
 
 > [!NOTE]
-> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 12 existen por ahora solo en inglés: abajo tienes sus enlaces. Los notebooks, las diapositivas y los informes de investigación están en inglés; las páginas de los episodios 1 al 6, sus transcripciones y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 13 existen por ahora solo en inglés: abajo tienes sus enlaces. Los notebooks, las diapositivas y los informes de investigación están en inglés; las páginas de los episodios 1 al 6, sus transcripciones y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 ## ¿Qué es este curso?
 
@@ -38,7 +38,7 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 
 Todos están en el mismo canal de Kinvecta, en la [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug). Cada página de episodio trae también la transcripción en español y enlaces a las diapositivas y al informe de investigación, que están en inglés.
 
-## Los episodios 7 al 12: por ahora solo en inglés
+## Los episodios 7 al 13: por ahora solo en inglés
 
 Estos episodios ya están publicados, pero todavía no tienen versión en español: los videos, las páginas y los notebooks están en inglés. Debajo de cada título en inglés va su traducción, solo como referencia. Cuando salga la versión en español de un episodio, esta tabla se actualiza.
 
@@ -50,8 +50,9 @@ Estos episodios ya están publicados, pero todavía no tienen versión en españ
 | 10 | Gradient Descent, Part 2: Mean vs Sum, and Mini-batches<br><sub>Descenso de gradiente, 2 de 2: media contra suma, y minilotes</sub> | 17:47 | [Watch](https://youtu.be/775cpR2pelw) | [Page](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
 | 11 | Where Gradient Descent Gets Stuck<br><sub>Dónde se atora el descenso de gradiente</sub> | 21:52 | [Watch](https://youtu.be/eEh0VeqEbX4) | [Page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
 | 12 | Momentum, by Hand<br><sub>Momentum, a mano</sub> | 20:04 | [Watch](https://youtu.be/NdmZ15SWEsU) | [Page](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) |
+| 13 | Generalization: Overfitting, Validation, Regularization<br><sub>Generalización: sobreajuste, validación y regularización</sub> | 20:33 | [Watch](https://youtu.be/PQ_nZeg30SM) | [Page](../Episode%2013%20-%20Generalization/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb) |
 
-Del episodio 13 en adelante todavía no hay videos. Los notebooks de los episodios 13 al 20 ya están en la carpeta [notebooks](../notebooks/), en inglés. El plan completo del curso está en el [programa (en inglés)](../course/).
+Del episodio 14 en adelante todavía no hay videos. Los notebooks de los episodios 14 al 20 ya están en la carpeta [notebooks](../notebooks/), en inglés. El plan completo del curso está en el [programa (en inglés)](../course/).
 
 ## Cómo correr un notebook
 
@@ -90,7 +91,7 @@ Todavía no hay notebooks, diapositivas ni informes de investigación en españo
 
 ## Glosario
 
-El [glosario en español](glosario.md) reúne los términos y los símbolos de los episodios 1 al 6, cada uno con el episodio donde aparece por primera vez. El [glosario en inglés](../docs/glossary.md) cubre los episodios 1 al 12.
+El [glosario en español](glosario.md) reúne los términos y los símbolos de los episodios 1 al 6, cada uno con el episodio donde aparece por primera vez. El [glosario en inglés](../docs/glossary.md) cubre los episodios 1 al 13.
 
 ## Algunas aclaraciones
 

@@ -6,7 +6,7 @@ get-ahead notebooks in notebooks/. They are run in memory: no notebook file is c
 Usage:
     python tools/check_notebooks.py                 # all notebooks
     python tools/check_notebooks.py --fast          # skip the notebooks that download model weights or data
-    python tools/check_notebooks.py "notebooks/Episode 13 - Generalization.ipynb"
+    python tools/check_notebooks.py "notebooks/Episode 14 - Training Examples.ipynb"
 
 --fast needs only numpy, matplotlib, nbclient, nbformat and ipykernel. It skips every notebook
 whose code imports transformers, huggingface_hub or tiktoken (today: Episode 1 and the

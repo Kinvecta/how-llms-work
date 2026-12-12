@@ -2,7 +2,7 @@
 
 Los términos y símbolos clave de los episodios 1 al 6, en palabras sencillas. Cada término aparece una sola vez, bajo el episodio donde se introduce, con un enlace a la página de ese episodio. La redacción sigue la sección "Términos clave" de cada página de episodio y la terminología de los videos en español, para que coincida con lo que enseñan. La serie fija cada símbolo una sola vez y lo conserva: una letra que se introduce en el episodio 1 significa lo mismo en el episodio 35 (la tabla de notación señala las dos letras, z y h, que toman un segundo significado).
 
-Este glosario cubre solo los episodios que ya tienen video en español. Los episodios 7 al 12 (por ahora solo en inglés) están en el [glosario en inglés](../docs/glossary.md). Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
+Este glosario cubre solo los episodios que ya tienen video en español. Los episodios 7 al 13 (por ahora solo en inglés) están en el [glosario en inglés](../docs/glossary.md). Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
 
 [Volver al inicio en español](README.md) · [Back to the English README](../README.md)
 

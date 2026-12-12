@@ -1,0 +1,117 @@
+How Large Language Models Work: From Math to Transformers
+Episode 13: Generalization
+Narrated by Mark (AI voice clone of his own voice). Transcript.
+
+[0:00 Ten steps on one sentence: guess]
+Last time I promised: a low training loss, on its own, proves very little. Episode nine took one big step on one knob: mat's score, after the words "The cat sat on the". The one training example ended in mat. With a learning rate of five, ten steps take mat's probability from zero point three to zero point nine eight four. The training loss falls from one point two zero four to zero point zero one six. Now take twenty new sentences that start the same way. Before the ten steps, the model's loss on them was one point three three five. After the ten steps: lower, about the same, or higher? Take a guess.
+
+[0:52 The loss on new sentences went up]
+The loss on the new sentences went up, to three point six two four. That's more than two and a half times where it started. The model didn't learn more about how sentences end. It learned one sentence by heart. A low training loss, on its own, proves very little. Today we find out what does count.
+
+[1:12 Episode 13: generalization]
+This is How Large Language Models Work, from math to transformers. I'm Mark, and this is episode thirteen: generalization. Three parts today. Part one measures the model on sentences it has never seen. Part two returns to episode seven's three dots, where a perfect score still loses. Part three splits the data three ways, picks when to stop training, and charges the model for big knobs. Keep a pencil nearby. Every number is in the companion notebook, linked in the description.
+
+[1:42 The words so far]
+A quick reminder of the words. A model is a function with knobs, and parameter is the formal word for a knob. The loss says how wrong the model is: the mean of one penalty per example. For a word, that penalty is the surprisal: minus the log of the probability the model gave to the word that came next. Training turns the knobs to make the loss small. And episode eight left us a warning: a low training loss only says the model fits what it has already seen.
+
+[2:10 Part 1: training set and held-out set]
+Part one is about measuring on data the model has never seen. The sentences used to turn the knobs are the training set, and the loss on them is the training loss. Sentences kept aside are held out. The held-out loss is the very same loss, worked out on the held-out sentences. No step is ever taken on them. They're only for measuring. The textbook Deep Learning, by Goodfellow, Bengio and Courville, names what we're after: "The ability to perform well on previously unobserved inputs is called generalization."
+
+[2:41 Where the rest of the probability went]
+First, what did the ten steps do to the other words? Mat has zero point nine eight four, which leaves zero point zero one six for floor, sofa and other. Only mat's score moved, so the other three split the leftover in their old ratio. Together they had zero point seven; floor had zero point two of it, two sevenths. Two sevenths of zero point zero one six is about zero point zero zero four six. Sofa gets about zero point zero zero three four. Other had half, so it gets zero point zero zero eight. Floor went from one chance in five to less than one in two hundred.
+
+[3:18 Twenty held-out sentences]
+Now let's build the twenty held-out sentences. In our toy language, mat comes next three times in ten, floor two in ten, sofa three in twenty, and something else the rest. So six sentences end in mat, four in floor, three in sofa, and seven in something else. Sentences that end the same way cost the same, so we multiply each cost by its count, add, and divide by twenty. The model before the ten steps gives exactly the language's numbers. That's on purpose: it was never trained, and no model can beat it here, so it's our yardstick. I'll call it the learner. The model after the ten steps is the memorizer.
+
+[3:55 The learner, by hand]
+We'll work out the learner's held-out loss first. Mat's surprisal is episode seven's one point two zero four. A calculator gives the rest: floor, one point six zero nine. Sofa, one point eight nine seven. Other, one point zero five. Six times one point two zero four is seven point two two four. Four times one point six zero nine is six point four three six. Three times one point eight nine seven is five point six nine one. Seven times one point zero five is seven point three five. They add up to twenty-six point seven zero one. Divide by twenty: about one point three three five.
+
+[4:37 The memorizer, by hand]
+Now let's do the same for the memorizer. Mat costs almost nothing: zero point zero one six. But floor now costs five point three nine, sofa five point six eight, and other four point eight three. So the six mat sentences cost about zero point one in all. The four that end in floor, about twenty-one point six. The three that end in sofa, about seventeen. The seven that end in something else, about thirty-three point eight. The total is seventy-two point five. Divide by twenty: three point six two five. Unrounded, it's the cold open's three point six two four. Six sentences got cheaper. Fourteen got far more expensive.
+
+[5:19 Why training loss fooled us]
+So here's why the training loss fooled us. It was measured on the one sentence the model trained on. The memorizer bet almost everything on mat, so whenever the next word was something else, it paid about five. And the learner's one point three three five is episode four's entropy of this mix. No model can score lower on these sentences.
+
+[5:40 Check 1]
+Time for a quick check on part one. A held-out set of just two sentences: one ends in mat, one in floor. One: what's the learner's held-out loss? Its surprisals are one point two zero four and one point six zero nine. Two: what's the memorizer's? Its surprisals are zero point zero one six and five point three eight eight. Three: which model would you rather use on new text? The questions are on screen. Pause here and try them.
+
+[6:14 Check 1: the answer]
+The learner scores about one point four one, and the memorizer about two point seven. Learner: one point two zero four plus one point six zero nine is two point eight one three, and half is about one point four one. Memorizer: zero point zero one six plus five point three eight eight is five point four zero four. Half is about two point seven. So the learner wins, even on this tiny set.
+
+[6:42 Part 2: Episode 7's three dots, three models]
+Part two is about a curve that scores perfectly and still loses. Back to episode seven's three dots: input one, label two. Input two, label four. Input three, label five. We'll fit three models, each with one more knob than the last. A flat line, with one knob: its height. Episode seven's line B, with two knobs, W and beta. And a bending curve, called a parabola, with three knobs.
+
+[7:12 The flat line, by hand]
+The flat line goes first, with its one knob. Its best height is the mean of the labels: two plus four plus five is eleven, so eleven thirds, about three point six seven. The errors, label minus prediction: minus five thirds, one third, and four thirds. Square them: twenty-five ninths, one ninth, sixteen ninths. They add to forty-two ninths. Divide by three: fourteen ninths, about one point five six. That's the flat line's training loss. It can't tilt, so it misses all three dots.
+
+[7:45 Line B and the curve]
+Line B, from episode seven, has W one and a half, beta two thirds, training loss one eighteenth, about zero point zero five six. Now the curve. Its rule: minus one half times the input squared, plus three and a half times the input, minus one. Those three numbers are its three knobs; the notebook shows where they come from. At input one: minus a half, plus three and a half, minus one. That's two, right on the first dot. At input two, the input squared is four. Minus two, plus seven, minus one: four, right on the second dot.
+
+[8:21 Your turn: the third dot]
+The third dot is yours to work out. At input three, the label is five. Use the same rule as before. What does the curve give at input three, and does it hit the dot? Try it.
+
+[8:36 Training loss zero]
+The curve gives exactly five at input three, right on the dot. Three squared is nine, and half of nine is four and a half. Three and a half times three is ten and a half. Minus four and a half, plus ten and a half, minus one: five. Every error is zero, so the curve's training loss is zero. That's no accident: a bending curve with three knobs can always pass through three dots, as long as their inputs differ. By training loss alone, the ranking is fourteen ninths, one eighteenth, zero. The curve wins.
+
+[9:11 A new dot: guess]
+Now a fourth dot arrives, one that none of the models trained on. At input four, the label is eight. The flat line predicts eleven thirds, as it does everywhere. Which model misses the new dot by the least? The flat line, line B, or the perfect curve? Take a guess.
+
+[9:32 Line B wins]
+Line B misses the new dot by the least, only one and a third. One and a half times four is six, plus two thirds: six and two thirds. Eight minus that is one and a third. Squared, about one point seven eight. The curve: minus a half times sixteen is minus eight, and three and a half times four is fourteen. Minus eight, plus fourteen, minus one: five. It misses by three. Squared, nine: about five times line B's. The flat line misses by four and a third. Squared, about eighteen point eight.
+
+[10:08 Underfitting and overfitting]
+These two kinds of failure have names. Goodfellow and his co-authors write: "Underfitting occurs when the model is not able to obtain a sufficiently low error value on the training set." It can't even fit what it trains on. That's the flat line. And: "Overfitting occurs when the gap between the training error and test error is too large." Test error means the error on new data. That's the curve: zero on the dots it saw, nine on the new one. As we added knobs, the training loss only went down. The new dot's loss went down, then up. If that clicked, it's a good moment to subscribe, or follow wherever you're watching.
+
+[10:46 Was 8 lucky?]
+Maybe eight was a lucky label for line B. Try seven: line B misses by a third, the curve by two. Try nine: line B by two and a third, the curve by four. Line B wins either way, as long as the new dot keeps climbing like the first three. Episode eight pictured each label as a line plus a little random noise. Line B's errors on the three dots, minus a sixth, plus a third, minus a sixth, look just like that noise. The curve spent its third knob bending through those errors exactly. It fit the noise, and noise doesn't repeat on new data.
+
+[11:21 The easy mistake: training loss zero]
+Which brings us to an easy mistake: reading a training loss of zero as a perfect model. Zero only says the model fits the examples it saw. With as many knobs as examples, zero can come for free. Episode seven said a language model has millions of knobs; the largest GPT-two has one and a half billion. That many knobs can store a lot of text. So we judge a model on data it has never seen, and part three is about doing that carefully.
+
+[11:49 Part 3: three sets]
+Part three is about splitting the data three ways, and why. Think of a student: homework for practice, practice exams to see if you're ready, and one final exam. The training set is the homework: it turns the knobs. The validation set is the practice exam. It's held out, and we use it to make choices: which model, which learning rate, when to stop. Settings like those, which training itself doesn't learn, are called hyperparameters. The test set is the final exam. It's held out too, and read once, at the very end.
+
+[12:20 Choosing uses it up]
+We need a third set because choosing with a set uses it up a little. Picture three models that are equally good. On all the text in the world, each would score exactly two. Our validation set is small, so luck nudges their scores: one point nine, two point one, two point zero. These numbers are made up, to show the idea. We keep the one point nine, but it isn't better. We picked it partly because it got lucky, so its score flatters it. The textbook agrees: "the validation set error will underestimate the generalization error." That's the error on new data.
+
+[12:53 No peeking at the test set]
+So the same textbook draws a firm line: "It is important that the test examples are not used in any way to make choices about the model, including its hyperparameters." That means no peeking: it's like seeing the final exam early. Look at the test score, change something, look again, and the test set has quietly become a second validation set. Validation chooses. Test reports, once.
+
+[13:21 A new run: when to stop?]
+Now let's use a validation set to make a real choice: when to stop. In a new run of the same model, mat starts at zero point one, and the other words keep the language's ratio. This time the model starts out wrong, so training has something real to fix. We train on the same single sentence, with a smaller learning rate: one half. The twenty sentences are now the validation set. After every step, we write down the training loss and the validation loss.
+
+[13:49 Which step would you keep? Guess]
+Here's the log, steps zero to eight. The training loss falls every single step, from two point three zero three down to zero point four seven seven. The validation loss starts at one point four eight nine. After step one, it's one point four zero nine. After step two, one point three five seven. Does the validation loss keep falling all the way to step eight? If you could keep the knobs from just one step, which would you keep? Take a guess.
+
+[14:20 Keep step 3]
+Keep step three, where the validation loss is lowest, at one point three three six. After that it climbs: one point three four four at step four, up to one point five four six at step eight. At step three, mat's probability is zero point two eight four, close to its share of the validation sentences, three in ten. Every step pushed mat up, toward the one training sentence. Up to step three, that also moved the model toward the language. After that, it moved away. From step four on, the model was memorizing. And by our own rule, step three's score now flatters it a little. A fair final score needs a test set.
+
+[15:00 Early stopping]
+That rule has a name: early stopping. Every so often, check the validation loss. Whenever it hits a new low, save a copy of the knobs. At the end, hand back the best copy, not the last one. Goodfellow and his co-authors call it "probably the most commonly used form of regularization in deep learning." Regularization, in their words, is "any modification we make to a learning algorithm that is intended to reduce its generalization error but not its training error." Early stopping leaves the training loss higher on purpose, to keep the new-data loss low.
+
+[15:35 A charge on big knobs]
+Here's one more way to regularize: charge the model for big knobs. Say the data alone gives one knob, z, the loss z minus two, squared, with its bottom at two. Now add an extra charge: lambda times z squared. It's often called a penalty, but it never looks at an example, only at the knob. Lambda, another Greek letter, sets how hard we charge. Episode five gives the slopes: two times z, minus four, for the data, and two times lambda times z for the charge. With lambda one, the two slopes add up to four times z, minus four, which is zero at z equals one. The charge pulled the bottom halfway to zero.
+
+[16:15 Why small knobs help]
+In general, the bottom lands at two divided by one plus lambda. Lambda one quarter gives one point six. Lambda nine gives zero point two: the charge drowns out the data, and the model underfits. So lambda is a hyperparameter, chosen with the validation set. Why do small knobs help? Part two's curve bends because the knob in front of the input squared is minus one half. Line B is the same rule with that knob at zero. Charge that knob, and the curve bends only as far as the data pays for. In training, the charge shrinks the knobs a little before each usual step. That's called weight decay.
+
+[16:52 Check 2: true or false?]
+Check on parts two and three. Three statements. For each one, decide true or false, and give a reason. One: a model with a training loss of zero is the best model. Two: once you've picked a model with the validation set, its validation loss is a fair final score. Three: too big a lambda can make a model underfit. They're on screen. Pause here and decide.
+
+[17:19 Check 2: the answers]
+Statements one and two are false, and statement three is true. One: the curve had a training loss of zero, and on the new dot it scored nine, against line B's one point seven eight. Two: choosing with the validation set makes its score flatter the winner. The fair final score comes from the test set, read once. Three: lambda nine pulled the bottom from two down to zero point two. Too much charge underfits.
+
+[17:50 Myth check]
+Now it's time for a myth check. The myth: if the training loss and the held-out loss are close, the model memorized nothing. There's something to it: a small gap means new text goes about as well as old, on average. But Nicholas Carlini and colleagues write: "GPT-two does not overfit: the training loss is only roughly ten percent smaller than the test loss across all model sizes." They had it write a lot of text, picked the one thousand eight hundred pieces most likely to be memorized, and checked them. Six hundred and four were training text, word for word. An average can hide a few texts learned by heart.
+
+[18:28 What today does not prove]
+Here's what today does not prove. Our examples were toys: one knob, one training sentence, three dots. Part one's first model even started at the best possible point, so training on one sentence could only hurt it. One new dot is a tiny test. And the down-then-up shape isn't the whole story. Belkin and colleagues reported in twenty nineteen that, for some models, held-out error can fall again as knobs keep being added past the point of fitting the training data exactly. Whether that holds for language models isn't settled. The notebook also works two ideas we skipped: bias and variance, and dropout.
+
+[19:07 Recap]
+Let's put today's three parts together. On its own, the training loss proves very little: it's measured on data the model has already seen. The memorizer's training loss fell to zero point zero one six while its held-out loss rose to three point six two four. The curve hit all three dots and missed the new one by three. Training turns the knobs, validation makes the choices, and test is read once. Early stopping keeps the knobs with the lowest validation loss. A charge on big knobs pulls them toward zero.
+
+[19:38 Try this week]
+Here's what to try this week. One: by hand, give the new dot the label six instead of eight, and find which model misses it least. Two: in the notebook, copy the memorizer's loop, run three steps instead of ten, and work out both losses. Three: by hand, find the bottom of z minus two, squared, plus lambda times z squared, with lambda one third. The one mistake to avoid: making any choice with the test set.
+
+[20:05 Next: turning text into training examples]
+Next time, in episode fourteen, we turn text into training examples. Our running sentence, "The cat sat on the mat because it was tired," will become many next-word questions. More examples, and more varied ones, make memorizing much harder. So tell me in the comments: in the cold open, what was your guess? Lower, about the same, or higher? The notebook and sources are in the description. Subscribe or follow so you don't miss episode fourteen, and I'll see you there.

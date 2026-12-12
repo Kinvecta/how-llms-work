@@ -292,6 +292,6 @@ The one mistake to avoid: turning γ up because more sounds faster.
 
 **Previous:** [Episode 11, Where Gradient Descent Gets Stuck](https://youtu.be/eEh0VeqEbX4) · [episode page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)
 
-**Next:** Episode 13, Generalization. Why a low training loss, on its own, proves very little. Coming next; the get-ahead notebook is ready: [Episode 13 - Generalization](../notebooks/Episode%2013%20-%20Generalization.ipynb).
+**Next:** [Episode 13, Generalization](https://youtu.be/PQ_nZeg30SM) · [episode page](../Episode%2013%20-%20Generalization/). Why a low training loss, on its own, proves very little.
 
 [← Back to the course](../README.md)

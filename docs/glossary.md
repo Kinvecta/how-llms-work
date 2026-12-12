@@ -1,12 +1,12 @@
 # Glossary and notation
 
-The key terms and symbols of Episodes 1 to 12, in plain language. Each term is listed once, under the episode that introduces it, with a link to that episode's page. The wording follows the "Key terms" section of each episode page and the notation table of its research brief, so it agrees with what the videos teach. The series fixes each symbol once and keeps it, so a letter introduced in Episode 1 means the same thing in Episode 35 (the notation table notes the two letters, z and h, that take a second meaning).
+The key terms and symbols of Episodes 1 to 13, in plain language. Each term is listed once, under the episode that introduces it, with a link to that episode's page. The wording follows the "Key terms" section of each episode page and the notation table of its research brief, so it agrees with what the videos teach. The series fixes each symbol once and keeps it, so a letter introduced in Episode 1 means the same thing in Episode 35 (the notation table notes the two letters, z and h, that take a second meaning).
 
 It covers the episodes released so far. Each episode page also has its own "Key terms" table, next to the worked examples that use them.
 
 [Back to the README](../README.md) · [syllabus](../course/) · [glosario en español, episodios 1 a 6](../es/glosario.md)
 
-**Jump to:** [notation](#notation) · [A to Z index](#a-to-z-index) · terms by episode: [1](#episode-1) · [2](#episode-2) · [3](#episode-3) · [4](#episode-4) · [5](#episode-5) · [6](#episode-6) · [7](#episode-7) · [8](#episode-8) · [9](#episode-9) · [10](#episode-10) · [11](#episode-11) · [12](#episode-12)
+**Jump to:** [notation](#notation) · [A to Z index](#a-to-z-index) · terms by episode: [1](#episode-1) · [2](#episode-2) · [3](#episode-3) · [4](#episode-4) · [5](#episode-5) · [6](#episode-6) · [7](#episode-7) · [8](#episode-8) · [9](#episode-9) · [10](#episode-10) · [11](#episode-11) · [12](#episode-12) · [13](#episode-13)
 
 ## Notation
 
@@ -68,6 +68,7 @@ Symbols in the order they first appear. "First used" links to that episode's ter
 | 1 − 2ηκ | "the factor" | What one step multiplies z, the distance from the bottom, by | [Ep 9](#episode-9) |
 | v | "v" | Velocity: the step the ball actually takes. It starts at 0 | [Ep 12](#episode-12) |
 | γ | "gamma" | A number between zero and one that says how much speed the ball keeps | [Ep 12](#episode-12) |
+| λ | "lambda" | How hard we charge: the charge on a knob z is λz². A hyperparameter, chosen with the validation set | [Ep 13](#episode-13) |
 
 Three look-alikes to keep apart: θ is always the model's parameters and φ is always an angle; β is the bias vector while b is an ordinary vector; and "the chain rule" means the chain rule of probability in Episodes 1 and 4, and the calculus chain rule from Episode 5 on.
 
@@ -80,43 +81,45 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 
 **B** · [The ball](#episode-12) (12) · [Batch size](#episode-10) (10) · [Batched layer](#episode-3) (3) · Bell curve: see [Gaussian](#episode-8) (8) · [Bias, β](#episode-3) (3) · Bit: see [Nat, bit](#episode-4) (4)
 
-**C** · [Calculus chain rule](#episode-5) (5) · [Categorical distribution](#episode-8) (8) · [Chain rule of probability](#episode-1) (1) · [Column picture](#episode-3) (3) · [Component, aᵢ](#episode-2) (2) · [Composition](#episode-3) (3) · [Conditional probability, p(xₜ \| x<ₜ)](#episode-4) (4) · [Contour line](#episode-6) (6) · [Converge (settle)](#episode-9) (9) · [Convex](#episode-11) (11) · [Cosine similarity, cos φ](#episode-2) (2) · [Cost](#episode-11) (11) · [Cross-entropy, H(q, p)](#episode-4) (4) · [Curvature](#episode-6) (6)
+**C** · [Calculus chain rule](#episode-5) (5) · [Categorical distribution](#episode-8) (8) · [Chain rule of probability](#episode-1) (1) · [The charge, λz²](#episode-13) (13) · [Column picture](#episode-3) (3) · [Component, aᵢ](#episode-2) (2) · [Composition](#episode-3) (3) · [Conditional probability, p(xₜ \| x<ₜ)](#episode-4) (4) · [Contour line](#episode-6) (6) · [Converge (settle)](#episode-9) (9) · [Convex](#episode-11) (11) · [Cosine similarity, cos φ](#episode-2) (2) · [Cost](#episode-11) (11) · [Cross-entropy, H(q, p)](#episode-4) (4) · [Curvature](#episode-6) (6)
 
 **D** · [Dampens oscillations](#episode-12) (12) · [Derivative, f′(z)](#episode-5) (5) · Dials: see [Parameters](#episode-1) (1) · [Dimension, d](#episode-2) (2) · [Directional derivative, D_a f](#episode-6) (6) · [Distributional hypothesis](#episode-2) (2) · [Diverge](#episode-9) (9) · [Dot product, a · b](#episode-2) (2)
 
-**E** · [Entropy, H(p)](#episode-4) (4) · [Error](#episode-10) (10) · Eta, η: see [Learning rate](#episode-9) (9)
+**E** · [Early stopping](#episode-13) (13) · [Entropy, H(p)](#episode-4) (4) · [Error](#episode-10) (10) · Eta, η: see [Learning rate](#episode-9) (9)
 
 **F** · [The factor, 1 − 2ηκ](#episode-9) (9) · [Flat stretch](#episode-11) (11) · [Full batch](#episode-10) (10)
 
-**G** · [Gaussian (bell curve)](#episode-8) (8) · [Generalization](#episode-8) (8) · [Generation (autoregressive)](#episode-1) (1) · [Global minimum](#episode-11) (11) · [Gradient descent](#episode-6) (6) · [Gradient step](#episode-6) (6) · [Gradient, ∇f](#episode-6) (6) · [Greedy decoding](#episode-1) (1) · [γ (gamma)](#episode-12) (12)
+**G** · [Gaussian (bell curve)](#episode-8) (8) · [Generalization](#episode-13) (8, 13) · Generalization error: see [Test error](#episode-13) (13) · [Generation (autoregressive)](#episode-1) (1) · [Global minimum](#episode-11) (11) · [Gradient descent](#episode-6) (6) · [Gradient step](#episode-6) (6) · [Gradient, ∇f](#episode-6) (6) · [Greedy decoding](#episode-1) (1) · [γ (gamma)](#episode-12) (12)
+
+**H** · [Held-out set, held-out loss](#episode-13) (13) · [Hyperparameter](#episode-13) (13)
 
 **I** · Ill-conditioned: see [Stretched bowl](#episode-9) (9) · [Inference](#episode-1) (1)
 
 **K** · Kappa, κ: see [Steepness](#episode-9) (9) · [KL divergence, D_KL(q ‖ p)](#episode-4) (4) · Knobs: see [Parameters](#episode-1) (1)
 
-**L** · [Label, y](#episode-7) (7) · [Large language model (LLM)](#episode-1) (1) · [Learning rate, η (eta)](#episode-9) (9) · [Least-squares fit](#episode-7) (7) · [Likelihood, Lik(θ)](#episode-8) (8) · [Linear layer](#episode-3) (3) · [Linear transformation](#episode-3) (3) · [Local minimum](#episode-11) (11) · [Log likelihood](#episode-8) (8) · [Loss, L(θ)](#episode-7) (7)
+**L** · [Label, y](#episode-7) (7) · Lambda, λ: see [The charge](#episode-13) (13) · [Large language model (LLM)](#episode-1) (1) · [Learning rate, η (eta)](#episode-9) (9) · [Least-squares fit](#episode-7) (7) · [Likelihood, Lik(θ)](#episode-8) (8) · [Linear layer](#episode-3) (3) · [Linear transformation](#episode-3) (3) · [Local minimum](#episode-11) (11) · [Log likelihood](#episode-8) (8) · [Loss, L(θ)](#episode-7) (7)
 
 **M** · [Matrix](#episode-3) (3) · [Matrix product, AB](#episode-3) (3) · [Maximum likelihood](#episode-8) (8) · [Mean](#episode-10) (10) · [Mean squared error (MSE)](#episode-7) (7) · [Memorization](#episode-1) (1) · [Mini-batch](#episode-10) (10) · [Momentum](#episode-12) (12) · MSE: see [Mean squared error](#episode-7) (7)
 
 **N** · [Nat, bit](#episode-4) (4) · [Negative log likelihood (NLL)](#episode-8) (8) · [Next-token prediction](#episode-1) (1) · NLL: see [Negative log likelihood](#episode-8) (8) · [Norm, ‖a‖](#episode-2) (2)
 
-**O** · [One-hot target, q](#episode-7) (7)
+**O** · [One-hot target, q](#episode-7) (7) · [Overfitting](#episode-13) (13)
 
 **P** · [Parameters (weights), θ](#episode-1) (1) · [Partial derivative, ∂f/∂z₁](#episode-6) (6) · [Perplexity](#episode-4) (4) · [Post-training](#episode-1) (1) · [Power rule](#episode-5) (5) · [Prediction, ŷ](#episode-7) (7) · [Prefix, x<ₜ](#episode-1) (1) · [Pretraining](#episode-1) (1) · [Probability distribution](#episode-4) (4) · [Probe](#episode-1) (1) · [Projection](#episode-2) (2) · [The push](#episode-12) (12)
 
 **Q** · [Quotient rule](#episode-5) (5)
 
-**R** · [Reasoning reinforcement learning](#episode-1) (1) · [Reward model](#episode-1) (1) · [Ridge](#episode-11) (11) · [Rogue dimensions](#episode-2) (2)
+**R** · [Reasoning reinforcement learning](#episode-1) (1) · [Regularization](#episode-13) (13) · [Reward model](#episode-1) (1) · [Ridge](#episode-11) (11) · [Rogue dimensions](#episode-2) (2)
 
 **S** · [Saddle](#episode-11) (11) · [Sampling](#episode-1) (1) · [Score vector, h](#episode-4) (4) · [Secant slope](#episode-5) (5) · Settle: see [Converge](#episode-9) (9) · SGD: see [Stochastic gradient descent](#episode-10) (10) · [Shape rule](#episode-3) (3) · [Slope](#episode-5) (5) · [Small-change rule](#episode-5) (5) · [Softmax](#episode-4) (4) · [Softmax slope, p(1 − p)](#episode-5) (5) · [Spread, τ (tau)](#episode-8) (8) · [Stable softmax](#episode-4) (4) · Standard deviation: see [Typical miss](#episode-10) (10) · [Steepness, κ (kappa)](#episode-9) (9) · [Step size, η](#episode-6) (6) · [Stochastic gradient descent (SGD)](#episode-10) (10) · [Stochastic parrot](#episode-1) (1) · [Stretched bowl (ill-conditioned)](#episode-9) (9) · [Surprisal](#episode-4) (4) · [Surprisal slope](#episode-5) (5)
 
-**T** · Tau, τ: see [Spread](#episode-8) (8) · [Token](#episode-1) (1) · [Top speed](#episode-12) (12) · [Training](#episode-7) (7) · [Transpose, Aᵀ](#episode-3) (3) · [Typical miss](#episode-10) (10)
+**T** · Tau, τ: see [Spread](#episode-8) (8) · [Test error](#episode-13) (13) · [Test set](#episode-13) (13) · [Token](#episode-1) (1) · [Top speed](#episode-12) (12) · [Training](#episode-7) (7) · [Training set, training loss](#episode-13) (13) · [Transpose, Aᵀ](#episode-3) (3) · [Typical miss](#episode-10) (10)
 
-**U** · [Unbiased](#episode-10) (10) · [Underflow](#episode-8) (8)
+**U** · [Unbiased](#episode-10) (10) · [Underfitting](#episode-13) (13) · [Underflow](#episode-8) (8)
 
-**V** · [Variance](#episode-10) (10) · [Vector offset](#episode-2) (2) · [Vector, a](#episode-2) (2) · [Velocity, v](#episode-12) (12) · [Vocabulary, V](#episode-1) (1)
+**V** · [Validation set](#episode-13) (13) · [Variance](#episode-10) (10) · [Vector offset](#episode-2) (2) · [Vector, a](#episode-2) (2) · [Velocity, v](#episode-12) (12) · [Vocabulary, V](#episode-1) (1)
 
-**W** · [The walker](#episode-12) (12) · [Weight matrix, W](#episode-3) (3) · Weights: see [Parameters](#episode-1) (1) · [World model](#episode-1) (1)
+**W** · [The walker](#episode-12) (12) · [Weight decay](#episode-13) (13) · [Weight matrix, W](#episode-3) (3) · Weights: see [Parameters](#episode-1) (1) · [World model](#episode-1) (1)
 
 </details>
 
@@ -263,7 +266,7 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 | Gaussian (bell curve) | The noise distribution behind squared error |
 | Spread, τ (tau) | How wide the bell curve is. This series saves σ for the sigmoid |
 | Categorical distribution | A probability for each word in the vocabulary: the softmax output |
-| Generalization | Doing well on data the model has never seen. In depth: Episode 13 |
+| Generalization | Doing well on data the model has never seen. In depth: [Episode 13](#episode-13) |
 
 ### Episode 9
 
@@ -322,3 +325,24 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 | Momentum | The name of the ball's rule: v ← γ·v + η × slope, then z ← z − v |
 | Top speed | Where v levels off under a steady push: the push ÷ (1 − γ) |
 | Dampens oscillations | Calms the swinging |
+
+### Episode 13
+
+**[Generalization: Overfitting, Validation, Regularization](../Episode%2013%20-%20Generalization/)** · Part II: How Machines Learn · [video](https://youtu.be/PQ_nZeg30SM) · [research brief](../Episode%2013%20-%20Generalization/research-brief.md)
+
+| Term | Meaning |
+|---|---|
+| Generalization | Doing well on data the model has never seen: "the ability to perform well on previously unobserved inputs" (Goodfellow, Bengio and Courville). First named in Episode 8 |
+| Training set, training loss | The examples used to turn the knobs, and the loss on them. The homework |
+| Held-out set, held-out loss | Examples kept aside, and the very same loss worked out on them. No step is ever taken on them; they are only for measuring |
+| Validation set | Held-out data used to make choices: which model, which learning rate, when to stop. The practice exam |
+| Test set | Held-out data read once, at the very end, for a fair final score. The final exam. It is never used to make a choice |
+| Hyperparameter | A setting that training itself doesn't learn, such as which model, the learning rate, when to stop, or λ. Chosen with the validation set |
+| Underfitting | The model can't even fit what it trains on: its training loss stays high (the flat line) |
+| Overfitting | Too big a gap between the training error and the error on new data (the curve: 0 on the dots it saw, 9 on a new one) |
+| Test error, generalization error | The error on new data |
+| Early stopping | Check the validation loss every so often, save a copy of the knobs at each new low, and hand back the best copy, not the last one |
+| Regularization | Any change to how a model learns that is meant to lower its error on new data, but not its training error. Early stopping and the charge are two kinds |
+| The charge, λz² | An extra term in the loss that grows with a knob's size. Often called a penalty, but it looks only at the knob, never at an example |
+| λ (lambda) | How hard we charge. Too big a λ makes the model underfit |
+| Weight decay | The charge in training: it shrinks the knobs a little before each usual step |

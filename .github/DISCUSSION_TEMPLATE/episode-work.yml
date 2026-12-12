@@ -24,6 +24,7 @@ body:
         - "Episode 10: Gradient Descent, Part 2"
         - "Episode 11: Where Gradient Descent Gets Stuck"
         - "Episode 12: Momentum, by Hand"
+        - "Episode 13: Generalization"
         - "Another episode or a get-ahead notebook"
     validations:
       required: true

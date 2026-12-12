@@ -1,6 +1,6 @@
 # Release notes, one per episode
 
-Each episode of the course gets its own GitHub release, tagged `episode-01` to `episode-12`. A release is a small announcement card for one episode: the title, a short summary, what is in the episode folder, and links to the video, the episode page and the notebook.
+Each episode of the course gets its own GitHub release, tagged `episode-01` to `episode-13`. A release is a small announcement card for one episode: the title, a short summary, what is in the episode folder, and links to the video, the episode page and the notebook.
 
 ## What releases are for
 
@@ -14,7 +14,7 @@ You will then get one notification per episode release, and nothing else. (The r
 
 ## The notes in this folder
 
-`episode-01.md` to `episode-12.md` are the text of each release. The first line of each file is its title, in the form `# Episode N: <title>`. Everything after the title is the release body. All links in them are full web addresses, because relative links do not work inside a release.
+`episode-01.md` to `episode-13.md` are the text of each release. The first line of each file is its title, in the form `# Episode N: <title>`. Everything after the title is the release body. All links in them are full web addresses, because relative links do not work inside a release.
 
 They are written from each episode's own page. If an episode page changes, update its file here before the release is created; after that, the release text is a copy and can be edited on GitHub.
 
@@ -25,7 +25,7 @@ This is done once, by hand, with the [GitHub CLI](https://cli.github.com/) (`gh`
 What it does:
 
 - checks that `gh` is signed in (`gh auth status`) before anything else;
-- checks that all twelve notes files exist and start with the right title line;
+- checks that all thirteen notes files exist and start with the right title line;
 - by default is a **dry run**: it prints each release it would create and changes nothing;
 - acts only with `--go`;
 - skips any release that already exists, so running it twice is safe;
@@ -56,6 +56,6 @@ Steps:
 
 Things to know first:
 
-- The twelve releases are created in order, Episode 1 to Episode 12, so Episode 12 ends up on top and is marked "Latest". Anyone watching releases is notified twelve times in a row, so consider doing this once, on purpose.
+- The thirteen releases are created in order, Episode 1 to Episode 13, so Episode 13 ends up on top and is marked "Latest". Anyone watching releases is notified thirteen times in a row, so consider doing this once, on purpose.
 - The script creates each tag as it creates the release. If a tag called `episode-NN` already exists without a release, GitHub uses that tag and the `--commit` or latest-`main` choice is ignored for it. The script does not move or delete tags.
 - If a release was created with a mistake, fix it on the repository's Releases page. The script will not touch an existing release.

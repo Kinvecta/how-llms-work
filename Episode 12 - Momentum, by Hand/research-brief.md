@@ -257,4 +257,4 @@ Every quoted phrase is short and was checked word for word against the source. S
 
 Episode references: Episode 6 (the step rule), Episode 9 (the factor; the stretched bowl, 0.961 and 116 steps; the hikers in the fog), Episode 10 (mini-batches and noise), Episode 11 (the flat stretch and its 10,000 steps; the saddle and its 18 steps; the two valleys, 0, 32 and 27; the walker with no memory, and the ball).
 
-**Next.** Episode 13, Generalization: why a low training loss alone proves little. Its get-ahead notebook is [Episode 13 - Generalization](../notebooks/Episode%2013%20-%20Generalization.ipynb).
+**Next.** Episode 13, Generalization: why a low training loss alone proves little. It is out: [episode page](../Episode%2013%20-%20Generalization/) · [notebook](../Episode%2013%20-%20Generalization/notebook.ipynb).
