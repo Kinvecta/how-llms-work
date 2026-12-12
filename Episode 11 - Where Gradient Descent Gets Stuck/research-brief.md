@@ -189,4 +189,4 @@ Every quoted phrase is short and was checked word for word against the source. S
 
 Episode references: Episode 5 (the slope of z², and the power pattern), Episode 6 (the step rule: new = old − η × slope), Episode 9 (the factor; the hikers in fog; the myth "a smaller learning rate is always safer"; the valley z² that bounces at η = 1), Episode 10 (mini-batch noise and the jiggle at the bottom; the promise of momentum, now Episode 12).
 
-**Next.** Episode 12, Momentum, by Hand: the rolling ball on this episode's flat stretch, saddle and two valleys. Its get-ahead notebook is [Episode 12 - Momentum](../notebooks/Episode%2012%20-%20Momentum.ipynb).
+**Next.** Episode 12, Momentum, by Hand: the rolling ball on this episode's flat stretch, saddle and two valleys. It is out: [episode page](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) · [notebook](../Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb).

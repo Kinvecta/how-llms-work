@@ -28,7 +28,7 @@
 </p>
 
 > [!NOTE]
-> **New episodes land here as they are released.** Episode 1 is out with its video, slides, transcript, research brief and notebook. Episodes 2 to 11 are out too, each with its page, slides, transcript, brief and notebook (Episode 11 was released on 12 December 2026). The notebooks for Episodes 12–20 are already here and run today; their videos are in production. Watch the repository (Custom → Releases) or [subscribe on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) to hear when the next one ships.
+> **New episodes land here as they are released.** Episode 1 is out with its video, slides, transcript, research brief and notebook. Episodes 2 to 12 are out too, each with its page, slides, transcript, brief and notebook. The notebooks for Episodes 13–20 are already here and run today; their videos are in production. Watch the repository (Custom → Releases) or [subscribe on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) to hear when the next one ships.
 
 <details>
 <summary><b>Table of Contents</b></summary>
@@ -86,7 +86,7 @@
 
 Start with Episode 1, or the 4-minute trailer for the whole plan. New episodes are added to the same playlist.
 
-[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [Episode 2](https://youtu.be/onxRHQlY-TI) · [Episode 3](https://youtu.be/RwVAxe58lqE) · [Episode 4](https://youtu.be/WAzPH6pRwUc) · [Episode 5](https://youtu.be/gYxNFd3bLk8) · [Episode 6](https://youtu.be/5emurxC67Mw) · [Episode 7](https://youtu.be/ia7aFhn_20k) · [Episode 8](https://youtu.be/u1bSbpKfF6g) · [Episode 9](https://youtu.be/9H0EDfR4wFo) · [Episode 10](https://youtu.be/775cpR2pelw) · [Episode 11](https://youtu.be/eEh0VeqEbX4) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM)
+[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [Episode 2](https://youtu.be/onxRHQlY-TI) · [Episode 3](https://youtu.be/RwVAxe58lqE) · [Episode 4](https://youtu.be/WAzPH6pRwUc) · [Episode 5](https://youtu.be/gYxNFd3bLk8) · [Episode 6](https://youtu.be/5emurxC67Mw) · [Episode 7](https://youtu.be/ia7aFhn_20k) · [Episode 8](https://youtu.be/u1bSbpKfF6g) · [Episode 9](https://youtu.be/9H0EDfR4wFo) · [Episode 10](https://youtu.be/775cpR2pelw) · [Episode 11](https://youtu.be/eEh0VeqEbX4) · [Episode 12](https://youtu.be/NdmZ15SWEsU) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM)
 
 </td>
 <td width="33%" valign="top">
@@ -112,7 +112,7 @@ Each episode has slides as a PDF, the transcript, a research brief with every so
 
 ## course
 
-Episodes 1 to 11 are out, with their pages here (Episode 11 was released on 12 December 2026). The notebooks for Episodes 12–20 are ready ahead of their videos, and each episode's folder (slides, transcript, research brief, page) is added here when its video is released. The full plan is in the [syllabus](course/).
+Episodes 1 to 12 are out, with their pages here. The notebooks for Episodes 13–20 are ready ahead of their videos, and each episode's folder (slides, transcript, research brief, page) is added here when its video is released. The full plan is in the [syllabus](course/).
 
 | **#** | **episode** | **watch** | **notebook** | **materials** |
 |:--:|---|---|---|---|
@@ -127,7 +127,7 @@ Episodes 1 to 11 are out, with their pages here (Episode 11 was released on 12 D
 | **9** | **[Gradient Descent, Part 1: The Learning Rate, by Hand](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)**<br><sub>Part II · 16:44 · The update rule read piece by piece, the factor 1 − 2ηκ, six learning rates by hand, and why the steepest direction sets the speed limit</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/9H0EDfR4wFo) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/transcript/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201%20-%20transcript.txt) |
 | **10** | **[Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)**<br><sub>Part II · 17:47 · One step that is calm on the mean and explodes on the sum, the gradient one dot at a time, why adding makes the valley N times as steep, and mini-batches: right on average, with noise that falls like 1/batch size</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/775cpR2pelw) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) |
 | **11** | **[Where Gradient Descent Gets Stuck](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)**<br><sub>Part II · 21:52 · A loss curve that looks finished for eight steps and isn't, the saddle where one knob shrinks while the other grows, the flat stretch that takes 10,000 steps, two valleys where the start decides the ending (27 or 0), what mini-batch noise does about it, and the myth that gradient descent always reaches the best answer</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) |
-| **12** | **Momentum, by Hand**<br><sub>Part II · A rolling ball that carries its speed, on the flat stretch, the saddle and the two valleys</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2012%20-%20Momentum.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2012%20-%20Momentum.ipynb) | |
+| **12** | **[Momentum, by Hand](Episode%2012%20-%20Momentum%2C%20by%20Hand/)**<br><sub>Part II · 20 min · One extra line in the rule, v ← γ·v + η × slope: a ball that keeps part of its last step. On the flat stretch it tops out at ten times the walker's step (1,009 steps, not 10,000), on Episode 9's stretched bowl it needs 51 steps against 116, on the saddle 11 against 18, and on the two valleys it rolls into the deep valley from one side and right out of it from the other</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2012%20-%20Momentum%2C%20by%20Hand/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2012%20-%20Momentum%2C%20by%20Hand/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2012%20-%20Momentum%2C%20by%20Hand/transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) |
 | **13** | **Generalization: Overfitting, Validation, Regularization**<br><sub>Part II · Practice score vs exam score; held-out data; keeping models honest</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2013%20-%20Generalization.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2013%20-%20Generalization.ipynb) | |
 | **14** | **Turning Text into Training Examples**<br><sub>Part II · How one page of text becomes many next-token questions</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2014%20-%20Training%20Examples.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2014%20-%20Training%20Examples.ipynb) | |
 | **15** | **Tokens and Embeddings**<br><sub>Part II · Byte-pair encoding and the embedding table</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) | |
@@ -200,7 +200,7 @@ flowchart LR
 | Part | Episodes | You will be able to | Status |
 |:--:|:--:|---|---|
 | **I** · Foundations | 1–6 | Say what an LLM computes, and use vectors, matrices, probability, derivatives and the gradient to describe it | Eps 1–6 out |
-| **II** · How machines learn | 7–15 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–11 out · notebooks ready |
+| **II** · How machines learn | 7–15 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–12 out · notebooks ready |
 | **III** · Neural networks | 16–19 | Build a neuron, backpropagate through a deep network, train one end to end, and probe what it learned | notebooks ready |
 | **IV** · The transformer | 20–27 | Explain why counting words isn't enough, how attention works, and build a tiny GPT | notebook 20 ready |
 | **V** · Building and scaling | 28–31 | Describe pretraining, scaling laws, training at scale and post-training | planned |
@@ -328,6 +328,15 @@ Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=P
 </td>
 </tr>
 <tr>
+<td width="40%"><a href="https://youtu.be/NdmZ15SWEsU"><img src="Episode%2012%20-%20Momentum%2C%20by%20Hand/thumbnail.png" width="100%" alt="Watch Episode 12: Momentum, by Hand"></a></td>
+<td valign="top">
+<b><a href="https://youtu.be/NdmZ15SWEsU">Episode 12 · Momentum, by Hand</a></b><br>
+<sub><b>Length:</b> 20 min · <b>Part II:</b> How Machines Learn · <a href="Episode%2012%20-%20Momentum%2C%20by%20Hand/">Materials&nbsp;→</a></sub>
+<p>Last episode's walker needed 10,000 steps to cross a flat stretch. Same slope, same learning rate, one extra line in the rule, and it takes 1,009. The extra line is memory: keep part of the last step, then add the usual one. We build it by hand. On the flat stretch the speed goes 1, 1.9, 2.71 and levels off at ten times the walker's step. In a valley the ball reaches the bottom first and coasts straight past, and with γ = 0.9 it overshoots almost as far as it started. On Episode 9's stretched bowl it calms the steep knob and speeds up the gentle one: 51 steps against the walker's best 116. On Episode 11's saddle it needs 11 steps instead of 18, but on the exact ridge it has nothing to keep. And on the two valleys it rolls into the deep valley from one side, and right out of it from the other. With eight pauses to predict each answer first.</p>
+<p><b>The idea to keep:</b> <i>Momentum keeps part of the last step: v ← γ·v + η × slope, then z ← z − v. A steady push builds up speed and a push that keeps flipping is calmed, but it can't leave an exact ridge or pick the better valley, and the right γ depends on the ground.</i></p>
+</td>
+</tr>
+<tr>
 <td width="40%"><a href="https://youtu.be/rXTCgq-qoJA"><img src="docs/assets/trailer-thumbnail.png" width="100%" alt="Watch the series trailer"></a></td>
 <td width="60%" valign="top">
 <b><a href="https://youtu.be/rXTCgq-qoJA">Series trailer · From Math to Transformers</a></b><br>
@@ -371,7 +380,8 @@ python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipy
 | Pick your own κ, slide η across 1/κ, and race 0.278 against 1/3 | the try-it cell of the [Episode 9 notebook](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
 | Run the mean against the sum at your own η, draw mini-batches of one, two and eight, and work a variance by hand | the try-it cell of the [Episode 10 notebook](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
 | Make the saddle's starting nudge smaller, start the two-valley curve anywhere between −3 and 2, and take one step from z = −3 by hand | the try-it cells of the [Episode 11 notebook](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
-| Get ahead: momentum, by hand (a rolling ball on Episode 11's flat stretch, saddle and two valleys) | [Episode 12 notebook](notebooks/Episode%2012%20-%20Momentum.ipynb) |
+| Predict the top speed for three values of γ, count the steps on the stretched bowl with γ = 0.7, and take the ball's first three steps by hand | the try-it cells of the [Episode 12 notebook](Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) |
+| Get ahead: generalization (overfitting, validation, regularization) | [Episode 13 notebook](notebooks/Episode%2013%20-%20Generalization.ipynb) |
 
 ## teach it
 
@@ -407,7 +417,7 @@ Because it is open, small and well documented, so every number in the video can 
 <details>
 <summary><b>When do the next episodes come out?</b></summary>
 
-As they are finished. The notebooks for Episodes 12–20 are already here. Subscribe to the [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) or watch this repository's releases to hear about each one.
+As they are finished. The notebooks for Episodes 13–20 are already here. Subscribe to the [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) or watch this repository's releases to hear about each one.
 </details>
 
 <details>
@@ -448,7 +458,8 @@ Used the series in a class, a study group, or to build something? Share it in [D
 | [`Episode 09 - Gradient Descent, Part 1`](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
 | [`Episode 10 - Gradient Descent, Part 2`](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
 | [`Episode 11 - Where Gradient Descent Gets Stuck`](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
-| [`notebooks/`](notebooks/) | Companion notebooks for Episodes 12–20, ready ahead of their videos |
+| [`Episode 12 - Momentum, by Hand`](Episode%2012%20-%20Momentum%2C%20by%20Hand/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) |
+| [`notebooks/`](notebooks/) | Companion notebooks for Episodes 13–20, ready ahead of their videos |
 | [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
 | [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) and the README's images |
 | [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts |

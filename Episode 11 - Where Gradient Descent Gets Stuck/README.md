@@ -10,7 +10,7 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 
 > **How this episode teaches.** This one is built for a pencil. Eleven times, the video asks a question, shows everything you need on screen, and pauses for a few seconds so you can predict the answer before it is revealed. Two longer checks, one after each of the first two parts, ask you to pause and work a full problem. The notebook marks the same moments with **Predict first**.
 
-> **Momentum moved.** Episode 10 promised momentum for this episode as well. Worked by hand it needed room, so it gets the next episode to itself: Episode 12, Momentum, by Hand.
+> **Momentum moved.** Episode 10 promised momentum for this episode as well. Worked by hand it needed room, so it gets the next episode to itself: [Episode 12, Momentum, by Hand](../Episode%2012%20-%20Momentum%2C%20by%20Hand/).
 
 ## What you'll learn
 
@@ -208,6 +208,6 @@ The one mistake to avoid: reading a flat loss curve as finished.
 
 **Previous:** [Episode 10, Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](https://youtu.be/775cpR2pelw) · [episode page](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)
 
-**Next:** Episode 12, Momentum, by Hand. A rolling ball doesn't forget: it carries its speed from one moment into the next. What that does on this episode's flat stretch, its saddle and its two valleys, worked by hand. Coming next; the get-ahead notebook is ready: [Episode 12 - Momentum](../notebooks/Episode%2012%20-%20Momentum.ipynb).
+**Next:** [Episode 12, Momentum, by Hand](https://youtu.be/NdmZ15SWEsU) · [episode page](../Episode%2012%20-%20Momentum%2C%20by%20Hand/). A rolling ball doesn't forget: it carries its speed from one moment into the next. What that does on this episode's flat stretch, its saddle and its two valleys, worked by hand.
 
 [← Back to the course](../README.md)
