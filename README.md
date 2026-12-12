@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="#video-tutorials">videos</a> | <a href="#course">course</a> | <a href="#how-it-works">how it works</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#one-sentence-thirty-five-episodes">the running sentence</a> | <a href="#faq">FAQ</a>
+  <a href="#start-here">start here</a> | <a href="#course">course</a> | <a href="#video-tutorials">videos</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#how-it-works">how it works</a> | <a href="docs/glossary.md">glossary</a> | <a href="#faq">FAQ</a>
 </p>
 
 <br>
@@ -28,7 +28,7 @@
 </p>
 
 > [!NOTE]
-> **New episodes land here as they are released.** Episode 1 is out with its video, slides, transcript, research brief and notebook. Episodes 2 to 12 are out too, each with its page, slides, transcript, brief and notebook. The notebooks for Episodes 13–20 are already here and run today; their videos are in production. Watch the repository (Custom → Releases) or [subscribe on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) to hear when the next one ships.
+> **Episodes 1 to 12 are out**, each with its video, slides, transcript, research brief and notebook. The notebooks for Episodes 13–20 are already here and run today; their videos are in production. To hear when the next one ships, [subscribe or follow on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM), or watch this repository (Custom → Releases).
 
 <details>
 <summary><b>Table of Contents</b></summary>
@@ -42,6 +42,7 @@
 - [video tutorials](#video-tutorials)
 - [run the notebooks](#run-the-notebooks)
 - [teach it](#teach-it)
+- [glossary and notation](docs/glossary.md)
 - [FAQ](#faq)
 - [built with this course](#built-with-this-course)
 - [more from Kinvecta](#more-from-kinvecta)
@@ -49,6 +50,7 @@
 - [contributing](#contributing)
 - [star history](#star-history)
 - [maintenance and security](#maintenance-and-security)
+- [license](#license)
 
 </details>
 
@@ -60,12 +62,12 @@
 
 **Five words in. A probability for every token out.**
 
-*How Large Language Models Work: From Math to Transformers* is a free video course that opens the black box and builds a large language model up from the math, one idea at a time.
+*How Large Language Models Work: From Math to Transformers* is a free video course that opens the black box and builds a large language model up from the math, one idea at a time. It is for anyone who wants to understand LLMs past the buzzwords. High-school algebra is enough to start.
 
 - **35 episodes in six parts**, from "what is an LLM?" through vectors, probability and calculus, to neural networks, attention, a tiny GPT, and how real models are trained, scaled and evaluated
 - **Plain words first**, with a picture you already know; then a **Math Lab** with the full derivation for anyone who wants it
 - **A companion notebook for every episode** that reproduces every number on screen, with an `assert` on each one, and runs in Colab with no install
-- **A research brief with sources** for every claim, and a [glossary](docs/glossary.md) that fixes each symbol once for the whole series
+- **A research brief with sources** for every claim, and a [glossary](docs/glossary.md) of the key terms and symbols so far, each fixed once for the whole series
 - **One running sentence**, "The cat sat on the mat because it was tired.", carried through all thirty-five episodes
 
 </td>
@@ -82,16 +84,16 @@
 <tr>
 <td width="33%" valign="top">
 
-**Watch** (12 minutes)
+**1. Watch** (12 minutes)
 
-Start with Episode 1, or the 4-minute trailer for the whole plan. New episodes are added to the same playlist.
+Start with Episode 1, or the 4-minute trailer for the whole plan. Then go in order: Episodes 1 to 12 are out, and new ones join the same playlist.
 
-[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [Episode 2](https://youtu.be/onxRHQlY-TI) · [Episode 3](https://youtu.be/RwVAxe58lqE) · [Episode 4](https://youtu.be/WAzPH6pRwUc) · [Episode 5](https://youtu.be/gYxNFd3bLk8) · [Episode 6](https://youtu.be/5emurxC67Mw) · [Episode 7](https://youtu.be/ia7aFhn_20k) · [Episode 8](https://youtu.be/u1bSbpKfF6g) · [Episode 9](https://youtu.be/9H0EDfR4wFo) · [Episode 10](https://youtu.be/775cpR2pelw) · [Episode 11](https://youtu.be/eEh0VeqEbX4) · [Episode 12](https://youtu.be/NdmZ15SWEsU) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM)
+[Episode 1](https://youtu.be/ZJ4BbrnXBRo) · [trailer](https://youtu.be/rXTCgq-qoJA) · [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [all episodes](#course)
 
 </td>
 <td width="33%" valign="top">
 
-**Run** (1 minute, no install)
+**2. Run** (1 minute, no install)
 
 Open the Episode 1 notebook in Colab, choose *Runtime → Run all*, and watch GPT-2 small reproduce every number in the video.
 
@@ -100,9 +102,9 @@ Open the Episode 1 notebook in Colab, choose *Runtime → Run all*, and watch GP
 </td>
 <td width="33%" valign="top">
 
-**Read**
+**3. Read**
 
-Each episode has slides as a PDF, the transcript, a research brief with every source, key terms and check questions with answers.
+Each episode page has the key terms, the worked examples and check questions with answers, next to the slides (PDF), the transcript and a research brief with every source.
 
 [Episode 1 page](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) · [syllabus](course/) · [glossary and notation](docs/glossary.md)
 
@@ -112,11 +114,11 @@ Each episode has slides as a PDF, the transcript, a research brief with every so
 
 ## course
 
-Episodes 1 to 12 are out, with their pages here. The notebooks for Episodes 13–20 are ready ahead of their videos, and each episode's folder (slides, transcript, research brief, page) is added here when its video is released. The full plan is in the [syllabus](course/).
+Episodes 1 to 12 are out. Click an episode's title for its page: key terms, worked examples and check questions with answers. The notebooks for Episodes 13–20 are ready ahead of their videos, and each of those episodes gets its own folder (page, slides, transcript, research brief) when its video is released. The full plan is in the [syllabus](course/), and every key term so far is in the [glossary](docs/glossary.md).
 
 | **#** | **episode** | **watch** | **notebook** | **materials** |
 |:--:|---|---|---|---|
-| **1** | **[What an LLM Really Is](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)**<br><sub>Part I · 12:20</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ZJ4BbrnXBRo) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/transcript/Episode%2001%20-%20What%20an%20LLM%20Really%20Is%20-%20transcript.txt) |
+| **1** | **[What an LLM Really Is](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)**<br><sub>Part I · 12:20 · The model as a function from the text so far to a probability for every next token; generation as a loop; how the dials get set</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ZJ4BbrnXBRo) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/transcript/Episode%2001%20-%20What%20an%20LLM%20Really%20Is%20-%20transcript.txt) |
 | **2** | **[Numbers as Geometry: Vectors](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/)**<br><sub>Part I · 13:05 · Words as lists of numbers; dot product, length, cosine similarity</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/onxRHQlY-TI) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/transcript/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors%20-%20transcript.txt) |
 | **3** | **[Matrices as Machines](Episode%2003%20-%20Matrices%20as%20Machines/)**<br><sub>Part I · 15:11 · A matrix as a machine that maps vectors; the product and the shape rule; weights and biases</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/RwVAxe58lqE) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2003%20-%20Matrices%20as%20Machines/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2003%20-%20Matrices%20as%20Machines/transcript/Episode%2003%20-%20Matrices%20as%20Machines%20-%20transcript.txt) |
 | **4** | **[Probability, Entropy and Perplexity](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/)**<br><sub>Part I · 18:33 · Softmax, entropy and perplexity, worked by hand; the chain rule with GPT-2's real probabilities</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/WAzPH6pRwUc) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/transcript/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity%20-%20transcript.txt) |
@@ -126,8 +128,8 @@ Episodes 1 to 12 are out, with their pages here. The notebooks for Episodes 13�
 | **8** | **[What Learning Means, Part 2: Maximum Likelihood, by Hand](Episode%2008%20-%20Maximum%20Likelihood/)**<br><sub>Part II · 10:36 · Two roads to one number, the likelihood by the chain rule, the log and the four moves to the loss, and the bell curve behind squared error</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/u1bSbpKfF6g) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2008%20-%20Maximum%20Likelihood/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2008%20-%20Maximum%20Likelihood/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2008%20-%20Maximum%20Likelihood/transcript/Episode%2008%20-%20Maximum%20Likelihood%20-%20transcript.txt) |
 | **9** | **[Gradient Descent, Part 1: The Learning Rate, by Hand](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)**<br><sub>Part II · 16:44 · The update rule read piece by piece, the factor 1 − 2ηκ, six learning rates by hand, and why the steepest direction sets the speed limit</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/9H0EDfR4wFo) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/transcript/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201%20-%20transcript.txt) |
 | **10** | **[Gradient Descent, Part 2: Mean vs Sum, and Mini-batches](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)**<br><sub>Part II · 17:47 · One step that is calm on the mean and explodes on the sum, the gradient one dot at a time, why adding makes the valley N times as steep, and mini-batches: right on average, with noise that falls like 1/batch size</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/775cpR2pelw) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) |
-| **11** | **[Where Gradient Descent Gets Stuck](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)**<br><sub>Part II · 21:52 · A loss curve that looks finished for eight steps and isn't, the saddle where one knob shrinks while the other grows, the flat stretch that takes 10,000 steps, two valleys where the start decides the ending (27 or 0), what mini-batch noise does about it, and the myth that gradient descent always reaches the best answer</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) |
-| **12** | **[Momentum, by Hand](Episode%2012%20-%20Momentum%2C%20by%20Hand/)**<br><sub>Part II · 20 min · One extra line in the rule, v ← γ·v + η × slope: a ball that keeps part of its last step. On the flat stretch it tops out at ten times the walker's step (1,009 steps, not 10,000), on Episode 9's stretched bowl it needs 51 steps against 116, on the saddle 11 against 18, and on the two valleys it rolls into the deep valley from one side and right out of it from the other</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2012%20-%20Momentum%2C%20by%20Hand/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2012%20-%20Momentum%2C%20by%20Hand/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2012%20-%20Momentum%2C%20by%20Hand/transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) |
+| **11** | **[Where Gradient Descent Gets Stuck](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)**<br><sub>Part II · 21:52 · Slope zero is not always the bottom: the saddle, the flat stretch that takes 10,000 steps, two valleys where the start decides the ending, and what mini-batch noise does about it</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) |
+| **12** | **[Momentum, by Hand](Episode%2012%20-%20Momentum%2C%20by%20Hand/)**<br><sub>Part II · 20:04 · One extra line in the rule, v ← γ·v + η × slope: a ball that keeps part of its last step. Where its speed levels off, why it overshoots a valley, how it helps on the stretched bowl, and what it can't do on the saddle and the two valleys</sub> | [![YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) | [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](Episode%2012%20-%20Momentum%2C%20by%20Hand/slides.pdf) [![Brief](https://img.shields.io/badge/read-brief-blue)](Episode%2012%20-%20Momentum%2C%20by%20Hand/research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](Episode%2012%20-%20Momentum%2C%20by%20Hand/transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) |
 | **13** | **Generalization: Overfitting, Validation, Regularization**<br><sub>Part II · Practice score vs exam score; held-out data; keeping models honest</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2013%20-%20Generalization.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2013%20-%20Generalization.ipynb) | |
 | **14** | **Turning Text into Training Examples**<br><sub>Part II · How one page of text becomes many next-token questions</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2014%20-%20Training%20Examples.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2014%20-%20Training%20Examples.ipynb) | |
 | **15** | **Tokens and Embeddings**<br><sub>Part II · Byte-pair encoding and the embedding table</sub> | ![coming soon](https://img.shields.io/badge/video-coming%20soon-555) | [![Colab](https://img.shields.io/badge/open-Colab-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) [![Notebook](https://img.shields.io/badge/view-notebook-0A1A2F)](notebooks/Episode%2015%20-%20Tokens%20and%20Embeddings.ipynb) | |
@@ -200,8 +202,8 @@ flowchart LR
 | Part | Episodes | You will be able to | Status |
 |:--:|:--:|---|---|
 | **I** · Foundations | 1–6 | Say what an LLM computes, and use vectors, matrices, probability, derivatives and the gradient to describe it | Eps 1–6 out |
-| **II** · How machines learn | 7–15 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–12 out · notebooks ready |
-| **III** · Neural networks | 16–19 | Build a neuron, backpropagate through a deep network, train one end to end, and probe what it learned | notebooks ready |
+| **II** · How machines learn | 7–15 | Define a loss, walk it downhill, check that the model generalizes, and turn text into tokens and training examples | Eps 7–12 out · notebooks 13–15 ready |
+| **III** · Neural networks | 16–19 | Build a neuron, backpropagate through a deep network, train one end to end, and probe what it learned | notebooks 16–19 ready |
 | **IV** · The transformer | 20–27 | Explain why counting words isn't enough, how attention works, and build a tiny GPT | notebook 20 ready |
 | **V** · Building and scaling | 28–31 | Describe pretraining, scaling laws, training at scale and post-training | planned |
 | **VI** · Beyond the basics | 32–35 | Weigh new architectures, LLM systems, failure modes, evaluation and governance | planned |
@@ -322,7 +324,7 @@ Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=P
 <td width="40%"><a href="https://youtu.be/eEh0VeqEbX4"><img src="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/thumbnail.png" width="100%" alt="Watch Episode 11: Where Gradient Descent Gets Stuck"></a></td>
 <td valign="top">
 <b><a href="https://youtu.be/eEh0VeqEbX4">Episode 11 · Where Gradient Descent Gets Stuck</a></b><br>
-<sub><b>Length:</b> 21:52 · <b>Part II:</b> How Machines Learn · <a href="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/">Materials&nbsp;→</a></sub>
+<sub><b>Length:</b> 21:52 · <b>Part II:</b> How Machines Learn · <a href="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/">Materials&nbsp;→</a> · <a href="https://youtu.be/DWxaOB4jf2k">52&nbsp;s Short</a></sub>
 <p>A loss curve falls from 1 to almost exactly zero and then sits flat for eight steps. Finished? No: by step 18 it has dropped through the floor. It was balanced on a ridge. We work three places where gradient descent looks finished and isn't. On the saddle z₁² − z₂², every step halves one knob and multiplies the other by 1.5, and no learning rate is small enough to stay on the ridge. On a flat stretch with slope 0.001, a distance of 1 takes 10,000 steps. On a curve with two valleys, level at −2, 0 and 1 with heights 0, 32 and 27, a start at 0.5 ends at loss 27 and a start at −0.5 ends at loss 0. Then what mini-batch noise does about it (a nudge, not a cure), and the myth that gradient descent always reaches the best answer. With eleven pauses to predict each answer first.</p>
 <p><b>The idea to keep:</b> <i>Gradient descent stops wherever the slope is zero, and that is not always the bottom. A flat loss curve says the steps have stopped helping, not why; and with two valleys, the start decides the ending.</i></p>
 </td>
@@ -331,7 +333,7 @@ Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=P
 <td width="40%"><a href="https://youtu.be/NdmZ15SWEsU"><img src="Episode%2012%20-%20Momentum%2C%20by%20Hand/thumbnail.png" width="100%" alt="Watch Episode 12: Momentum, by Hand"></a></td>
 <td valign="top">
 <b><a href="https://youtu.be/NdmZ15SWEsU">Episode 12 · Momentum, by Hand</a></b><br>
-<sub><b>Length:</b> 20 min · <b>Part II:</b> How Machines Learn · <a href="Episode%2012%20-%20Momentum%2C%20by%20Hand/">Materials&nbsp;→</a></sub>
+<sub><b>Length:</b> 20:04 · <b>Part II:</b> How Machines Learn · <a href="Episode%2012%20-%20Momentum%2C%20by%20Hand/">Materials&nbsp;→</a> · <a href="https://youtu.be/pBH-ymomNUA">52&nbsp;s Short</a></sub>
 <p>Last episode's walker needed 10,000 steps to cross a flat stretch. Same slope, same learning rate, one extra line in the rule, and it takes 1,009. The extra line is memory: keep part of the last step, then add the usual one. We build it by hand. On the flat stretch the speed goes 1, 1.9, 2.71 and levels off at ten times the walker's step. In a valley the ball reaches the bottom first and coasts straight past, and with γ = 0.9 it overshoots almost as far as it started. On Episode 9's stretched bowl it calms the steep knob and speeds up the gentle one: 51 steps against the walker's best 116. On Episode 11's saddle it needs 11 steps instead of 18, but on the exact ridge it has nothing to keep. And on the two valleys it rolls into the deep valley from one side, and right out of it from the other. With eight pauses to predict each answer first.</p>
 <p><b>The idea to keep:</b> <i>Momentum keeps part of the last step: v ← γ·v + η × slope, then z ← z − v. A steady push builds up speed and a push that keeps flipping is calmed, but it can't leave an exact ridge or pick the better valley, and the right γ depends on the ground.</i></p>
 </td>
@@ -366,7 +368,7 @@ python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipy
 # PASS  Episode 01 - What an LLM Really Is/notebook.ipynb
 ```
 
-`check_notebooks.py` runs each notebook top to bottom. Every number that appears in an episode is checked with an `assert`, so a pass means the code still reproduces the video. `--fast` skips the notebooks that download model weights; CI runs those weekly.
+`check_notebooks.py` runs each notebook top to bottom. Every number that appears in an episode is checked with an `assert`, so a pass means the code still reproduces the video. `--fast` skips the notebooks that download model weights or data (Episode 1 and Episodes 15–20); CI runs those on every push to `main` and once a week.
 
 | Next step | Where |
 |---|---|
@@ -392,7 +394,7 @@ The episodes work as a class or a study group:
 3. Run the notebook live: change the prompt, change the seed, and let the class predict the output first.
 4. Use the episode page's **try it** and **check your understanding** questions (answers included).
 
-The series assumes high-school algebra and builds everything else. The [glossary](docs/glossary.md) is a handout-ready list of every term and symbol.
+The series assumes high-school algebra and builds everything else. The [glossary](docs/glossary.md) is a handout-ready list of the key terms and symbols of every episode released so far, each linked to the episode that introduces it.
 
 ## FAQ
 
@@ -417,7 +419,7 @@ Because it is open, small and well documented, so every number in the video can 
 <details>
 <summary><b>When do the next episodes come out?</b></summary>
 
-As they are finished. The notebooks for Episodes 13–20 are already here. Subscribe to the [playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) or watch this repository's releases to hear about each one.
+As they are finished. The notebooks for Episodes 13–20 are already here. [Subscribe or follow on YouTube](https://www.youtube.com/playlist?list=PLAw1yNagEJRM), or watch this repository's releases, to hear about each one.
 </details>
 
 <details>
@@ -447,22 +449,11 @@ Used the series in a class, a study group, or to build something? Share it in [D
 
 | Folder | What it is |
 |---|---|
-| [`Episode 01 - What an LLM Really Is`](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) |
-| [`Episode 02 - Numbers as Geometry Vectors`](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) |
-| [`Episode 03 - Matrices as Machines`](Episode%2003%20-%20Matrices%20as%20Machines/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) |
-| [`Episode 04 - Probability Entropy and Perplexity`](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) |
-| [`Episode 05 - Derivatives and the Chain Rule`](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) |
-| [`Episode 06 - The Gradient and the Step`](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) |
-| [`Episode 07 - The Loss, by Hand`](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) |
-| [`Episode 08 - Maximum Likelihood`](Episode%2008%20-%20Maximum%20Likelihood/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) |
-| [`Episode 09 - Gradient Descent, Part 1`](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
-| [`Episode 10 - Gradient Descent, Part 2`](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |
-| [`Episode 11 - Where Gradient Descent Gets Stuck`](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
-| [`Episode 12 - Momentum, by Hand`](Episode%2012%20-%20Momentum%2C%20by%20Hand/) | The episode page, slides (PDF), transcript, research brief with sources, thumbnail and the companion [notebook](Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) |
+| `Episode NN - Title/`, one folder per released episode: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/) · [3](Episode%2003%20-%20Matrices%20as%20Machines/) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) · [8](Episode%2008%20-%20Maximum%20Likelihood/) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/) | The episode page (`README.md`), slides (`slides.pdf`), transcript, research brief with sources (`research-brief.md`), thumbnail and the companion notebook (`notebook.ipynb`) |
 | [`notebooks/`](notebooks/) | Companion notebooks for Episodes 13–20, ready ahead of their videos |
 | [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
-| [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) and the README's images |
-| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts |
+| [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) for Episodes 1–12, and the README's images |
+| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts, and `check_links.py`, which checks that every relative link points at a real file |
 | [`requirements.txt`](requirements.txt) | Pinned versions of everything the notebooks import |
 | [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CITATION.cff`](CITATION.cff) | How to report an error, how to report a vulnerability, how to cite the course |
 
@@ -488,7 +479,7 @@ This repository accompanies the videos. Episodes are added as they are released,
 - **Pull requests and issues may not get a response.** Fork the repository if you need changes.
 - **The notebooks download public model weights** from the Hugging Face Hub. Load weights only from sources you trust.
 
-Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks weekly), a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks on every push to `main` and once a week), a check of every relative link, a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## license
 

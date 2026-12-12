@@ -12,11 +12,11 @@ body:
     attributes:
       label: Where is it?
       options:
-        - Episode 1 (video, slides, brief or transcript)
-        - Episode 1 notebook
-        - A notebook in notebooks/ (Episodes 13-20)
+        - An episode's video, slides, research brief, transcript or page
+        - An episode's notebook (in its episode folder)
+        - A get-ahead notebook in notebooks/
         - Syllabus (course/)
-        - Root README or docs/
+        - Root README or glossary (docs/)
         - Other
     validations:
       required: true
@@ -24,8 +24,8 @@ body:
     id: location
     attributes:
       label: File and place
-      description: File name plus slide number, timestamp, notebook step or line.
-      placeholder: "e.g. Episode 1 slides.pdf, page 7; or notebook Step 4"
+      description: Episode number and file name, plus slide number, timestamp, notebook step or line.
+      placeholder: "e.g. Episode 9 slides.pdf, page 7; or Episode 4 notebook, Step 4"
     validations:
       required: true
   - type: textarea

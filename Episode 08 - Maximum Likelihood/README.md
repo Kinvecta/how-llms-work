@@ -127,6 +127,8 @@ About 15 minutes.
 2. In the notebook, run the grid search and watch the lowest loss and the highest likelihood land on the same line. Change `my_tau` and check the winner doesn't move.
 3. Work out the Gaussian negative log likelihood (τ = 1) for line C from Episode 7: W = 1.5, β = 1/2. Put your answer in `my_nll_C`; the notebook keeps the answer hidden until you do.
 
+The one mistake to avoid: treating a low training loss as proof the model is good. It only says the model fits what it has already seen.
+
 ## Check your understanding
 
 1. What does the likelihood measure, and what stays fixed while training turns the knobs?
@@ -160,9 +162,9 @@ About 15 minutes.
 
 ---
 
-**Previous:** [Episode 7, The Loss, by Hand](https://youtu.be/ia7aFhn_20k) · [episode page](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/)
+**Previous:** [Episode 7, What Learning Means, Part 1: The Loss, by Hand](https://youtu.be/ia7aFhn_20k) · [episode page](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/)
 
-**Next:** [Episode 9, Gradient Descent, Part 1: The Learning Rate, by Hand](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/): we have a loss and a gradient; now the model takes thousands of steps, and we meet the learning rate, the one knob that decides whether it settles or blows up ([watch](https://youtu.be/9H0EDfR4wFo)).
+**Next:** [Episode 9, Gradient Descent, Part 1: The Learning Rate, by Hand](https://youtu.be/9H0EDfR4wFo) · [episode page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/). We have a loss and a gradient. Now the model takes thousands of steps, and we meet the learning rate, the one knob that decides whether it settles or blows up.
 
 **Note:** generalization, called "episode ten" in this video, is now [Episode 13](../course/README.md#episodes): gradient descent became three episodes, 9, 10 and 11, and momentum got an episode of its own, Episode 12.
 

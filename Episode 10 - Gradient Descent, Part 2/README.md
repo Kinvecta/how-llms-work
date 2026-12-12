@@ -184,8 +184,8 @@ The one mistake to avoid: reusing a learning rate without checking whether the l
 
 ---
 
-**Previous:** [Episode 9, The Learning Rate, by Hand](https://youtu.be/9H0EDfR4wFo) · [episode page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)
+**Previous:** [Episode 9, Gradient Descent, Part 1: The Learning Rate, by Hand](https://youtu.be/9H0EDfR4wFo) · [episode page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)
 
-**Next:** [Episode 11, Where Gradient Descent Gets Stuck](https://youtu.be/eEh0VeqEbX4) · [episode page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/). Saddles, shaped like a potato chip, a flat stretch where every step is tiny, and valleys that aren't the deepest one. Momentum, the rolling ball this video promises for Episode 11, got an episode of its own: Episode 12, Momentum, by Hand.
+**Next:** [Episode 11, Where Gradient Descent Gets Stuck](https://youtu.be/eEh0VeqEbX4) · [episode page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/). Saddles, shaped like a potato chip, a flat stretch where every step is tiny, and valleys that aren't the deepest one. Momentum, the rolling ball this video promises for Episode 11, got an episode of its own: [Episode 12, Momentum, by Hand](../Episode%2012%20-%20Momentum%2C%20by%20Hand/).
 
 [← Back to the course](../README.md)

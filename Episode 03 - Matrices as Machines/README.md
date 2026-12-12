@@ -28,9 +28,9 @@ Four numbers, arranged in a square, move every point in the plane at once. Lines
 - Stack the token vectors as the rows of U and the whole sentence goes through the layer in one product, U Wᵀ + β.
 - Two linear layers back to back are one: W′(Wu + β) = (W′W)u + W′β. The power of depth comes from the nonlinearity between layers (Episode 16).
 
-## The worked product
+## Worked by hand
 
-A = [[1, 0, 1], [0, 2, 0]] (2×3) and B = [[1, 0], [0, 1], [1, 1]] (3×2), so AB is 2×2.
+**The product AB.** A = [[1, 0, 1], [0, 2, 0]] (2×3) and B = [[1, 0], [0, 1], [1, 1]] (3×2), so AB is 2×2.
 
 | Entry | Row of A · column of B | Sum |
 |---|---|---|
@@ -39,11 +39,11 @@ A = [[1, 0, 1], [0, 2, 0]] (2×3) and B = [[1, 0], [0, 1], [1, 1]] (3×2), so AB
 | (2, 1) | 0·1 + 2·0 + 0·1 | **0** |
 | (2, 2) | 0·0 + 2·1 + 0·1 | **2** |
 
-AB = [[2, 1], [0, 2]].
+AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 
-## The toy layer
+**The shape rule, three checks.** (2×3)(3×2) gives 2×2. (3×2)(2×3) gives 3×3. (2×3)(2×3) is undefined, because the inner sizes differ.
 
-W = [[1, 0, 0], [0, 2, 1]], β = (0, 1), inputs from Episode 2 (hand-built teaching values).
+**The toy layer.** W = [[1, 0, 0], [0, 2, 1]], β = (0, 1), inputs from Episode 2 (hand-built teaching values). Each output is a row of W dotted with the input. For cat: (1·1 + 0·1 + 0·0, 0·1 + 2·1 + 1·0) = (1, 2).
 
 | Word | u | W u | W u + β |
 |---|---|---|---|
@@ -51,7 +51,9 @@ W = [[1, 0, 0], [0, 2, 1]], β = (0, 1), inputs from Episode 2 (hand-built teach
 | mat | (1, 0, 0) | (1, 0) | (1, 1) |
 | tired | (0, 0, 1) | (0, 1) | (0, 2) |
 
-Batched: U Wᵀ with Wᵀ = [[1, 0], [0, 2], [0, 1]] gives the W u column in one product. Second layer W′ = [1, 1]: W′(W cat) = 3 = (W′W) · cat with W′W = [1, 2, 1].
+**Batched.** U Wᵀ with Wᵀ = [[1, 0], [0, 2], [0, 1]] gives the W u column in one product. Row 1 by hand: cat · column 1 = 1·1 + 1·0 + 0·0 = 1, and cat · column 2 = 1·0 + 1·2 + 0·1 = 2, so row 1 is (1, 2).
+
+**Two layers collapse.** Second layer W′ = [1, 1]: W′(W cat) = W′(1, 2) = 3. The single matrix W′W = [1, 2, 1] gives [1, 2, 1] · (1, 1, 0) = 3, the same answer.
 
 ## Key terms
 
@@ -99,7 +101,7 @@ python tools/check_notebooks.py "Episode 03 - Matrices as Machines/notebook.ipyn
 About 15 minutes.
 
 1. Write a 2×3 and a 3×2 matrix of your own and multiply them both ways. Check the shapes before the numbers: one order gives 2×2, the other 3×3.
-2. In the notebook, change one dial in W and watch which outputs move, and which don't.
+2. In the notebook, change one dial in W and watch which outputs move, and which don't. The `assert` lines check the video's numbers, so after a change some cells stop with an `AssertionError`. That is expected: run the cells one at a time, and the printed values above the error are your new numbers.
 3. Build your own collapse: pick a W′, compute W′W, and confirm on cat that the two-step and one-step answers agree.
 
 ## Check your understanding
@@ -131,6 +133,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 4, Probability, Entropy and Perplexity](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/): the layer hands us numbers, softmax turns them into probabilities, and we measure how surprised a model is ([watch](https://youtu.be/WAzPH6pRwUc)).
+**Previous:** [Episode 2, Numbers as Geometry: Vectors](https://youtu.be/onxRHQlY-TI) · [episode page](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/)
+
+**Next:** [Episode 4, Probability, Entropy and Perplexity](https://youtu.be/WAzPH6pRwUc) · [episode page](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/). The layer hands us numbers, softmax turns them into probabilities, and we measure how surprised a model is.
 
 [← Back to the course](../README.md)

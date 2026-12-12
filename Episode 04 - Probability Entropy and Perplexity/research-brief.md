@@ -2,7 +2,7 @@
 
 **Series:** How Large Language Models Work: From Math to Transformers
 **Runtime target:** 12–18 minutes (plan for about 16)
-**Companion:** Transformer Explainer [S10] for the live probability display. the companion notebook in this folder.
+**Companion:** Transformer Explainer [S10] for the live probability display, and the [companion notebook](notebook.ipynb) in this folder.
 
 ---
 

@@ -27,9 +27,20 @@ Three words: cat, mat, tired. Which two are more alike? You can answer that. A l
 - Similar contexts tend to produce similar vectors. That is where the analogy result comes from, and it is a pattern, not a law.
 - Cosine is a proxy with known failure modes. In GPT-2's last layer a few rogue dimensions dominate it, and two random words come out nearly identical. Treat a high score as a lead, not a verdict.
 
-## The toy vectors
+## Worked by hand
 
-Hand-built for the episode (axes named by the narrator: 1 = concrete thing, 2 = living, 3 = feeling or state). They are teaching values, not learned ones.
+**The toy vectors.** cat = (1, 1, 0), mat = (1, 0, 0), tired = (0, 0, 1). Hand-built for the episode (axes named by the narrator: 1 = concrete thing, 2 = living, 3 = feeling or state). They are teaching values, not learned ones.
+
+| Step | Work | Result |
+|---|---|---|
+| cat · mat | 1·1 + 1·0 + 0·0 | **1** |
+| cat · tired | 1·0 + 1·0 + 0·1 | **0** |
+| Norms | ‖cat‖ = √(cat · cat) = √2; ‖mat‖ = √1; ‖tired‖ = √1 | **≈ 1.41, 1, 1** |
+| Cosine, cat and mat | 1 ÷ (√2 × 1) | **≈ 0.71**, so φ = 45° |
+| Cosine, cat and tired | 0 ÷ (√2 × 1) | **0**, so φ = 90° |
+| Scaling check, cat′ = (3, 3, 0) | cat′ · mat = 3·1 + 3·0 + 0·0 = 3; cos φ = 3 ÷ (3√2 × 1) | dot product **3**, cosine still **≈ 0.71** |
+
+**All of it in one table.**
 
 | Word | Vector | ‖·‖ | · mat | cos with mat |
 |---|---|---|---|---|
@@ -83,7 +94,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 About 15 minutes.
 
 1. Do the three dot products from the episode on paper, with no calculator, then check them against Step 1.
-2. In the notebook, change one axis of cat (for example cat = (1, 0, 0.5)). Which numbers move, and which don't?
+2. In the notebook, change one axis of cat (for example cat = (1, 0, 0.5)). Which numbers move, and which don't? The `assert` lines check the video's numbers, so after a change some cells stop with an `AssertionError`. That is expected: run the cells one at a time, and the printed values above the error are your new numbers.
 3. Find two words you would call unrelated and give them vectors that still score a high cosine. It is easier than it should be; that is the lesson of the myth check.
 
 ## Check your understanding
@@ -116,6 +127,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 3, Matrices as Machines](../Episode%2003%20-%20Matrices%20as%20Machines/): stack the word vectors into a table, and the table becomes a machine.
+**Previous:** [Episode 1, What an LLM Really Is](https://youtu.be/ZJ4BbrnXBRo) · [episode page](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)
+
+**Next:** [Episode 3, Matrices as Machines](https://youtu.be/RwVAxe58lqE) · [episode page](../Episode%2003%20-%20Matrices%20as%20Machines/). Stack the word vectors into a table, and the table becomes a machine.
 
 [← Back to the course](../README.md)

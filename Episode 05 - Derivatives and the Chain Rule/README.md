@@ -133,6 +133,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 6, The Gradient and the Step](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/): a real model has millions of numbers, not one. We put all their slopes into one arrow, take a step downhill, and watch a step that's too big send us uphill, from 3 all the way to 19. ([watch](https://youtu.be/5emurxC67Mw), notebook in [`Episode 06 - The Gradient and the Step/`](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/)).
+**Previous:** [Episode 4, Probability, Entropy and Perplexity](https://youtu.be/WAzPH6pRwUc) · [episode page](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/)
+
+**Next:** [Episode 6, Calculus for Learning, Part 2: The Gradient and the Step](https://youtu.be/5emurxC67Mw) · [episode page](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/). A real model has millions of numbers, not one. We put all their slopes into one arrow, take a step downhill, and watch a step that's too big send us uphill, from 3 all the way to 19.
 
 [← Back to the course](../README.md)

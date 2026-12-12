@@ -123,7 +123,7 @@ About 15 minutes.
 1. Zero. Under softmax the probabilities always add to 1, so if mat goes up the others must go down. The knob is the score, and raising mat's score lowers its surprisal while raising any other score raises it.
 2. Height 1 + 2 = 3. Gradient (2 × 1, 4 × 1) = (2, 4). Length √(4 + 16) = √20 ≈ 4.47.
 3. 2, 4 and 20 ÷ 4.47 = 4.47. The slope in a unit direction is ∇f · a = ‖∇f‖ cos φ, largest when the angle φ to the gradient is zero.
-4. Higher: 1 + 2 × 9 = 19, up from 3. Along that line f(η) = 3 − 20η + 36η², which falls only for 0 < η < 0.556. At η = 1 the curvature term wins.
+4. Higher: 1 + 2 × 9 = 19, up from 3. Along that line f(η) = 3 − 20η + 36η², which is below the starting height of 3 only for 0 < η < 0.556. At η = 1 the curvature term wins.
 5. ∇f = (4, 4). Fastest decrease: (−1, −1)/√2. It falls at about ‖∇f‖ = √32 = 4√2 ≈ 5.66 per unit distance.
 6. False. At (1, 1), −∇f = (−2, −4) and the direction to the bottom is (−1, −1); the angle between them is about 18.4°. Steepest-down is square to the contour line, and these contours are stretched ellipses.
 
@@ -137,6 +137,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 7, What Learning Means, Part 1: The Loss, by Hand](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/): mat's surprisal is one term; training averages thousands of them into a single number, the loss ([watch](https://youtu.be/ia7aFhn_20k)).
+**Previous:** [Episode 5, Calculus for Learning, Part 1: Derivatives and the Chain Rule](https://youtu.be/gYxNFd3bLk8) · [episode page](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/)
+
+**Next:** [Episode 7, What Learning Means, Part 1: The Loss, by Hand](https://youtu.be/ia7aFhn_20k) · [episode page](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/). Mat's surprisal is one term; training averages thousands of them into a single number, the loss.
 
 [← Back to the course](../README.md)

@@ -8,7 +8,7 @@ It is a snapshot of course material that accompanies a recorded video series. Ep
 
 ## Reporting an error in the content
 
-If a number, equation, slide, transcript or notebook cell is wrong, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose). Say which file and where, what it says, what it should say, and a source if you have one. If a notebook `assert` fails, paste the output and your library versions (`pip freeze | grep -E "torch|transformers|numpy"`): a library update can shift a probability in the last decimal place.
+If a number, equation, slide, transcript or notebook cell is wrong, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose). Say which episode, which file and where, what it says, what it should say, and a source if you have one. If a notebook `assert` fails, paste the output and your library versions (`pip freeze | grep -E "torch|transformers|numpy"`): a library update can shift a probability in the last decimal place.
 
 Small fixes to the Markdown files (typos, broken links, outdated URLs) are welcome as pull requests. Keep them minimal and one topic per PR.
 
@@ -20,7 +20,7 @@ Do not open a public issue. Follow [SECURITY.md](SECURITY.md) and use GitHub's p
 
 Fork the repository. The licenses allow it:
 
-- Course content (slides, transcripts, episode pages, research briefs, notebook text): [CC BY 4.0](LICENSE-CONTENT.md). Adapt and share with attribution to Mark D. Espinoza / Kinvecta, and note what you changed.
+- Course content (slides, transcripts, episode pages, research briefs, the syllabus, the glossary, notebook text): [CC BY 4.0](LICENSE-CONTENT.md). Adapt and share with attribution to Mark D. Espinoza / Kinvecta, and note what you changed.
 - Code (notebook code cells, `tools/`): [MIT](LICENSE).
 
 New episodes, translations or a rewrite for your own class belong in your fork, not here.
@@ -34,12 +34,15 @@ New episodes, translations or a rewrite for your own class belong in your fork, 
 
 ## Running the checks locally
 
+Python 3.12 or newer, from the repository root:
+
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install torch --index-url https://download.pytorch.org/whl/cpu
 pip install -r requirements.txt
-python tools/check_notebooks.py --fast   # the numpy-only notebooks, in seconds
+python tools/check_notebooks.py --fast   # the notebooks that download nothing, in seconds
 python tools/check_notebooks.py          # everything, including the GPT-2 notebooks
+python tools/check_links.py              # every relative link points at a real file
 ruff check tools/
 ```
 

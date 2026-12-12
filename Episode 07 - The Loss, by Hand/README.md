@@ -121,6 +121,8 @@ About 15 minutes.
 2. In the notebook, change the probability on mat (`my_p_mat`) and watch its surprisal change.
 3. Compute the loss for three words you choose, then e to that loss, and check it against perplexity (`my_probs`, `my_loss`, `my_perplexity`).
 
+The one mistake to avoid: reading the loss as an error count. A model that's right at 0.45 still pays.
+
 ## Check your understanding
 
 1. What does training change, and what does inference do with it?
@@ -150,6 +152,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 8, What Learning Means, Part 2: Maximum Likelihood, by Hand](../Episode%2008%20-%20Maximum%20Likelihood/): why these two losses, and not some other? Multiply 0.30 by 0.60, take a log, and something surprising falls out ([watch](https://youtu.be/u1bSbpKfF6g)).
+**Previous:** [Episode 6, Calculus for Learning, Part 2: The Gradient and the Step](https://youtu.be/5emurxC67Mw) · [episode page](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/)
+
+**Next:** [Episode 8, What Learning Means, Part 2: Maximum Likelihood, by Hand](https://youtu.be/u1bSbpKfF6g) · [episode page](../Episode%2008%20-%20Maximum%20Likelihood/). Why these two losses, and not some other? Multiply 0.30 by 0.60, take a log, and something surprising falls out.
 
 [← Back to the course](../README.md)

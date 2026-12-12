@@ -3,7 +3,7 @@
 > The research for *Calculus for Learning* covers both parts. During production the topic was split into two episodes so every step could be worked more slowly. This episode (11:31) uses the sections on partial derivatives and the gradient, the steepest direction, the gradient step and the myth check, plus directional slopes by hand and a derivation of 3 − 20η + 36η². [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md) uses the sections on the derivative, the calculus chain rule and the Math Lab.
 
 **Series:** How Large Language Models Work: From Math to Transformers
-**Companion:** the companion notebook in this folder.
+**Companion:** the [companion notebook](notebook.ipynb) in this folder.
 
 ---
 
@@ -92,7 +92,7 @@ Goodfellow calls the η² term "the correction we must apply to account for the 
 
 - η = 0.1: f = 1.36. Down.
 - η = 1.0: f = 19. Up.
-- f falls for every η between 0 and 0.556 (= 40/72). The best step is η = 20/72 ≈ 0.278, giving f ≈ 0.222. The optimal-step formula in Goodfellow's Eq. 4.10 gives the same 0.278 [S37].
+- f ends below its starting height of 3 for every η between 0 and 0.556 (= 40/72). The best step is η = 20/72 ≈ 0.278, giving f ≈ 0.222. The optimal-step formula in Goodfellow's Eq. 4.10 gives the same 0.278 [S37].
 
 So "small" means small compared with the curvature. Episode 9 turns this into a slider.
 

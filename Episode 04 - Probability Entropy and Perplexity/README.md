@@ -106,7 +106,7 @@ About 15 minutes.
 
 1. Pick three scores of your own and softmax them by hand. Then add 10 to each and do it again. Put your answer in the notebook's `my_answer` to check it.
 2. In the notebook, even out the four probabilities in `my_dist` and watch the entropy climb toward ln 4 = 1.39 nats.
-3. Compute the sentence's perplexity of 48 yourself from its ten per-token probabilities (they're in the notebook's setup cell).
+3. Compute the sentence's perplexity of 48 yourself from its ten per-token probabilities (they're in the notebook's Setup cell, in the dictionary named `gpt2`).
 
 ## Check your understanding
 
@@ -137,6 +137,8 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 5, Calculus for Learning, Part 1: Derivatives and the Chain Rule](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/): mat's surprisal was 1.204 nats; we nudge the score for mat and watch that surprisal fall ([watch](https://youtu.be/gYxNFd3bLk8)).
+**Previous:** [Episode 3, Matrices as Machines](https://youtu.be/RwVAxe58lqE) · [episode page](../Episode%2003%20-%20Matrices%20as%20Machines/)
+
+**Next:** [Episode 5, Calculus for Learning, Part 1: Derivatives and the Chain Rule](https://youtu.be/gYxNFd3bLk8) · [episode page](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/). Mat's surprisal was 1.204 nats; we nudge the score for mat and watch that surprisal fall.
 
 [← Back to the course](../README.md)

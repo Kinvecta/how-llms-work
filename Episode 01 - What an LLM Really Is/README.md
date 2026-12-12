@@ -41,6 +41,36 @@ I gave a small language model five words, "The cat sat on the", and asked what c
 - Prediction is the objective; capability is what the objective rewards. To predict text well you need grammar, facts, the thread of a story, and the shape of questions and answers.
 - The evidence cuts both ways. Othello-GPT built a board it was never shown; the taxi models predicted turns perfectly from a map that doesn't exist. Fluency is not proof of thinking, and it is not proof of nothing either.
 
+## The numbers, measured
+
+Nothing in this episode is worked by hand: every number except the file-size sum was measured on GPT-2 small, and the notebook measures it again.
+
+**After "The cat sat on the"** (notebook, Step 3). One probability for each of the 50,257 tokens; together they add to 1.
+
+| Rank | Next token | Probability |
+|:--:|---|:--:|
+| 1 | floor | 7.6% |
+| 2 | bed | 6.5% |
+| 3 | couch | 5.4% |
+| 4 | ground | 5.2% |
+| 5 | edge | 4.8% |
+| 31 | **mat** | **0.40%** |
+
+**The prefix grows, and the distribution is computed again** (notebook, Step 4).
+
+| Prefix | Next token in our sentence | Probability (rank) |
+|---|---|:--:|
+| The cat sat | on | 22% (1) |
+| The cat sat on | the | 45% (1) |
+| The cat sat on the mat because | it | 22% (1) |
+| The cat sat on the mat because it | was | 32% (1) |
+
+**The loop, always taking the top token** (Step 5): "The cat sat on the floor, and the cat was still asleep."
+
+**The whole sentence, by the chain rule** (Step 7): multiply the probabilities of the ten tokens after "The" and you get about 1.5 × 10⁻¹⁷.
+
+**The file size** (Step 1): 70 billion parameters × 2 bytes each = 140 GB.
+
 ## Key terms
 
 | Term | Meaning |
@@ -86,9 +116,9 @@ python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipy
 
 About 15 minutes.
 
-1. In the notebook's last cell, change the prompt to something you know the answer to ("The capital of Texas is"). Where does the right answer rank? What does that tell you about a 2019 model with 124M parameters?
+1. In the notebook's **Try your own** cell, change `my_prompt` to something you know the answer to ("The capital of Texas is"). Where does the right answer rank? What does that tell you about a 2019 model with 124M parameters?
 2. Change the seed in Step 6 five times. How many different second words do you get after "The cat sat on the"?
-3. Pick any sentence and run Step 7 on it. Which single token has the lowest probability, and why might that be?
+3. Pick any sentence and run Step 7 on it: change `sentence` in Step 2, then re-run Step 2 and Step 7. The `assert` lines check the video's sentence, so Step 2 will end with an `AssertionError` under the printed values, and Step 7 may too. That is expected. Which single token has the lowest probability, and why might that be?
 
 ## Check your understanding
 
@@ -119,6 +149,6 @@ About 15 minutes.
 
 ---
 
-**Next:** [Episode 2, Numbers as Geometry: Vectors](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/): the word "cat" as a list of numbers, and why "close in space" can mean "similar in meaning."
+**Next:** [Episode 2, Numbers as Geometry: Vectors](https://youtu.be/onxRHQlY-TI) · [episode page](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/). The word "cat" as a list of numbers, and why "close in space" can mean "similar in meaning."
 
 [← Back to the course](../README.md)

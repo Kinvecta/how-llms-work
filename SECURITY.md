@@ -17,6 +17,7 @@ Please do not open a public issue. Use GitHub's private reporting instead: go to
 
 ## Safe use of the notebooks
 
-- The notebooks download public model weights (GPT-2 small) from the Hugging Face Hub. Run them in Colab or a virtual environment, not with elevated permissions.
+- Most notebooks use only `numpy` and `matplotlib` and download nothing. The ones that measure a real model download public model weights (GPT-2 small) from the Hugging Face Hub, and the Episode 20 notebook also downloads a public text dataset (WikiText-103) from the Hub. Run them in Colab or a virtual environment, not with elevated permissions.
+- Some notebooks in `notebooks/` install a missing Python package with `pip`, in the first code cell or at the start of the section that needs it. Search the notebook for `pip` before you run it outside Colab.
 - Model weights are loaded with `safetensors` or the `transformers` library from the official `openai-community/gpt2` repository. Don't swap in weights from a source you don't trust: some weight formats can execute code when loaded.
-- The notebooks need no API keys and send no data anywhere except the downloads above.
+- The notebooks need no API keys. Their only network use is the public downloads above, plus any files a library fetches on first use.

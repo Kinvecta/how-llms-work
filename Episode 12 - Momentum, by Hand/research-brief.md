@@ -1,7 +1,7 @@
 # Episode 12: Momentum, by Hand
 
 **Series:** How Large Language Models Work: From Math to Transformers
-**Runtime:** about 20 minutes
+**Runtime:** 20:04
 **Companion:** Colab notebook "Episode 12 - Momentum, by Hand" (the rule, with γ = 0 checked against the walker; the flat stretch by hand, where v levels off and the 1,009 steps; the valley with γ = 0.5 and γ = 0.9; check 1; the stretched bowl: the steep knob, the gentle knob and the counts; the saddle and the exact ridge; the two valleys from both starts; check 2; the three try-it exercises with hidden answers; every number asserted).
 
 > **Note.** Momentum was first planned as the last part of Episode 11. Worked by hand it needed room, so it has this episode to itself. It walks the same ground as Episodes 9 and 11 on purpose: the flat stretch, the stretched bowl, the saddle and the two valleys all come back with the same numbers, so the only new thing is the rule. The course is 35 episodes; nothing is renumbered by this episode.

@@ -2,7 +2,9 @@
 
 **How Large Language Models Work: From Math to Transformers** is a free video course in 35 episodes and six parts. It starts with "what is an LLM?" and builds every piece from the math up, to a working transformer and how models are trained, scaled and evaluated.
 
-[YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [series trailer](https://youtu.be/rXTCgq-qoJA) · [back to the README](../README.md)
+[YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM) · [series trailer](https://youtu.be/rXTCgq-qoJA) · [glossary and notation](../docs/glossary.md) · [back to the README](../README.md)
+
+**Where things stand:** Episodes 1 to 12 are out, each with its own page, slides, transcript, research brief and notebook. The notebooks for Episodes 13–20 are ready ahead of their videos. Episodes 21–35 are planned.
 
 ## How every episode works
 
@@ -10,7 +12,7 @@
 - **One running sentence**, "The cat sat on the mat because it was tired.", is tokenized, embedded, attended over and generated from across the whole series.
 - **A companion notebook** reproduces every number on screen, with an `assert` on each one.
 - **A research brief** lists the sources behind every claim.
-- **Notation is fixed once and kept.** A symbol introduced in one episode means the same thing in every later one.
+- **Notation is fixed once and kept.** A symbol introduced in one episode means the same thing in every later one. The [glossary](../docs/glossary.md) lists every symbol and key term so far.
 
 ## By the end of the series you can
 
@@ -26,9 +28,11 @@ Curious learners, students and professionals who want to understand LLMs past th
 
 ## Episodes
 
+Click a title for the episode page. The video lengths are on each page and in the [README course table](../README.md#course).
+
 | # | Part | Episode | Notebook | Video |
 |:--:|:--:|---|---|---|
-| 1 | I | **[What an LLM Really Is](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)**<br><sub>The model as a function from the text so far to a probability for every next token; generation as a loop; how the dials get set; three claims checked</sub> | [notebook](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) | [![Watch](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ZJ4BbrnXBRo) |
+| 1 | I | **[What an LLM Really Is](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)**<br><sub>The model as a function from the text so far to a probability for every next token; generation as a loop; how the dials get set; three claims checked</sub> | [notebook](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) | [video](https://youtu.be/ZJ4BbrnXBRo) |
 | 2 | I | **[Numbers as Geometry: Vectors](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/)**<br><sub>Words as lists of numbers; dot product, length, cosine similarity</sub> | [notebook](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) | [video](https://youtu.be/onxRHQlY-TI) |
 | 3 | I | **[Matrices as Machines](../Episode%2003%20-%20Matrices%20as%20Machines/)**<br><sub>A matrix as a machine that maps vectors; weights and biases</sub> | [notebook](../Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) | [video](https://youtu.be/RwVAxe58lqE) |
 | 4 | I | **[Probability, Entropy and Perplexity](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/)**<br><sub>Distributions, softmax, surprise, cross-entropy and perplexity</sub> | [notebook](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) | [video](https://youtu.be/WAzPH6pRwUc) |
@@ -52,7 +56,16 @@ Curious learners, students and professionals who want to understand LLMs past th
 | 28–31 | V | **Building and Scaling a Model**<br><sub>Pretraining, scaling laws, training at scale, and post-training (instruction tuning, human feedback, reasoning RL)</sub> | with each episode | planned |
 | 32–35 | VI | **Beyond the Basics**<br><sub>New architectures, LLM systems, how LLMs fail (memorization included), and evaluation and governance</sub> | with each episode | planned |
 
-Episode topics and order after Episode 20 may change during production. Calculus for Learning was split into two episodes (5 and 6) so every step could be worked by hand, which moved every later episode up by one. What Learning Means was split the same way (7 and 8), which moved every episode after it up by one more, and Gradient Descent became three episodes (9, 10 and 11), which moved them up by two more. Momentum, first planned as part of Episode 11, got an episode of its own (12), one more again. The notebooks for Episodes 13–20 are published ahead of the videos; their numbers match the episode research, and the videos will follow.
+Episode topics and order after Episode 20 may change during production. The notebooks for Episodes 13–20 are published ahead of the videos; their numbers match the episode research, and the videos will follow.
+
+**If you saw an earlier version of this syllabus,** the numbers have moved. Four topics grew so that every step could be worked by hand, and each split pushed the later episodes up:
+
+- Calculus for Learning became two episodes (5 and 6).
+- What Learning Means became two episodes (7 and 8).
+- Gradient Descent became three episodes (9, 10 and 11).
+- Momentum, first planned as part of Episode 11, got an episode of its own (12).
+
+The course is now 35 episodes, and the numbers on this page are the current ones.
 
 ## The six parts
 

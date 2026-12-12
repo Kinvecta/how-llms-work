@@ -1,10 +1,10 @@
 # Episode 12 · Momentum, by Hand
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/pBH-ymomNUA)
 
 <a href="https://youtu.be/NdmZ15SWEsU"><img src="thumbnail.png" width="560" alt="Watch Episode 12: Momentum, by Hand"></a>
 
-**Length:** 20 min · **Part II:** How Machines Learn · **Math:** the momentum rule in two lines, top speed = push ÷ (1 − γ), why a kept share of the last step speeds up a steady push and calms a push that keeps flipping · **Code:** NumPy and matplotlib, runs anywhere
+**Length:** 20:04 · **Part II:** How Machines Learn · **Math:** the momentum rule in two lines, top speed = push ÷ (1 − γ), why a kept share of the last step speeds up a steady push and calms a push that keeps flipping · **Code:** NumPy and matplotlib, runs anywhere
 
 Last episode left a walker on a long, nearly flat stretch of ground. The slope was 0.001 everywhere and η was 0.1, so every step moved one ten-thousandth and a distance of 1 took 10,000 steps. This episode changes one thing: same slope, same learning rate, one extra line in the rule. Now the same distance takes 1,009 steps, about a tenth of the crawl. Nothing about the ground changed. The extra line is memory: each step remembers the step before it, and keeps most of it. This episode builds that line by hand, in three parts: the rule itself, tried on the flat stretch and on a simple valley; Episode 9's stretched bowl; and Episode 11's saddle and two valleys, with an honest list of what momentum can't do.
 
@@ -67,7 +67,7 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 | 6 | | | −1/8 | **0** |
 | 7 | | | | **+1/16** |
 
-The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past the bottom. The ball's swing sizes: 1, 1/4, 1/16, then 1/64.
+The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past the bottom. The ball's swing sizes: 1, 1/4, 1/16, then 1/64. To stay within 0.01 of the bottom, the walker needs **7** steps and the ball needs **13**.
 
 **The same valley with γ = 0.9.** z = 0.5, −0.2, −0.73, −0.842.
 
