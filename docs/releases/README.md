@@ -10,7 +10,7 @@ If you want to hear when a new episode comes out, without watching every commit,
 2. Choose **Watch**, then **Custom**.
 3. Tick **Releases**, then **Apply**.
 
-You will then get one notification per episode release, and nothing else. (The repository is not actively maintained, so there is no promise about how often that is. Subscribing to the YouTube channel works too.)
+You will then get one notification per episode release, and nothing else. (New episodes come out regularly, but there is no fixed schedule. Subscribing to the YouTube channel works too.)
 
 ## The notes in this folder
 

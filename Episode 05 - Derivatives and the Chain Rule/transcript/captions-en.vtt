@@ -1,0 +1,1111 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:11.140
+Picture a hiker on a mountainside,
+
+2
+00:00:11.210 --> 00:00:14.770
+in fog so thick she can't
+see a single step ahead.
+
+3
+00:00:14.800 --> 00:00:17.290
+No map. No view of the valley.
+
+4
+00:00:17.320 --> 00:00:19.220
+She wants to get lower.
+
+5
+00:00:19.270 --> 00:00:21.890
+All she has is the ground under her boots.
+
+6
+00:00:21.920 --> 00:00:25.060
+She can feel which way it
+tilts, and how steeply.
+
+7
+00:00:25.090 --> 00:00:27.220
+Is that enough to find her way down?
+
+8
+00:00:27.290 --> 00:00:29.270
+Surprisingly often, yes.
+
+9
+00:00:29.300 --> 00:00:32.210
+And that one feeling,
+the tilt under your feet,
+
+10
+00:00:32.240 --> 00:00:34.367
+is exactly how a language model learns.
+
+11
+00:00:36.070 --> 00:00:38.920
+That tilt has a name: the derivative.
+
+12
+00:00:38.950 --> 00:00:44.080
+Last episode, the model's surprisal at
+"mat" was one point two zero four nats.
+
+13
+00:00:44.110 --> 00:00:47.540
+Today we find out which way to nudge
+the model to make that number smaller,
+
+14
+00:00:47.570 --> 00:00:48.940
+and by how much.
+
+15
+00:00:49.010 --> 00:00:51.990
+This is a big topic,
+so we'll take it in two parts.
+
+16
+00:00:52.020 --> 00:00:55.511
+Today, part one: the derivative,
+and the chain rule.
+
+17
+00:00:55.560 --> 00:00:58.190
+By the end of this episode
+you'll find a slope by hand,
+
+18
+00:00:58.220 --> 00:01:00.350
+prove a rule instead of memorizing it,
+
+19
+00:01:00.380 --> 00:01:03.560
+and push the chain rule all
+the way through a real softmax,
+
+20
+00:01:03.590 --> 00:01:05.100
+one step at a time.
+
+21
+00:01:06.140 --> 00:01:10.120
+This is How Large Language Models Work,
+from math to transformers.
+
+22
+00:01:10.150 --> 00:01:14.550
+I'm Mark, and this is episode five:
+calculus for learning, part one.
+
+23
+00:01:14.580 --> 00:01:15.500
+Two parts.
+
+24
+00:01:15.530 --> 00:01:18.250
+What a derivative is:
+how to find one by hand,
+
+25
+00:01:18.280 --> 00:01:20.970
+and how to prove the rule
+instead of memorizing it.
+
+26
+00:01:21.000 --> 00:01:25.060
+And the calculus chain rule, all the way
+through the softmax from episode four,
+
+27
+00:01:25.090 --> 00:01:26.960
+with every step written out.
+
+28
+00:01:26.990 --> 00:01:30.428
+Every number is in the companion notebook,
+linked in the description.
+
+29
+00:01:31.430 --> 00:01:33.410
+Start with something you already know.
+
+30
+00:01:33.440 --> 00:01:36.120
+Your car's speedometer
+reads sixty miles an hour.
+
+31
+00:01:36.150 --> 00:01:38.460
+That doesn't mean you'll
+drive sixty miles.
+
+32
+00:01:38.490 --> 00:01:40.930
+It means: right now, at this instant,
+
+33
+00:01:40.960 --> 00:01:44.230
+your distance is growing at
+sixty miles for every hour.
+
+34
+00:01:44.260 --> 00:01:46.690
+A rate of change, at one moment.
+
+35
+00:01:46.720 --> 00:01:48.480
+That's all a derivative is.
+
+36
+00:01:48.510 --> 00:01:52.630
+How fast the output changes,
+per unit of input, right at one point.
+
+37
+00:01:52.660 --> 00:01:54.560
+For a car: miles per hour.
+
+38
+00:01:54.590 --> 00:01:58.948
+For a model: how much surprisal changes,
+per unit change in a score.
+
+39
+00:01:59.940 --> 00:02:00.970
+Part one.
+
+40
+00:02:01.000 --> 00:02:06.180
+The derivative of f at z, written f prime
+of z, is the slope of f at that point.
+
+41
+00:02:06.210 --> 00:02:09.233
+How fast the output changes
+when you nudge the input.
+
+42
+00:02:09.270 --> 00:02:11.280
+And that gives you a prediction.
+
+43
+00:02:11.310 --> 00:02:13.860
+Nudge the input by a small amount, delta,
+
+44
+00:02:13.890 --> 00:02:17.060
+and the output changes by
+about delta times the slope.
+
+45
+00:02:17.090 --> 00:02:22.435
+f of z plus delta is roughly f of z,
+plus delta times f prime of z.
+
+46
+00:02:23.410 --> 00:02:26.070
+Let's find a slope by hand, the slow way.
+
+47
+00:02:26.100 --> 00:02:29.640
+Take f of z equals z squared,
+at z equals three.
+
+48
+00:02:29.670 --> 00:02:31.350
+f of three is nine.
+
+49
+00:02:31.380 --> 00:02:34.750
+Step one whole unit to four: f is sixteen.
+
+50
+00:02:34.780 --> 00:02:37.380
+The change is seven, over a step of one.
+
+51
+00:02:37.410 --> 00:02:38.460
+Slope seven.
+
+52
+00:02:39.460 --> 00:02:42.520
+Now a smaller step, to three point one.
+
+53
+00:02:42.550 --> 00:02:45.840
+Three point one squared
+is nine point six one.
+
+54
+00:02:45.870 --> 00:02:50.270
+The change is zero point six one,
+divided by zero point one.
+
+55
+00:02:50.300 --> 00:02:52.120
+Six point one.
+
+56
+00:02:52.150 --> 00:02:57.560
+Smaller again, to three point zero one:
+nine point zero six zero one.
+
+57
+00:02:57.590 --> 00:03:00.420
+Change zero point zero six zero one,
+
+58
+00:03:00.450 --> 00:03:04.610
+divided by zero point zero one:
+six point zero one.
+
+59
+00:03:04.640 --> 00:03:08.280
+Seven, six point one, six point zero one.
+
+60
+00:03:08.310 --> 00:03:10.327
+The slopes are closing in on six.
+
+61
+00:03:12.160 --> 00:03:15.630
+Why is the slope of z
+squared exactly two z?
+
+62
+00:03:15.660 --> 00:03:18.207
+Let's prove it by hand.
+It only takes three lines.
+
+63
+00:03:19.100 --> 00:03:21.640
+Step from z to z plus delta.
+
+64
+00:03:21.670 --> 00:03:24.590
+The new value is z plus delta, squared.
+
+65
+00:03:24.620 --> 00:03:29.410
+Multiply it out: z squared,
+plus two z delta, plus delta squared.
+
+66
+00:03:29.440 --> 00:03:32.060
+Subtract the old value, z squared.
+
+67
+00:03:32.090 --> 00:03:35.500
+The change is two z delta,
+plus delta squared.
+
+68
+00:03:35.530 --> 00:03:37.630
+Divide by the step, delta.
+
+69
+00:03:37.660 --> 00:03:39.513
+Two z, plus delta.
+
+70
+00:03:40.280 --> 00:03:42.760
+Now let the step shrink toward zero.
+
+71
+00:03:42.790 --> 00:03:46.780
+The delta on the end disappears,
+and what's left is two z.
+
+72
+00:03:46.810 --> 00:03:49.300
+At z equals three, six.
+
+73
+00:03:49.330 --> 00:03:50.810
+And look back at our table.
+
+74
+00:03:50.840 --> 00:03:53.180
+Seven was two z plus one.
+
+75
+00:03:53.210 --> 00:03:56.440
+Six point one was two
+z plus zero point one.
+
+76
+00:03:56.470 --> 00:04:00.370
+Six point zero one was two
+z plus zero point zero one.
+
+77
+00:04:00.400 --> 00:04:04.100
+That extra bit was always
+the size of the step.
+
+78
+00:04:05.070 --> 00:04:08.110
+You don't have to do that every time,
+because there are rules.
+
+79
+00:04:08.140 --> 00:04:11.920
+The power rule: the derivative
+of z squared is two z.
+
+80
+00:04:11.950 --> 00:04:13.660
+At three, that's six.
+
+81
+00:04:13.690 --> 00:04:15.860
+Exactly where our numbers were heading.
+
+82
+00:04:15.890 --> 00:04:17.820
+And the one we need for surprisal:
+
+83
+00:04:17.850 --> 00:04:21.980
+the derivative of the natural
+log of z is one over z.
+
+84
+00:04:22.920 --> 00:04:26.900
+So here's surprisal, minus the
+natural log of p, as a curve.
+
+85
+00:04:26.930 --> 00:04:29.250
+Its slope is minus one over p.
+
+86
+00:04:29.280 --> 00:04:31.500
+At p equals zero point three zero,
+
+87
+00:04:31.530 --> 00:04:34.730
+that's minus one divided
+by zero point three zero.
+
+88
+00:04:34.760 --> 00:04:37.180
+Minus three point three three.
+
+89
+00:04:37.210 --> 00:04:39.740
+Raise mat's probability
+a little and surprisal
+
+90
+00:04:39.770 --> 00:04:42.900
+falls about three point
+three three times as fast.
+
+91
+00:04:44.600 --> 00:04:45.390
+Check it.
+
+92
+00:04:45.420 --> 00:04:49.280
+Move p from zero point three
+zero to zero point three two,
+
+93
+00:04:49.310 --> 00:04:51.830
+a nudge of zero point zero two.
+
+94
+00:04:51.860 --> 00:04:54.630
+The prediction: one point two zero four,
+
+95
+00:04:54.660 --> 00:04:58.174
+minus zero point zero two
+times three point three three,
+
+96
+00:04:58.230 --> 00:05:00.654
+gives about one point one three seven.
+
+97
+00:05:00.690 --> 00:05:04.490
+The true value, minus the natural
+log of zero point three two,
+
+98
+00:05:04.520 --> 00:05:06.710
+is one point one three nine.
+
+99
+00:05:06.740 --> 00:05:08.950
+Off by two thousandths.
+
+100
+00:05:08.980 --> 00:05:12.174
+For a small nudge,
+the slope is a very good guide.
+
+101
+00:05:15.120 --> 00:05:17.980
+Part two: the calculus chain rule.
+
+102
+00:05:18.010 --> 00:05:20.220
+Most real functions are chains.
+
+103
+00:05:20.250 --> 00:05:24.250
+First g acts on z,
+then f acts on the result.
+
+104
+00:05:24.280 --> 00:05:29.240
+The rule: the derivative of f
+of g of z is f prime of g of z,
+
+105
+00:05:29.270 --> 00:05:31.170
+times g prime of z.
+
+106
+00:05:31.200 --> 00:05:33.280
+Read it as cause and effect.
+
+107
+00:05:33.310 --> 00:05:37.120
+Nudge z, and g moves by
+g prime times your nudge.
+
+108
+00:05:37.150 --> 00:05:41.020
+That move in g then moves
+f by f prime times itself.
+
+109
+00:05:41.050 --> 00:05:42.790
+Multiply the two effects.
+
+110
+00:05:42.820 --> 00:05:47.500
+And one warning: this is not the chain
+rule of probability from episode four,
+
+111
+00:05:47.530 --> 00:05:49.960
+which multiplies
+conditional probabilities.
+
+112
+00:05:49.990 --> 00:05:52.454
+Same name. Different rule.
+
+113
+00:05:54.030 --> 00:05:55.970
+A tiny example by hand.
+
+114
+00:05:56.000 --> 00:06:00.210
+Let g of z be three z,
+and f of u be u squared.
+
+115
+00:06:00.240 --> 00:06:02.600
+At z equals one: g is three.
+
+116
+00:06:02.630 --> 00:06:07.920
+g prime is three. f prime of u
+is two u, so at three, it's six.
+
+117
+00:06:07.950 --> 00:06:10.000
+Chain rule: six times three.
+
+118
+00:06:10.030 --> 00:06:12.880
+Eighteen. Now check it the long way.
+
+119
+00:06:12.910 --> 00:06:17.010
+f of g of z is three z,
+squared: nine z squared.
+
+120
+00:06:17.040 --> 00:06:19.110
+Its derivative is eighteen z.
+
+121
+00:06:19.140 --> 00:06:20.810
+At one, eighteen.
+
+122
+00:06:20.840 --> 00:06:23.854
+Same answer. The chain
+rule just did it in pieces.
+
+123
+00:06:25.740 --> 00:06:30.900
+Now the real thing. In episode four,
+softmax turned scores into probabilities.
+
+124
+00:06:30.930 --> 00:06:32.880
+Let z be the score for mat.
+
+125
+00:06:32.910 --> 00:06:37.450
+Hold everything else fixed, and lump the
+other three words into one weight, R.
+
+126
+00:06:37.480 --> 00:06:42.340
+R is zero point two zero plus zero point
+one five plus zero point three five:
+
+127
+00:06:42.370 --> 00:06:44.240
+zero point seven zero.
+
+128
+00:06:44.270 --> 00:06:46.920
+So the probability of mat is g of z:
+
+129
+00:06:46.950 --> 00:06:50.350
+e to the z, divided by e to the z plus R.
+
+130
+00:06:50.380 --> 00:06:53.850
+Start at z equals the natural
+log of zero point three zero,
+
+131
+00:06:53.880 --> 00:06:58.100
+and g gives exactly zero point
+three zero, episode four's number.
+
+132
+00:06:58.130 --> 00:07:01.780
+Then surprisal is f of p:
+minus the natural log of p.
+
+133
+00:07:01.810 --> 00:07:06.374
+Two links in a chain: score,
+to probability, to surprisal.
+
+134
+00:07:08.220 --> 00:07:10.610
+Math Lab. The outer link first.
+
+135
+00:07:10.640 --> 00:07:13.360
+f prime of p is minus one over p.
+
+136
+00:07:13.390 --> 00:07:17.030
+At zero point three zero:
+minus three point three three.
+
+137
+00:07:17.060 --> 00:07:18.134
+The inner link.
+
+138
+00:07:18.180 --> 00:07:20.224
+Work through the quotient
+rule and the slope of the
+
+139
+00:07:20.254 --> 00:07:23.320
+softmax probability comes
+out beautifully simple:
+
+140
+00:07:23.350 --> 00:07:25.290
+p times one minus p.
+
+141
+00:07:25.320 --> 00:07:28.720
+Zero point three zero times
+zero point seven zero.
+
+142
+00:07:28.750 --> 00:07:30.430
+Zero point two one.
+
+143
+00:07:30.460 --> 00:07:32.750
+Every bit of the score's
+nudge that reaches mat's
+
+144
+00:07:32.780 --> 00:07:35.721
+probability gets scaled
+by zero point two one.
+
+145
+00:07:37.270 --> 00:07:40.670
+Now, where does that p
+times one minus p come from?
+
+146
+00:07:40.700 --> 00:07:44.920
+Let's slow down, because this is
+the step most explanations skip.
+
+147
+00:07:44.950 --> 00:07:46.500
+p is a fraction.
+
+148
+00:07:46.530 --> 00:07:48.350
+On top: e to the z.
+
+149
+00:07:48.380 --> 00:07:51.200
+On the bottom: e to the z, plus R.
+
+150
+00:07:51.230 --> 00:07:54.250
+For a fraction, there's a
+rule called the quotient rule.
+
+151
+00:07:54.280 --> 00:07:58.370
+The slope of top over bottom equals:
+the top's slope times the bottom,
+
+152
+00:07:58.400 --> 00:08:02.710
+minus the top times the bottom's slope,
+all divided by the bottom squared.
+
+153
+00:08:02.740 --> 00:08:04.260
+We need two slopes.
+
+154
+00:08:04.290 --> 00:08:07.370
+The slope of e to the
+z is e to the z itself.
+
+155
+00:08:07.400 --> 00:08:09.030
+That's what makes e special.
+
+156
+00:08:09.060 --> 00:08:11.650
+And the bottom is e to the z plus R.
+
+157
+00:08:11.680 --> 00:08:15.574
+R doesn't change, so the bottom's
+slope is also e to the z.
+
+158
+00:08:16.470 --> 00:08:17.600
+Now plug in.
+
+159
+00:08:17.630 --> 00:08:22.050
+The top's slope times the bottom:
+e to the z, times e to the z plus R.
+
+160
+00:08:22.080 --> 00:08:26.520
+Minus the top times the bottom's slope:
+e to the z, times e to the z.
+
+161
+00:08:26.550 --> 00:08:27.840
+Look at what happens.
+
+162
+00:08:27.870 --> 00:08:32.120
+Both products contain e to the z
+times e to the z, and it cancels.
+
+163
+00:08:32.150 --> 00:08:35.070
+What's left on top is R times e to the z.
+
+164
+00:08:35.100 --> 00:08:40.400
+So g prime is R times e to the z,
+over e to the z plus R, squared.
+
+165
+00:08:40.430 --> 00:08:45.170
+Now the numbers. At our starting point,
+e to the z is zero point three zero.
+
+166
+00:08:45.200 --> 00:08:49.690
+The bottom is zero point three zero plus
+zero point seven zero, which is one.
+
+167
+00:08:49.720 --> 00:08:54.920
+So g prime is zero point seven zero times
+zero point three zero, over one squared.
+
+168
+00:08:54.950 --> 00:08:57.069
+Zero point two one.
+
+169
+00:08:57.940 --> 00:09:01.960
+And here's the neat part. e to the z,
+over the bottom, is just p.
+
+170
+00:09:01.990 --> 00:09:04.230
+R over the bottom is one minus p.
+
+171
+00:09:04.260 --> 00:09:07.600
+So that whole expression
+is p times one minus p.
+
+172
+00:09:07.630 --> 00:09:10.620
+Zero point three zero times
+zero point seven zero.
+
+173
+00:09:10.650 --> 00:09:12.390
+Zero point two one again.
+
+174
+00:09:12.420 --> 00:09:14.640
+Same answer, two different ways.
+
+175
+00:09:14.670 --> 00:09:18.780
+That's the slope of a softmax probability
+with respect to its own score,
+
+176
+00:09:18.810 --> 00:09:22.860
+and you'll see p times one minus
+p again and again in this series.
+
+177
+00:09:22.890 --> 00:09:25.774
+If that just clicked for you,
+that's the moment to subscribe,
+
+178
+00:09:25.950 --> 00:09:27.574
+or follow wherever you're watching.
+
+179
+00:09:29.200 --> 00:09:31.110
+Now multiply the links.
+
+180
+00:09:31.140 --> 00:09:35.550
+Minus one over zero point three zero,
+times zero point two one.
+
+181
+00:09:35.580 --> 00:09:40.660
+Zero point two one divided by zero point
+three zero is zero point seven zero.
+
+182
+00:09:40.690 --> 00:09:43.290
+Minus zero point seven zero.
+
+183
+00:09:43.320 --> 00:09:47.360
+That's the derivative of mat's
+surprisal with respect to mat's score.
+
+184
+00:09:47.390 --> 00:09:50.586
+And notice the shortcut
+hiding in it: one over p,
+
+185
+00:09:50.640 --> 00:09:54.410
+times p times one minus p,
+is just one minus p.
+
+186
+00:09:54.440 --> 00:09:58.890
+So the slope is minus one minus p,
+minus zero point seven zero.
+
+187
+00:09:58.920 --> 00:10:03.573
+Raise mat's score, and its surprisal
+drops at seven tenths of the rate.
+
+188
+00:10:04.530 --> 00:10:06.040
+Let's test the prediction.
+
+189
+00:10:06.070 --> 00:10:08.600
+Raise the score by zero point one.
+
+190
+00:10:09.010 --> 00:10:12.840
+Prediction: surprisal falls by zero
+point one times zero point seven zero,
+
+191
+00:10:12.870 --> 00:10:14.990
+zero point zero seven zero.
+
+192
+00:10:15.020 --> 00:10:16.170
+Actually doing it,
+
+193
+00:10:16.200 --> 00:10:18.230
+mat's probability goes from zero point
+
+194
+00:10:18.260 --> 00:10:21.120
+three zero zero to zero
+point three two one,
+
+195
+00:10:21.150 --> 00:10:25.630
+and surprisal from one point two zero
+four to one point one three five.
+
+196
+00:10:25.660 --> 00:10:28.390
+A drop of zero point zero six nine.
+
+197
+00:10:28.420 --> 00:10:30.380
+One thousandth off.
+
+198
+00:10:30.410 --> 00:10:33.740
+Now a big step, a whole one point zero.
+
+199
+00:10:33.770 --> 00:10:37.200
+The straight-line prediction says
+a drop of zero point seven zero.
+
+200
+00:10:37.230 --> 00:10:40.400
+The real drop is zero
+point five eight four.
+
+201
+00:10:40.430 --> 00:10:42.390
+The slope is a local fact.
+
+202
+00:10:42.420 --> 00:10:44.813
+Step far, and the curve bends away from
+
+203
+00:10:46.590 --> 00:10:47.790
+it. Let's put it together.
+
+204
+00:10:47.820 --> 00:10:50.520
+A derivative is a rate
+of change at one point,
+
+205
+00:10:50.550 --> 00:10:53.220
+a slope, and it predicts small changes:
+
+206
+00:10:53.250 --> 00:10:57.430
+f of z plus delta is about f of
+z plus delta times the slope.
+
+207
+00:10:57.460 --> 00:11:00.653
+We proved the power rule
+instead of memorizing it.
+
+208
+00:11:00.720 --> 00:11:04.530
+The calculus chain rule multiplies
+the effects along a chain.
+
+209
+00:11:04.560 --> 00:11:08.560
+And through the softmax, the outer link
+gave minus three point three three,
+
+210
+00:11:08.590 --> 00:11:12.540
+the inner link gave p times one
+minus p, zero point two one,
+
+211
+00:11:12.570 --> 00:11:15.504
+and together: minus zero point seven zero.
+
+212
+00:11:17.080 --> 00:11:18.780
+One question to take with you.
+
+213
+00:11:18.810 --> 00:11:21.453
+Suppose mat's probability
+were zero point five
+
+214
+00:11:21.613 --> 00:11:23.980
+zero instead of zero point three zero.
+
+215
+00:11:24.010 --> 00:11:27.740
+First: what is the slope of
+surprisal with respect to p?
+
+216
+00:11:27.770 --> 00:11:31.613
+Second: what is the inner link,
+p times one minus p?
+
+217
+00:11:32.170 --> 00:11:35.413
+Third: what is the slope of surprisal
+with respect to mat's score?
+
+218
+00:11:35.580 --> 00:11:37.453
+Pause here if you want to work it out.
+
+219
+00:11:40.190 --> 00:11:45.800
+Here's the answer. The outer link is minus
+one over zero point five zero: minus two.
+
+220
+00:11:45.830 --> 00:11:49.700
+The inner link is zero point five
+zero times zero point five zero:
+
+221
+00:11:49.730 --> 00:11:51.493
+zero point two five.
+
+222
+00:11:52.220 --> 00:11:54.650
+Multiply: minus two times
+zero point two five.
+
+223
+00:11:54.680 --> 00:11:57.170
+Minus zero point five zero.
+
+224
+00:11:57.200 --> 00:12:02.200
+And the shortcut agrees: minus one
+minus p, minus zero point five zero.
+
+225
+00:12:02.230 --> 00:12:06.773
+If you got all three, you can push
+a nudge through a softmax by hand.
+
+226
+00:12:07.860 --> 00:12:09.400
+Here's what to try this week.
+
+227
+00:12:09.430 --> 00:12:13.110
+One: find the slope of z
+cubed at two the slow way,
+
+228
+00:12:13.140 --> 00:12:16.880
+with steps of one, zero point
+one and zero point zero one.
+
+229
+00:12:16.910 --> 00:12:20.306
+Then prove the rule the
+way we did for z squared.
+
+230
+00:12:20.580 --> 00:12:21.360
+Two: in the notebook,
+
+231
+00:12:21.390 --> 00:12:23.933
+nudge mat's score by zero point one and
+
+232
+00:12:24.050 --> 00:12:26.780
+confirm the drop of about
+zero point zero seven.
+
+233
+00:12:26.810 --> 00:12:32.300
+Three: redo the quotient rule with p equal
+to zero point five zero, all on paper.
+
+234
+00:12:32.330 --> 00:12:36.770
+The one mistake to avoid: treating
+a slope as a promise for big steps.
+
+235
+00:12:36.800 --> 00:12:40.893
+It's a local guide,
+and the curve bends away from it.
+
+236
+00:12:41.850 --> 00:12:44.480
+Next time, part two: the gradient.
+
+237
+00:12:44.510 --> 00:12:47.540
+A real model has millions
+of numbers, not one.
+
+238
+00:12:47.570 --> 00:12:51.290
+We'll put all their slopes into
+one arrow, take a step downhill,
+
+239
+00:12:51.320 --> 00:12:54.130
+and watch a step that's
+too big send us uphill,
+
+240
+00:12:54.160 --> 00:12:56.740
+from three all the way to nineteen.
+
+241
+00:12:56.770 --> 00:12:59.430
+So tell me in the comments:
+which step was new to you,
+
+242
+00:12:59.460 --> 00:13:02.570
+proving the power rule, or the
+quotient rule through softmax?
+
+243
+00:13:02.600 --> 00:13:05.330
+The notebook and every source
+are in the description.
+
+244
+00:13:05.360 --> 00:13:08.693
+Subscribe or follow so you don't miss
+part two, and I'll see you there.

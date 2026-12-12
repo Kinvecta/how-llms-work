@@ -32,4 +32,4 @@ Large language model · parameters (θ) · token · vocabulary (V) · greedy dec
 
 ## Where to go next
 
-[Episode 2: Numbers as Geometry, Vectors](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/). The word "cat" as a list of numbers.
+[Episode 2: Numbers as Geometry: Vectors](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/). The word "cat" as a list of numbers.

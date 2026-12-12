@@ -1,6 +1,6 @@
 # Episode 7 · The Loss, by Hand
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ia7aFhn_20k) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2007%20-%20The%20Loss%2C%20by%20Hand%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/qzDae9gvggc)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ia7aFhn_20k) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2007%20-%20The%20Loss%2C%20by%20Hand%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/qzDae9gvggc)
 
 <a href="https://youtu.be/ia7aFhn_20k"><img src="thumbnail.png" width="560" alt="Watch Episode 7: The Loss, by Hand"></a>
 
@@ -13,6 +13,46 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 **Play with it:** [open the Episode 7 playground](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html): three scenes, *Lines and squares*, *The loss landscape* and *The loss for words*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/07/playground.html"><img src="playground.jpg" width="560" alt="The Episode 7 playground: Lines and squares · The loss landscape · The loss for words"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 3](../Episode%2003%20-%20Matrices%20as%20Machines/) (the linear layer ŷ = Wu + β), [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) (surprisal and perplexity) and [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) (stepping downhill). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (24 chapters)</summary>
+
+- [0:00](https://youtu.be/ia7aFhn_20k?t=0) Intro, then: two lines, which is better?
+- [0:35](https://youtu.be/ia7aFhn_20k?t=35) The height of what? The loss
+- [1:01](https://youtu.be/ia7aFhn_20k?t=61) Three parts
+- [1:28](https://youtu.be/ia7aFhn_20k?t=88) A model is a function with knobs
+- [1:48](https://youtu.be/ia7aFhn_20k?t=108) Training vs inference
+- [2:11](https://youtu.be/ia7aFhn_20k?t=131) Three examples
+- [2:37](https://youtu.be/ia7aFhn_20k?t=157) Line A by hand: predictions and errors · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=2)
+- [3:06](https://youtu.be/ia7aFhn_20k?t=186) Square, add, divide: MSE = 1/3 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=6)
+- [3:34](https://youtu.be/ia7aFhn_20k?t=214) Line B by hand · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=4)
+- [4:07](https://youtu.be/ia7aFhn_20k?t=247) Line B’s loss: 1/18 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#landscape&m=3)
+- [4:31](https://youtu.be/ia7aFhn_20k?t=271) A little off everywhere wins (least squares, line C) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=3)
+- [5:09](https://youtu.be/ia7aFhn_20k?t=309) Darts: a picture for squared error · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=7)
+- [5:30](https://youtu.be/ia7aFhn_20k?t=330) The loss for words
+- [5:55](https://youtu.be/ia7aFhn_20k?t=355) Cross-entropy: only one term survives
+- [6:27](https://youtu.be/ia7aFhn_20k?t=387) −ln 0.30 by hand = 1.204 nats · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=1)
+- [7:00](https://youtu.be/ia7aFhn_20k?t=420) One term vs the loss: 0.857 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=2)
+- [7:37](https://youtu.be/ia7aFhn_20k?t=457) Loss and perplexity · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=3)
+- [7:54](https://youtu.be/ia7aFhn_20k?t=474) A bet: the penalty for words · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=6)
+- [8:27](https://youtu.be/ia7aFhn_20k?t=507) Myth: the loss counts wrong answers · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=5)
+- [8:58](https://youtu.be/ia7aFhn_20k?t=538) Recap
+- [9:29](https://youtu.be/ia7aFhn_20k?t=569) Your turn · [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=4)
+- [9:51](https://youtu.be/ia7aFhn_20k?t=591) The answer
+- [10:25](https://youtu.be/ia7aFhn_20k?t=625) Try this week
+- [10:53](https://youtu.be/ia7aFhn_20k?t=653) Next: why these two losses?
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -32,40 +72,6 @@ Three dots on a grid. Two straight lines through them. One line misses a single 
 - For a word, the target q is one-hot (1 for the observed word, 0 for the rest), so the cross-entropy H(q, p) = −Σ q ln p is just −ln p of the observed word: its surprisal.
 - The loss for words is the mean surprisal, L(θ) = (1/N) Σ −ln p_θ(observed token). Perplexity is e^L: push one down and the other follows.
 - The loss is a penalty that training pushes down. It is not a count of mistakes: a right answer at 0.45 still pays 0.799 nats.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (24 chapters)</summary>
-
-- [0:00](https://youtu.be/ia7aFhn_20k?t=0) Intro, then: two lines, which is better?
-- [0:35](https://youtu.be/ia7aFhn_20k?t=35) The height of what? The loss
-- [1:01](https://youtu.be/ia7aFhn_20k?t=61) Three parts
-- [1:28](https://youtu.be/ia7aFhn_20k?t=88) A model is a function with knobs
-- [1:48](https://youtu.be/ia7aFhn_20k?t=108) Training vs inference
-- [2:11](https://youtu.be/ia7aFhn_20k?t=131) Three examples
-- [2:37](https://youtu.be/ia7aFhn_20k?t=157) Line A by hand: predictions and errors
-- [3:06](https://youtu.be/ia7aFhn_20k?t=186) Square, add, divide: MSE = 1/3
-- [3:34](https://youtu.be/ia7aFhn_20k?t=214) Line B by hand
-- [4:07](https://youtu.be/ia7aFhn_20k?t=247) Line B’s loss: 1/18
-- [4:31](https://youtu.be/ia7aFhn_20k?t=271) A little off everywhere wins (least squares, line C)
-- [5:09](https://youtu.be/ia7aFhn_20k?t=309) Darts: a picture for squared error
-- [5:30](https://youtu.be/ia7aFhn_20k?t=330) The loss for words
-- [5:55](https://youtu.be/ia7aFhn_20k?t=355) Cross-entropy: only one term survives
-- [6:27](https://youtu.be/ia7aFhn_20k?t=387) −ln 0.30 by hand = 1.204 nats
-- [7:00](https://youtu.be/ia7aFhn_20k?t=420) One term vs the loss: 0.857
-- [7:37](https://youtu.be/ia7aFhn_20k?t=457) Loss and perplexity
-- [7:54](https://youtu.be/ia7aFhn_20k?t=474) A bet: the penalty for words
-- [8:27](https://youtu.be/ia7aFhn_20k?t=507) Myth: the loss counts wrong answers
-- [8:58](https://youtu.be/ia7aFhn_20k?t=538) Recap
-- [9:29](https://youtu.be/ia7aFhn_20k?t=569) Your turn
-- [9:51](https://youtu.be/ia7aFhn_20k?t=591) The answer
-- [10:25](https://youtu.be/ia7aFhn_20k?t=625) Try this week
-- [10:53](https://youtu.be/ia7aFhn_20k?t=653) Next: why these two losses?
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -101,7 +107,7 @@ Line B misses every dot, and its loss is six times smaller than line A's. No oth
 
 <sub>Watch this part: [4:31 A little off everywhere wins (least squares, line C)](https://youtu.be/ia7aFhn_20k?t=271)</sub>
 
-**The loss for words** (after "The cat sat on the"; Episode 1's probabilities are illustrative; the observed word is mat).
+**The loss for words** (after "The cat sat on the"; the probabilities are the toy four-word Model A from Episode 4, and are illustrative; the observed word is mat).
 
 <sub>Watch this part: [5:55 Cross-entropy: only one term survives](https://youtu.be/ia7aFhn_20k?t=355) · [6:27 −ln 0.30 by hand = 1.204 nats](https://youtu.be/ia7aFhn_20k?t=387) · [7:00 One term vs the loss: 0.857](https://youtu.be/ia7aFhn_20k?t=420) · [7:37 Loss and perplexity](https://youtu.be/ia7aFhn_20k?t=457)</sub>
 
@@ -195,12 +201,60 @@ The one mistake to avoid: reading the loss as an error count. A model that's rig
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"Line A is better: it hits two dots exactly."** Two perfect hits sound better than three misses. But one miss of 1 squares to 1, which is more than all three of line B's small misses together. Line A's loss is 1/3; line B's is 1/18. [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=3)
+2. **"Add up the misses and you have the loss."** Line B's raw misses, −1/6 + 1/3 − 1/6, add to exactly 0: misses above and below cancel. That is why each miss is squared first. The 1/6 you get after squaring is still to be divided by N = 3. [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#squares&m=6)
+3. **"A bigger probability on the right word raises the loss."** A bigger number feels like a bigger loss. But the cost is −ln p, which falls as p rises: moving the first term from 0.25 to 0.40 takes the loss from 1.040 down to 0.805. [Try it](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=4)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, chapter 7, §§7.6–7.8 (training with the average cross-entropy loss, decoding, and perplexity)
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §3.13 (cross-entropy) and §5.5.1 (mean squared error, eq. 5.66)
-- 3Blue1Brown, "Gradient descent, how neural networks learn", Chapter 2 (the cost of one example, then the average over the training examples)
+**Start here (beginner)**
+
+- 3Blue1Brown, [Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent) (*Neural networks*, chapter 2): the cost of one example, then the average over the training examples.
+- Google for Developers, [Linear regression: Loss](https://developers.google.com/machine-learning/crash-course/linear-regression/loss) (Machine Learning Crash Course): mean squared error in a few screens.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016): [chapter 5](https://www.deeplearningbook.org/contents/ml.html), §5.5.1 (mean squared error, eq. 5.66) and [chapter 3](https://www.deeplearningbook.org/contents/prob.html), §3.13 (cross-entropy).
+- Jurafsky and Martin, [*Speech and Language Processing*](https://web.stanford.edu/~jurafsky/slp3/7.pdf), 3rd ed. draft, chapter 7: §7.6 (decoding) and §7.7 (training with the average cross-entropy loss, and perplexity in §7.7.1).
+
+**The paper**
+
+- Bengio, Ducharme, Vincent and Jauvin, ["A Neural Probabilistic Language Model"](https://www.jmlr.org/papers/v3/bengio03a.html), *Journal of Machine Learning Research* 3 (2003): an early neural language model trained on next-word probabilities.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 7".
+
+## Corrections
+
+- The video says the toy probabilities after "The cat sat on the" (mat 0.30, floor 0.20, sofa 0.15, other 0.35) come from "episode one". They are the toy four-word model (Model A) introduced in Episode 4; Episode 1 measured GPT-2's real probabilities, which are different. Every number in this episode is unchanged. The [transcript](transcript/Episode%2007%20-%20The%20Loss%2C%20by%20Hand%20-%20transcript.txt) carries a note.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 7: What Learning Means, Part 1: The Loss, by Hand. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/ia7aFhn_20k
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep07,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 7: What Learning Means, Part 1: The Loss, by Hand},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/ia7aFhn_20k}
+}
+```
+
+</details>
 
 ---
 

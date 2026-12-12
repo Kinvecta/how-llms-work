@@ -173,20 +173,19 @@ Bigger η is faster in every run checked (η from 0.01 to 1000, after 1 and 10 s
 
 ## Sources
 
-Status key: **Read** = checked. **Summary** = secondary only; check the primary before quoting.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Citation and link | Used for | Status |
-|---|---|---|---|
-| S31 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 3 §3.13. https://www.deeplearningbook.org/contents/prob.html | Surprisal (from Ep 4) | Read |
-| S37 | Goodfellow et al., Ch 4 §4.3, eq. 4.5. https://www.deeplearningbook.org/contents/numerical.html | The update rule; "a positive scalar determining the size of the step"; stopping when the gradient is near zero | Read (inner pages vary between fetches; cite by section) |
-| S42 | OpenStax, *Calculus Volume 1*, §3.3. https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules | Power rule: the slope of z² is 2z (from Ep 5) | Read |
-| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks* chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | Overshooting and oscillating | Read |
-| S53 | Jurafsky & Martin, *Speech and Language Processing*, 3rd ed. draft, Ch 7 §7.7. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Language-model training by gradient descent | Read (from Ep 8) |
-| S57 | Barnes & Noble, table of contents for *Deep Learning*. https://valsec.barnesandnoble.com/w/deep-learning-ian-goodfellow/1126352242 | Start pages: Ch 8 p. 267; §8.2 p. 275 (for S59) | Summary (retailer TOC) |
-| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §2.1 the update θ = θ − η·∇θJ(θ); §3 "painfully slow convergence", "or even to diverge"; §4.1 (the ball is momentum) | Read (PDF via fetch) |
-| S59 | Goodfellow et al., Ch 8 §8.2.1 (ill-conditioning) and §8.2.3 (flat regions). https://www.deeplearningbook.org/contents/optimization.html | "can manifest by causing SGD to get 'stuck'" | Read (web text) |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S31 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 3, §3.13. https://www.deeplearningbook.org/contents/prob.html | Surprisal (from Ep 4) |
+| S37 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 4, §4.3, eq. 4.5. https://www.deeplearningbook.org/contents/numerical.html | The update rule; "a positive scalar determining the size of the step"; stopping when the gradient is near zero. Inner pages vary between fetches: cite by section |
+| S42 | OpenStax, *Calculus Volume 1*, §3.3, "Differentiation Rules", §3.3. https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules | Power rule: the slope of z² is 2z (from Ep 5) |
+| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks*, Chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | Overshooting and oscillating |
+| S53 | Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, ch. 7, §7.7. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Language-model training by gradient descent (from Ep 8) |
+| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §2.1 the update θ = θ − η·∇θJ(θ); §3 "painfully slow convergence", "or even to diverge"; §4.1 (the ball is momentum) |
+| S59 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 8, §8.2.1 (ill-conditioning) and §8.2.3 (flat regions). https://www.deeplearningbook.org/contents/optimization.html | "can manifest by causing SGD to get 'stuck'". Web text |
 
-Episode references: Episode 5 (derivatives; the power rule; mat's slope −0.70 with R = 0.70), Episode 6 (the gradient; the bowl f = z₁² + 2z₂² from (1, 1); one step 1.36 and 19; one-step limit 0.556 and best single step 0.278), Episode 7 (the loss; the three dots and the mean squared error), Episode 8 (maximum likelihood; η named; the mean, not the sum, sets the gradient's scale). The sources for mini-batches and the 1/N scale are in the Episode 10 brief; those for saddle points and local minima move to the Episode 11 brief (S58 §§2.2–2.3, 4.6; S59 §§8.1.3, 8.2.2–8.2.3, 8.3.1; S60–S63).
+Episode references: Episode 5 (derivatives; the power rule; mat's slope −0.70 with R = 0.70), Episode 6 (the gradient; the bowl f = z₁² + 2z₂² from (1, 1); one step 1.36 and 19; one-step limit 0.556 and best single step 0.278), Episode 7 (the loss; the three dots and the mean squared error), Episode 8 (maximum likelihood; η named; the mean, not the sum, sets the gradient's scale). The sources for mini-batches and the 1/N scale are in the Episode 10 brief; those for saddle points and local minima are in the Episode 11 brief.
 
 ## Open items
 

@@ -141,7 +141,7 @@ Noise does nothing for the flat stretch (it averages out; the notebook shows 10,
 
 - **For.** On a single bowl, with a small enough step, it does. Ruder: batch gradient descent is "guaranteed to converge to the global minimum for convex error surfaces" [S58, §2.1]. "With a small enough step" is this episode's condition (Episode 9), not Ruder's wording; "one bowl, no other dips" is our gloss of convex.
 - **Against.** This episode: a ridge and a shallow valley, where the walk stops short, and a flat stretch, where it crawls.
-- **How bad for real models?** Ruder reports that Dauphin et al. argue the difficulty comes "not from local minima but from saddle points" [S58, §3, reporting Dauphin et al. 2014]. Dauphin et al.'s own abstract makes the argument for high-dimensional problems in particular. It is an argument, not a settled result.
+- **How bad for real models?** Ruder reports that Dauphin et al. argue the difficulty comes "not from local minima but from saddle points" [S58, §3, reporting Dauphin et al. 2014 [S76]]. Dauphin et al.'s own abstract makes the argument for high-dimensional problems in particular. It is an argument, not a settled result.
 - **Local minima.** Goodfellow, Bengio and Courville start from the worry: local minima "can be problematic if they have high cost in comparison to the global minimum". They call whether real networks have many such minima an open question, and then write that experts "now suspect" that, for sufficiently large networks, "most local minima have a low cost function value" [S59, §8.2.2]. The "now" is 2016's, and "suspect" is not a proof.
 
 **The ball.** Every step in this episode has no memory. A rolling ball carries its speed. The episode only asks what that would do on the flat stretch, the saddle and the small hilltop; the answers, with numbers, are Episode 12.
@@ -178,12 +178,14 @@ Noise does nothing for the flat stretch (it averages out; the notebook shows 10,
 
 ## Sources
 
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
+
 | ID | Citation and link | Used for |
 |---|---|---|
-| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (2016). https://arxiv.org/abs/1609.04747 | §2.1: batch gradient descent "guaranteed to converge to the global minimum for convex error surfaces". §2.2: the fluctuation "enables it to jump to new and potentially better local minima" and "complicates convergence to the exact minimum". §3: Dauphin et al. argue the difficulty comes "not from local minima but from saddle points"; saddle points sit in plateaus that are hard to leave |
-| | Dauphin et al., "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization," arXiv:1406.2572 (2014). https://arxiv.org/abs/1406.2572 | The argument Ruder reports in §3; the abstract was read to check that Ruder's summary is fair to it |
-| S59 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 8 §8.2.2 (local minima). https://www.deeplearningbook.org/contents/optimization.html | Local minima "can be problematic if they have high cost in comparison to the global minimum"; experts "now suspect" that for sufficiently large networks "most local minima have a low cost function value" |
-| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks* chapter 2 (2017). https://www.3blue1brown.com/lessons/gradient-descent | "no guarantee that the local minimum you land in will be the smallest possible value for the cost function" (the written lesson) |
+| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §2.1: batch gradient descent "guaranteed to converge to the global minimum for convex error surfaces". §2.2: the fluctuation "enables it to jump to new and potentially better local minima" and "complicates convergence to the exact minimum". §3: Dauphin et al. [S76] argue the difficulty comes "not from local minima but from saddle points"; saddle points sit in plateaus that are hard to leave |
+| S76 | Dauphin et al., "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization," arXiv:1406.2572 (2014). https://arxiv.org/abs/1406.2572 | The argument Ruder reports in §3; the abstract was read to check that Ruder's summary is fair to it |
+| S59 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 8, §8.2.2 (local minima). https://www.deeplearningbook.org/contents/optimization.html | Local minima "can be problematic if they have high cost in comparison to the global minimum"; experts "now suspect" that for sufficiently large networks "most local minima have a low cost function value" |
+| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks*, Chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | "no guarantee that the local minimum you land in will be the smallest possible value for the cost function" (the written lesson) |
 
 Every quoted phrase is short and was checked word for word against the source. Section numbers are given because page numbers differ between editions and web copies.
 

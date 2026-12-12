@@ -15,10 +15,13 @@ A low training loss, on its own, proves very little: it is measured on data the 
 
 ## The worked example
 
-- Ten steps on one "mat" sentence: training loss 1.204 → 0.016, but the loss on twenty new sentences rose from 1.335 to 3.624.
-- Episode 7's three dots: the curve hits all three (training loss 0; line B's is 1/18). On a new dot, (4, 8), line B misses by 4/3 and the curve by 3.
-- A new run: training loss falls every step; the validation loss is lowest at step 3 (1.336). Keep step 3.
-- The charge: λ = 1 pulls the bottom from 2 to 1; λ = 9 pulls it to 0.2, and the model underfits.
+The data alone gives one knob the loss (z − 2)², with its bottom at 2. Add the charge λz² with λ = 1.
+
+1. The data's slope is 2(z − 2) = 2z − 4. The charge's slope is 2λz = 2z.
+2. Add the slopes and set the sum to zero: 4z − 4 = 0, so z = **1**. The bottom moved from 2 to 1.
+3. For any λ: 2z − 4 + 2λz = 0 gives z = 2 ÷ (1 + λ). With λ = 9 that is **0.2**: the charge drowns out the data, and the model underfits.
+
+**Numbers from the episode.** Ten steps on one "mat" sentence: training loss 1.204 → 0.016, but the loss on twenty new sentences rose from 1.335 to 3.624. Episode 7's three dots: the curve hits all three (training loss 0; line B's is 1/18); on a new dot, (4, 8), line B misses by 4/3 and the curve by 3. A new run: training loss falls every step, while the validation loss is lowest at step 3 (1.336), so keep step 3.
 
 ## The mistake to avoid
 
@@ -26,12 +29,7 @@ Making any choice with the test set: a score used to choose flatters the winner.
 
 ## Key terms
 
-- **Generalization:** doing well on data the model has never seen.
-- **Hyperparameter:** a setting training itself doesn't learn.
-- **Underfitting, overfitting:** can't even fit the training data; too big a gap between training and test error.
-- **Weight decay:** the charge, shrinking the knobs a little each step.
-
-Full definitions: [glossary, Episode 13](../docs/glossary.md#episode-13).
+Generalization · hyperparameter · underfitting and overfitting · weight decay. Definitions: [glossary, Episode 13](../docs/glossary.md#episode-13).
 
 ## Where to go next
 

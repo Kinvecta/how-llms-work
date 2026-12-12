@@ -61,7 +61,7 @@ and does not change the maximizer [S47, §5.5]: taking the logarithm "does not c
 
 argmax_θ Lik(θ) = argmin_θ L(θ)
 
-Maximum likelihood is minimizing the mean surprisal, which is the mean cross-entropy against one-hot targets. Goodfellow states that the cost is "the negative log-likelihood, equivalently described as the cross-entropy" [S48, §6.2.1.1, eq. 6.12].
+Maximum likelihood is minimizing the mean surprisal, which is the mean cross-entropy against one-hot targets. Goodfellow states that the cost is "the negative log-likelihood, equivalently described as the cross-entropy" [S28, §6.2.1.1, eq. 6.12].
 
 ## Section 3 (Math Lab): the Gaussian case
 
@@ -69,7 +69,7 @@ Maximum likelihood is minimizing the mean surprisal, which is the mean cross-ent
 
 −ln p = ½ ln(2πτ²) + (y − ŷ)² / (2τ²)
 
-For fixed τ, minimizing the summed negative log-likelihood over θ is minimizing the squared errors [S47, eqs. 5.63–5.66; S48, eq. 6.13].
+For fixed τ, minimizing the summed negative log-likelihood over θ is minimizing the squared errors [S47, eqs. 5.63–5.66; S28, eq. 6.13].
 
 **By hand, τ = 1 (Episode 7's dots and lines).** The constant ½ ln 2π: 2π ≈ 6.283, ln 6.283 ≈ 1.838, half is 0.919. Line A's miss of 1 pays 0.919 + 1²/2 = 1.419; a perfect hit pays 0.919. Over three points, the constant part is 3 × 0.919 = 2.757. Line A: 2.757 + ½ × 1 = 3.257. Line B: 2.757 + ½ × 1/6 = 2.757 + 0.083 = 2.840. The constant is the same for both lines; only half the sum of squared errors differs, so with fixed τ the highest likelihood is the least-squares line [derived; a grid of 150,801 settings of W and β in the notebook puts the lowest MSE and the highest likelihood at the same point, W = 1.5, β ≈ 2/3].
 
@@ -77,10 +77,10 @@ For fixed τ, minimizing the summed negative log-likelihood over θ is minimizin
 
 | Output | Assumed distribution | Loss | Sources |
 |---|---|---|---|
-| A real number | Gaussian, fixed τ | Mean squared error | S47 §5.5.1; S48 §6.2.1.1 |
-| One word from the vocabulary | Categorical (softmax over the vocabulary) | Cross-entropy | S48 §6.2.1.1; S32 §6.2.2.3 |
+| A real number | Gaussian, fixed τ | Mean squared error | S47 §5.5.1; S28 §6.2.1.1 |
+| One word from the vocabulary | Categorical (softmax over the vocabulary) | Cross-entropy | S28 §6.2.1.1; S28 §6.2.2.3 |
 
-Goodfellow notes that a linear output layer "is often used to produce the mean of a conditional Gaussian distribution" [S48, §6.2.2.1, eq. 6.17]. Bishop calls the negative log of the likelihood "an error function" [S49, §1.2.3, p. 23] and treats multiclass logistic regression in Chapter 4 [S49; S50]. One principle gives both losses. Only the assumed output distribution changes.
+Goodfellow notes that a linear output layer "is often used to produce the mean of a conditional Gaussian distribution" [S28, §6.2.2.1, eq. 6.17]. Bishop calls the negative log of the likelihood "an error function" [S49, §1.2.3, p. 23] and treats multiclass logistic regression, with its cross-entropy error function over 1-of-K targets, in Chapter 4 [S49, §4.3.4, eq. 4.108]. One principle gives both losses. Only the assumed output distribution changes.
 
 ## Section 5 (Math Lab): the assumptions and the scale
 
@@ -135,24 +135,21 @@ Goodfellow notes that a linear output layer "is often used to produce the mean o
 
 ## Sources
 
-Status key: **Read** = checked. **Summary** = secondary only; check the primary before quoting.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Citation and link | Used for | Status |
-|---|---|---|---|
-| S31 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 3 §§3.6, 3.13. https://www.deeplearningbook.org/contents/prob.html | Chain rule; cross-entropy and KL (from Ep 4) | Read |
-| S32 | Goodfellow et al., Ch 6 §6.2.2.3. https://www.deeplearningbook.org/contents/mlp.html | Softmax (from Ep 4) | Read |
-| S47 | Goodfellow et al., Ch 5 §5.5 (pp. 128–129) and §5.5.1 (pp. 130–131), eqs. 5.56–5.66. https://www.deeplearningbook.org/contents/ml.html | Maximum likelihood; log and 1/N; independence; Gaussian and MSE | Read (web text; §5.5 start agrees with S57) |
-| S48 | Goodfellow et al., Ch 6 §6.2.1 "Cost Functions," §6.2.1.1 (pp. 173–174, eqs. 6.12–6.13), §6.2.2.1 (p. 177, eq. 6.17); same page as S32 | Cross-entropy as negative log-likelihood; MSE from a Gaussian; linear Gaussian output | Read (web text; §6.2 starts p. 171 per S57) |
-| S49 | Bishop, *Pattern Recognition and Machine Learning* (Springer, 2006): Ch 4 (p. 179), §4.3.4 (p. 209), §1.2.3 (p. 23), §1.1 (p. 9). https://noiselab.ucsd.edu/ECE228_2019/Bishop.pdf | Titles; "error function"; least squares as maximum likelihood | Read (contents and excerpt only) |
-| S50 | Srihari, slides "Multiclass Logistic Regression." https://cedar.buffalo.edu/~srihari/CSE574/Chap4/4.3.4-MultiLogistic.pdf | Multiclass cross-entropy, 1-of-K targets | Summary (slides; formula text garbled) |
-| S53 | Jurafsky & Martin, *Speech and Language Processing*, 3rd ed. draft (Aug 19, 2026), Ch 7 §7.7, eqs. 7.54–7.58. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Average cross-entropy over the batch (the loss being maximized as a likelihood) | Read (draft; pages inferred from headers) |
-| S57 | Barnes & Noble, table of contents for *Deep Learning*. https://valsec.barnesandnoble.com/w/deep-learning-ian-goodfellow/1126352242 | Section start pages (§5.5 p. 128; §6.2 p. 171) | Summary (retailer TOC) |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S31 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 3, §§3.6, 3.13. https://www.deeplearningbook.org/contents/prob.html | Chain rule; cross-entropy and KL (from Ep 4) |
+| S28 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 6, §6.2.1 "Cost Functions", §6.2.1.1 (pp. 173–174, eqs. 6.12–6.13), §6.2.2.1 (p. 177, eq. 6.17), §6.2.2.3. https://www.deeplearningbook.org/contents/mlp.html | Cross-entropy as negative log-likelihood; MSE from a Gaussian; linear Gaussian output; softmax (from Ep 4). Web text |
+| S47 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 5, §5.5 (pp. 128–129) and §5.5.1 (pp. 130–131), eqs. 5.56–5.66. https://www.deeplearningbook.org/contents/ml.html | Maximum likelihood; log and 1/N; independence; Gaussian and MSE. Web text |
+| S49 | Bishop, *Pattern Recognition and Machine Learning* (Springer, 2006): ch. 4 (p. 179), §4.3.4 (p. 209, eqs. 4.107–4.108), §1.2.3 (p. 23), §1.1 (p. 9). https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/ | Titles; "error function"; least squares as maximum likelihood; multiclass cross-entropy with 1-of-K targets (§4.3.4). Read in a full copy of the book; cite by section |
+| S53 | Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, ch. 7, §7.7, eqs. 7.54–7.58. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Average cross-entropy over the batch (the loss being maximized as a likelihood). A draft edition; pages inferred from headers |
 
-The sources for mean squared error and cross-entropy as losses, training and inference, and the 3Blue1Brown cost-function lessons (S51, S52, S56) are listed in the Episode 7 brief.
+The sources for mean squared error and cross-entropy as losses, training and inference, and the 3Blue1Brown cost-function lesson are listed in the Episode 7 brief.
 
 ## Open items
 
-- Print check of Goodfellow pp. 128–131 and 173–177 (section starts already agree with S57).
-- Bishop eqs. 4.90 and 4.108, and §3.1.1, on a full copy.
+- Print check of Goodfellow pp. 128–131 and 173–177 (cite by section until then).
+- Bishop eqs. 4.90 and 4.108, and §3.1.1: checked on a full copy (4.90 is the two-class cross-entropy error, 4.108 the multiclass one; §3.1.1 is "Maximum likelihood and least squares").
 - Assumption 4 wording (resolved). The research draft said that if τ is learned too, "the least-squares answer is no longer the winner". With one shared τ learned jointly, the negative log likelihood is N ln τ + Σ(y − ŷ)²/(2τ²) + constant, so for every τ the best W and β are still the least-squares ones (and τ² comes out as the MSE); what changes is that the loss is no longer plain squared error. The narration was re-voiced to say exactly that ("Learn tau too, and the loss is no longer plain squared error").
 - Counting convention for N: whether the first token of a sequence is a loss term. Set in Episode 9.

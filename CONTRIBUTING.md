@@ -2,15 +2,17 @@
 
 Thanks for your interest. A few things to know before you open anything.
 
-## This repository is not actively maintained
+## How this repository is maintained
 
-It is a snapshot of course material that accompanies a recorded video series. Episodes are added as they are released, but there is no roadmap, no release schedule and no support. Issues and pull requests are read on a best-effort basis and may not get a response. The videos cannot change, so the slides and transcripts stay as recorded.
+Maintained by one person alongside the videos: new episodes come out regularly, issues are read and triaged, and pull requests are limited to fixes (typos, broken links, wrong numbers). There is no roadmap, fixed release schedule or support promise. The videos cannot change, so the slides and transcripts stay as recorded.
+
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 
 ## Reporting an error in the content
 
 If a number, equation, slide, transcript or notebook cell is wrong, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose). Say which episode, which file and where, what it says, what it should say, and a source if you have one. If a notebook `assert` fails, paste the output and your library versions (`pip freeze | grep -E "torch|transformers|numpy"`): a library update can shift a probability in the last decimal place.
 
-Small fixes to the Markdown files (typos, broken links, outdated URLs) are welcome as pull requests. Keep them minimal and one topic per PR.
+Small fixes to the Markdown files (typos, broken links, wrong numbers, outdated URLs) are welcome as pull requests. Keep them minimal and one topic per PR. Pull requests are limited to fixes like these; for anything bigger, fork the repository. The pull request template lists what to check.
 
 ## Reporting a security problem
 

@@ -6,3 +6,9 @@ contact_links:
   - name: Show and tell
     url: https://github.com/Kinvecta/how-llms-work/discussions/new?category=show-and-tell
     about: Share how you used the series.
+  - name: Ask a question
+    url: https://github.com/Kinvecta/how-llms-work/discussions/new?category=q-a
+    about: Stuck on a step or an idea? Ask in Discussions, Q&A.
+  - name: Post your work on an episode
+    url: https://github.com/Kinvecta/how-llms-work/discussions/new?category=episode-work
+    about: Your prediction, your worked answer, where you got stuck.

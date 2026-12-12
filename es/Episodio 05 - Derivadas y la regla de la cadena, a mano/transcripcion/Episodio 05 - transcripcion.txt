@@ -1,5 +1,6 @@
 Cómo funcionan los modelos de lenguaje grandes, episodio 5: Derivadas y la regla de la cadena, a mano
 Narrado por Mark (clon de IA de su propia voz).
+Video: https://youtu.be/_1gPsO11-Ek
 
 Imagina a una excursionista en la ladera de una montaña, en una neblina tan espesa que no ve ni un paso adelante. Sin mapa. Sin vista del valle. Quiere bajar. Lo único que tiene es el suelo bajo sus botas. Siente hacia dónde se inclina, y qué tan empinado está.
 

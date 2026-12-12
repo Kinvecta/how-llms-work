@@ -1,5 +1,7 @@
 Cómo funcionan los modelos de lenguaje grandes, episodio 6: El gradiente y el paso, a mano
 Narrado por Mark (clon de IA de su propia voz).
+Video: https://youtu.be/SQzDj2jtptc
+Nota de la transcripción: un número de episodio cambió desde que se grabó el video. El número actual va entre corchetes, con la palabra "ahora". Las palabras habladas no cambian.
 
 Estás en un valle con forma de tazón, a una altura de 3. Quieres bajar. Así que das un paso, directo cuesta abajo. Y caes a una altura de 19.
 
@@ -13,7 +15,7 @@ Tres partes. Las derivadas parciales y el gradiente. Por qué el gradiente apunt
 
 Primera parte: el gradiente. Un modelo tiene muchos números, no uno. Así que necesitamos pendientes en muchas direcciones a la vez. La derivada parcial con respecto a z₁ mide cómo cambia f cuando solo se mueve z₁, con todo lo demás congelado. Junta todas las derivadas parciales en un solo vector, y eso es el gradiente.
 
-Aquí está tu primer gradiente de verdad, del softmax del episodio anterior. No puedes subir una sola probabilidad por sí sola. Con el softmax, si tapete sube, las demás tienen que bajar, para que el total siga siendo 1. Así que la perilla que giramos es la puntuación. Haz este cálculo para las cuatro palabras y las pendientes son: tapete, −0.70. Piso, +0.20. Sofá, +0.15. Otro, +0.35. Suman cero. Ten en mente ese patrón. Regresa en el episodio 14, como retropropagación (backpropagation).
+Aquí está tu primer gradiente de verdad, del softmax del episodio anterior. No puedes subir una sola probabilidad por sí sola. Con el softmax, si tapete sube, las demás tienen que bajar, para que el total siga siendo 1. Así que la perilla que giramos es la puntuación. Haz este cálculo para las cuatro palabras y las pendientes son: tapete, −0.70. Piso, +0.20. Sofá, +0.15. Otro, +0.35. Suman cero. Ten en mente ese patrón. Regresa en el episodio 14 [ahora el episodio 17], como retropropagación (backpropagation).
 
 Nuestro terreno de prueba es un tazón. f(z₁, z₂) = z₁² + 2z₂². Por la regla de la potencia, la parcial en z₁ es 2z₁. La parcial en z₂ es 4z₂, por ese 2 de adelante.
 

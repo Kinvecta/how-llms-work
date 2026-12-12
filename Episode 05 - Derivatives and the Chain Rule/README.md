@@ -1,6 +1,6 @@
 # Episode 5 · Derivatives and the Chain Rule
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/gYxNFd3bLk8) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%2041%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/VlrSOMDDYk0)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/gYxNFd3bLk8) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%2041%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/VlrSOMDDYk0)
 
 <a href="https://youtu.be/gYxNFd3bLk8"><img src="thumbnail.png" width="560" alt="Watch Episode 5: Derivatives and the Chain Rule"></a>
 
@@ -15,6 +15,46 @@
 **Length:** 13:09 · **Part I:** Foundations · **Math:** f′(z), the power rule, the quotient rule and the calculus chain rule · **Code:** NumPy and matplotlib, runs anywhere
 
 A hiker stands on a mountainside in thick fog. No map, no view of the valley, only the tilt of the ground under her boots. That one feeling, the tilt, is how a language model learns, and it has a name: the derivative. Episode 4 left mat's surprisal at 1.204 nats; this episode, part 1 of Calculus for Learning, finds which way to nudge the model to make it smaller, and by how much. Every step is worked by hand: a slope the slow way, the power rule proved instead of memorized, the quotient rule written out, and the calculus chain rule pushed all the way through a real softmax to a slope of −0.70.
+
+## Before you watch
+
+> **You will need:** [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) (softmax and surprisal, −ln p) and school algebra: expanding (z + h)². Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (24 chapters)</summary>
+
+- [0:00](https://youtu.be/gYxNFd3bLk8?t=0) Intro, then: a hiker in the fog
+- [0:35](https://youtu.be/gYxNFd3bLk8?t=35) The tilt has a name: the derivative
+- [1:05](https://youtu.be/gYxNFd3bLk8?t=65) Two parts
+- [1:30](https://youtu.be/gYxNFd3bLk8?t=90) A speedometer: rate of change right now
+- [1:59](https://youtu.be/gYxNFd3bLk8?t=119) A derivative is a slope · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=2)
+- [2:22](https://youtu.be/gYxNFd3bLk8?t=142) By hand: a slope the slow way · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=1)
+- [3:11](https://youtu.be/gYxNFd3bLk8?t=191) Proof in 3 lines: why z² has slope 2z · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=4)
+- [4:04](https://youtu.be/gYxNFd3bLk8?t=244) The power rule and the log rule
+- [4:22](https://youtu.be/gYxNFd3bLk8?t=262) The slope of surprisal, −ln p · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=1)
+- [4:43](https://youtu.be/gYxNFd3bLk8?t=283) Predict, then measure · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=2)
+- [5:13](https://youtu.be/gYxNFd3bLk8?t=313) The calculus chain rule · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#graph&m=3)
+- [5:53](https://youtu.be/gYxNFd3bLk8?t=353) By hand: a tiny chain · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=3)
+- [6:24](https://youtu.be/gYxNFd3bLk8?t=384) The real chain: score → probability → surprisal
+- [7:07](https://youtu.be/gYxNFd3bLk8?t=427) Math Lab: the outer and inner links · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=1)
+- [7:36](https://youtu.be/gYxNFd3bLk8?t=456) Where p(1 − p) comes from: the quotient rule
+- [8:16](https://youtu.be/gYxNFd3bLk8?t=496) Plug in, cancel, get 0.21
+- [8:57](https://youtu.be/gYxNFd3bLk8?t=537) It is just p(1 − p)
+- [9:28](https://youtu.be/gYxNFd3bLk8?t=568) Multiply the links: −0.70 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=2)
+- [10:04](https://youtu.be/gYxNFd3bLk8?t=604) Testing the prediction, small and big · [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=5)
+- [10:46](https://youtu.be/gYxNFd3bLk8?t=646) Recap
+- [11:16](https://youtu.be/gYxNFd3bLk8?t=676) One question
+- [11:38](https://youtu.be/gYxNFd3bLk8?t=698) The answer
+- [12:07](https://youtu.be/gYxNFd3bLk8?t=727) Try this week
+- [12:41](https://youtu.be/gYxNFd3bLk8?t=761) Next: Part 2, the gradient
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -61,7 +101,7 @@ Watch this part: [4:22 The slope of surprisal, −ln p](https://youtu.be/gYxNFd3
 
 Watch this part: [5:13 The calculus chain rule](https://youtu.be/gYxNFd3bLk8?t=313) · [5:53 By hand: a tiny chain](https://youtu.be/gYxNFd3bLk8?t=353)
 
-**Math Lab: through softmax.** z is the score for mat; R = 0.20 + 0.15 + 0.35 = 0.70 is held fixed; g(z) = eᶻ ÷ (eᶻ + R) and f(p) = −ln p. Start at z = ln 0.30, so g = 0.30 (Episode 1's probabilities are illustrative).
+**Math Lab: through softmax.** z is the score for mat; R = 0.20 + 0.15 + 0.35 = 0.70 is held fixed; g(z) = eᶻ ÷ (eᶻ + R) and f(p) = −ln p. Start at z = ln 0.30, so g = 0.30 (these four probabilities are Model A, Episode 4's toy distribution; Episode 1 measured GPT-2 and found floor 7.6%, "mat" 0.40%).
 
 Watch this part: [7:07 Math Lab: the outer and inner links](https://youtu.be/gYxNFd3bLk8?t=427) · [7:36 Where p(1 − p) comes from: the quotient rule](https://youtu.be/gYxNFd3bLk8?t=456) · [9:28 Multiply the links: −0.70](https://youtu.be/gYxNFd3bLk8?t=568) · [10:04 Testing the prediction, small and big](https://youtu.be/gYxNFd3bLk8?t=604)
 
@@ -89,40 +129,6 @@ Watch this part: [7:07 Math Lab: the outer and inner links](https://youtu.be/gYx
 | Calculus chain rule | d/dz f(g(z)) = f′(g(z)) · g′(z): multiply the effects along a chain. Not the chain rule of probability |
 | Surprisal slope | d/dp (−ln p) = −1/p |
 | Softmax slope, p(1 − p) | The slope of a softmax probability with respect to its own score |
-
-## Chapters
-
-<details>
-<summary>24 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/gYxNFd3bLk8?t=0) Intro, then: a hiker in the fog
-- [0:35](https://youtu.be/gYxNFd3bLk8?t=35) The tilt has a name: the derivative
-- [1:05](https://youtu.be/gYxNFd3bLk8?t=65) Two parts
-- [1:30](https://youtu.be/gYxNFd3bLk8?t=90) A speedometer: rate of change right now
-- [1:59](https://youtu.be/gYxNFd3bLk8?t=119) A derivative is a slope
-- [2:22](https://youtu.be/gYxNFd3bLk8?t=142) By hand: a slope the slow way
-- [3:11](https://youtu.be/gYxNFd3bLk8?t=191) Proof in 3 lines: why z² has slope 2z
-- [4:04](https://youtu.be/gYxNFd3bLk8?t=244) The power rule and the log rule
-- [4:22](https://youtu.be/gYxNFd3bLk8?t=262) The slope of surprisal, −ln p
-- [4:43](https://youtu.be/gYxNFd3bLk8?t=283) Predict, then measure
-- [5:13](https://youtu.be/gYxNFd3bLk8?t=313) The calculus chain rule
-- [5:53](https://youtu.be/gYxNFd3bLk8?t=353) By hand: a tiny chain
-- [6:24](https://youtu.be/gYxNFd3bLk8?t=384) The real chain: score → probability → surprisal
-- [7:07](https://youtu.be/gYxNFd3bLk8?t=427) Math Lab: the outer and inner links
-- [7:36](https://youtu.be/gYxNFd3bLk8?t=456) Where p(1 − p) comes from: the quotient rule
-- [8:16](https://youtu.be/gYxNFd3bLk8?t=496) Plug in, cancel, get 0.21
-- [8:57](https://youtu.be/gYxNFd3bLk8?t=537) It is just p(1 − p)
-- [9:28](https://youtu.be/gYxNFd3bLk8?t=568) Multiply the links: −0.70
-- [10:04](https://youtu.be/gYxNFd3bLk8?t=604) Testing the prediction, small and big
-- [10:46](https://youtu.be/gYxNFd3bLk8?t=646) Recap
-- [11:16](https://youtu.be/gYxNFd3bLk8?t=676) One question
-- [11:38](https://youtu.be/gYxNFd3bLk8?t=698) The answer
-- [12:07](https://youtu.be/gYxNFd3bLk8?t=727) Try this week
-- [12:41](https://youtu.be/gYxNFd3bLk8?t=761) Next: Part 2, the gradient
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
 
 ## Run the notebook
 
@@ -176,12 +182,55 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"The secant slope of z² is 2z − h, or just 2z."** (z + h)² − z² is 2zh + h², so after dividing by h the secant slope is exactly 2z + h: the extra h is added, not taken away. At z = 3 and h = 0.1 it is 6.1; only as h shrinks does it close in on 2z = 6. [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=4)
+2. **"The straight-line guess for surprisal failed, so the slope must be wrong."** The slope −1 ÷ 0.50 = −2 is right at 0.50. The step from 0.50 to 0.90 is just too big for it: a slope is a local fact (for 0.30 to 0.32 the guess is 1.137 against the true 1.139). [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=5)
+3. **"Add the slopes along a chain."** Each link scales the nudge, so the scalings multiply. For g(z) = 3z and f(u) = u² at z = 1 the slope is 6 × 3 = 18, not 6 + 3 = 9. [Try it](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#graph&m=3)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), chapter 4, §4.3 (the derivative and the small-change rule)
-- 3Blue1Brown, *Essence of calculus*, chapter 5: "Visualizing the chain rule and product rule"
-- OpenStax, *Calculus Volume 1*, chapter 3 (derivatives)
+**Start here (beginner)**
+
+- 3Blue1Brown, ["The paradox of the derivative"](https://www.3blue1brown.com/lessons/derivatives) and ["Visualizing the chain rule and product rule"](https://www.3blue1brown.com/lessons/chain-rule-and-product-rule), *Essence of calculus*.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 4](https://www.deeplearningbook.org/contents/numerical.html), §4.3 (the derivative and the small-change rule).
+- OpenStax, [*Calculus Volume 1*](https://openstax.org/books/calculus-volume-1/pages/3-introduction), chapter 3 (derivatives).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 5".
+
+## Corrections
+
+None yet.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 5: Calculus for Learning, Part 1: Derivatives and the Chain Rule. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/gYxNFd3bLk8
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep05,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 5: Calculus for Learning, Part 1: Derivatives and the Chain Rule},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/gYxNFd3bLk8}
+}
+```
+
+</details>
 
 ---
 

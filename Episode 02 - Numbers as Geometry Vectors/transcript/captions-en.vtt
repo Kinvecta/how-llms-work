@@ -1,0 +1,1170 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:12.500
+Three words. Cat. Mat. Tired.
+
+2
+00:00:13.010 --> 00:00:16.900
+Which two are more alike?
+You probably said cat and mat.
+
+3
+00:00:17.280 --> 00:00:19.700
+Two things you can touch,
+one sitting on the other.
+
+4
+00:00:20.140 --> 00:00:24.570
+Tired is a feeling. Now ask a
+language model the same question.
+
+5
+00:00:24.600 --> 00:00:27.130
+It has no dictionary entry for "alike."
+
+6
+00:00:27.160 --> 00:00:29.060
+It has no definition of "cat."
+
+7
+00:00:29.100 --> 00:00:32.010
+What it has is a list of
+numbers for every word,
+
+8
+00:00:32.040 --> 00:00:36.250
+and one calculation that turns two
+of those lists into a single score.
+
+9
+00:00:36.280 --> 00:00:39.780
+By the end of this episode you'll be
+able to do that calculation by hand,
+
+10
+00:00:39.820 --> 00:00:44.980
+say exactly what it measures, and know the
+two places where it quietly lies to you.
+
+11
+00:00:45.040 --> 00:00:49.220
+This is How Large Language Models Work,
+from math to transformers.
+
+12
+00:00:49.260 --> 00:00:52.740
+I'm Mark, and this is
+episode two: vectors.
+
+13
+00:00:52.770 --> 00:00:56.960
+Four parts today. What a vector is,
+and the two ways to read one.
+
+14
+00:00:56.990 --> 00:00:58.580
+The dot product and the norm,
+
+15
+00:00:58.610 --> 00:01:01.050
+the two measurements
+everything else is built from.
+
+16
+00:01:01.080 --> 00:01:04.290
+Cosine similarity,
+the score that says "alike."
+
+17
+00:01:04.320 --> 00:01:08.810
+And then where it breaks: a famous analogy
+that is less reliable than it looks,
+
+18
+00:01:08.840 --> 00:01:11.330
+and a myth about "close in space."
+
+19
+00:01:11.360 --> 00:01:14.700
+Every number you'll see is in a
+companion notebook you can run yourself.
+
+20
+00:01:14.800 --> 00:01:17.060
+Link in the description. Part one.
+
+21
+00:01:17.260 --> 00:01:19.580
+A vector is an ordered list of numbers.
+
+22
+00:01:19.670 --> 00:01:21.220
+That's the whole definition.
+
+23
+00:01:21.250 --> 00:01:24.500
+We'll write vectors as
+lowercase letters, a and b,
+
+24
+00:01:24.550 --> 00:01:27.620
+and the number of entries
+is the dimension, written d.
+
+25
+00:01:27.660 --> 00:01:31.280
+Here's our cat.
+Three numbers: one, one, zero.
+
+26
+00:01:31.310 --> 00:01:33.270
+You can read that list two ways.
+
+27
+00:01:33.300 --> 00:01:36.210
+As a point: go one step
+along the first axis,
+
+28
+00:01:36.240 --> 00:01:39.780
+one along the second, none along
+the third, and mark the spot.
+
+29
+00:01:39.810 --> 00:01:43.030
+Or as an arrow, from the
+origin out to that point.
+
+30
+00:01:43.060 --> 00:01:45.110
+Same numbers, two pictures.
+
+31
+00:01:45.140 --> 00:01:47.350
+The point tells you where the word lives.
+
+32
+00:01:47.380 --> 00:01:50.730
+The arrow tells you which way
+it points, and we'll use both.
+
+33
+00:01:50.760 --> 00:01:55.830
+Mat is one, zero, zero: one step
+along the first axis and nothing else.
+
+34
+00:01:55.860 --> 00:01:59.730
+Tired is zero, zero, one:
+all of it on the third axis.
+
+35
+00:01:59.760 --> 00:02:03.300
+Three words, three arrows,
+and d equals three.
+
+36
+00:02:03.350 --> 00:02:06.090
+Before we go further, one honest warning.
+
+37
+00:02:06.120 --> 00:02:07.650
+Our cat has three numbers,
+
+38
+00:02:07.680 --> 00:02:10.690
+and I chose them by hand so
+the pictures fit on a screen.
+
+39
+00:02:10.720 --> 00:02:13.330
+Real word vectors are nothing like that.
+
+40
+00:02:13.360 --> 00:02:15.700
+The twenty thirteen word2vec paper tested
+
+41
+00:02:16.200 --> 00:02:18.670
+vectors from twenty
+dimensions up to a thousand.
+
+42
+00:02:18.700 --> 00:02:21.560
+The models you hear about, BERT, GPT-two,
+
+43
+00:02:21.590 --> 00:02:24.353
+use seven hundred and
+sixty-eight numbers per token.
+
+44
+00:02:24.390 --> 00:02:26.450
+And nobody types those numbers in.
+
+45
+00:02:26.480 --> 00:02:27.950
+They are learned from text,
+
+46
+00:02:27.980 --> 00:02:31.060
+by the training process we'll
+build over the next ten episodes.
+
+47
+00:02:31.120 --> 00:02:34.290
+So every arrow I draw
+today is a teaching aid.
+
+48
+00:02:34.320 --> 00:02:37.800
+There is no picture of seven
+hundred and sixty-eight dimensions.
+
+49
+00:02:37.830 --> 00:02:42.030
+The arithmetic, though, is exactly
+the same, just with longer lists.
+
+50
+00:02:42.060 --> 00:02:44.250
+Part two: the dot product.
+
+51
+00:02:44.280 --> 00:02:46.430
+Take two vectors of the same length.
+
+52
+00:02:46.460 --> 00:02:49.180
+Multiply the matching entries,
+first with first,
+
+53
+00:02:49.210 --> 00:02:51.410
+second with second, third with third.
+
+54
+00:02:51.440 --> 00:02:53.020
+Then add the results.
+
+55
+00:02:53.050 --> 00:02:53.990
+That's it.
+
+56
+00:02:54.020 --> 00:02:59.530
+Written out: a dot b equals the sum
+over i of a sub i times b sub i.
+
+57
+00:02:59.560 --> 00:03:01.360
+Cat is one, one, zero.
+
+58
+00:03:01.390 --> 00:03:03.450
+Mat is one, zero, zero.
+
+59
+00:03:03.480 --> 00:03:05.010
+One times one is one.
+
+60
+00:03:05.040 --> 00:03:06.710
+One times zero is zero.
+
+61
+00:03:06.740 --> 00:03:08.680
+Zero times zero is zero.
+
+62
+00:03:08.710 --> 00:03:11.540
+Add them: cat dot mat is one.
+
+63
+00:03:11.570 --> 00:03:13.190
+Now cat and tired.
+
+64
+00:03:13.220 --> 00:03:15.300
+Tired is zero, zero, one.
+
+65
+00:03:15.330 --> 00:03:18.580
+One times zero,
+one times zero, zero times one.
+
+66
+00:03:18.610 --> 00:03:21.620
+All zeros. Cat dot tired is zero.
+
+67
+00:03:21.650 --> 00:03:24.640
+Already a difference.
+Hold on to those two numbers.
+
+68
+00:03:24.670 --> 00:03:26.720
+So what does that number mean?
+
+69
+00:03:26.750 --> 00:03:29.370
+Here's the geometric
+version of the same formula.
+
+70
+00:03:29.400 --> 00:03:31.790
+If phi is the angle
+between the two arrows,
+
+71
+00:03:31.820 --> 00:03:34.310
+then a dot b equals the length of a,
+
+72
+00:03:34.340 --> 00:03:37.150
+times the length of b,
+times the cosine of phi.
+
+73
+00:03:37.180 --> 00:03:38.900
+Read it as a projection.
+
+74
+00:03:38.930 --> 00:03:41.460
+Drop one arrow straight
+down onto the other.
+
+75
+00:03:41.490 --> 00:03:44.890
+The dot product is how far that
+shadow reaches along the first arrow,
+
+76
+00:03:44.920 --> 00:03:46.680
+times the first arrow's length.
+
+77
+00:03:46.710 --> 00:03:48.810
+And the sign tells you the relationship.
+
+78
+00:03:48.840 --> 00:03:51.110
+Point roughly the same way: positive.
+
+79
+00:03:51.140 --> 00:03:52.720
+Perpendicular: zero.
+
+80
+00:03:52.750 --> 00:03:54.880
+Point against each other: negative.
+
+81
+00:03:54.910 --> 00:03:57.270
+When we get to attention
+in episode seventeen,
+
+82
+00:03:57.300 --> 00:04:00.100
+that one sentence is the whole mechanism.
+
+83
+00:04:00.830 --> 00:04:03.000
+Here's the picture I keep in my head.
+
+84
+00:04:03.030 --> 00:04:05.390
+Take the two arrows outside at noon.
+
+85
+00:04:05.420 --> 00:04:08.650
+The sun is so far away that
+its rays arrive parallel,
+
+86
+00:04:08.680 --> 00:04:11.880
+so every point drops straight
+down onto the ground.
+
+87
+00:04:11.910 --> 00:04:14.480
+Lay the first arrow flat along the ground.
+
+88
+00:04:14.510 --> 00:04:17.100
+The second arrow casts a shadow onto it.
+
+89
+00:04:17.130 --> 00:04:19.240
+The shadow is the projection.
+
+90
+00:04:19.270 --> 00:04:22.990
+Its length, with a plus or minus
+depending on which way it falls,
+
+91
+00:04:23.020 --> 00:04:26.760
+times the length of the arrow on
+the ground, is the dot product.
+
+92
+00:04:26.790 --> 00:04:29.140
+Why the sun and not a flashlight?
+
+93
+00:04:29.170 --> 00:04:33.590
+A flashlight is a point of light, so its
+shadows stretch the farther you hold it.
+
+94
+00:04:33.620 --> 00:04:34.980
+The sun's don't.
+
+95
+00:04:35.010 --> 00:04:37.770
+Parallel light is what
+keeps the geometry honest,
+
+96
+00:04:37.800 --> 00:04:40.320
+and the dot product is parallel light.
+
+97
+00:04:40.350 --> 00:04:42.650
+One more measurement: the norm.
+
+98
+00:04:42.680 --> 00:04:47.060
+The norm of a vector is its length, and
+the dot product gives it to you for free.
+
+99
+00:04:47.090 --> 00:04:49.970
+Dot a vector with itself,
+take the square root.
+
+100
+00:04:50.000 --> 00:04:53.846
+The norm of a is the
+square root of a dot a.
+
+101
+00:04:54.320 --> 00:04:57.810
+Cat: one squared plus one
+squared plus zero squared is two.
+
+102
+00:04:57.840 --> 00:05:00.780
+Square root of two,
+about one point four one.
+
+103
+00:05:00.810 --> 00:05:03.290
+Mat: one, zero, zero.
+
+104
+00:05:03.320 --> 00:05:06.300
+Norm one. Tired: norm one.
+
+105
+00:05:06.330 --> 00:05:08.540
+Three arrows, two lengths.
+
+106
+00:05:08.570 --> 00:05:11.739
+And that length is about
+to cause a problem.
+
+107
+00:05:11.870 --> 00:05:14.470
+Part three: cosine similarity.
+
+108
+00:05:14.500 --> 00:05:18.520
+The dot product mixes two things
+together, direction and length.
+
+109
+00:05:18.550 --> 00:05:21.440
+If you want only direction,
+divide the lengths out.
+
+110
+00:05:21.470 --> 00:05:26.760
+Cosine of phi equals a dot b, divided
+by the norm of a times the norm of b.
+
+111
+00:05:26.790 --> 00:05:30.090
+The result always lands
+between minus one and one.
+
+112
+00:05:30.120 --> 00:05:32.360
+One means the arrows point the same way.
+
+113
+00:05:32.390 --> 00:05:34.170
+Zero means perpendicular.
+
+114
+00:05:34.200 --> 00:05:36.020
+Minus one means opposite.
+
+115
+00:05:36.050 --> 00:05:39.710
+And it no longer cares
+how long either arrow is.
+
+116
+00:05:39.740 --> 00:05:45.030
+Our numbers. Cat and mat: one,
+divided by one point four one times one.
+
+117
+00:05:45.060 --> 00:05:46.850
+About zero point seven one.
+
+118
+00:05:46.880 --> 00:05:48.760
+That's a forty-five degree angle.
+
+119
+00:05:48.790 --> 00:05:52.370
+Cat and tired:
+zero divided by anything is zero.
+
+120
+00:05:52.400 --> 00:05:55.710
+Ninety degrees. Cat and
+mat lean toward each other.
+
+121
+00:05:55.740 --> 00:05:58.246
+Cat and tired are at right angles.
+
+122
+00:05:59.410 --> 00:06:02.910
+Now the test that shows
+why the division matters.
+
+123
+00:06:02.940 --> 00:06:07.300
+Make a new vector, cat prime:
+three, three, zero.
+
+124
+00:06:07.330 --> 00:06:09.700
+It points exactly where cat points.
+
+125
+00:06:09.730 --> 00:06:11.640
+It's just three times longer.
+
+126
+00:06:11.670 --> 00:06:14.100
+Maybe the word showed up
+more often in training.
+
+127
+00:06:14.130 --> 00:06:16.770
+Maybe a different scale. Doesn't matter.
+
+128
+00:06:16.800 --> 00:06:22.032
+Cat prime dot mat: three times one,
+three times zero, zero. Three.
+
+129
+00:06:22.980 --> 00:06:25.060
+The dot product tripled.
+
+130
+00:06:25.090 --> 00:06:28.680
+Nothing about the meaning changed,
+and the score tripled.
+
+131
+00:06:28.710 --> 00:06:31.270
+If the dot product were
+our similarity score,
+
+132
+00:06:31.300 --> 00:06:34.360
+a longer arrow would look
+like a closer meaning.
+
+133
+00:06:34.390 --> 00:06:35.819
+Now the cosine.
+
+134
+00:06:36.360 --> 00:06:41.100
+Three, divided by the norm of cat prime,
+which is three times root two, times one.
+
+135
+00:06:41.130 --> 00:06:42.859
+Three over three root two.
+
+136
+00:06:43.150 --> 00:06:45.259
+Zero point seven one.
+
+137
+00:06:45.470 --> 00:06:46.970
+Exactly what it was.
+
+138
+00:06:47.000 --> 00:06:50.810
+The cosine saw the same direction
+and gave the same answer.
+
+139
+00:06:50.840 --> 00:06:54.620
+That is the entire reason cosine,
+not the raw dot product,
+
+140
+00:06:54.650 --> 00:06:57.520
+became the standard
+way to ask "how alike."
+
+141
+00:06:57.550 --> 00:06:59.750
+So here's what the Math Lab tells us.
+
+142
+00:06:59.780 --> 00:07:04.620
+Cat and mat share an axis,
+the "concrete thing" axis I invented,
+
+143
+00:07:04.650 --> 00:07:08.300
+so their arrows lean the same
+way and their cosine is high.
+
+144
+00:07:08.330 --> 00:07:13.570
+Cat and tired share no axis,
+so they sit at a right angle, cosine zero.
+
+145
+00:07:13.600 --> 00:07:16.570
+But remember, I named those axes.
+
+146
+00:07:16.600 --> 00:07:18.530
+A real model never does.
+
+147
+00:07:18.560 --> 00:07:20.870
+It learns a few hundred
+directions from text,
+
+148
+00:07:20.900 --> 00:07:23.820
+and nothing labels them
+"living" or "feeling."
+
+149
+00:07:23.850 --> 00:07:26.930
+The directions are just whatever
+helped predict the next token.
+
+150
+00:07:26.960 --> 00:07:29.320
+That's what makes the
+next part remarkable,
+
+151
+00:07:29.350 --> 00:07:31.670
+and also what makes it fragile.
+
+152
+00:07:31.700 --> 00:07:35.450
+If this is the clearest you've seen
+the dot product explained, subscribe.
+
+153
+00:07:35.480 --> 00:07:38.960
+The whole series is built one
+piece like this at a time.
+
+154
+00:07:38.990 --> 00:07:43.450
+Part four: where does the structure
+come from, and where does it break?
+
+155
+00:07:43.480 --> 00:07:48.040
+The idea behind learned word vectors
+is sixty years older than the models.
+
+156
+00:07:48.070 --> 00:07:51.130
+The linguist Zellig Harris proposed
+in nineteen fifty-four that
+
+157
+00:07:51.160 --> 00:07:55.470
+words that occur in similar contexts
+tend to have similar meanings.
+
+158
+00:07:55.500 --> 00:07:58.100
+It's called the distributional hypothesis.
+
+159
+00:07:58.130 --> 00:08:01.380
+Vector models are that
+hypothesis made numerical.
+
+160
+00:08:01.410 --> 00:08:05.490
+Words that keep showing up in the same
+company end up pointing the same way.
+
+161
+00:08:05.520 --> 00:08:08.920
+A twenty ten survey by Turney
+and Pantel reports that the most
+
+162
+00:08:08.950 --> 00:08:13.630
+popular way to compare two of these
+vectors is, exactly, the cosine.
+
+163
+00:08:13.660 --> 00:08:16.800
+And when the word2vec authors
+list a word's nearest neighbors,
+
+164
+00:08:16.830 --> 00:08:18.690
+they rank them by cosine too.
+
+165
+00:08:18.720 --> 00:08:22.539
+So cat's neighbors are the words that
+kept appearing where cat appeared.
+
+166
+00:08:23.150 --> 00:08:25.860
+Then came the result everyone remembers.
+
+167
+00:08:25.890 --> 00:08:30.240
+In twenty thirteen, Mikolov,
+Yih and Zweig took the vector for king,
+
+168
+00:08:30.270 --> 00:08:35.970
+subtracted man, added woman, and found
+that the result lands very close to queen.
+
+169
+00:08:36.000 --> 00:08:37.590
+Picture a parallelogram.
+
+170
+00:08:37.620 --> 00:08:42.310
+The arrow from man to woman, slid over
+to start at king, points at queen.
+
+171
+00:08:42.340 --> 00:08:46.360
+The method is simple:
+compute woman minus man plus king,
+
+172
+00:08:46.390 --> 00:08:50.400
+then return whichever word's vector
+has the highest cosine with that point.
+
+173
+00:08:50.430 --> 00:08:52.470
+It rests on one assumption.
+
+174
+00:08:52.500 --> 00:08:54.870
+Every pair of words that
+shares a relationship,
+
+175
+00:08:54.900 --> 00:08:58.750
+male to female, is separated
+by roughly the same offset.
+
+176
+00:08:58.780 --> 00:08:59.740
+And remember:
+
+177
+00:08:59.770 --> 00:09:04.660
+this is a two-dimensional cartoon of
+vectors that have hundreds of dimensions.
+
+178
+00:09:04.690 --> 00:09:08.210
+Now the fine print, because
+this result gets oversold.
+
+179
+00:09:08.240 --> 00:09:09.699
+Even in the original paper,
+
+180
+00:09:09.729 --> 00:09:11.940
+the model answered almost forty percent of
+
+181
+00:09:11.970 --> 00:09:14.670
+eight thousand syntactic
+questions correctly.
+
+182
+00:09:14.700 --> 00:09:16.530
+Impressive for twenty thirteen.
+
+183
+00:09:16.560 --> 00:09:20.260
+Not magic. Later work went
+after the test itself.
+
+184
+00:09:20.290 --> 00:09:22.662
+Tal Linzen argued in
+twenty sixteen that the
+
+185
+00:09:22.742 --> 00:09:25.530
+cosine-based test mixes
+two things together:
+
+186
+00:09:25.560 --> 00:09:27.730
+whether the offsets are really consistent,
+
+187
+00:09:27.760 --> 00:09:30.920
+and which words happen to
+be neighbors of the target.
+
+188
+00:09:30.950 --> 00:09:32.950
+And in twenty seventeen, Rogers,
+
+189
+00:09:32.980 --> 00:09:37.500
+Drozd and Li argued that the offset
+method leans on plain vector similarity,
+
+190
+00:09:37.530 --> 00:09:41.990
+so part of what looks like reasoning about
+relations is similarity doing the work.
+
+191
+00:09:42.020 --> 00:09:44.320
+The parallelogram is a real pattern.
+
+192
+00:09:44.350 --> 00:09:45.870
+It is not a law.
+
+193
+00:09:45.900 --> 00:09:49.810
+Which brings us to the myth:
+close vectors mean similar meaning.
+
+194
+00:09:49.840 --> 00:09:52.240
+The case for it is everything we just saw.
+
+195
+00:09:52.270 --> 00:09:56.430
+Similar contexts, similar vectors,
+cosine finds the neighbors.
+
+196
+00:09:56.460 --> 00:09:57.960
+Here's the case against.
+
+197
+00:09:57.990 --> 00:10:01.112
+Kawin Ethayarajh looked
+inside GPT-two in twenty
+
+198
+00:10:01.142 --> 00:10:03.900
+nineteen and found that in its last layer,
+
+199
+00:10:03.930 --> 00:10:08.982
+two random words have, on average,
+almost perfect cosine similarity.
+
+200
+00:10:09.080 --> 00:10:10.449
+Random words.
+
+201
+00:10:11.110 --> 00:10:14.970
+In twenty twenty-one, Timkey
+and van Schijndel found out why.
+
+202
+00:10:15.000 --> 00:10:17.150
+A small number of rogue dimensions,
+
+203
+00:10:17.180 --> 00:10:20.330
+often just one to three out of
+seven hundred and sixty-eight,
+
+204
+00:10:20.360 --> 00:10:21.870
+dominate the measure.
+
+205
+00:10:21.900 --> 00:10:24.940
+A few huge coordinates
+swamp everything else,
+
+206
+00:10:24.970 --> 00:10:28.950
+and cosine reads two unrelated
+words as nearly identical.
+
+207
+00:10:28.980 --> 00:10:32.020
+So cosine similarity is
+a useful measuring stick,
+
+208
+00:10:32.050 --> 00:10:35.489
+but in some models a few
+large coordinates can bend it.
+
+209
+00:10:35.900 --> 00:10:37.700
+Close is a tendency.
+
+210
+00:10:37.730 --> 00:10:39.350
+It is not a guarantee.
+
+211
+00:10:39.750 --> 00:10:41.182
+Let's put it back together.
+
+212
+00:10:41.260 --> 00:10:46.350
+Words become vectors: ordered lists
+of numbers, read as points or arrows.
+
+213
+00:10:46.380 --> 00:10:49.460
+The dot product multiplies
+matching entries and adds,
+
+214
+00:10:49.490 --> 00:10:51.782
+and it measures alignment
+scaled by length.
+
+215
+00:10:52.070 --> 00:10:56.422
+The norm is a vector's length, the square
+root of its dot product with itself.
+
+216
+00:10:56.730 --> 00:11:00.582
+Cosine similarity divides the
+lengths out and keeps only direction.
+
+217
+00:11:00.840 --> 00:11:03.700
+Similar contexts tend to
+produce similar vectors,
+
+218
+00:11:03.730 --> 00:11:05.862
+which is where the
+analogy result comes from.
+
+219
+00:11:05.990 --> 00:11:09.210
+And cosine is a proxy
+with known failure modes,
+
+220
+00:11:09.240 --> 00:11:12.542
+so treat a high score as
+a lead, not a verdict.
+
+221
+00:11:13.062 --> 00:11:15.330
+Everything else in this series,
+attention included,
+
+222
+00:11:15.360 --> 00:11:18.262
+is going to come back to
+one of these four ideas.
+
+223
+00:11:18.450 --> 00:11:21.470
+One question to take with you,
+using our toy vectors.
+
+224
+00:11:21.500 --> 00:11:27.250
+First: which pair has the larger cosine,
+cat and mat, or cat and tired?
+
+225
+00:11:27.280 --> 00:11:31.590
+Second: if we swap cat for
+cat prime, three, three, zero,
+
+226
+00:11:31.620 --> 00:11:36.410
+which quantity changes: the dot product
+with mat, or the cosine with mat?
+
+227
+00:11:36.440 --> 00:11:38.090
+Pause here if you want to work it out.
+
+228
+00:11:38.120 --> 00:11:40.520
+You have everything you need:
+the three vectors,
+
+229
+00:11:40.550 --> 00:11:43.489
+the dot product, the norm,
+and the cosine formula.
+
+230
+00:11:44.070 --> 00:11:48.730
+Here's the answer. Cat and mat,
+zero point seven one against zero.
+
+231
+00:11:48.760 --> 00:11:50.660
+And when cat becomes cat prime,
+
+232
+00:11:50.690 --> 00:11:54.030
+the dot product with mat changes,
+from one to three.
+
+233
+00:11:54.060 --> 00:11:56.720
+The cosine stays at zero point seven one.
+
+234
+00:11:56.750 --> 00:11:57.680
+If you got both,
+
+235
+00:11:57.710 --> 00:12:01.690
+you already understand the one
+calculation that every similarity search,
+
+236
+00:12:01.720 --> 00:12:05.169
+every embedding database,
+and every attention head is built on.
+
+237
+00:12:05.690 --> 00:12:07.250
+Here's what to try this week.
+
+238
+00:12:07.280 --> 00:12:12.150
+One: do the three dot products from
+today on paper, with no calculator.
+
+239
+00:12:12.180 --> 00:12:16.410
+Two: open the companion notebook
+and change one axis of cat.
+
+240
+00:12:16.440 --> 00:12:18.950
+Watch which numbers move and which don't.
+
+241
+00:12:18.980 --> 00:12:21.930
+Three: find two words
+you'd call unrelated and
+
+242
+00:12:21.960 --> 00:12:24.850
+give them vectors that
+still score a high cosine.
+
+243
+00:12:24.880 --> 00:12:28.902
+It's easier than it should be,
+and that is the lesson.
+
+244
+00:12:28.980 --> 00:12:33.910
+The one mistake to avoid: reading
+a cosine score as a meaning score.
+
+245
+00:12:33.940 --> 00:12:36.182
+It's an angle. Nothing more.
+
+246
+00:12:36.760 --> 00:12:39.060
+Next time, episode three.
+
+247
+00:12:39.090 --> 00:12:43.040
+We take all the word vectors in a
+sentence and stack them into a table.
+
+248
+00:12:43.070 --> 00:12:46.850
+That table is a matrix,
+and a matrix is a machine:
+
+249
+00:12:46.880 --> 00:12:49.980
+numbers go in,
+transformed numbers come out.
+
+250
+00:12:50.010 --> 00:12:53.340
+Every layer of a transformer
+is one of those machines.
+
+251
+00:12:53.370 --> 00:12:56.810
+So tell me in the comments:
+which two words would you test first,
+
+252
+00:12:56.840 --> 00:12:58.930
+and what cosine do you expect?
+
+253
+00:12:58.960 --> 00:13:01.750
+The notebook and every source
+are in the description.
+
+254
+00:13:01.780 --> 00:13:05.181
+Subscribe so you don't miss episode
+three, and I'll see you there.

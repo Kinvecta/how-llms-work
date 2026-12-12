@@ -54,7 +54,7 @@ The dot product also has a geometric form. If φ is the angle between a and b:
 
 > a · b = ‖a‖ ‖b‖ cos φ [S19]
 
-Two readings. First, the dot product measures how far one vector reaches along another: project one onto the other, then multiply by the length [S14]. Second, the sign gives the relationship: positive means roughly the same direction, zero means perpendicular, negative means opposing [S14, S19]. IBM's transformer overview makes the same point in an attention setting: "If they're not aligned, their dot product will be small or negative" [S24]. Episode 22 returns to this.
+Two readings. First, the dot product measures how far one vector reaches along another: project one onto the other, then multiply by the length [S14]. Second, the sign gives the relationship: positive means roughly the same direction, zero means perpendicular, negative means opposing [S14, S19]. IBM's transformer overview (a secondary source: a vendor page) makes the same point in an attention setting: "If they're not aligned, their dot product will be small or negative" [S24]. Episode 22 returns to this.
 
 **The sun picture (Kinvecta analogy, original to this series).** Take the two arrows outside at noon. Sunlight arrives parallel, so every point drops straight down. Lay the first arrow along the ground; the second arrow's shadow on it is the projection, and shadow length (with its sign) × the first arrow's length is the dot product. A flashlight is a point source and would stretch the shadow with distance, so the sun, not a flashlight, is the honest picture.
 
@@ -95,7 +95,7 @@ Two limits to present alongside it:
 
 ## 7. Myth check: "close vectors mean similar meaning"
 
-**The case for.** The distributional hypothesis says that "words that occur in similar contexts tend to have similar meanings" (Harris, 1954) [S18]. Word2vec's nearest neighbors, found by cosine, follow the same pattern [S16].
+**The case for.** The distributional hypothesis, in Turney and Pantel's wording, is that "words that occur in similar contexts tend to have similar meanings" [S18, §2.2]. They credit the idea to Harris (1954) [S73]. The sentence is theirs, not a quotation from Harris. Word2vec's nearest neighbors, found by cosine, follow the same pattern [S16].
 
 **The case against.** In transformer representations, cosine can be dominated by a few coordinates. Ethayarajh (2019) reports that in GPT-2's last layer, "two random words will on average have almost perfect cosine similarity" [S22]. Timkey and van Schijndel (2021) find that "a small number of rogue dimensions, often just 1-3, dominate these measures," meaning cosine similarity and Euclidean distance [S23].
 
@@ -113,18 +113,21 @@ cat–mat (0.71 against 0). The dot product with mat changes from 1 to 3. The co
 
 ## Sources
 
-| ID | Source | Used for |
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
+
+| ID | Citation and link | Used for |
 |---|---|---|
-| S14 | 3Blue1Brown, "Dot products and duality," Essence of linear algebra, Chapter 9 (2016). https://3blue1brown.com/lessons/dot-products | Projection and sign of the dot product |
+| S14 | 3Blue1Brown, "Dot products and duality," *Essence of linear algebra*, Chapter 9 (2016). https://3blue1brown.com/lessons/dot-products | Projection and sign of the dot product |
 | S16 | Mikolov, Chen, Corrado and Dean, "Efficient Estimation of Word Representations in Vector Space," arXiv:1301.3781 (2013). https://arxiv.org/abs/1301.3781 | Learned word vectors; dimensions tested (20 to 1,000); cosine distance for nearest words |
 | S17 | Mikolov, Yih and Zweig, "Linguistic Regularities in Continuous Space Word Representations," NAACL-HLT 2013, pp. 746–751. https://aclanthology.org/N13-1090.pdf | Vector-offset method; the King − Man + Woman result; constant-offset assumption; "almost 40%" syntactic accuracy |
-| S18 | Turney and Pantel, "From Frequency to Meaning: Vector Space Models of Semantics," JAIR 37 (2010), doi:10.1613/jair.2934. https://arxiv.org/pdf/1003.1141 | Distributional hypothesis (Harris, 1954); cosine as the most popular similarity measure |
+| S18 | Turney and Pantel, "From Frequency to Meaning: Vector Space Models of Semantics," *Journal of Artificial Intelligence Research* 37 (2010), 141–188. https://doi.org/10.1613/jair.2934 | The distributional hypothesis, in Turney and Pantel's own wording (§2.2: "Words that occur in similar contexts tend to have similar meanings", crediting Harris, 1954 [S73]); cosine as the most popular similarity measure (§4.4) |
+| S73 | Harris, "Distributional Structure," *WORD* 10(2–3), 146–162 (1954). https://doi.org/10.1080/00437956.1954.11659520 | The primary source of the distributional hypothesis. Named and credited, not quoted; the quoted sentence is Turney and Pantel's [S18] |
 | S19 | Wyss-Gallifent, "Section 11.3: Dot Product," Math 241 lecture notes, University of Maryland. https://www.math.umd.edu/~immortal/MATH241/lecturenotes/ch11-3.pdf | Dot-product formulas; norm; zero when perpendicular |
-| S20 | Linzen, "Issues in evaluating semantic spaces using word analogies," RepEval 2016; arXiv:1606.07736. https://arxiv.org/abs/1606.07736 | Limits of cosine-based analogy evaluation |
+| S20 | Linzen, "Issues in evaluating semantic spaces using word analogies," RepEval 2016, arXiv:1606.07736. https://arxiv.org/abs/1606.07736 | Limits of cosine-based analogy evaluation |
 | S21 | Rogers, Drozd and Li, "The (too Many) Problems of Analogical Reasoning with Word Vectors," *SEM 2017, pp. 135–148. https://aclanthology.org/S17-1017/ | Critique of "linguistic regularities" |
-| S22 | Ethayarajh, "How Contextual are Contextualized Word Representations?" EMNLP-IJCNLP 2019; arXiv:1909.00512. https://arxiv.org/abs/1909.00512 | Near-perfect cosine between random words in GPT-2's last layer |
+| S22 | Ethayarajh, "How Contextual are Contextualized Word Representations?" EMNLP-IJCNLP 2019, arXiv:1909.00512. https://arxiv.org/abs/1909.00512 | Near-perfect cosine between random words in GPT-2's last layer |
 | S23 | Timkey and van Schijndel, "All Bark and No Bite: Rogue Dimensions in Transformer Language Models Obscure Representational Quality," arXiv:2109.04404 (2021). https://arxiv.org/abs/2109.04404 | Rogue dimensions dominate cosine; 768-dimensional models |
-| S24 | IBM, "What is a transformer model?" https://www.ibm.com/think/topics/transformer-model | Dot product as alignment |
-| S54 | 3Blue1Brown, "Essence of linear algebra preview," Chapter 0. https://www.3blue1brown.com/lessons/eola-preview | Series name |
+| S24 | IBM, "What is a transformer model?". https://www.ibm.com/think/topics/transformer-model | Dot product as alignment. Secondary: a vendor overview, used for one illustrative quotation; the point itself rests on S14 and S19 |
+| S54 | 3Blue1Brown, "Essence of linear algebra preview," Chapter 0 (2016). https://www.3blue1brown.com/lessons/eola-preview | Series name |
 
 **Further exploration:** the 3Blue1Brown *Essence of linear algebra* series [S54] for the geometry; the word2vec paper [S16] for how real word vectors are learned.

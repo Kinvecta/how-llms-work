@@ -1,6 +1,6 @@
 # Episode 1 · What an LLM Really Is
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ZJ4BbrnXBRo) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2001%20-%20What%20an%20LLM%20Really%20Is%20-%20transcript.txt)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/ZJ4BbrnXBRo) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2001%20-%20What%20an%20LLM%20Really%20Is%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt)
 
 <a href="https://youtu.be/ZJ4BbrnXBRo"><img src="thumbnail.png" width="560" alt="Watch Episode 1: What an LLM Really Is"></a>
 
@@ -15,6 +15,42 @@
 **Length:** 12:20 · **Part I:** Foundations · **Math:** one equation · **Code:** GPT-2 small, runs on a CPU
 
 I gave a small language model five words, "The cat sat on the", and asked what comes next. It didn't answer with a word. It answered with a probability for every one of its 50,257 tokens, and "mat" came in at rank 31. Episode 1 opens the box: what an LLM is on your disk, the one equation it computes, the loop that turns probabilities into text, how the dials get set, and what the evidence says about three common claims.
+
+## Before you watch
+
+> **You will need:** nothing. Episode 1 starts from zero; if you can multiply and add, you are ready. Later episodes build on each other, so if you are coming in mid-course, take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (20 chapters)</summary>
+
+- [0:00](https://youtu.be/ZJ4BbrnXBRo?t=0) The cat sat on the… · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
+- [1:27](https://youtu.be/ZJ4BbrnXBRo?t=87) What is on your disk? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=6)
+- [2:09](https://youtu.be/ZJ4BbrnXBRo?t=129) An LLM is a function
+- [2:29](https://youtu.be/ZJ4BbrnXBRo?t=149) Tokens and vocabulary
+- [3:05](https://youtu.be/ZJ4BbrnXBRo?t=185) The one equation
+- [3:46](https://youtu.be/ZJ4BbrnXBRo?t=226) A growing prefix · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=4)
+- [4:11](https://youtu.be/ZJ4BbrnXBRo?t=251) The generation loop · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=1)
+- [4:32](https://youtu.be/ZJ4BbrnXBRo?t=272) Random draws · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=4)
+- [4:57](https://youtu.be/ZJ4BbrnXBRo?t=297) A whole sentence · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
+- [5:36](https://youtu.be/ZJ4BbrnXBRo?t=336) Why prediction is difficult
+- [6:35](https://youtu.be/ZJ4BbrnXBRo?t=395) How the dials get set
+- [7:05](https://youtu.be/ZJ4BbrnXBRo?t=425) Post-training
+- [7:41](https://youtu.be/ZJ4BbrnXBRo?t=461) Reasoning and inference
+- [8:14](https://youtu.be/ZJ4BbrnXBRo?t=494) Three claims checked · [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
+- [8:57](https://youtu.be/ZJ4BbrnXBRo?t=537) Othello: an internal board
+- [9:41](https://youtu.be/ZJ4BbrnXBRo?t=581) The taxi map counterexample
+- [10:13](https://youtu.be/ZJ4BbrnXBRo?t=613) Fluency and understanding
+- [10:55](https://youtu.be/ZJ4BbrnXBRo?t=655) Recap
+- [11:24](https://youtu.be/ZJ4BbrnXBRo?t=684) Pause and think
+- [11:55](https://youtu.be/ZJ4BbrnXBRo?t=715) Next: vectors
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -95,36 +131,6 @@ Nothing in this episode is worked by hand: every number except the file-size sum
 | Post-training | Adapting a pretrained model to follow instructions, for example with human-written and human-ranked answers |
 | Inference | Running the trained model to generate text |
 
-## Chapters
-
-<details>
-<summary>20 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/ZJ4BbrnXBRo?t=0) The cat sat on the…
-- [1:27](https://youtu.be/ZJ4BbrnXBRo?t=87) What is on your disk?
-- [2:09](https://youtu.be/ZJ4BbrnXBRo?t=129) An LLM is a function
-- [2:29](https://youtu.be/ZJ4BbrnXBRo?t=149) Tokens and vocabulary
-- [3:05](https://youtu.be/ZJ4BbrnXBRo?t=185) The one equation
-- [3:46](https://youtu.be/ZJ4BbrnXBRo?t=226) A growing prefix
-- [4:11](https://youtu.be/ZJ4BbrnXBRo?t=251) The generation loop
-- [4:32](https://youtu.be/ZJ4BbrnXBRo?t=272) Random draws
-- [4:57](https://youtu.be/ZJ4BbrnXBRo?t=297) A whole sentence
-- [5:36](https://youtu.be/ZJ4BbrnXBRo?t=336) Why prediction is difficult
-- [6:35](https://youtu.be/ZJ4BbrnXBRo?t=395) How the dials get set
-- [7:05](https://youtu.be/ZJ4BbrnXBRo?t=425) Post-training
-- [7:41](https://youtu.be/ZJ4BbrnXBRo?t=461) Reasoning and inference
-- [8:14](https://youtu.be/ZJ4BbrnXBRo?t=494) Three claims checked
-- [8:57](https://youtu.be/ZJ4BbrnXBRo?t=537) Othello: an internal board
-- [9:41](https://youtu.be/ZJ4BbrnXBRo?t=581) The taxi map counterexample
-- [10:13](https://youtu.be/ZJ4BbrnXBRo?t=613) Fluency and understanding
-- [10:55](https://youtu.be/ZJ4BbrnXBRo?t=655) Recap
-- [11:24](https://youtu.be/ZJ4BbrnXBRo?t=684) Pause and think
-- [11:55](https://youtu.be/ZJ4BbrnXBRo?t=715) Next: vectors
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
-
 ## Run the notebook
 
 The [companion notebook](notebook.ipynb) loads GPT-2 small and reproduces every number in the episode, with an `assert` on each one. In Colab choose *Runtime → Run all*; it takes about a minute on a CPU.
@@ -178,12 +184,64 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"The model should say mat: it is the word in our sentence."** GPT-2 small scores every token from the prefix alone, and at this point it has not seen "mat". Floor gets 7.6%; "mat" gets 0.40%, rank 31. [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
+2. **"It looks the sentence up in a stored list."** If it did, "mat" would come back first. The model computes a probability for each of its 50,257 tokens from patterns it learned; it stores no sentences to look up. [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
+3. **"A probability of 1.5 × 10⁻¹⁷ for a sentence means something went wrong."** Nothing is wrong. A sentence is one of an astronomical number of possible sentences, and its ten factors, most well under 0.3, multiply to something tiny. [Try it](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Karpathy, "Intro to Large Language Models" (2023)
-- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): GPT-2 small in your browser
-- Jurafsky and Martin, *Speech and Language Processing*, 3rd edition draft, chapters on n-grams and transformers
+**Start here (beginner)**
+
+- 3Blue1Brown, ["Large Language Models explained briefly"](https://www.youtube.com/watch?v=LPZh9BOjkQs) (video).
+- Karpathy, ["Intro to Large Language Models"](https://www.youtube.com/watch?v=zjkBMFhNj_g) (talk, 2023): the 140 GB file and the 500 lines of C.
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): GPT-2 small in your browser.
+
+**Go deeper (intermediate)**
+
+- Jurafsky and Martin, [*Speech and Language Processing*, 3rd edition draft](https://web.stanford.edu/~jurafsky/slp3/): chapter 3, [N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/3.pdf), and the later chapters on transformers and large language models.
+- Radford et al., ["Language Models are Unsupervised Multitask Learners"](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (OpenAI, 2019): GPT-2, the model measured here.
+
+**The papers**
+
+- Li et al., ["Emergent World Representations"](https://arxiv.org/abs/2210.13382), arXiv:2210.13382 (Othello-GPT).
+- Vafa et al., ["Evaluating the World Model Implicit in a Generative Model"](https://arxiv.org/abs/2406.03689), arXiv:2406.03689 (the taxi map).
+- Bender, Gebru, McMillan-Major and Mitchell, ["On the Dangers of Stochastic Parrots"](https://doi.org/10.1145/3442188.3445922), FAccT 2021.
+- Ouyang et al., ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155), arXiv:2203.02155.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 1".
+
+## Corrections
+
+- Numbering: the video was recorded when the course was planned as 30 episodes; it is now 35. Read "the next twenty-nine episodes" as the next 34; pretraining, "episodes six through fourteen, plus twenty-three", as Episodes 7 to 19 plus Episode 28; post-training, "episode twenty-six", as Episode 31; and memorization, "episode twenty-nine", as Episode 34. The [transcript](transcript/Episode%2001%20-%20What%20an%20LLM%20Really%20Is%20-%20transcript.txt) marks each one.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 1: What an LLM Really Is. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/ZJ4BbrnXBRo
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep01,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 1: What an LLM Really Is},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/ZJ4BbrnXBRo}
+}
+```
+
+</details>
 
 ---
 

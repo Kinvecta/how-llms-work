@@ -100,17 +100,20 @@ Text is full of questions followed by answers. The cheapest way to predict what 
 
 ## Sources
 
-| ID | Source | Used for |
-|---|---|---|
-| S1 | Karpathy, "Intro to Large Language Models" (talk, November 2023) | An LLM as a parameter file plus code |
-| S2 | Shannon, "Prediction and Entropy of Printed English," *Bell System Technical Journal* 30 (1951) | Predictability of English |
-| S3 | Ouyang et al., "Training language models to follow instructions with human feedback," arXiv:2203.02155 (2022) | Post-training steps and dataset sizes |
-| S4 | Li et al., "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task," ICLR 2023, arXiv:2210.13382 | Othello-GPT probes |
-| S5 | Nanda, Lee and Wattenberg, "Emergent Linear Representations in World Models of Self-Supervised Sequence Models," arXiv:2309.00941 (2023) | Linear mine/yours representation |
-| S6 | Vafa et al., "Evaluating the World Model Implicit in a Generative Model," NeurIPS 2024, arXiv:2406.03689 | Taxi-map study |
-| S7 | Bender, Gebru, McMillan-Major and Mitchell, "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" FAccT 2021, pp. 610–623, doi:10.1145/3442188.3445922 | The "stochastic parrot" position |
-| S8 | DeepSeek-AI, "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning," arXiv:2501.12948 (2025) | Reasoning RL stage |
-| S9 | Radford et al., "Language Models are Unsupervised Multitask Learners" (OpenAI, 2019) | GPT-2, the model measured in this episode |
-| S10 | Jurafsky and Martin, *Speech and Language Processing*, 3rd edition draft | Background reading (n-grams, transformers, post-training) |
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-**Further exploration:** [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (Polo Club) runs GPT-2 small in your browser and shows the same next-token probabilities.
+| ID | Citation and link | Used for |
+|---|---|---|
+| S1 | Karpathy, "[1hr Talk] Intro to Large Language Models" (YouTube, November 2023). https://www.youtube.com/watch?v=zjkBMFhNj_g | An LLM as a parameter file plus code |
+| S2 | Shannon, "Prediction and Entropy of Printed English," *Bell System Technical Journal* 30(1), 50–64 (1951). https://doi.org/10.1002/j.1538-7305.1951.tb01366.x | Predictability of English |
+| S3 | Ouyang et al., "Training language models to follow instructions with human feedback," arXiv:2203.02155 (2022). https://arxiv.org/abs/2203.02155 | Post-training steps and dataset sizes |
+| S4 | Li et al., "Emergent World Representations: Exploring a Sequence Model Trained on a Synthetic Task," ICLR 2023, arXiv:2210.13382. https://arxiv.org/abs/2210.13382 | Othello-GPT probes |
+| S5 | Nanda, Lee and Wattenberg, "Emergent Linear Representations in World Models of Self-Supervised Sequence Models," arXiv:2309.00941 (2023). https://arxiv.org/abs/2309.00941 | Linear mine/yours representation |
+| S6 | Vafa et al., "Evaluating the World Model Implicit in a Generative Model," NeurIPS 2024, arXiv:2406.03689. https://arxiv.org/abs/2406.03689 | Taxi-map study |
+| S7 | Bender, Gebru, McMillan-Major and Shmitchell, "On the Dangers of Stochastic Parrots: Can Language Models Be Too Big?" FAccT 2021, pp. 610–623. https://doi.org/10.1145/3442188.3445922 | The "stochastic parrot" position |
+| S8 | DeepSeek-AI, "DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning," arXiv:2501.12948 (2025). https://arxiv.org/abs/2501.12948 | Reasoning RL stage |
+| S9 | Radford et al., "Language Models are Unsupervised Multitask Learners" (OpenAI, 2019). https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf | GPT-2, the model measured in this episode |
+| S10 | Jurafsky and Martin, *Speech and Language Processing*, 3rd edition draft (chapters online). https://web.stanford.edu/~jurafsky/slp3/ | Background reading (n-grams, transformers, post-training) |
+| S72 | Polo Club, Transformer Explainer (interactive tool). https://poloclub.github.io/transformer-explainer/ | Further exploration: runs GPT-2 small in your browser and shows the same next-token probabilities |
+
+**Further exploration:** [Transformer Explainer](https://poloclub.github.io/transformer-explainer/) (Polo Club) [S72] runs GPT-2 small in your browser and shows the same next-token probabilities.

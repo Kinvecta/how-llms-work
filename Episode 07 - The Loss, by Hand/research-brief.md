@@ -20,7 +20,7 @@ By the end of this episode, viewers should be able to:
 
 > "The cat sat on the mat because it was tired."
 
-Episode 5 gave the surprisal of "mat" after "The cat sat on the" as −ln 0.30 = 1.204 nats [Ep 4; S31], using the illustrative Episode 1 probabilities. This episode asks what that number is for. It is one term. Training averages many terms into one loss.
+Episode 5 gave the surprisal of "mat" after "The cat sat on the" as −ln 0.30 = 1.204 nats [Ep 4; S31], using Episode 4's toy four-word Model A (illustrative; mat 0.30, floor 0.20, sofa 0.15, other 0.35), not Episode 1's GPT-2 measurements. This episode asks what that number is for. It is one term. Training averages many terms into one loss.
 
 **Term:** −ln p is **surprisal**, the name from Episode 4. "Score" stays reserved for the vector h.
 
@@ -55,7 +55,7 @@ Take pairs (u, y). The model predicts ŷ, and the loss averages the squared gaps
 
 L(θ) = (1/N) Σᵢ (yᵢ − ŷᵢ)², with ŷᵢ = Wuᵢ + β and θ = (W, β)
 
-Goodfellow defines the same mean squared error on a conditional Gaussian model, with m for N [S47, eq. 5.66]. The 3Blue1Brown lesson on cost functions frames it the same way: the cost of one example, then the average over "the tens of thousands of training examples" [S51]. Chapter 1 has no cost function [S52], so Chapter 2 is the lesson to cite.
+Goodfellow defines the same mean squared error on a conditional Gaussian model, with m for N [S47, eq. 5.66]. The 3Blue1Brown lesson on cost functions frames it the same way: the cost of one example, then the average over "the tens of thousands of training examples" [S51]. Chapter 1 ("But what is a Neural Network?", https://3blue1brown.com/lessons/neural-networks) was checked directly and has no cost function, so Chapter 2 is the lesson to cite.
 
 **Toy example (illustrative).** u = (1, 2, 3), y = (2, 4, 5).
 - Line A: W = 2, β = 0. Predictions (2, 4, 6). Errors (0, 0, −1). MSE = 1/3.
@@ -106,16 +106,13 @@ Episode 4's perplexity is the exponential of this mean [S53, §7.7.1; the mean i
 
 ## Sources
 
-Status key: **Read** = checked. **Summary** = secondary only; check the primary before quoting.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Citation and link | Used for | Status |
-|---|---|---|---|
-| S31 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 3 §§3.6, 3.13. https://www.deeplearningbook.org/contents/prob.html | Chain rule; cross-entropy (from Ep 4) | Read |
-| S47 | Goodfellow et al., Ch 5 §5.5.1 (pp. 130–131), eq. 5.66. https://www.deeplearningbook.org/contents/ml.html | Mean squared error | Read (web text) |
-| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," Chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | Cost of one example; average over examples | Read |
-| S52 | 3Blue1Brown, "But what is a Neural Network?" Chapter 1 (Oct 5, 2017). https://3blue1brown.com/lessons/neural-networks | Negative check: no cost function | Read |
-| S53 | Jurafsky & Martin, *Speech and Language Processing*, 3rd ed. draft (Aug 19, 2026), Ch 7 §§7.6–7.8, eqs. 7.53–7.58. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Training, decoding, inference; average cross-entropy; perplexity | Read (draft; pages inferred from headers) |
-| S56 | Manning, "3Blue1Brown: Neural Networks" (course listing). https://www.manning.com/books/3blue1brown-neural-networks | Series title for S51 and S52: "Neural networks" | Summary (retailer listing) |
-| S57 | Barnes & Noble, table of contents for *Deep Learning*. https://valsec.barnesandnoble.com/w/deep-learning-ian-goodfellow/1126352242 | Section start pages (§5.5 p. 128) | Summary (retailer TOC) |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S31 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 3, §§3.6, 3.13. https://www.deeplearningbook.org/contents/prob.html | Chain rule; cross-entropy (from Ep 4) |
+| S47 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 5, §5.5.1 (pp. 130–131), eq. 5.66. https://www.deeplearningbook.org/contents/ml.html | Mean squared error. Web text |
+| S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks*, Chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | Cost of one example; average over examples. The series name (Neural networks, Chapter 2) is printed on the lesson page |
+| S53 | Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, ch. 7, §§7.6–7.8, eqs. 7.53–7.58. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Training, decoding, inference; average cross-entropy; perplexity. A draft edition; pages inferred from headers |
 
-The sources for maximum likelihood, the Gaussian case and the two-losses table (Goodfellow §5.5 and §6.2.1, Bishop, Srihari) are listed in the Episode 8 brief.
+The sources for maximum likelihood, the Gaussian case and the two-losses table (Goodfellow §5.5 and §6.2.1, Bishop) are listed in the Episode 8 brief.

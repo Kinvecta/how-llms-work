@@ -1,6 +1,6 @@
 # Episode 8 · Maximum Likelihood, by Hand
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/u1bSbpKfF6g) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2008%20-%20Maximum%20Likelihood%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/nXAHA0oHIo4)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/u1bSbpKfF6g) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2008%20-%20Maximum%20Likelihood%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/nXAHA0oHIo4)
 
 <a href="https://youtu.be/u1bSbpKfF6g"><img src="thumbnail.png" width="560" alt="Watch Episode 8: Maximum Likelihood, by Hand"></a>
 
@@ -13,6 +13,45 @@ Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take 
 **Play with it:** [open the Episode 8 playground](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html): three scenes, *Two roads, one number*, *Logs and the four moves* and *The bell curve*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/08/playground.html"><img src="playground.jpg" width="560" alt="The Episode 8 playground: Two roads, one number · Logs and the four moves · The bell curve"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) (the two losses and the numbers 0.30 and 0.60) and [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) (the chain rule for probabilities). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (23 chapters)</summary>
+
+- [0:00](https://youtu.be/u1bSbpKfF6g?t=0) Intro, then: two roads, one number
+- [0:38](https://youtu.be/u1bSbpKfF6g?t=38) Two losses, one idea
+- [0:57](https://youtu.be/u1bSbpKfF6g?t=57) Three parts
+- [1:23](https://youtu.be/u1bSbpKfF6g?t=83) The likelihood: how probable was what happened?
+- [1:43](https://youtu.be/u1bSbpKfF6g?t=103) The chain rule does the work: 0.18 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#roads&m=1)
+- [2:05](https://youtu.be/u1bSbpKfF6g?t=125) A second model: higher likelihood, lower loss · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#roads&m=3)
+- [2:30](https://youtu.be/u1bSbpKfF6g?t=150) Products shrink, logs add · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#moves&m=3)
+- [3:02](https://youtu.be/u1bSbpKfF6g?t=182) The log keeps the winner · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#moves&m=2)
+- [3:28](https://youtu.be/u1bSbpKfF6g?t=208) Divide by N, flip the sign: 0.857 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#roads&m=2)
+- [3:56](https://youtu.be/u1bSbpKfF6g?t=236) Negative log-likelihood is cross-entropy
+- [4:17](https://youtu.be/u1bSbpKfF6g?t=257) Numbers: the Gaussian noise assumption
+- [4:38](https://youtu.be/u1bSbpKfF6g?t=278) Where the square hides in the bell curve · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#bell&m=1)
+- [5:06](https://youtu.be/u1bSbpKfF6g?t=306) τ = 1 by hand: 0.919 and 1.419 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#bell&m=2)
+- [5:33](https://youtu.be/u1bSbpKfF6g?t=333) All three points: 3.257 vs 2.840 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#bell&m=3)
+- [6:06](https://youtu.be/u1bSbpKfF6g?t=366) One principle, two losses
+- [6:38](https://youtu.be/u1bSbpKfF6g?t=398) The fine print: four assumptions · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#bell&m=5)
+- [7:14](https://youtu.be/u1bSbpKfF6g?t=434) Myth: a low training loss means a good model
+- [7:37](https://youtu.be/u1bSbpKfF6g?t=457) Why ÷ N matters for the gradient · [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#moves&m=6)
+- [8:05](https://youtu.be/u1bSbpKfF6g?t=485) Recap
+- [8:33](https://youtu.be/u1bSbpKfF6g?t=513) Your turn
+- [8:58](https://youtu.be/u1bSbpKfF6g?t=538) The answer
+- [9:33](https://youtu.be/u1bSbpKfF6g?t=573) Try this week
+- [10:07](https://youtu.be/u1bSbpKfF6g?t=607) Next: gradient descent
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -34,39 +73,6 @@ Take two probabilities from Episode 7, 0.30 and 0.60. Multiply them: 0.18. Take 
 - If y = ŷ + Gaussian noise with a fixed spread τ, then −ln p(y) = ½ ln(2πτ²) + (y − ŷ)²/(2τ²): a constant plus the squared error. With τ fixed, the highest likelihood is the least-squares line.
 - One principle, two losses. Only the assumed distribution changes: Gaussian for a real number, categorical (the softmax output) for a word.
 - Dividing by N doesn't change the winner, but it sets the size of the loss and its gradient, which is why the step size η is set against the mean.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (23 chapters)</summary>
-
-- [0:00](https://youtu.be/u1bSbpKfF6g?t=0) Intro, then: two roads, one number
-- [0:38](https://youtu.be/u1bSbpKfF6g?t=38) Two losses, one idea
-- [0:57](https://youtu.be/u1bSbpKfF6g?t=57) Three parts
-- [1:23](https://youtu.be/u1bSbpKfF6g?t=83) The likelihood: how probable was what happened?
-- [1:43](https://youtu.be/u1bSbpKfF6g?t=103) The chain rule does the work: 0.18
-- [2:05](https://youtu.be/u1bSbpKfF6g?t=125) A second model: higher likelihood, lower loss
-- [2:30](https://youtu.be/u1bSbpKfF6g?t=150) Products shrink, logs add
-- [3:02](https://youtu.be/u1bSbpKfF6g?t=182) The log keeps the winner
-- [3:28](https://youtu.be/u1bSbpKfF6g?t=208) Divide by N, flip the sign: 0.857
-- [3:56](https://youtu.be/u1bSbpKfF6g?t=236) Negative log-likelihood is cross-entropy
-- [4:17](https://youtu.be/u1bSbpKfF6g?t=257) Numbers: the Gaussian noise assumption
-- [4:38](https://youtu.be/u1bSbpKfF6g?t=278) Where the square hides in the bell curve
-- [5:06](https://youtu.be/u1bSbpKfF6g?t=306) τ = 1 by hand: 0.919 and 1.419
-- [5:33](https://youtu.be/u1bSbpKfF6g?t=333) All three points: 3.257 vs 2.840
-- [6:06](https://youtu.be/u1bSbpKfF6g?t=366) One principle, two losses
-- [6:38](https://youtu.be/u1bSbpKfF6g?t=398) The fine print: four assumptions
-- [7:14](https://youtu.be/u1bSbpKfF6g?t=434) Myth: a low training loss means a good model
-- [7:37](https://youtu.be/u1bSbpKfF6g?t=457) Why ÷ N matters for the gradient
-- [8:05](https://youtu.be/u1bSbpKfF6g?t=485) Recap
-- [8:33](https://youtu.be/u1bSbpKfF6g?t=513) Your turn
-- [8:58](https://youtu.be/u1bSbpKfF6g?t=538) The answer
-- [9:33](https://youtu.be/u1bSbpKfF6g?t=573) Try this week
-- [10:07](https://youtu.be/u1bSbpKfF6g?t=607) Next: gradient descent
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -204,12 +210,61 @@ The one mistake to avoid: treating a low training loss as proof the model is goo
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"A higher likelihood goes with a higher loss."** "Higher" and "lower" sound like a swap. But loss = −ln(likelihood) ÷ N, so the higher likelihood always has the lower loss: 0.40 × 0.50 = 0.20 beats 0.30 × 0.60 = 0.18. [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#roads&m=3)
+2. **"Bold probabilities beat even ones (or even ones beat bold ones)."** The loss only sees the product. Model Q's lopsided 0.25 and 0.80 multiply to 0.20, exactly like model P's 0.40 and 0.50, so both have the same loss, 0.805 nats. [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#roads&m=4)
+3. **"Dividing by N only rescales the loss, so it does not matter."** It rescales the gradient by the same factor, so a sum and a mean take very different steps. With a million words the factor is a million. [Try it](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html#moves&m=6)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §5.5 (maximum likelihood, the log and 1/N), §5.5.1 (conditional log-likelihood and mean squared error, eqs. 5.63–5.66), §6.2.1.1 (cross-entropy as negative log-likelihood, eqs. 6.12–6.13) and §6.2.2.1 (linear units for Gaussian output, eq. 6.17)
-- Bishop, *Pattern Recognition and Machine Learning* (Springer, 2006), §1.2.3 (the negative log likelihood as "an error function") and §4.3.4 (multiclass logistic regression)
-- Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, chapter 7, §7.7 (training with the average cross-entropy loss)
+**Start here (beginner)**
+
+- StatQuest with Josh Starmer, [Maximum Likelihood, clearly explained](https://www.youtube.com/watch?v=XepXtl9YKwc) (video).
+- 3Blue1Brown, [Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent) (*Neural networks*, chapter 2): why a cost function is an average over examples.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016): [chapter 5](https://www.deeplearningbook.org/contents/ml.html), §5.5 (maximum likelihood, the log and 1/N) and §5.5.1 (conditional log-likelihood and mean squared error, eqs. 5.63–5.66); [chapter 6](https://www.deeplearningbook.org/contents/mlp.html), §6.2.1.1 (cross-entropy as negative log-likelihood, eqs. 6.12–6.13) and §6.2.2.1 (linear units for Gaussian output, eq. 6.17).
+- Bishop, [*Pattern Recognition and Machine Learning*](https://www.microsoft.com/en-us/research/publication/pattern-recognition-machine-learning/) (Springer, 2006; free PDF from Microsoft Research), §1.2.3 (the negative log likelihood as "an error function") and §4.3.4 (multiclass logistic regression).
+- Jurafsky and Martin, [*Speech and Language Processing*](https://web.stanford.edu/~jurafsky/slp3/7.pdf), 3rd ed. draft, chapter 7, §7.7 (training with the average cross-entropy loss).
+
+**The paper**
+
+- Fisher, ["On the mathematical foundations of theoretical statistics"](https://doi.org/10.1098/rsta.1922.0009), *Philosophical Transactions of the Royal Society A* 222 (1922): where maximum likelihood is named and developed.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 8".
+
+## Corrections
+
+- Numbering: the video calls generalization "episode ten". It is now [Episode 13](../Episode%2013%20-%20Generalization/); gradient descent grew to three episodes, 9 to 11, and momentum became Episode 12. The [transcript](transcript/Episode%2008%20-%20Maximum%20Likelihood%20-%20transcript.txt) carries a note.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 8: What Learning Means, Part 2: Maximum Likelihood, by Hand. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/u1bSbpKfF6g
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep08,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 8: What Learning Means, Part 2: Maximum Likelihood, by Hand},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/u1bSbpKfF6g}
+}
+```
+
+</details>
 
 ---
 

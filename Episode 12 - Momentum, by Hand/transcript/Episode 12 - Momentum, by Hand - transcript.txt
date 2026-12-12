@@ -1,114 +1,117 @@
-How Large Language Models Work: From Math to Transformers
-Episode 12: Momentum, by Hand
-Narrated by Mark (AI voice clone of his own voice). Transcript.
+How Large Language Models Work, Episode 12: Momentum, by Hand
+Narrated by Mark (AI voice clone of his own voice).
+Video: https://youtu.be/NdmZ15SWEsU
 
-[0:00 Same slope, one extra line: how many steps?]
-Last time, we left a walker on a long, nearly flat stretch of ground. The slope was one thousandth, everywhere. Eta, the learning rate, was zero point one. Every step moved one ten-thousandth, so a distance of one took ten thousand steps. Today we change one thing. Same slope. Same learning rate. One extra line in the rule. How many steps now? About five thousand? About one thousand? About one hundred? Take a guess.
+[0:00] Same slope, one extra line: how many steps?
+Last time, we left a walker on a long, nearly flat stretch of ground. The slope was one thousandth, everywhere. Eta, the learning rate, was 0.1. Every step moved one ten-thousandth, so a distance of one took ten thousand steps. Today we change one thing. Same slope. Same learning rate. One extra line in the rule. How many steps now? About five thousand? About one thousand? About one hundred? Take a guess.
 
-[0:42 About one thousand: the extra line is memory]
+[0:42] About one thousand: the extra line is memory
 It takes about one thousand steps, a tenth of the crawl. The exact count is one thousand and nine. Nothing about the ground changed. The extra line is memory. Each step remembers the step before it, and keeps most of it. Today we'll build that line by hand, find out where the ten comes from, and find out where it lets us down.
 
-[1:05 Episode 12: momentum, by hand]
-This is How Large Language Models Work, from math to transformers. I'm Mark, and this is episode twelve: momentum, by hand. Three parts today. Part one is the rule itself, tried on the flat stretch and on a simple valley. Part two takes it to episode nine's stretched bowl. Part three sends it back to last episode's saddle and two valleys, and gets honest about what momentum can't do. Keep a pencil nearby. Every number is in the companion notebook, linked in the description.
+[1:05] Episode 12: momentum, by hand
+This is How Large Language Models Work, from math to transformers. I'm Mark, and this is episode 12: momentum, by hand. Three parts today. Part one is the rule itself, tried on the flat stretch and on a simple valley. Part two takes it to episode 9's stretched bowl. Part three sends it back to last episode's saddle and two valleys, and gets honest about what momentum can't do. Keep a pencil nearby. Every number is in the companion notebook, linked in the description.
 
-[1:34 The words: loss, slope, eta, z]
-A quick reminder of the words. Loss is how wrong the model is. Picture it as your height on a landscape. Slope is which way is uphill, and how steep. Eta, the learning rate, is how big a step we take. And z is the position: the knob we're turning. Episode six's rule: the new position is the old position, minus eta times the slope. That rule, repeated, is gradient descent. Last time we called it the walker. The walker stops, feels the slope, steps, and forgets.
+[1:34] The words: loss, slope, eta, z
+A quick reminder of the words. Loss is how wrong the model is. Picture it as your height on a landscape. Slope is which way is uphill, and how steep. Eta, the learning rate, is how big a step we take. And z is the position: the knob we're turning. Episode 6's rule: the new position is the old position, minus eta times the slope. That rule, repeated, is gradient descent. Last time we called it the walker. The walker stops, feels the slope, steps, and forgets.
 
-[2:06 Part 1: picture a rolling ball]
-Part one is about the rule. Picture a ball rolling down the same ground. That's the picture Sebastian Ruder uses in his survey of these methods. A ball carries its speed from one moment into the next. So we give our walker one more number to carry. We call it v, for velocity. Velocity is speed with a direction. Think of v as the step we actually take. And there's one new setting: gamma, another Greek letter. It's a number between zero and one that says how much speed we keep. With gamma at zero point nine, we keep nine tenths.
+[2:06] Part 1: picture a rolling ball
+Part one is about the rule. Picture a ball rolling down the same ground. That's the picture Sebastian Ruder uses in his survey of these methods. A ball carries its speed from one moment into the next. So we give our walker one more number to carry. We call it v, for velocity. Velocity is speed with a direction. Think of v as the step we actually take. And there's one new setting: gamma, another Greek letter. It's a number between zero and one that says how much speed we keep. With gamma at 0.9, we keep nine tenths.
 
-[2:39 The whole rule, in two lines]
-Here's the whole rule, in two lines. First, a name. Eta times the slope is the walker's whole step. I'll call it the push. Line one: the new v is gamma times the old v, plus the push. In words: keep part of the last step, then add the push. Line two: the new position is the old position, minus v. V starts at zero: before the first step there's nothing to keep. And if gamma is zero, v is just the push, and we're back to episode six's rule. So the walker is a ball with gamma zero. And the ball's rule has a name: momentum.
+[2:39] The whole rule, in two lines
+Here's the whole rule, in two lines. First, a name. Eta times the slope is the walker's whole step. I'll call it the push. Line one: the new v is gamma times the old v, plus the push. In words: keep part of the last step, then add the push. Line two: the new position is the old position, minus v. V starts at zero: before the first step there's nothing to keep. And if gamma is zero, v is just the push, and we're back to episode 6's rule. So the walker is a ball with gamma zero. And the ball's rule has a name: momentum.
 
-[3:18 The flat stretch, by hand]
-Let's try it on the flat stretch. Slope one thousandth, eta zero point one, gamma zero point nine. The push is eta times the slope: one ten-thousandth. I'll count in ten-thousandths, the way you'd count cents instead of dollars. So the push is one. Step one. Old v is zero, and nine tenths of zero is zero. Add the push: v is one. Step two. Nine tenths of one is zero point nine. Add the push: v is one point nine. Step three. Nine tenths of one point nine is one point seven one. Add the push: v is two point seven one. Nearly three times the walker's step.
+[3:18] The flat stretch, by hand
+Let's try it on the flat stretch. Slope one thousandth, eta 0.1, gamma 0.9. The push is eta times the slope: one ten-thousandth. I'll count in ten-thousandths, the way you'd count cents instead of dollars. So the push is one. Step one. Old v is zero, and nine tenths of zero is zero. Add the push: v is one. Step two. Nine tenths of one is 0.9. Add the push: v is 1.9. Step three. Nine tenths of 1.9 is 1.71. Add the push: v is 2.71. Nearly three times the walker's step.
 
-[4:02 Does v level off? Guess]
-The steps went one, then one point nine, then two point seven one. First v gained zero point nine. Then it gained zero point eight one. The steps are growing, but the gains are shrinking. Does v keep growing forever, or does it level off? And if it levels off, where? At twice the walker's step? Ten times? A hundred times? Take a guess.
+[4:02] Does v level off? Guess
+The steps went one, then 1.9, then 2.71. First v gained 0.9. Then it gained 0.81. The steps are growing, but the gains are shrinking. Does v keep growing forever, or does it level off? And if it levels off, where? At twice the walker's step? Ten times? A hundred times? Take a guess.
+[On screen: guess card: 2×, 10× or 100×?]
 
-[4:29 It levels off at ten times]
+[4:29] It levels off at ten times
 It levels off at ten times the walker's step. Every step does two things to v. It throws away one tenth, because we only keep nine tenths. And it adds the push, which is one. While v is small, a tenth of it is less than one, so v gains more than it loses. It stops growing when the two balance: when a tenth of v equals the push. A tenth of v is one, so v is ten. Check: nine tenths of ten is nine, plus one is ten. It creeps toward ten and never passes it. And ten ten-thousandths is one thousandth.
 
-[5:07 Top speed = push ÷ (1 − gamma)]
-So the top speed is the push, divided by one minus gamma. One minus zero point nine is one tenth, and dividing by a tenth is multiplying by ten. That's the cold open. At one thousandth per step, a distance of one takes a thousand steps, plus nine more to make up for the slow start. With gamma zero point five, we throw away half each step, so the top speed is only twice the walker's step. Ruder's survey says gamma "is usually set to zero point nine or a similar value."
+[5:07] Top speed = push ÷ (1 − gamma)
+So the top speed is the push, divided by one minus gamma. One minus 0.9 is one tenth, and dividing by a tenth is multiplying by ten. That's the cold open. At one thousandth per step, a distance of one takes a thousand steps, plus nine more to make up for the slow start. With gamma 0.5, we throw away half each step, so the top speed is only twice the walker's step. Ruder's survey says gamma "is usually set to 0.9 or a similar value."
 
-[5:37 A valley: will the ball cross the bottom?]
+[5:37] A valley: will the ball cross the bottom?
 Now a valley instead of a flat stretch. The loss is z squared, so the slope is two z, and the bottom is at zero. Eta is one quarter. We start at z equals one. The walker halves its distance every step: one half, one quarter, one eighth. It never crosses the bottom. Now roll the ball, with gamma one half. Will the ball cross the bottom? And if it does, how far past does it go? Take a guess.
 
-[6:06 It coasts past, step by step]
+[6:06] It coasts past, step by step
 Yes, the ball crosses the bottom, and it coasts to minus one quarter. Here the push is a quarter of two z: half of z. Step one. Nothing to keep. The push is half of one: one half. V is one half, and z drops to one half. Step two. Keep half of v: one quarter. The push is half of one half: one quarter. V is one half again, and z lands on zero. Step three. Keep half of v: one quarter. At the bottom the slope is zero, so the push is zero. V is one quarter, and z goes to minus one quarter.
 
-[6:47 Arrives first, settles last]
+[6:47] Arrives first, settles last
 At the bottom, the walker would have stopped. The ball still had speed, so it rolled up the far side. Step four. Keep one eighth. The push is half of minus one quarter: minus one eighth. They cancel. V is zero, and the ball hangs at minus one quarter. Then it rolls back: z goes to minus one eighth, to zero again, and out to plus one sixteenth. The swings go one, a quarter, a sixteenth. But look at the trade. To stay within one hundredth of the bottom, the walker needs seven steps. The ball needs thirteen. In this valley, the ball arrives first and settles last.
 
-[7:27 The easy mistake: more momentum]
-Which brings us to an easy mistake: thinking more momentum is always better. Try gamma zero point nine in this same valley. Z goes to one half, then minus zero point two, then minus zero point seven three, then minus zero point eight four. It started at one, and four steps later it's nearly as far away, on the other side. The flat stretch wanted a lot of memory. This valley wanted very little. The right gamma depends on the ground.
+[7:27] The easy mistake: more momentum
+Which brings us to an easy mistake: thinking more momentum is always better. Try gamma 0.9 in this same valley. Z goes to one half, then minus 0.2, then minus 0.73, then minus 0.84. It started at one, and four steps later it's nearly as far away, on the other side. The flat stretch wanted a lot of memory. This valley wanted very little. The right gamma depends on the ground.
 
-[7:56 Check 1]
-Quick check on part one. A new flat stretch. The slope is two thousandths, everywhere. Eta is zero point one, and gamma is one half. One: what's the walker's step, the push? Two: what are the ball's first three velocities? Three: where does the velocity level off? The questions are on screen. Pause here and try them.
+[7:56] Check 1
+Quick check on part one. A new flat stretch. The slope is two thousandths, everywhere. Eta is 0.1, and gamma is one half. One: what's the walker's step, the push? Two: what are the ball's first three velocities? Three: where does the velocity level off? The questions are on screen. Pause here and try them.
 
-[8:22 Check 1: the answer]
-The push is two ten-thousandths, and the velocity levels off at twice that. Count in ten-thousandths again. Zero point one times two thousandths is two ten-thousandths, so the push is two. Step one: nothing to keep, so v is two. Step two: half of two is one, plus two is three. Step three: half of three is one and a half, plus two is three and a half. The top speed: half of v must equal the push. Half of v is two, so v is four. If that clicked, it's a good moment to subscribe, or follow wherever you're watching.
+[8:22] Check 1: the answer
+The push is two ten-thousandths, and the velocity levels off at twice that. Count in ten-thousandths again. 0.1 times two thousandths is two ten-thousandths, so the push is two. Step one: nothing to keep, so v is two. Step two: half of two is one, plus two is three. Step three: half of three is one and a half, plus two is three and a half. The top speed: half of v must equal the push. Half of v is two, so v is four. If that clicked, it's a good moment to subscribe, or follow wherever you're watching.
 
-[8:57 Part 2: Episode 9's stretched bowl]
-Part two is about episode nine's stretched bowl. Two knobs, z one and z two. The loss is z one squared, plus fifty z two squared. Gentle in the z one direction, steep in the z two direction, fifty to one. The walker's trouble was that one eta has to serve both directions. Small enough for the steep one means a crawl in the gentle one. Remember the factor, the number each step multiplies your distance from the bottom by? The walker's best factor was zero point nine six one. That meant a hundred and sixteen steps to bring both knobs within one hundredth of the bottom.
+[8:57] Part 2: Episode 9's stretched bowl
+Part two is about episode 9's stretched bowl. Two knobs, z one and z two. The loss is z one squared, plus fifty z two squared. Gentle in the z one direction, steep in the z two direction, fifty to one. The walker's trouble was that one eta has to serve both directions. Small enough for the steep one means a crawl in the gentle one. Remember the factor, the number each step multiplies your distance from the bottom by? The walker's best factor was 0.961. That meant a hundred and sixteen steps to bring both knobs within one hundredth of the bottom.
 
-[9:34 The steep knob, by hand]
-Now roll the ball, with gamma one half and eta zero point zero two. Both knobs start at one, each with its own v. The steep knob first. The slope of fifty z two squared is a hundred z two, and eta times that is twice z two. That's the push. Step one. Nothing to keep. The push is two times one, so v is two. One minus two: z two lands at minus one. Step two. Keep half of two: one. The push is two times minus one: minus two. Together, v is minus one. Subtract v, and a negative adds: minus one, plus one is zero.
+[9:34] The steep knob, by hand
+Now roll the ball, with gamma one half and eta 0.02. Both knobs start at one, each with its own v. The steep knob first. The slope of fifty z two squared is a hundred z two, and eta times that is twice z two. That's the push. Step one. Nothing to keep. The push is two times one, so v is two. One minus two: z two lands at minus one. Step two. Keep half of two: one. The push is two times minus one: minus two. Together, v is minus one. Subtract v, and a negative adds: minus one, plus one is zero.
 
-[10:13 Your turn: step three]
+[10:13] Your turn: step three
 Step three is yours. V is minus one. Z two is zero. The rule: keep half of v, then add the push, and the push is twice z two. Then subtract the new v from z two. What's the new v, and where does z two land? Try it.
 
-[10:32 Step three: the swings shrink]
-The new v is minus one half, and z two lands on plus one half. Half of minus one is minus one half. The push is two times zero: nothing. Subtract minus a half from zero: plus a half. Then z two goes to minus a quarter, minus an eighth, then about plus zero point one nine. The swings shrink. Each time the push flips direction, the kept half works against it. Compare the walker at this same eta. Its whole step is the push: twice z two. Z two, minus twice z two, is minus z two. One, minus one, one, minus one. That's episode nine's bounce, forever.
+[10:32] Step three: the swings shrink
+The new v is minus one half, and z two lands on plus one half. Half of minus one is minus one half. The push is two times zero: nothing. Subtract minus a half from zero: plus a half. Then z two goes to minus a quarter, minus an eighth, then about plus 0.19. The swings shrink. Each time the push flips direction, the kept half works against it. Compare the walker at this same eta. Its whole step is the push: twice z two. Z two, minus twice z two, is minus z two. One, minus one, one, minus one. That's episode 9's bounce, forever.
 
-[11:12 The gentle knob: the speed builds]
-Now the gentle knob gets the same treatment. The slope of z one squared is two z one. Eta times that is four hundredths of z one. That's the push, and I'll count v in hundredths. Step one. Nothing to keep. The push is four, so v is four, and z one drops to zero point nine six. Step two. Keep half of four: two. The push is four times zero point nine six: three point eight four. Together, five point eight four. Step three gives about six and a half. Here the push keeps pointing the same way, so the speed builds, like the flat stretch.
+[11:12] The gentle knob: the speed builds
+Now the gentle knob gets the same treatment. The slope of z one squared is two z one. Eta times that is four hundredths of z one. That's the push, and I'll count v in hundredths. Step one. Nothing to keep. The push is four, so v is four, and z one drops to 0.96. Step two. Keep half of four: two. The push is four times 0.96: 3.84. Together, 5.84. Step three gives about six and a half. Here the push keeps pointing the same way, so the speed builds, like the flat stretch.
 
-[11:49 Guess: how many steps for the ball?]
+[11:49] Guess: how many steps for the ball?
 So in the steep direction, the swinging dies down. In the gentle direction, the speed builds up. The walker's best case was a hundred and sixteen steps to bring both knobs within one hundredth. How many does this ball need? About a hundred? About fifty? About ten? Take a guess.
+[On screen: guess card: about 100, about 50 or about 10 steps?]
 
-[12:09 51 steps, and two honest notes]
-The ball needs fifty-one steps, less than half of the walker's best. That count is the notebook's. Ruder's survey puts both knobs in one sentence. He uses the short name SGD, for stochastic gradient descent, the mini-batch descent from episode ten. Momentum, he writes, "helps accelerate SGD in the relevant direction and dampens oscillations." Dampens oscillations means calms the swinging. Two honest notes. I compared with the walker's best case, because at our eta the walker never settles. And gamma zero point nine, the common choice, does worse than one half on this bowl: about ninety steps to settle. We'll check parts two and three together, after the two valleys.
+[12:09] 51 steps, and two honest notes
+The ball needs fifty-one steps, less than half of the walker's best. That count is the notebook's. Ruder's survey puts both knobs in one sentence. He uses the short name SGD, for stochastic gradient descent, the mini-batch descent from episode 10. Momentum, he writes, "helps accelerate SGD in the relevant direction and dampens oscillations." Dampens oscillations means calms the swinging. Two honest notes. I compared with the walker's best case, because at our eta the walker never settles. And gamma 0.9, the common choice, does worse than one half on this bowl: about ninety steps to settle. We'll check parts two and three together, after the two valleys.
 
-[12:52 Part 3: the saddle again. Guess]
-Part three goes back to last episode's two puzzles. First, the saddle. The loss is z one squared, minus z two squared: a valley in one direction, a hill in the other. Eta is one quarter. We started with z two at one thousandth, almost on the ridge. The walker multiplied z two by one and a half each step. It took eighteen steps for z two to pass one. Now the ball, with gamma zero point nine. How many steps this time? About fifteen? About ten? About two? Take a guess.
+[12:52] Part 3: the saddle again. Guess
+Part three goes back to last episode's two puzzles. First, the saddle. The loss is z one squared, minus z two squared: a valley in one direction, a hill in the other. Eta is one quarter. We started with z two at one thousandth, almost on the ridge. The walker multiplied z two by one and a half each step. It took eighteen steps for z two to pass one. Now the ball, with gamma 0.9. How many steps this time? About fifteen? About ten? About two? Take a guess.
+[On screen: guess card: about 15, about 10 or about 2 steps?]
 
-[13:25 11 steps instead of 18]
+[13:25] 11 steps instead of 18
 The ball needs eleven steps, where the walker needed eighteen. Count z two in thousandths, so it starts at one. The slope is minus two z two, and a quarter of that is minus half of z two. That's the push. Step one. Nothing to keep, so v is the push: minus a half. Line two says subtract v. Subtracting a negative adds, so z two goes from one to one and a half. So far, that's exactly the walker's step.
 
-[13:55 Step two: the ball pulls ahead]
-Step two is where the ball pulls ahead of the walker. Keep nine tenths of minus a half: minus zero point four five. The push is minus half of one and a half: minus zero point seven five. Together, v is minus one point two. Subtract it, and z two goes from one and a half to two point seven. The walker had two and a quarter. On a hill the push grows every step, and the ball keeps most of each one. One fair warning: gamma zero point nine makes the valley direction swing, as we just saw. Here we're only watching z two.
+[13:55] Step two: the ball pulls ahead
+Step two is where the ball pulls ahead of the walker. Keep nine tenths of minus a half: minus 0.45. The push is minus half of one and a half: minus 0.75. Together, v is minus 1.2. Subtract it, and z two goes from one and a half to 2.7. The walker had two and a quarter. On a hill the push grows every step, and the ball keeps most of each one. One fair warning: gamma 0.9 makes the valley direction swing, as we just saw. Here we're only watching z two.
 
-[14:28 Exactly on the ridge: nothing to keep]
-But start exactly on the ridge, with z two at zero. The slope is zero, so the push is zero. V starts at zero, and nine tenths of zero is zero. Zero slope, zero velocity, nothing to keep. Z two stays at zero forever. Momentum makes a small nudge grow faster. It can't make a nudge out of nothing. That still takes the noise from episode ten.
+[14:28] Exactly on the ridge: nothing to keep
+But start exactly on the ridge, with z two at zero. The slope is zero, so the push is zero. V starts at zero, and nine tenths of zero is zero. Zero slope, zero velocity, nothing to keep. Z two stays at zero forever. Momentum makes a small nudge grow faster. It can't make a nudge out of nothing. That still takes the noise from episode 10.
 
-[14:53 The two valleys: stay or cross?]
-Now the two valleys. The slope is twelve z, times z minus one, times z plus two. A deep valley sits at minus two, with loss zero. A shallow valley sits at one, with loss twenty-seven. Between them is a hilltop at zero, with loss thirty-two. Eta is one hundredth. From z equals two, the walker took one big step to one point zero four, and settled in the shallow valley. Now roll the ball from the same spot, with gamma zero point eight. Does it stay in the shallow valley, or does it cross the hilltop?
+[14:53] The two valleys: stay or cross?
+Now the two valleys. The slope is twelve z, times z minus one, times z plus two. A deep valley sits at minus two, with loss zero. A shallow valley sits at one, with loss twenty-seven. Between them is a hilltop at zero, with loss thirty-two. Eta is one hundredth. From z equals two, the walker took one big step to 1.04, and settled in the shallow valley. Now roll the ball from the same spot, with gamma 0.8. Does it stay in the shallow valley, or does it cross the hilltop?
 
-[15:30 The ball crosses the hilltop]
-The ball crosses the hilltop and ends in the deep valley. Step one is the walker's step: v is zero point nine six, and z lands at one point zero four. Step two is where they part. Keep eight tenths of zero point nine six: about zero point seven seven. The slope here is about one and a half, so the push is about zero point zero one five. Together, about zero point seven eight. Almost all of that is memory. Z goes to zero point two six, then to minus zero point three two: over the top. It settles at minus two. Loss zero.
+[15:30] The ball crosses the hilltop
+The ball crosses the hilltop and ends in the deep valley. Step one is the walker's step: v is 0.96, and z lands at 1.04. Step two is where they part. Keep eight tenths of 0.96: about 0.77. The slope here is about one and a half, so the push is about 0.015. Together, about 0.78. Almost all of that is memory. Z goes to 0.26, then to minus 0.32: over the top. It settles at minus two. Loss zero.
 
-[16:08 Let's test that fix]
-That looks like a fix. Let's test it. Same curve, same ball, gamma zero point eight. This time start at z equals minus three, on the deep valley's side. From there the walker ends in the deep valley, at loss zero. So where does the ball end? Take a guess.
+[16:08] Let's test that fix
+That looks like a fix. Let's test it. Same curve, same ball, gamma 0.8. This time start at z equals minus three, on the deep valley's side. From there the walker ends in the deep valley, at loss zero. So where does the ball end? Take a guess.
 
-[16:30 Out of the deep valley, into the shallow one]
-The ball rolls out of the deep valley and ends in the shallow one. Step one is the walker's step, and last episode's homework: it lands at minus one point five six, past the valley floor. The walker turns back. The ball keeps eight tenths of a one point four four step, and the push back is about zero point two. Onward: minus zero point six two, minus zero point zero three, then over the hilltop to plus zero point four three. It settles at one. Loss twenty-seven. From the good side, momentum made things worse. Does being carried over a hilltop lead to the right valley? Sometimes.
+[16:30] Out of the deep valley, into the shallow one
+The ball rolls out of the deep valley and ends in the shallow one. Step one is the walker's step, and last episode's homework: it lands at minus 1.56, past the valley floor. The walker turns back. The ball keeps eight tenths of a 1.44 step, and the push back is about 0.2. Onward: minus 0.62, minus 0.03, then over the hilltop to plus 0.43. It settles at one. Loss twenty-seven. From the good side, momentum made things worse. Does being carried over a hilltop lead to the right valley? Sometimes.
 
-[17:09 Check 2: true or false?]
+[17:09] Check 2: true or false?
 Check on parts two and three. Three statements. For each one, decide true or false, and give a reason. One: momentum always finds the deeper valley. Two: momentum gets a point off an exact ridge. Three: a bigger gamma is always faster. They're on screen. Pause here and decide.
 
-[17:33 Check 2: all three are false]
-All three of those statements are false. One: from minus three, the ball rolled out of the deep valley and ended at twenty-seven. Two: on the exact ridge the slope is zero and v is zero, so z two never moves. Three: on the stretched bowl, gamma one half took fifty-one steps, and gamma zero point nine took about ninety to settle.
+[17:33] Check 2: all three are false
+All three of those statements are false. One: from minus three, the ball rolled out of the deep valley and ended at twenty-seven. Two: on the exact ridge the slope is zero and v is zero, so z two never moves. Three: on the stretched bowl, gamma one half took fifty-one steps, and gamma 0.9 took about ninety to settle.
 
-[17:56 What momentum can't do]
+[17:56] What momentum can't do
 So here's the plain list of what momentum can't do. It can't leave an exact ridge, because it has nothing to keep. It can't pick the better valley. Sometimes it carries you past a level place, and where you land is luck. And too much gamma bounces: more memory, more overshoot. And the right gamma depends on ground we can't see. Remember the hikers in the fog. What it does do is real. It speeds up long, gentle slopes, and it calms a steep back-and-forth.
 
-[18:26 Recap]
+[18:26] Recap
 Let's put it together. The ball keeps a velocity, v. Each step: keep gamma times the old v, add eta times the slope, then move by v. With gamma zero, it's the walker. On the flat stretch, the speed builds to ten times the walker's step: one thousand and nine steps, not ten thousand. On the stretched bowl, fifty-one against a hundred and sixteen. On the saddle, eleven against eighteen. And it cuts both ways. It rolled into the deep valley, and from the other side, right out of it.
 
-[18:57 Try this week]
-Here's what to try this week. One: in the notebook, run the flat stretch with gamma zero point five, then zero point nine, then zero point nine nine, and predict each top speed first. Two: on the stretched bowl, try gamma zero point seven and count the steps. Three: by hand, take the ball's first three steps in the valley z squared with gamma zero point nine, and check them against today's. The one mistake to avoid: turning gamma up because more sounds faster.
+[18:57] Try this week
+Here's what to try this week. One: in the notebook, run the flat stretch with gamma 0.5, then 0.9, then 0.99, and predict each top speed first. Two: on the stretched bowl, try gamma 0.7 and count the steps. Three: by hand, take the ball's first three steps in the valley z squared with gamma 0.9, and check them against today's. The one mistake to avoid: turning gamma up because more sounds faster.
 
-[19:24 Next: generalization]
-One pointer before we go, to a method called Adam. Ruder's survey says Adam "computes adaptive learning rates for each parameter." Parameter is the formal word for a knob. In plain words: each knob gets its own step size, and it adjusts as training goes. Adam also keeps a running memory of past slopes, much like today's v. That comes later in the series. Next time, episode thirteen: generalization. Why a low training loss, on its own, proves very little. So tell me in the comments: in the cold open, what was your guess? Five thousand, one thousand, or one hundred? The notebook and sources are in the description. Subscribe or follow so you don't miss episode thirteen, and I'll see you there.
+[19:24] Next: generalization
+One pointer before we go, to a method called Adam. Ruder's survey says Adam "computes adaptive learning rates for each parameter." Parameter is the formal word for a knob. In plain words: each knob gets its own step size, and it adjusts as training goes. Adam also keeps a running memory of past slopes, much like today's v. That comes later in the series. Next time, episode 13: generalization. Why a low training loss, on its own, proves very little. So tell me in the comments: in the cold open, what was your guess? Five thousand, one thousand, or one hundred? The notebook and sources are in the description. Subscribe or follow so you don't miss episode 13, and I'll see you there.

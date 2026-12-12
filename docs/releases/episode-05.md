@@ -9,9 +9,11 @@ A hiker stands on a mountainside in thick fog, with only the tilt of the ground 
 - `README.md`: the episode page, with the worked numbers, key terms, exercises and answers
 - `notebook.ipynb`: reproduces every number in the episode, with an `assert` on each one
 - `slides.pdf`: the slides from the video
-- `transcript/`: the video transcript
+- `transcript/`: the video transcript and English captions (`captions-en.vtt`)
 - `research-brief.md`: the sources behind the episode
 - `thumbnail.png`: the video thumbnail
+- `worksheet.md` and `summary.md`: a pencil-and-paper worksheet with worked answers, and the episode on one page (printable PDFs alongside)
+- `playground.html`: the interactive playground, with missions to predict, run and check ([play it online](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html))
 
 ## Links
 

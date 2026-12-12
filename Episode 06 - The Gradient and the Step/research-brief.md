@@ -17,7 +17,7 @@ By the end of the two episodes, you should be able to:
 
 > "The cat sat on the mat because it was tired."
 
-Episode 4 gave the surprisal of "mat" after "The cat sat on the" as −ln 0.30 = 1.204 nats [S31], using the illustrative Episode 1 probabilities. This episode pushes that surprisal down and tracks how the probability and the surprisal move when the model's score z for "mat" is nudged.
+Episode 4 gave the surprisal of "mat" after "The cat sat on the" as −ln 0.30 = 1.204 nats [S31], using its toy four-word Model A (illustrative; mat 0.30, floor 0.20, sofa 0.15, other 0.35), not Episode 1's GPT-2 measurements. This episode pushes that surprisal down and tracks how the probability and the surprisal move when the model's score z for "mat" is nudged.
 
 In this episode the quantity −ln p is called **surprisal**, the term Episode 4 defined. It is not yet called a loss; the loss L is defined in Episode 7 as the mean of these terms. The raw numbers that softmax turns into probabilities are still called scores (the score vector h from Episode 4). The score z for "mat" is one of those.
 
@@ -91,7 +91,7 @@ So "small" means small compared with the curvature. Episode 9 turns this into a 
 
 ## 7. Math Lab
 
-All probabilities are the illustrative Episode 1 values, and Episode 4's identity softmax(ln p) = p holds.
+All probabilities are the illustrative Model A values from Episode 4 (not Episode 1's measurements), and Episode 4's identity softmax(ln p) = p holds.
 
 **Step 1, two links.** Let S(z) = f(g(z)), where f(p) = −ln p and g(z) = e^z / (e^z + R). Here z is the score for "mat". R = 0.20 + 0.15 + 0.35 = 0.70 is the weight of the other candidates, held fixed. At z = ln 0.30, g(z) = 0.30.
 
@@ -145,20 +145,18 @@ In one line: "The gradient tells you which way is down from here. It does not te
 
 ## Sources
 
-Some sources are secondary or drafts. The Note column says so, so you know how much weight each one carries.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Source | Used for | Note |
-|---|---|---|---|
-| S31 | Goodfellow et al., *Deep Learning* (MIT Press, 2016), Ch 3 §3.13 (reused from Episode 4) | Surprisal −ln p | Also used in Episode 4. |
-| S37 | Goodfellow, Bengio & Courville, *Deep Learning*, Ch 4 §4.3 (begins p. 79; cited statements on pp. 81–85) and §4.3.1 (pp. 85–86). https://www.deeplearningbook.org/contents/numerical.html | Slope; partial derivatives; gradient; uphill and downhill; directional derivative; small-step condition; curvature; saddle points. Eqs 4.3, 4.4, 4.5, 4.9, 4.10 | Read in the free web edition. Page numbers and Eq. 4.5 come from that edition (the §4.3 start page agrees with S57); check them against the printed book. |
-| S38 | 3Blue1Brown, "Visualizing the chain rule and product rule," Chapter 5. https://3blue1brown.com/lessons/chain-rule-and-product-rule | Chapter title and number; chain-rule statement | Lesson page dated May 1, 2017. |
-| S39 | Manning, "3Blue1Brown: Essence of Calculus" (book listing). https://www.manning.com/books/3blue1brown-essence-of-calculus | Series title (backed by S55) | Secondary: a publisher's book listing only. The series title is confirmed by S55. |
-| S40 | 3Blue1Brown, calculus topic page. https://3blue1brown.com/topics/calculus | Negative check on the series title | Used only to confirm that this page shows no series title or chapter list. |
-| S41 | OpenStax, *Calculus Volume 1*, Ch 3 Key Equations. https://openstax.org/books/calculus-volume-1/pages/3-key-equations | Chain rule; d/dx ln g = g′/g; d/dx e^g = e^g·g′ | The page has no section numbers. |
-| S42 | OpenStax, *Calculus Volume 1*, §3.3 Differentiation Rules. https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules | Power rule (Thm 3.3, n a positive integer); constant-multiple and sum rules | The excerpt read ends before the quotient rule; S45 covers that. |
-| S43 | LibreTexts, *Calculus (Guichard)* §14.5, Directional Derivatives. https://math.libretexts.org/Bookshelves/Calculus/Book%3A_Calculus_(Guichard)/14%3A_Partial_Differentiation/14.05%3A_Directional_Derivatives | D_a f = ∇f·a; steepest ascent and descent; zero-gradient case | Read directly. |
-| S44 | *Applied Calculus* (based on Boelkins, *Active Calculus*) §3.3.1, Derivatives of Log Functions. https://mathbooks.unl.edu/AppliedCalculus/sec-2-7-der-log.html | d/dx ln x = 1/x; d/dx ln g = g′/g | The page heading says §3.3, but the web address says sec-2-7. |
-| S45 | LibreTexts, Chabot College MTH 15, §3.3 Product and Quotient Rules. https://math.libretexts.org/Courses/Chabot_College/MTH_15%3A_Applied_Calculus_I/03%3A_The_Derivative/3.03%3A_Product_and_Quotient_Rules | Quotient rule | Read directly. |
-| S46 | Srihari, CSE 676 lecture slides, "Numerical Computation." https://cedar.buffalo.edu/~srihari/CSE676/NumericalComputation.pdf | Corroboration only | Secondary: lecture slides that follow Goodfellow, not the book itself. Used only to corroborate. |
-| S55 | 3Blue1Brown, "The Essence of Calculus," Chapter 1, and "The paradox of the derivative," Chapter 2. https://3blue1brown.com/lessons/essence-of-calculus ; https://3blue1brown.com/lessons/derivatives | Series name (Chapter 1 page title and slug; the text says "this series"); Chapter 2 introduces the derivative | Read directly. |
-| S57 | Barnes & Noble, table of contents for Goodfellow et al., *Deep Learning*. https://valsec.barnesandnoble.com/w/deep-learning-ian-goodfellow/1126352242 | §4.3 start page (p. 79) | A retailer's table of contents, used only for a page number. |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S31 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 3, §3.13 (reused from Episode 4). https://www.deeplearningbook.org/contents/prob.html | Surprisal −ln p. Also used in Episode 4 |
+| S37 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 4, §4.3 (cited statements on pp. 81–85) and §4.3.1 (pp. 85–86). https://www.deeplearningbook.org/contents/numerical.html | Slope; partial derivatives; gradient; uphill and downhill; directional derivative; small-step condition; curvature; saddle points. Eqs 4.3, 4.4, 4.5, 4.9, 4.10. Read in the free web edition: page numbers and Eq. 4.5 come from that edition, so check them against the printed book |
+| S38 | 3Blue1Brown, "Visualizing the chain rule and product rule," *Essence of calculus*, Chapter 5 (2017). https://3blue1brown.com/lessons/chain-rule-and-product-rule | Chapter title and number; chain-rule statement. Lesson page dated May 1, 2017 |
+| S41 | OpenStax, *Calculus Volume 1*, Chapter 3, "Key Equations". https://openstax.org/books/calculus-volume-1/pages/3-key-equations | Chain rule; d/dx ln g = g′/g; d/dx e^g = e^g·g′. The page has no section numbers |
+| S42 | OpenStax, *Calculus Volume 1*, §3.3, "Differentiation Rules". https://openstax.org/books/calculus-volume-1/pages/3-3-differentiation-rules | Power rule (Thm 3.3, n a positive integer); constant-multiple and sum rules. The excerpt read ends before the quotient rule; S45 covers that |
+| S43 | Guichard, *Calculus*, §14.5, "Directional Derivatives" (LibreTexts). https://math.libretexts.org/Bookshelves/Calculus/Calculus_(Guichard)/14%3A_Partial_Differentiation/14.05%3A_Directional_Derivatives | D_a f = ∇f·a; steepest ascent and descent; zero-gradient case |
+| S44 | *Applied Calculus* (based on Boelkins, *Active Calculus*), §3.3.1, "Derivatives of Log Functions". https://mathbooks.unl.edu/AppliedCalculus/sec-2-7-der-log.html | d/dx ln x = 1/x; d/dx ln g = g′/g |
+| S45 | Chabot College MTH 15, *Applied Calculus I*, §3.3, "Product and Quotient Rules" (LibreTexts). https://math.libretexts.org/Courses/Chabot_College/MTH_15%3A_Applied_Calculus_I/03%3A_The_Derivative/3.03%3A_Product_and_Quotient_Rules | Quotient rule |
+| S55 | 3Blue1Brown, "The Essence of Calculus," Chapter 1, and "The paradox of the derivative," Chapter 2 (2017). https://3blue1brown.com/lessons/essence-of-calculus | Series name (Chapter 1 page title and slug; the text says "this series"); Chapter 2 introduces the derivative |
+
+Checks that are not sources: the Manning book listing of *3Blue1Brown: Essence of Calculus* and the 3Blue1Brown calculus topic page were looked at only to confirm the series title. The title is taken from S55, whose Chapter 1 page and text name the series.

@@ -6,7 +6,7 @@ body:
       value: |
         This is the place to show your work on an episode: what you predicted, how you worked it, and where you got stuck. A wrong prediction is useful, and so is a half-finished answer. Please predict first, then check.
 
-        Please don't post secrets, private or employer documents, or anyone's personal data. If you think a number in an episode is wrong, use the [content error report](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml) instead. This repository is not actively maintained, so posts are read on a best-effort basis.
+        Please don't post secrets, private or employer documents, or anyone's personal data. If you think a number in an episode is wrong, use the [content error report](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml) instead. Maintained by one person alongside the videos: new episodes come out regularly, issues are read and triaged, and pull requests are limited to fixes (typos, broken links, wrong numbers).
   - type: dropdown
     id: episode
     attributes:

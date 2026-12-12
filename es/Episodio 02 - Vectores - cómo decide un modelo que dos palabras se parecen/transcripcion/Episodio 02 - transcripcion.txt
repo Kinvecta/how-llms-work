@@ -1,3 +1,8 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 2: Vectores: cómo decide un modelo que dos palabras se parecen
+Narrado por Mark (clon de IA de su propia voz).
+Video: https://youtu.be/-x8oTuH07MQ
+Nota de la transcripción: algunos números de episodio cambiaron desde que se grabó el video. El número actual va entre corchetes, con la palabra "ahora". Las palabras habladas no cambian.
+
 Tres palabras. Gato. Tapete. Cansado. ¿Cuáles dos se parecen más?
 
 Seguramente dijiste gato y tapete. Dos cosas que puedes tocar, una encima de la otra. Cansado es un sentimiento. Ahora hazle la misma pregunta a un modelo de lenguaje. No tiene una entrada de diccionario para "parecerse". No tiene una definición de "gato". Lo que tiene es una lista de números para cada palabra, y un cálculo que convierte dos de esas listas en una sola puntuación.
@@ -16,7 +21,7 @@ Tapete es 1, 0, 0: un paso sobre el primer eje y nada más. Cansado es 0, 0, 1: 
 
 Antes de seguir, una advertencia honesta. Nuestro gato tiene tres números, y los escogí a mano para que los dibujos quepan en la pantalla. Los vectores de palabras reales no se parecen en nada a eso. El artículo de word2vec, de 2013, probó vectores desde 20 dimensiones hasta 1,000. Los modelos de los que oyes hablar, BERT, GPT-2, usan 768 números por token.
 
-Y nadie escribe esos números a mano. Se aprenden del texto, con el proceso de entrenamiento que vamos a construir en los próximos diez episodios. Así que cada flecha que dibujo hoy es un apoyo didáctico. No existe una imagen de 768 dimensiones. La aritmética, eso sí, es exactamente la misma, solo que con listas más largas.
+Y nadie escribe esos números a mano. Se aprenden del texto, con el proceso de entrenamiento que vamos a construir en los próximos diez episodios [los episodios de entrenamiento ahora van del 7 al 19]. Así que cada flecha que dibujo hoy es un apoyo didáctico. No existe una imagen de 768 dimensiones. La aritmética, eso sí, es exactamente la misma, solo que con listas más largas.
 
 Parte 2: el producto punto. Toma dos vectores del mismo largo. Multiplica las entradas que se corresponden, primera con primera, segunda con segunda, tercera con tercera. Luego suma los resultados. Eso es todo. Escrito: a · b = Σᵢ aᵢ bᵢ.
 
@@ -26,7 +31,7 @@ Ahora gato y cansado. Cansado es 0, 0, 1. 1 × 0, 1 × 0, 0 × 1. Puros ceros. G
 
 Entonces, ¿qué significa ese número? Aquí está la versión geométrica de la misma fórmula. Si φ es el ángulo entre las dos flechas, entonces a · b = ‖a‖ ‖b‖ cos φ: el largo de a, por el largo de b, por el coseno de φ.
 
-Léelo como una proyección. Deja caer una flecha en línea recta sobre la otra. El producto punto es hasta dónde llega esa sombra a lo largo de la primera flecha, por el largo de la primera flecha. Y el signo te dice la relación. Si apuntan más o menos hacia el mismo lado: positivo. Perpendiculares: cero. Si apuntan en sentidos contrarios: negativo. Cuando lleguemos a la atención, en el episodio 17, esa sola frase es todo el mecanismo.
+Léelo como una proyección. Deja caer una flecha en línea recta sobre la otra. El producto punto es hasta dónde llega esa sombra a lo largo de la primera flecha, por el largo de la primera flecha. Y el signo te dice la relación. Si apuntan más o menos hacia el mismo lado: positivo. Perpendiculares: cero. Si apuntan en sentidos contrarios: negativo. Cuando lleguemos a la atención, en el episodio 17 [ahora el episodio 22], esa sola frase es todo el mecanismo.
 
 Esta es la imagen que tengo en la cabeza. Saca las dos flechas afuera, al mediodía. El sol está tan lejos que sus rayos llegan paralelos, así que cada punto cae en línea recta al suelo. Acuesta la primera flecha sobre el suelo. La segunda flecha proyecta una sombra sobre ella.
 

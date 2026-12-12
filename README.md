@@ -3,7 +3,16 @@
 </p>
 
 <p align="center">
-  <b>A free course on how LLMs actually work, from math to transformers, with a runnable notebook for every episode.</b>
+  <b>A free course on how LLMs actually work, from math to transformers, with a runnable notebook and an interactive playground for every episode.</b>
+</p>
+
+<p align="center">
+  <b>Who it is for:</b> anyone curious about LLMs. High-school algebra is enough. No GPU, no prior machine learning.
+</p>
+
+<p align="center">
+  <a href="https://kinvecta.github.io/how-llms-work/interactive/"><img src="docs/assets/playground-mission.gif" width="880" alt="Animation: the Episode 12 playground. A learner picks the wrong answer to 'Does the speed level off?', presses Lock in and run, and watches the ball reach the finish in 184 steps against the walker's 10,000. The page then shows the usual mistake: 'Many pick this because they remember top speed and picture it arriving quickly.'"></a>
+  <br><sub><i>A real playground mission (Episode 12). Predict, run, and a wrong answer explains the usual mistake. <a href="https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=6">Try this one</a> or <a href="https://kinvecta.github.io/how-llms-work/interactive/">open all 13 playgrounds</a>.</i></sub>
 </p>
 
 <p align="center">
@@ -14,25 +23,13 @@
   <a href="#start-here">start here</a> | <a href="#practice-and-play">practice</a> | <a href="#course">course</a> | <a href="#video-tutorials">videos</a> | <a href="#run-the-notebooks">notebooks</a> | <a href="#how-it-works">how it works</a> | <a href="docs/glossary.md">glossary</a> | <a href="#faq">FAQ</a> | <a href="es/README.md">español</a>
 </p>
 
-<br>
-
-<p align="center">
-  <a href="https://github.com/Kinvecta/how-llms-work/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Kinvecta/how-llms-work/actions/workflows/ci.yml/badge.svg"></a>
-  <a href="https://github.com/Kinvecta/how-llms-work/actions/workflows/security.yml"><img alt="Security" src="https://github.com/Kinvecta/how-llms-work/actions/workflows/security.yml/badge.svg"></a>
-  <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-green"></a>
-  <a href="LICENSE-CONTENT.md"><img alt="content CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey"></a>
-  <img alt="python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-blue">
-  <a href="https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
-</p>
-
 <p align="center">
   <a href="https://www.youtube.com/playlist?list=PLAw1yNagEJRM"><img alt="YouTube playlist" src="https://img.shields.io/badge/YouTube-playlist-red?logo=youtube&logoColor=white"></a>
-  <a href="https://youtu.be/rXTCgq-qoJA"><img alt="Series trailer" src="https://img.shields.io/badge/watch-trailer-red?logo=youtube&logoColor=white"></a>
-  <a href="#course"><img alt="20 companion notebooks" src="https://img.shields.io/badge/notebooks-20-F9AB00?logo=jupyter&logoColor=white"></a>
   <a href="course/"><img alt="35 episodes in 6 parts" src="https://img.shields.io/badge/course-35%20episodes%20%C2%B7%206%20parts-FFC400"></a>
-  <a href="docs/glossary.md"><img alt="Glossary and notation" src="https://img.shields.io/badge/glossary-%26%20notation-8FB4E8"></a>
-  <a href="https://github.com/Kinvecta/ai-training"><img alt="See also: Kinvecta AI Training" src="https://img.shields.io/badge/see%20also-AI%20Training-0A1A2F"></a>
-  <a href="https://github.com/Kinvecta/how-llms-work/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Kinvecta/how-llms-work?style=social"></a>
+  <a href="https://kinvecta.github.io/how-llms-work/interactive/"><img alt="13 playgrounds" src="https://img.shields.io/badge/playgrounds-13-8FB4E8"></a>
+  <a href="https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb"><img alt="Open in Colab" src="https://colab.research.google.com/assets/colab-badge.svg"></a>
+  <a href="LICENSE"><img alt="code license MIT" src="https://img.shields.io/badge/code-MIT-green"></a>
+  <a href="LICENSE-CONTENT.md"><img alt="content CC BY 4.0" src="https://img.shields.io/badge/content-CC%20BY%204.0-lightgrey"></a>
 </p>
 
 > [!NOTE]
@@ -129,8 +126,10 @@ Watching is not learning. Each published episode comes with things to do.
 | | What it is | Where |
 |---|---|---|
 | **Not sure where to start?** | Thirteen one-minute checks and three ready-made paths | [Start where you are](docs/start-where-you-are.md) |
-| **Worksheets** | 7 or 8 pencil-and-paper problems per episode, with new numbers, a predict-first problem, a spot-the-mistake problem and full worked answers | `worksheet.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/worksheet.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/worksheet.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/worksheet.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/worksheet.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/worksheet.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/worksheet.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/worksheet.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/worksheet.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/worksheet.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/worksheet.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/worksheet.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/worksheet.md) · [13](Episode%2013%20-%20Generalization/worksheet.md) |
+| **Worksheets** | A worked Problem 0, then 9 or 10 pencil-and-paper problems per episode (core and stretch), each with a hint, new numbers, a predict-first problem, a spot-the-mistake problem and full worked answers | `worksheet.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/worksheet.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/worksheet.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/worksheet.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/worksheet.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/worksheet.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/worksheet.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/worksheet.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/worksheet.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/worksheet.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/worksheet.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/worksheet.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/worksheet.md) · [13](Episode%2013%20-%20Generalization/worksheet.md) |
 | **One-page summaries** | The big idea, the rule, the worked example and the mistake to avoid, on one page | `summary.md` in each episode folder: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/summary.md) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/summary.md) · [3](Episode%2003%20-%20Matrices%20as%20Machines/summary.md) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/summary.md) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/summary.md) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/summary.md) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/summary.md) · [8](Episode%2008%20-%20Maximum%20Likelihood/summary.md) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/summary.md) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/summary.md) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/summary.md) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/summary.md) · [13](Episode%2013%20-%20Generalization/summary.md) |
+| **Review sheets** | Mixed worksheet-style review across a whole part, with answers | [Part I](docs/review-part-1.md) · [Part II](docs/review-part-2.md) |
+| **Sources** | Every source the course cites, one ID each, the same in every episode | [Course source list](docs/sources.md) |
 | **Interactive playgrounds** | One per episode, inside its folder: guided missions where you predict, then drag, slide or run to check, with the arithmetic shown live. Wrong answers explain the usual mistake, a new version lets you try again, and any setup can be shared as a link. Your stars, a spaced review deck and a Part I final challenge live on the hub. Nothing leaves your browser; works on a phone | [Open all 13](https://kinvecta.github.io/how-llms-work/interactive/) · play episode [1](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html) · [2](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html) · [3](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html) · [4](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html) · [5](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html) · [6](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html) · [7](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html) · [8](https://kinvecta.github.io/how-llms-work/episodes/08/playground.html) · [9](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html) · [10](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html) · [11](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html) · [12](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html) · [13](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html) |
 | **Read it on the web** | The whole course as a phone-friendly site, one clean link per episode | [kinvecta.github.io/how-llms-work](https://kinvecta.github.io/how-llms-work/) |
 | **En español** | Tráiler y episodios 1 a 6 en español de México: videos, páginas y transcripciones | [Edición en español](es/README.md) · [lista de reproducción](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug) |
@@ -251,135 +250,9 @@ Every row is reproduced, and asserted, in the [Episode 1 notebook](Episode%2001%
 
 ## video tutorials
 
-Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM). New episodes are added as they are released.
+Watch in order in the [YouTube playlist](https://www.youtube.com/playlist?list=PLAw1yNagEJRM). New episodes are added as they are released. [Episode 1](https://youtu.be/ZJ4BbrnXBRo) (12:20) is the place to start, and the [series trailer](https://youtu.be/rXTCgq-qoJA) (3:54) shows the plan for all six parts.
 
-<table>
-<tr>
-<td width="40%"><a href="https://youtu.be/ZJ4BbrnXBRo"><img src="Episode%2001%20-%20What%20an%20LLM%20Really%20Is/thumbnail.png" width="100%" alt="Watch Episode 1: What an LLM Really Is"></a></td>
-<td width="60%" valign="top">
-<b><a href="https://youtu.be/ZJ4BbrnXBRo">Episode 1 · What an LLM Really Is</a></b><br>
-<sub><b>Length:</b> 12:20 · <b>Part I:</b> Foundations · <a href="Episode%2001%20-%20What%20an%20LLM%20Really%20Is/">Materials&nbsp;→</a></sub>
-<p>I gave a small language model five words, "The cat sat on the", and it returned a probability for every possible next token. "Mat" came in at rank 31. We open the box: learned parameters, the one function an LLM computes, the loop that turns a distribution into text, how the dials get set, and what the evidence says about memorization, internal representations and understanding.</p>
-<p><b>The idea to keep:</b> <i>An LLM is a function from the text so far to a probability for every next token. Prediction is the objective; capability is what the objective rewards.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/onxRHQlY-TI"><img src="Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/thumbnail.png" width="100%" alt="Watch Episode 2: Numbers as Geometry: Vectors"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/onxRHQlY-TI">Episode 2 · Numbers as Geometry: Vectors</a></b><br>
-<sub><b>Length:</b> 13:05 · <b>Part I:</b> Foundations · <a href="Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/">Materials&nbsp;→</a></sub>
-<p>Three words: cat, mat, tired. Which two are more alike? A model can't look it up; it has a list of numbers for every word and one calculation. We do that calculation by hand: the dot product, the norm, cosine similarity and the scaling test that shows why we divide, then the two places it misleads you, the king − man + woman result and the "close means similar" myth.</p>
-<p><b>The idea to keep:</b> <i>Cosine similarity keeps direction and drops length. It is a measuring stick, and a few large coordinates can bend it.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/RwVAxe58lqE"><img src="Episode%2003%20-%20Matrices%20as%20Machines/thumbnail.png" width="100%" alt="Watch Episode 3: Matrices as Machines"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/RwVAxe58lqE">Episode 3 · Matrices as Machines</a></b><br>
-<sub><b>Length:</b> 15:11 · <b>Part I:</b> Foundations · <a href="Episode%2003%20-%20Matrices%20as%20Machines/">Materials&nbsp;→</a></sub>
-<p>Four numbers in a square move every point in the plane at once; lines stay lines and the origin stays put. That square is a matrix, and every layer of every transformer is one. We multiply matrices by hand, all four entries, learn the shape rule, write h = Wu + β, push a whole sentence through a layer in one product, and watch two linear layers collapse into one.</p>
-<p><b>The idea to keep:</b> <i>A matrix is a rule that moves vectors; its columns say where the basis arrows land. A stack of linear maps is still one linear map.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/WAzPH6pRwUc"><img src="Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/thumbnail.png" width="100%" alt="Watch Episode 4: Probability, Entropy and Perplexity"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/WAzPH6pRwUc">Episode 4 · Probability, Entropy and Perplexity</a></b><br>
-<sub><b>Length:</b> 18:33 · <b>Part I:</b> Foundations · <a href="Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/">Materials&nbsp;→</a> · <a href="https://youtu.be/0p3KPutSE9c">48&nbsp;s Short</a></sub>
-<p>Two models finish "The cat sat on the…": one hedges, one is 97% sure. Which is more sure, and by how much? We turn that into a number, by hand: the chain rule with GPT-2's real probabilities, softmax with every exponential written out, entropy term by term for three models, and perplexity for one token, two tokens and a whole sentence (48). Then the myth: 97% sure can still mean a perplexity of 100.</p>
-<p><b>The idea to keep:</b> <i>Entropy measures how spread out a prediction is; perplexity measures how surprised the model was by what actually happened. Confident is not correct.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/gYxNFd3bLk8"><img src="Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/thumbnail.png" width="100%" alt="Watch Episode 5: Derivatives and the Chain Rule"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/gYxNFd3bLk8">Episode 5 · Calculus for Learning, Part 1: Derivatives and the Chain Rule</a></b><br>
-<sub><b>Length:</b> 13:09 · <b>Part I:</b> Foundations · <a href="Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/">Materials&nbsp;→</a> · <a href="https://youtu.be/VlrSOMDDYk0">41&nbsp;s Short</a></sub>
-<p>A hiker in fog can only feel the slope under her boots, and that is how a model learns. We find a slope the slow way (7, 6.1, 6.01), prove in three lines why z² has slope 2z, then run the calculus chain rule through a real softmax, with the quotient rule written out term by term: p(1 − p) = 0.21, and mat's surprisal falls at −0.70 per unit of score.</p>
-<p><b>The idea to keep:</b> <i>A derivative is a rate of change at one point; the chain rule multiplies the effects along a chain. The slope is a local guide, not a promise for big steps.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/5emurxC67Mw"><img src="Episode%2006%20-%20The%20Gradient%20and%20the%20Step/thumbnail.png" width="100%" alt="Watch Episode 6: The Gradient and the Step"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/5emurxC67Mw">Episode 6 · Calculus for Learning, Part 2: The Gradient and the Step</a></b><br>
-<sub><b>Length:</b> 11:31 · <b>Part I:</b> Foundations · <a href="Episode%2006%20-%20The%20Gradient%20and%20the%20Step/">Materials&nbsp;→</a> · <a href="https://youtu.be/QMFLrOGVr0o">47&nbsp;s Short</a></sub>
-<p>One step straight downhill, and you land at height 19, higher than you started. We build a gradient by hand, test slopes in three directions to see why it points steepest uphill, take a small step (3 → 1.36) and a greedy one (3 → 19), and derive 3 − 20η + 36η² to find the limit (0.556) and the best step (0.278). Then the myth: the gradient does not point to the bottom.</p>
-<p><b>The idea to keep:</b> <i>The gradient tells you which way is down from here, not where the bottom is, and a step only goes down if it is small compared with the curvature.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/ia7aFhn_20k"><img src="Episode%2007%20-%20The%20Loss%2C%20by%20Hand/thumbnail.png" width="100%" alt="Watch Episode 7: The Loss, by Hand"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/ia7aFhn_20k">Episode 7 · What Learning Means, Part 1: The Loss, by Hand</a></b><br>
-<sub><b>Length:</b> 11:21 · <b>Part II:</b> How Machines Learn · <a href="Episode%2007%20-%20The%20Loss%2C%20by%20Hand/">Materials&nbsp;→</a> · <a href="https://youtu.be/qzDae9gvggc">48&nbsp;s Short</a></sub>
-<p>Three dots, two lines: one hits two dots and misses the third by one, the other misses all three by a little. Which is better? We work the mean squared error of both by hand (1/3 and 1/18, six times smaller), then the loss for words: cross-entropy against a one-hot target collapses to one term, −ln 0.30 = 1.204 nats from ln 3 − ln 10, and two words average to 0.857 nats, perplexity ≈ 2.36. Then the myth: a model that is right can still pay.</p>
-<p><b>The idea to keep:</b> <i>Learning means turning the knobs θ to make one number small: the loss, a mean of penalties over N terms. It is not a count of wrong answers.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/u1bSbpKfF6g"><img src="Episode%2008%20-%20Maximum%20Likelihood/thumbnail.png" width="100%" alt="Watch Episode 8: Maximum Likelihood, by Hand"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/u1bSbpKfF6g">Episode 8 · What Learning Means, Part 2: Maximum Likelihood, by Hand</a></b><br>
-<sub><b>Length:</b> 10:36 · <b>Part II:</b> How Machines Learn · <a href="Episode%2008%20-%20Maximum%20Likelihood/">Materials&nbsp;→</a> · <a href="https://youtu.be/nXAHA0oHIo4">48&nbsp;s Short</a></sub>
-<p>Multiply Episode 7's two probabilities, 0.30 × 0.60 = 0.18, take minus the log and divide by two: 0.857, exactly the loss we got by averaging surprisals. Two roads, one number. We work the likelihood by the chain rule (model 2's 0.20 beats 0.18, and its loss is lower), see why a computer can't just multiply (0.5¹⁰⁷⁵ rounds to zero), take the four moves from likelihood to loss, and find the square in squared error inside the bell curve: with τ = 1, line A totals 3.257 and line B 2.840, so the most likely line is the least-squares line.</p>
-<p><b>The idea to keep:</b> <i>Squared error and cross-entropy are one idea, maximum likelihood, wearing two outfits. The loss is minus the log likelihood, divided by N.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/9H0EDfR4wFo"><img src="Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/thumbnail.png" width="100%" alt="Watch Episode 9: Gradient Descent, Part 1: The Learning Rate, by Hand"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/9H0EDfR4wFo">Episode 9 · Gradient Descent, Part 1: The Learning Rate, by Hand</a></b><br>
-<sub><b>Length:</b> 16:44 · <b>Part II:</b> How Machines Learn · <a href="Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/">Materials&nbsp;→</a> · <a href="https://youtu.be/xgkeDlXSpdU">49&nbsp;s Short</a></sub>
-<p>Three hikers on the same foggy hill feel the same slope and walk the same way; only the stride differs. We repeat Episode 6's step by hand: the update rule read piece by piece, a valley where every step multiplies the distance from the bottom by 1 − 2ηκ, six learning rates that slide in, land in one step, hop, bounce and blow up (228 steps at η = 0.01, 7 at 0.25, 1 at 0.5), and Episode 6's bowl, where the steepest direction sets the limit (0.5) and the best step to repeat is 1/3, not 0.278. Then the myth: a smaller learning rate is not always safer.</p>
-<p><b>The idea to keep:</b> <i>Every step multiplies the distance from the bottom by a factor; gradient descent settles only when every factor is smaller than 1 in size, so the steepest direction sets the limit on the learning rate.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/775cpR2pelw"><img src="Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/thumbnail.png" width="100%" alt="Watch Episode 10: Gradient Descent, Part 2: Mean vs Sum, and Mini-batches"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/775cpR2pelw">Episode 10 · Gradient Descent, Part 2: Mean vs Sum, and Mini-batches</a></b><br>
-<sub><b>Length:</b> 17:47 · <b>Part II:</b> How Machines Learn · <a href="Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/">Materials&nbsp;→</a> · <a href="https://youtu.be/ADgzE4Fm898">52&nbsp;s Short</a></sub>
-<p>Take Episode 7's three dots and one step of gradient descent with a step size of 0.1: the loss falls from 1/3 to about 0.133. Add the penalties instead of averaging them, and the same step sends the loss to 1.2, then 5.95, then 31.7. We work the gradient one dot at a time ((0, 0), (0, 0) and (6, 2): mean (2, 2/3), sum (6, 2)), see why adding makes the valley N times as steep (safe limit about 0.18 for the mean, about 0.06 for the sum), and then taste the stew by the spoonful: a mini-batch is usually off on any one draw and right on average, and its variance falls like 1/batch size (8, 4, 1) while the typical miss shrinks more slowly. With pauses to predict each answer first.</p>
-<p><b>The idea to keep:</b> <i>The slope of an average is the average of the slopes. A sum is N times steeper, so its safe step is N times smaller; a random handful points the right way on average, with noise you can measure.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/eEh0VeqEbX4"><img src="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/thumbnail.png" width="100%" alt="Watch Episode 11: Where Gradient Descent Gets Stuck"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/eEh0VeqEbX4">Episode 11 · Where Gradient Descent Gets Stuck</a></b><br>
-<sub><b>Length:</b> 21:52 · <b>Part II:</b> How Machines Learn · <a href="Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/">Materials&nbsp;→</a> · <a href="https://youtu.be/DWxaOB4jf2k">52&nbsp;s Short</a></sub>
-<p>A loss curve falls from 1 to almost exactly zero and then sits flat for eight steps. Finished? No: by step 18 it has dropped through the floor. It was balanced on a ridge. We work three places where gradient descent looks finished and isn't. On the saddle z₁² − z₂², every step halves one knob and multiplies the other by 1.5, and no learning rate is small enough to stay on the ridge. On a flat stretch with slope 0.001, a distance of 1 takes 10,000 steps. On a curve with two valleys, level at −2, 0 and 1 with heights 0, 32 and 27, a start at 0.5 ends at loss 27 and a start at −0.5 ends at loss 0. Then what mini-batch noise does about it (a nudge, not a cure), and the myth that gradient descent always reaches the best answer. With eleven pauses to predict each answer first.</p>
-<p><b>The idea to keep:</b> <i>Gradient descent stops wherever the slope is zero, and that is not always the bottom. A flat loss curve says the steps have stopped helping, not why; and with two valleys, the start decides the ending.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/NdmZ15SWEsU"><img src="Episode%2012%20-%20Momentum%2C%20by%20Hand/thumbnail.png" width="100%" alt="Watch Episode 12: Momentum, by Hand"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/NdmZ15SWEsU">Episode 12 · Momentum, by Hand</a></b><br>
-<sub><b>Length:</b> 20:04 · <b>Part II:</b> How Machines Learn · <a href="Episode%2012%20-%20Momentum%2C%20by%20Hand/">Materials&nbsp;→</a> · <a href="https://youtu.be/pBH-ymomNUA">52&nbsp;s Short</a></sub>
-<p>Last episode's walker needed 10,000 steps to cross a flat stretch. Same slope, same learning rate, one extra line in the rule, and it takes 1,009. The extra line is memory: keep part of the last step, then add the usual one. We build it by hand. On the flat stretch the speed goes 1, 1.9, 2.71 and levels off at ten times the walker's step. In a valley the ball reaches the bottom first and coasts straight past, and with γ = 0.9 it overshoots almost as far as it started. On Episode 9's stretched bowl it calms the steep knob and speeds up the gentle one: 51 steps against the walker's best 116. On Episode 11's saddle it needs 11 steps instead of 18, but on the exact ridge it has nothing to keep. And on the two valleys it rolls into the deep valley from one side, and right out of it from the other. With eight pauses to predict each answer first.</p>
-<p><b>The idea to keep:</b> <i>Momentum keeps part of the last step: v ← γ·v + η × slope, then z ← z − v. A steady push builds up speed and a push that keeps flipping is calmed, but it can't leave an exact ridge or pick the better valley, and the right γ depends on the ground.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/PQ_nZeg30SM"><img src="Episode%2013%20-%20Generalization/thumbnail.png" width="100%" alt="Watch Episode 13: Generalization"></a></td>
-<td valign="top">
-<b><a href="https://youtu.be/PQ_nZeg30SM">Episode 13 · Generalization: Overfitting, Validation, Regularization</a></b><br>
-<sub><b>Length:</b> 20:33 · <b>Part II:</b> How Machines Learn · <a href="Episode%2013%20-%20Generalization/">Materials&nbsp;→</a> · <a href="https://youtu.be/31u9k0hCwSY">Short</a></sub>
-<p>Ten training steps on one sentence that ends in "mat" take the training loss from 1.204 to 0.016. On twenty new sentences, the loss goes up, from 1.335 to 3.624. The model didn't learn the language; it learned one sentence by heart. We work out, by hand, what does count. The held-out loss for the learner and the memorizer, one count at a time. Episode 7's three dots, where a curve hits every dot, training loss 0, and still misses a new dot by 3 while line B misses by 4/3: overfitting, and its opposite, underfitting. Then three sets of data (the homework, the practice exam and the final exam), why choosing with a set makes its score flatter the winner, early stopping read off a validation log (keep step 3), and a charge on big knobs that moves the bottom to 2 ÷ (1 + λ). With four pauses to predict first, and two checks.</p>
-<p><b>The idea to keep:</b> <i>A low training loss, on its own, proves very little. Judge a model on data it has never seen: training turns the knobs, validation makes the choices, and test is read once, at the end.</i></p>
-</td>
-</tr>
-<tr>
-<td width="40%"><a href="https://youtu.be/rXTCgq-qoJA"><img src="docs/assets/trailer-thumbnail.png" width="100%" alt="Watch the series trailer"></a></td>
-<td width="60%" valign="top">
-<b><a href="https://youtu.be/rXTCgq-qoJA">Series trailer · From Math to Transformers</a></b><br>
-<sub><b>Length:</b> 3:54 · the plan for all six parts</sub>
-<p>A four-minute tour of the whole series, set to an original song: next-token prediction, vectors, softmax, gradient descent, backpropagation, attention and the transformer, with one running sentence through it all.</p>
-</td>
-</tr>
-</table>
+Each episode has a card with its thumbnail, what it covers and the idea to keep: see [Watch the episodes](course/README.md#watch-the-episodes) in the syllabus, or the table in [course](#course) above.
 
 ## run the notebooks
 
@@ -476,7 +349,7 @@ Yes, and it is disclosed on every video. The episodes are narrated in Mark's own
 
 ## built with this course
 
-Used the series in a class, a study group, or to build something? Share it in [Discussions → Show and tell](https://github.com/Kinvecta/how-llms-work/discussions/categories/show-and-tell). Please don't post secrets or anyone's personal data. The repository isn't actively maintained, so posts are read on a best-effort basis.
+Used the series in a class, a study group, or to build something? Share it in [Discussions → Show and tell](https://github.com/Kinvecta/how-llms-work/discussions/categories/show-and-tell). Please don't post secrets or anyone's personal data.
 
 ## more from Kinvecta
 
@@ -492,16 +365,15 @@ Used the series in a class, a study group, or to build something? Share it in [D
 | `Episode NN - Title/`, one folder per released episode: [1](Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) · [2](Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/) · [3](Episode%2003%20-%20Matrices%20as%20Machines/) · [4](Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) · [5](Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) · [6](Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) · [7](Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) · [8](Episode%2008%20-%20Maximum%20Likelihood/) · [9](Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) · [10](Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) · [11](Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) · [12](Episode%2012%20-%20Momentum%2C%20by%20Hand/) · [13](Episode%2013%20-%20Generalization/) | The episode page (`README.md`), slides (`slides.pdf`), transcript, research brief with sources (`research-brief.md`), thumbnail and the companion notebook (`notebook.ipynb`) |
 | [`notebooks/`](notebooks/) | Companion notebooks for Episodes 14–20, ready ahead of their videos |
 | [`course/`](course/) | Syllabus: all 35 episodes, six parts, outcomes |
-| [`docs/`](docs/) | [Glossary and notation](docs/glossary.md) for Episodes 1–13, and the README's images |
-| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts, and `check_links.py`, which checks that every relative link points at a real file; `build_site.py` and `build_handouts.py`, which build the course website and the printable worksheet PDFs; `make_releases.sh`, which creates one GitHub release per episode |
-| [`docs/`](docs/) | The glossary, [start where you are](docs/start-where-you-are.md), the [community guide](docs/community.md), [release notes](docs/releases/), and the [playground hub](docs/interactive/) (each playground lives in its episode folder) |
+| [`tools/`](tools/) | `check_notebooks.py`, which runs every notebook and its asserts; `check_links.py`, which checks that every relative link points at a real file; `check_worksheets.py`, which recomputes every worksheet answer; `check_sources.py`, which checks the source IDs against [docs/sources.md](docs/sources.md); `build_site.py` and `build_handouts.py`, which build the course website and the printable worksheet PDFs; `make_releases.sh`, which creates one GitHub release per episode |
+| [`docs/`](docs/) | The [glossary and notation](docs/glossary.md) (Episodes 1–13), [start where you are](docs/start-where-you-are.md), the [community guide](docs/community.md), the [course source list](docs/sources.md), the worksheet review sheets for [Part I](docs/review-part-1.md) and [Part II](docs/review-part-2.md), [release notes](docs/releases/), the [playground hub](docs/interactive/) (each playground lives in its episode folder), and the README's images |
 | [`es/`](es/) | The Spanish edition: episode pages, transcripts and glossary for the trailer and Episodes 1 to 6 |
 | [`requirements.txt`](requirements.txt) | Pinned versions of everything the notebooks import |
-| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`SECURITY.md`](SECURITY.md), [`CITATION.cff`](CITATION.cff) | How to report an error, how to report a vulnerability, how to cite the course |
+| [`CONTRIBUTING.md`](CONTRIBUTING.md), [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md), [`SECURITY.md`](SECURITY.md), [`CITATION.cff`](CITATION.cff) | How to report an error, how we treat each other, how to report a vulnerability, how to cite the course |
 
 ## contributing
 
-The repository is not actively maintained, so there is no roadmap and pull requests may not get a response. If you find a wrong number, equation or claim, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose). To change or extend the material, fork the repository; the content license (CC BY 4.0) and the code license (MIT) both allow it with attribution. Details in [CONTRIBUTING.md](CONTRIBUTING.md). To cite the course, use [CITATION.cff](CITATION.cff) or the "Cite this repository" button on GitHub.
+There is no roadmap, and pull requests are limited to fixes (typos, broken links, wrong numbers). If you find a wrong number, equation or claim, open a [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose). To change or extend the material, fork the repository; the content license (CC BY 4.0) and the code license (MIT) both allow it with attribution. Details in [CONTRIBUTING.md](CONTRIBUTING.md). To cite the course, use [CITATION.cff](CITATION.cff) or the "Cite this repository" button on GitHub.
 
 ## star history
 
@@ -514,14 +386,21 @@ The repository is not actively maintained, so there is no roadmap and pull reque
 
 ## maintenance and security
 
-This repository accompanies the videos. Episodes are added as they are released, but it is **not actively maintained** beyond that:
+Maintained by one person alongside the videos: new episodes come out regularly, issues are read and triaged, and pull requests are limited to fixes (typos, broken links, wrong numbers).
 
 - **Content can go stale.** Research findings, model names and benchmark numbers reflect the time of recording. Each research brief lists its sources so you can check them.
-- **Dependencies can go stale.** `requirements.txt` pins the versions the notebooks were checked with. They are not kept current and may come to include published vulnerabilities. Update them and run your own scans (for example `pip-audit`) before you reuse the code.
-- **Pull requests and issues may not get a response.** Fork the repository if you need changes.
+- **Dependencies can go stale.** `requirements.txt` pins the versions the notebooks were checked with. Dependabot raises update pull requests, but check the versions and run your own scans (for example `pip-audit`) before you reuse the code.
 - **The notebooks download public model weights** from the Hugging Face Hub. Load weights only from sources you trust.
 
-Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks once a week and on demand), a check of every relative link, a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
+<p>
+  <a href="https://github.com/Kinvecta/how-llms-work/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Kinvecta/how-llms-work/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/Kinvecta/how-llms-work/actions/workflows/security.yml"><img alt="Security" src="https://github.com/Kinvecta/how-llms-work/actions/workflows/security.yml/badge.svg"></a>
+  <img alt="python 3.12 | 3.13" src="https://img.shields.io/badge/python-3.12%20%7C%203.13-blue">
+  <a href="https://github.com/Kinvecta/ai-training"><img alt="See also: Kinvecta AI Training" src="https://img.shields.io/badge/see%20also-AI%20Training-0A1A2F"></a>
+  <a href="https://github.com/Kinvecta/how-llms-work/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/Kinvecta/how-llms-work?style=social"></a>
+</p>
+
+Automated checks run on GitHub Actions: the notebooks on Python 3.12 and 3.13 (the model-download notebooks once a week and on demand), a check of every relative link, a recomputation of every worksheet answer, a check of the source registry, a secret scan of the full history (Gitleaks), a dependency audit (`pip-audit`), CodeQL code scanning, and Dependabot alerts. Passing checks lower the risk but do not prove the code is secure. To report a vulnerability, see [SECURITY.md](SECURITY.md).
 
 ## license
 

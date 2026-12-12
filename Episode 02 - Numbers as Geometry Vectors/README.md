@@ -1,6 +1,6 @@
 # Episode 2 · Numbers as Geometry: Vectors
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/onxRHQlY-TI) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors%20-%20transcript.txt)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/onxRHQlY-TI) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt)
 
 <a href="https://youtu.be/onxRHQlY-TI"><img src="thumbnail.png" width="560" alt="Watch Episode 2: Numbers as Geometry: Vectors"></a>
 
@@ -16,13 +16,48 @@
 
 Three words: cat, mat, tired. Which two are more alike? You can answer that. A language model can't look it up: it has a list of numbers for every word and one calculation that turns two lists into a single score. Episode 2 does that calculation by hand, says exactly what it measures, and shows the two places where it quietly misleads you.
 
+## Before you watch
+
+> **You will need:** [Episode 1](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) (what a model hands back at each step) and school arithmetic: squares and square roots. Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (19 chapters)</summary>
+
+- [0:00](https://youtu.be/onxRHQlY-TI?t=0) Intro, then: cat, mat, tired
+- [0:44](https://youtu.be/onxRHQlY-TI?t=44) Four parts
+- [1:16](https://youtu.be/onxRHQlY-TI?t=76) A vector: a list, a point, an arrow
+- [2:03](https://youtu.be/onxRHQlY-TI?t=123) One honest warning: real vectors are long
+- [2:42](https://youtu.be/onxRHQlY-TI?t=162) The dot product, by hand · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=2)
+- [3:24](https://youtu.be/onxRHQlY-TI?t=204) What the number means: length × length × cos φ · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=6)
+- [4:00](https://youtu.be/onxRHQlY-TI?t=240) Shadows at noon: the sun test · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=3)
+- [4:40](https://youtu.be/onxRHQlY-TI?t=280) The norm · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=1)
+- [5:11](https://youtu.be/onxRHQlY-TI?t=311) Cosine similarity · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=1)
+- [5:58](https://youtu.be/onxRHQlY-TI?t=358) The scaling test · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=3)
+- [6:57](https://youtu.be/onxRHQlY-TI?t=417) What the lab says
+- [7:39](https://youtu.be/onxRHQlY-TI?t=459) Similar contexts, similar vectors (Harris, 1954)
+- [8:22](https://youtu.be/onxRHQlY-TI?t=502) king − man + woman ≈ queen
+- [9:04](https://youtu.be/onxRHQlY-TI?t=544) The fine print
+- [9:45](https://youtu.be/onxRHQlY-TI?t=585) Myth check: random words, rogue dimensions · [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
+- [10:39](https://youtu.be/onxRHQlY-TI?t=639) Recap
+- [11:18](https://youtu.be/onxRHQlY-TI?t=678) One question, and the answer
+- [12:05](https://youtu.be/onxRHQlY-TI?t=725) Try this week
+- [12:36](https://youtu.be/onxRHQlY-TI?t=756) Next: matrices as machines
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## What you'll learn
 
 - What a vector is, and what its dimension d counts: a list, a point, an arrow
 - The dot product, a · b = Σᵢ aᵢbᵢ, and its geometric reading a · b = ‖a‖ ‖b‖ cos φ
 - The norm, ‖a‖ = √(a · a)
 - Cosine similarity, cos φ = a · b / (‖a‖ ‖b‖), and the scaling test that shows why we divide
-- Where learned vectors come from: the distributional hypothesis (Harris, 1954)
+- Where learned vectors come from: the distributional hypothesis (proposed by Harris, 1954; stated in this wording by Turney and Pantel, 2010)
 - king − man + woman ≈ queen (Mikolov, Yih and Zweig, 2013), and two critiques of the test
 - Why cosine can read two random words as nearly identical in GPT-2 (Ethayarajh, 2019; Timkey and van Schijndel, 2021)
 
@@ -71,38 +106,9 @@ Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=
 | Angle, φ | The angle between two vectors (θ is reserved for model parameters) |
 | Cosine similarity, cos φ | a · b / (‖a‖ ‖b‖): between −1 and 1, independent of length |
 | Projection | How far one vector reaches along another; the "shadow" in the sun picture |
-| Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings (Harris, 1954) |
+| Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings (Turney and Pantel's wording of the idea Harris proposed in 1954) |
 | Vector offset | The analogy method: woman − man + king, then the word with the highest cosine |
 | Rogue dimensions | A few coordinates so large that they dominate cosine similarity (Timkey and van Schijndel, 2021) |
-
-## Chapters
-
-<details>
-<summary>19 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/onxRHQlY-TI?t=0) Intro, then: cat, mat, tired
-- [0:44](https://youtu.be/onxRHQlY-TI?t=44) Four parts
-- [1:16](https://youtu.be/onxRHQlY-TI?t=76) A vector: a list, a point, an arrow
-- [2:03](https://youtu.be/onxRHQlY-TI?t=123) One honest warning: real vectors are long
-- [2:42](https://youtu.be/onxRHQlY-TI?t=162) The dot product, by hand
-- [3:24](https://youtu.be/onxRHQlY-TI?t=204) What the number means: length × length × cos φ
-- [4:00](https://youtu.be/onxRHQlY-TI?t=240) Shadows at noon: the sun test
-- [4:40](https://youtu.be/onxRHQlY-TI?t=280) The norm
-- [5:11](https://youtu.be/onxRHQlY-TI?t=311) Cosine similarity
-- [5:58](https://youtu.be/onxRHQlY-TI?t=358) The scaling test
-- [6:57](https://youtu.be/onxRHQlY-TI?t=417) What the lab says
-- [7:39](https://youtu.be/onxRHQlY-TI?t=459) Similar contexts, similar vectors (Harris, 1954)
-- [8:22](https://youtu.be/onxRHQlY-TI?t=502) king − man + woman ≈ queen
-- [9:04](https://youtu.be/onxRHQlY-TI?t=544) The fine print
-- [9:45](https://youtu.be/onxRHQlY-TI?t=585) Myth check: random words, rogue dimensions
-- [10:39](https://youtu.be/onxRHQlY-TI?t=639) Recap
-- [11:18](https://youtu.be/onxRHQlY-TI?t=678) One question, and the answer
-- [12:05](https://youtu.be/onxRHQlY-TI?t=725) Try this week
-- [12:36](https://youtu.be/onxRHQlY-TI?t=756) Next: matrices as machines
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
 
 ## Run the notebook
 
@@ -156,13 +162,63 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"Cat and tired feel related, so their angle is 0°."** An angle of 0° needs arrows that point the same way. cat = (1, 1, 0) and tired = (0, 0, 1) share no axis, so cat · tired = 0 and the angle is 90°. [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=2)
+2. **"If cat gets longer, it matches mat better."** Only the dot product changes: with cat′ = (3, 3, 0) it goes from 1 to 3. The cosine keeps just the direction and stays at about 0.71. [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=4)
+3. **"A cosine of 0.9996 means two words mean almost the same."** A cosine gets close to 1 whenever one big coordinate swamps the rest: x = (100, 1, −1) and y = (100, −1, 1) give 9,998 ÷ 10,002. A high score is a lead to check, not proof. [Try it](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- 3Blue1Brown, "Dot products and duality," *Essence of linear algebra* (2016)
-- Mikolov, Chen, Corrado and Dean, "Efficient Estimation of Word Representations in Vector Space" (2013)
-- Mikolov, Yih and Zweig, "Linguistic Regularities in Continuous Space Word Representations" (NAACL 2013)
-- Timkey and van Schijndel, "All Bark and No Bite: Rogue Dimensions in Transformer Language Models" (2021)
+**Start here (beginner)**
+
+- 3Blue1Brown, ["Dot products and duality"](https://www.3blue1brown.com/lessons/dot-products), *Essence of linear algebra* (2016).
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): see a token's vector inside GPT-2 small.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 2](https://www.deeplearningbook.org/contents/linear_algebra.html) (linear algebra: vectors, norms, the dot product).
+- Jurafsky and Martin, [*Speech and Language Processing*, 3rd edition draft](https://web.stanford.edu/~jurafsky/slp3/): the chapter on vector semantics and embeddings (cosine similarity).
+
+**The papers**
+
+- Harris, "Distributional Structure", *Word* 10 (1954), [doi:10.1080/00437956.1954.11659520](https://doi.org/10.1080/00437956.1954.11659520).
+- Mikolov, Yih and Zweig, ["Linguistic Regularities in Continuous Space Word Representations"](https://aclanthology.org/N13-1090/), NAACL 2013.
+- Ethayarajh, ["How Contextual are Contextualized Word Representations?"](https://arxiv.org/abs/1909.00512), arXiv:1909.00512.
+- Timkey and van Schijndel, ["All Bark and No Bite: Rogue Dimensions in Transformer Language Models Obscure Representational Quality"](https://arxiv.org/abs/2109.04404), arXiv:2109.04404.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 2".
+
+## Corrections
+
+- Numbering: the video says attention comes in "episode seventeen". It is now Episode 22, and the training it says takes "the next ten episodes" now runs from Episode 7 to Episode 19. The [transcript](transcript/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors%20-%20transcript.txt) carries notes.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 2: Numbers as Geometry: Vectors. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/onxRHQlY-TI
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep02,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 2: Numbers as Geometry: Vectors},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/onxRHQlY-TI}
+}
+```
+
+</details>
 
 ---
 

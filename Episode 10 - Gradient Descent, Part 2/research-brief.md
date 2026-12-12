@@ -2,7 +2,7 @@
 
 **Series:** How Large Language Models Work: From Math to Transformers
 **Runtime:** 17:47
-**Companion:** Colab notebook "Episode 10 - Gradient Descent, Part 2" (the experiment on line A, mean against sum; the per-dot gradients and both steps with exact fractions; the curvature of the mean loss, the safe limits 2/λmax, a sweep of η and the rule "η on the sum = N × η on the mean"; check 1; mini-batch draws, with every mini-batch of one, two and eight listed; sampling with and without replacement; 100× the examples; line B and mini-batch steps at the bottom with a fixed and a shrinking η; check 2; every number asserted).
+**Companion:** Colab notebook "Episode 10 - Gradient Descent, Part 2" (the experiment on line A, mean against sum; the per-dot gradients and both steps with exact fractions; the curvature of the mean loss, the safe limits 2/c_max, a sweep of η and the rule "η on the sum = N × η on the mean"; check 1; mini-batch draws, with every mini-batch of one, two and eight listed; sampling with and without replacement; 100× the examples; line B and mini-batch steps at the bottom with a fixed and a shrinking η; check 2; every number asserted).
 
 > **Note.** Gradient descent, part 2 was split again. The Episode 9 brief gave "Episode 10, Gradient Descent, Part 2" all of the research file's second half: Math Lab Steps 4–6, Section 4 (mini-batches), Section 5 (what gradient descent does not promise) and the other two myths. **Episode 10 is now only this:** Math Lab Step 4 (the 1/N scale of mean versus sum), Step 5 and Section 4 (mini-batch gradients: unbiased, noisy, the 1/√ rule, noise at a minimum), and the research file's check part (c), the sum of four copies of 3z². **Episode 11, where gradient descent gets stuck,** takes Section 5 (saddles, flat regions, valleys that are not the deepest) and the myth that gradient descent always reaches the best answer. **Momentum,** the pointer from Step 6, was promised for Episode 11 in this video and then got an episode of its own: **Episode 12, Momentum, by Hand.** **Generalization is now Episode 13.**
 >
@@ -40,7 +40,7 @@ The series sentence, "The cat sat on the mat because it was tired," is not used 
 | unbiased | Usually off on any one draw, right on average |
 | variance | The average squared distance from the mean |
 | typical miss | √variance: the standard deviation of the mini-batch gradient (Goodfellow's "standard error" of the mean) |
-| λmax | Largest eigenvalue of the loss's curvature matrix. Notebook only; the video says "the notebook works out the safe limit" |
+| c_max | The largest curvature of the loss: the largest eigenvalue of its curvature matrix. Notebook only; the video says "the notebook works out the safe limit". It is not λ, which is Episode 13's weight-decay charge |
 
 Reused: θ, η, κ and the factor 1 − 2ηκ (Ep 9); the gradient (Ep 6); L, N, the three dots, u, y, W, β, lines A and B (Ep 7); cross-entropy (Ep 8).
 
@@ -81,10 +81,10 @@ The score is the mean squared error both times, so the two runs are compared on 
 
 ## Math Lab, Step 3: why
 
-The sum loss is N times the mean loss, so every slope, and every curvature, is N times bigger. The mean loss in (W, β) is a quadratic bowl with curvature matrix (Hessian) (2/N)·XᵀX = (2/3)·[[14, 6], [6, 3]]. Along an eigen-direction with eigenvalue λ, one step multiplies the distance from the bottom by 1 − ηλ, so gradient descent settles exactly when η < 2/λmax. This is Episode 9's η < 1/κ with κ = λ/2 [derived].
+The sum loss is N times the mean loss, so every slope, and every curvature, is N times bigger. The mean loss in (W, β) is a quadratic bowl with curvature matrix (Hessian) (2/N)·XᵀX = (2/3)·[[14, 6], [6, 3]]. Along a direction of curvature c (an eigenvector of that matrix, with eigenvalue c), one step multiplies the distance from the bottom by 1 − ηc, so gradient descent settles exactly when η < 2 ÷ c_max, where c_max is the largest curvature. This is Episode 9's η < 1/κ with κ = c/2 [derived].
 
-- Mean: λmax = (17 + √265)/3 ≈ 11.093 (κ = 5.546, as in Episode 9), **safe limit 0.1803**.
-- Sum: λmax ≈ 33.279, **safe limit 0.0601** = 0.1803 ÷ 3.
+- Mean: c_max = (17 + √265)/3 ≈ 11.093 (κ = 5.546, as in Episode 9), **safe limit 0.1803**.
+- Sum: c_max ≈ 33.279, **safe limit 0.0601** = 0.1803 ÷ 3.
 - η = 0.1 sits between them. Notebook sweep: the mean settles at 0.18 and diverges at 0.19; the sum settles at 0.06 and diverges at 0.065 [derived; checked numerically].
 
 **The rule.** η on the sum is the same walk as N·η on the mean (identical trajectories, asserted). So 0.1 on the sum of three dots = 0.3 on the mean, past 0.18 [derived].
@@ -178,9 +178,9 @@ Colours: gold = the mean, the focus, correct; coral = the sum, the explosion, no
 | Mean step, η = 0.1 | (2, 0) − 0.1 × (2, 2/3) | W 1.8, β −1/15 ≈ −0.07; errors 4/15, 7/15, −1/3 (≈ 0.27, 0.47, −0.33); MSE 2/15 ≈ 0.133 |
 | Sum step, η = 0.1 | (2, 0) − 0.1 × (6, 2) | W 1.4, β −0.2; errors 0.8, 1.4, 1; squares 0.64, 1.96, 1; total 3.6; MSE 1.2 |
 | Further sum steps | repeat; score as MSE | 5.947 (5.95), 31.71 (31.7) |
-| Curvature of the mean loss | (2/3)·[[14, 6], [6, 3]]; λmax = (17 + √265)/3 | 11.093 (κ = 5.546) |
-| Safe limit, mean | 2/λmax | 0.1803 (≈ 0.18) |
-| Safe limit, sum | 2/(3 λmax) | 0.0601 (≈ 0.06) |
+| Curvature of the mean loss | (2/3)·[[14, 6], [6, 3]]; c_max = (17 + √265)/3 | 11.093 (κ = 5.546) |
+| Safe limit, mean | 2/c_max | 0.1803 (≈ 0.18) |
+| Safe limit, sum | 2/(3 c_max) | 0.0601 (≈ 0.06) |
 | Sweep of η | settles / diverges | mean 0.18 / 0.19; sum 0.06 / 0.065 |
 | The rule | η on the sum = N·η on the mean | 0.1 → 0.3 (past 0.18); identical trajectories |
 | More data | thirty dots (ten copies) | mean limit unchanged, 0.1803; sum limit 0.0060 |
@@ -198,25 +198,25 @@ Colours: gold = the mean, the focus, correct; coral = the sum, the explosion, no
 
 ## Sources
 
-Status key: **Read** = checked. **Summary** = secondary only; check the primary before quoting.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Citation and link | Used for | Status |
-|---|---|---|---|
-| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §2.1: "batch gradient descent can be very slow and is intractable for datasets that do not fit in memory". §2.3: "Mini-batch gradient descent is typically the algorithm of choice when training a neural network…"; "Common mini-batch sizes range between 50 and 256, but can vary for different applications." | Read |
-| S59 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 8 §8.1.3 and §8.3.1. https://www.deeplearningbook.org/contents/optimization.html | §8.1.3: 100 against 10,000 examples needs 100 times more computation and reduces the standard error only by a factor of 10; minibatches must be selected randomly. §8.3.1: noise that "does not vanish even when we arrive at a minimum"; it is necessary to gradually decrease the learning rate | Read (web text; cite by section) |
-| S60 | 3Blue1Brown, "What is backpropagation really doing?," *Neural networks* (Nov 3, 2017). https://www.3blue1brown.com/lessons/backpropagation | The stochastic gradient descent section: quick, stumbling steps downhill against carefully calculated slow ones. Idea only; paraphrased | Read |
-| S62 | PyTorch documentation, `torch.nn.CrossEntropyLoss`. https://docs.pytorch.org/docs/stable/generated/torch.nn.CrossEntropyLoss.html | The default is `reduction='mean'` | Read |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §2.1: "batch gradient descent can be very slow and is intractable for datasets that do not fit in memory". §2.3: "Mini-batch gradient descent is typically the algorithm of choice when training a neural network…"; "Common mini-batch sizes range between 50 and 256, but can vary for different applications." |
+| S59 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 8, §8.1.3 and §8.3.1. https://www.deeplearningbook.org/contents/optimization.html | §8.1.3: 100 against 10,000 examples needs 100 times more computation and reduces the standard error only by a factor of 10; minibatches must be selected randomly. §8.3.1: noise that "does not vanish even when we arrive at a minimum"; it is necessary to gradually decrease the learning rate. Web text; cite by section |
+| S60 | 3Blue1Brown, "Backpropagation, intuitively" (the YouTube title is "What is backpropagation really doing?"), *Neural networks*, Chapter 4 (Nov 3, 2017). https://www.3blue1brown.com/lessons/backpropagation | The stochastic gradient descent section: quick, stumbling steps downhill against carefully calculated slow ones. Idea only; paraphrased |
+| S62 | PyTorch documentation (version 2.15), `torch.nn.CrossEntropyLoss`. https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html | The default is `reduction='mean'`. Read at the version-2.15 page, matching requirements.txt |
 
-Episode references: Episode 5 (derivatives; the power rule), Episode 6 (the gradient), Episode 7 (the loss; the three dots, lines A and B, the mean squared error), Episode 8 (cross-entropy; the mean, not the sum, sets the gradient's scale), Episode 9 (the valley κz², the factor 1 − 2ηκ, η < 1/κ; f = 3z² with factor 0.4; the three dots' κ = 5.546). The sources for saddle points, flat regions and local minima (S58 §§3, 4.1; S59 §§8.2.2–8.2.3) move to the Episode 11 brief.
+Episode references: Episode 5 (derivatives; the power rule), Episode 6 (the gradient), Episode 7 (the loss; the three dots, lines A and B, the mean squared error), Episode 8 (cross-entropy; the mean, not the sum, sets the gradient's scale), Episode 9 (the valley κz², the factor 1 − 2ηκ, η < 1/κ; f = 3z² with factor 0.4; the three dots' κ = 5.546). The sources for saddle points, flat regions and local minima are in the Episode 11 brief.
 
 ## Open items
 
 - **With or without replacement.** The video and the main notebook cells draw with replacement ("put the dot back"), which gives the clean rule variance = (variance of one draw)/(batch size) and lets a batch of eight come from three dots. Real training usually shuffles and samples without replacement within an epoch. For three dots and pairs that changes the variance from 4 to 2 (factor (N − m)/(N − 1) = 1/2); for large N the factor is 1 to many decimals. The notebook has a note and a cell on this; the video does not mention it. Add a line to the description if a viewer asks.
 - **"Error" = dot − line.** Error is y − ŷ throughout (Episode 7's convention), so line A's error at dot 3 is −1 and the slopes carry a minus sign: −2 × input × error. Many texts use ŷ − y, which flips the sign of the error and drops the minus from the slope. The gradients are the same either way.
-- **Safe limit = 2/λmax.** The video says "the notebook works out the safe limit". It is 2/λmax of the curvature matrix, which is Episode 9's 1/κ with κ = λmax/2. The values 0.1803 and 0.0601 are for this bowl (exact quadratic); "safe" means the repeated step settles, not that it is fast. At η = 0.18 the walk settles very slowly (factor −0.997 along the steep direction).
+- **Safe limit = 2 ÷ c_max.** The video says "the notebook works out the safe limit". It is 2 ÷ c_max, where c_max is the largest curvature (the largest eigenvalue of the curvature matrix); that is Episode 9's 1/κ with κ = c_max/2. The values 0.1803 and 0.0601 are for this bowl (exact quadratic); "safe" means the repeated step settles, not that it is fast. At η = 0.18 the walk settles very slowly (factor −0.997 along the steep direction).
 - Unbiasedness is shown here for the training mean (uniform random picks, exact enumeration). Goodfellow §8.1.3 states it for the gradient of the generalization error with fresh samples; the episode cites Goodfellow only for random selection, the 100 against 10,000 comparison and the noise at a minimum.
 - Goodfellow's comparison is about the standard error of the mean; the video says "typical error" and "typical miss". The wording in §8.1.3 and §8.3.1 beyond the quoted phrase is paraphrased here; check the print edition before quoting more.
-- PyTorch: with class-index targets, no class weights and no ignored targets, `reduction='mean'` divides by the batch size. The page was read at the stable URL; pin a version if this is quoted in print.
+- PyTorch: with class-index targets, no class weights and no ignored targets, `reduction='mean'` divides by the batch size. The page was read at the version-2.15 URL (the version in requirements.txt, torch==2.15.0); the stable URL moves with each release.
 - 3Blue1Brown's image is paraphrased in the narration ("stumbles a bit left and right, but always leaning downhill"); do not present it as a quote.
 - The fixed-η against shrinking-η simulation at line B and the 60 / 60,000 draws are seeded illustrations, not video numbers.
 - Episode 9's brief first listed "Episode 10" as covering saddles, flat regions and local minima too, and generalization as Episode 11; it has since been updated. Those topics are Episode 11, momentum is Episode 12, and generalization is Episode 13. (Episode 9's episode page only promises mean versus sum and mini-batches, which is still right.) Learning-rate schedules and "epoch" are still to be defined (Episode 11 did not; the training end-to-end episode is the likely place).

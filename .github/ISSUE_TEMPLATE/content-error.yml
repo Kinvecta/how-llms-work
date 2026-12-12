@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thanks for taking the time. This repository is not actively maintained, so reports are read on a best-effort basis. Please do not include secrets or anyone's personal data. For security problems, use private vulnerability reporting instead (see SECURITY.md).
+        Thanks for taking the time. Maintained by one person alongside the videos: new episodes come out regularly, issues are read and triaged, and pull requests are limited to fixes (typos, broken links, wrong numbers). Please do not include secrets or anyone's personal data. For security problems, use private vulnerability reporting instead (see SECURITY.md).
   - type: dropdown
     id: where
     attributes:

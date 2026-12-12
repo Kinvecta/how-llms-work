@@ -1,3 +1,8 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 3: Matrices como máquinas
+Narrado por Mark (clon de IA de su propia voz).
+Video: https://youtu.be/xzxNgb1iA9s
+Nota de la transcripción: un número de episodio cambió desde que se grabó el video. El número actual va entre corchetes, con la palabra "ahora". Las palabras habladas no cambian.
+
 Aquí hay una cuadrícula, y una flecha dentro de ella. Ahora le voy a entregar la flecha a cuatro números. Solo cuatro, acomodados en un cuadrito. Fíjate en la cuadrícula.
 
 Se dobla. Se estira. Cada línea sigue siendo una línea recta, las líneas siguen espaciadas de manera uniforme, y el centro nunca se movió. Cuatro números acaban de mover cada punto del plano, todos a la vez, con una sola regla.
@@ -48,7 +53,7 @@ Parte 3: la capa lineal. Esta es la línea con la que se construye toda red neur
 
 Y esto es lo que hace β. Recuerda lo que un mapa lineal no puede hacer: no puede desplazar. W mueve cada punto con una regla, con el origen fijo. Luego β le suma el mismo vector a cada salida, y eso desliza toda la imagen. W dobla la cuadrícula. β la mueve.
 
-En sentido estricto, una vez que β está ahí, el mapa es afín, no lineal. Todo el mundo sigue diciendo "capa lineal", y yo también, pero ahora ya sabes la palabra honesta. En una capa oculta real, pasa una cosa más después de esto: un doblez fijo, aplicado a cada entrada de h. Ese doblez es el episodio 11. Hoy son solo W y β.
+En sentido estricto, una vez que β está ahí, el mapa es afín, no lineal. Todo el mundo sigue diciendo "capa lineal", y yo también, pero ahora ya sabes la palabra honesta. En una capa oculta real, pasa una cosa más después de esto: un doblez fijo, aplicado a cada entrada de h. Ese doblez es el episodio 11 [ahora el episodio 16]. Hoy son solo W y β.
 
 Esta es la imagen con la que yo me quedaría. Una consola de mezcla. Tres canales de entrada a la izquierda, digamos gato, tapete y cansado. Dos buses de salida a la derecha. Y en cada cruce, una perilla. Dos filas de perillas, tres en cada fila. Esa cuadrícula de perillas es W. Cada bus de salida es una suma ponderada de las entradas, y las perillas son los pesos.
 

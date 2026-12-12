@@ -1,6 +1,6 @@
 # Episode 11 · Where Gradient Descent Gets Stuck
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/DWxaOB4jf2k)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/eEh0VeqEbX4) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/DWxaOB4jf2k)
 
 <a href="https://youtu.be/eEh0VeqEbX4"><img src="thumbnail.png" width="560" alt="Watch Episode 11: Where Gradient Descent Gets Stuck"></a>
 
@@ -17,6 +17,65 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 **Play with it:** [open the Episode 11 playground](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html): four scenes, *The saddle*, *Two valleys*, *The flat stretch* and *Which valley?*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/11/playground.html"><img src="playground.jpg" width="560" alt="The Episode 11 playground: The saddle · Two valleys · The flat stretch · Which valley?"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) (the factor that each step multiplies by) and, for Part 3, [Episode 10](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) (mini-batch noise). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (43 chapters)</summary>
+
+- [0:00](https://youtu.be/eEh0VeqEbX4?t=0) Is this training finished? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#saddle&m=1)
+- [0:38](https://youtu.be/eEh0VeqEbX4?t=38) It was balanced on a ridge
+- [1:03](https://youtu.be/eEh0VeqEbX4?t=63) A second puzzle: two hikers
+- [1:26](https://youtu.be/eEh0VeqEbX4?t=86) Episode 11: where gradient descent gets stuck
+- [2:04](https://youtu.be/eEh0VeqEbX4?t=124) Three words: loss, slope, eta
+- [2:46](https://youtu.be/eEh0VeqEbX4?t=166) Part 1: the saddle
+- [3:24](https://youtu.be/eEh0VeqEbX4?t=204) The slopes, one per knob
+- [4:05](https://youtu.be/eEh0VeqEbX4?t=245) One shrinks, one grows
+- [4:32](https://youtu.be/eEh0VeqEbX4?t=272) One step, by hand
+- [5:16](https://youtu.be/eEh0VeqEbX4?t=316) Your turn: step two
+- [5:34](https://youtu.be/eEh0VeqEbX4?t=334) Step two: where we land
+- [5:57](https://youtu.be/eEh0VeqEbX4?t=357) Guess: how many steps?
+- [6:19](https://youtu.be/eEh0VeqEbX4?t=379) Why it takes 18 steps · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#saddle&m=2)
+- [6:41](https://youtu.be/eEh0VeqEbX4?t=401) The loss column, and one caution
+- [7:13](https://youtu.be/eEh0VeqEbX4?t=433) Start exactly on the ridge · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#saddle&m=5)
+- [7:29](https://youtu.be/eEh0VeqEbX4?t=449) Never: slope zero is not a valley
+- [8:03](https://youtu.be/eEh0VeqEbX4?t=483) The easy mistake: flat is not finished · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#flat-stretch&m=6)
+- [8:34](https://youtu.be/eEh0VeqEbX4?t=514) The flat stretch: your turn · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#flat-stretch&m=1)
+- [8:54](https://youtu.be/eEh0VeqEbX4?t=534) 10,000 steps · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#flat-stretch&m=2)
+- [9:28](https://youtu.be/eEh0VeqEbX4?t=568) Check 1
+- [9:58](https://youtu.be/eEh0VeqEbX4?t=598) Check 1: the answer
+- [10:42](https://youtu.be/eEh0VeqEbX4?t=642) Part 2: two valleys
+- [11:16](https://youtu.be/eEh0VeqEbX4?t=676) The slope, piece by piece
+- [11:58](https://youtu.be/eEh0VeqEbX4?t=718) Where is the slope zero?
+- [12:18](https://youtu.be/eEh0VeqEbX4?t=738) Three level places
+- [12:47](https://youtu.be/eEh0VeqEbX4?t=767) Their heights, by hand
+- [13:32](https://youtu.be/eEh0VeqEbX4?t=812) Deep valley, hilltop, shallow valley
+- [13:50](https://youtu.be/eEh0VeqEbX4?t=830) Predict: which valley? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#two-valleys&m=1)
+- [14:08](https://youtu.be/eEh0VeqEbX4?t=848) The walk from 0.5
+- [14:51](https://youtu.be/eEh0VeqEbX4?t=891) Your turn: the other side · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#two-valleys&m=2)
+- [15:11](https://youtu.be/eEh0VeqEbX4?t=911) The walk from -0.5
+- [15:47](https://youtu.be/eEh0VeqEbX4?t=947) Global minimum and local minimum · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#basins&m=1)
+- [16:19](https://youtu.be/eEh0VeqEbX4?t=979) Check 2 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#two-valleys&m=3)
+- [16:46](https://youtu.be/eEh0VeqEbX4?t=1006) Check 2: the answer
+- [17:25](https://youtu.be/eEh0VeqEbX4?t=1045) Part 3: what noise does
+- [17:58](https://youtu.be/eEh0VeqEbX4?t=1078) Noise: both sides · [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#two-valleys&m=4)
+- [18:32](https://youtu.be/eEh0VeqEbX4?t=1112) True or false?
+- [18:46](https://youtu.be/eEh0VeqEbX4?t=1126) The myth: the case for
+- [19:16](https://youtu.be/eEh0VeqEbX4?t=1156) The myth: the case against
+- [20:01](https://youtu.be/eEh0VeqEbX4?t=1201) No memory vs a rolling ball
+- [20:31](https://youtu.be/eEh0VeqEbX4?t=1231) Recap
+- [21:00](https://youtu.be/eEh0VeqEbX4?t=1260) Try this week
+- [21:29](https://youtu.be/eEh0VeqEbX4?t=1289) Next: momentum, by hand
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -44,59 +103,6 @@ A loss curve starts at about 1, falls fast, and by step 4 it is within a hundred
 - Mini-batch noise (Episode 10) is a nudge, not a cure. On the toy ridge the jiggle is the nudge, but getting away from a real saddle can still be slow. Ruder's survey gives both sides: the noise "enables it to jump to new and potentially better local minima", and the same noise "complicates convergence to the exact minimum". It does nothing for the flat stretch, and it is no promise of the deep valley.
 - The myth: "gradient descent always reaches the best answer." False, but there is a real case for it. Ruder: batch gradient descent is "guaranteed to converge to the global minimum for convex error surfaces". Converge means settle; convex means one bowl, no other dips. The case against is this episode.
 - How bad is it for real models? Ruder reports that Dauphin and colleagues argue the difficulty comes "not from local minima but from saddle points". Goodfellow, Bengio and Courville (2016) start from the worry, that local minima "can be problematic if they have high cost in comparison to the global minimum", and then offer some comfort: experts, they wrote, "now suspect" that for large enough networks "most local minima have a low cost function value". Suspect is not a proof.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (43 chapters)</summary>
-
-- [0:00](https://youtu.be/eEh0VeqEbX4?t=0) Is this training finished?
-- [0:38](https://youtu.be/eEh0VeqEbX4?t=38) It was balanced on a ridge
-- [1:03](https://youtu.be/eEh0VeqEbX4?t=63) A second puzzle: two hikers
-- [1:26](https://youtu.be/eEh0VeqEbX4?t=86) Episode 11: where gradient descent gets stuck
-- [2:04](https://youtu.be/eEh0VeqEbX4?t=124) Three words: loss, slope, eta
-- [2:46](https://youtu.be/eEh0VeqEbX4?t=166) Part 1: the saddle
-- [3:24](https://youtu.be/eEh0VeqEbX4?t=204) The slopes, one per knob
-- [4:05](https://youtu.be/eEh0VeqEbX4?t=245) One shrinks, one grows
-- [4:32](https://youtu.be/eEh0VeqEbX4?t=272) One step, by hand
-- [5:16](https://youtu.be/eEh0VeqEbX4?t=316) Your turn: step two
-- [5:34](https://youtu.be/eEh0VeqEbX4?t=334) Step two: where we land
-- [5:57](https://youtu.be/eEh0VeqEbX4?t=357) Guess: how many steps?
-- [6:19](https://youtu.be/eEh0VeqEbX4?t=379) Why it takes 18 steps
-- [6:41](https://youtu.be/eEh0VeqEbX4?t=401) The loss column, and one caution
-- [7:13](https://youtu.be/eEh0VeqEbX4?t=433) Start exactly on the ridge
-- [7:29](https://youtu.be/eEh0VeqEbX4?t=449) Never: slope zero is not a valley
-- [8:03](https://youtu.be/eEh0VeqEbX4?t=483) The easy mistake: flat is not finished
-- [8:34](https://youtu.be/eEh0VeqEbX4?t=514) The flat stretch: your turn
-- [8:54](https://youtu.be/eEh0VeqEbX4?t=534) 10,000 steps
-- [9:28](https://youtu.be/eEh0VeqEbX4?t=568) Check 1
-- [9:58](https://youtu.be/eEh0VeqEbX4?t=598) Check 1: the answer
-- [10:42](https://youtu.be/eEh0VeqEbX4?t=642) Part 2: two valleys
-- [11:16](https://youtu.be/eEh0VeqEbX4?t=676) The slope, piece by piece
-- [11:58](https://youtu.be/eEh0VeqEbX4?t=718) Where is the slope zero?
-- [12:18](https://youtu.be/eEh0VeqEbX4?t=738) Three level places
-- [12:47](https://youtu.be/eEh0VeqEbX4?t=767) Their heights, by hand
-- [13:32](https://youtu.be/eEh0VeqEbX4?t=812) Deep valley, hilltop, shallow valley
-- [13:50](https://youtu.be/eEh0VeqEbX4?t=830) Predict: which valley?
-- [14:08](https://youtu.be/eEh0VeqEbX4?t=848) The walk from 0.5
-- [14:51](https://youtu.be/eEh0VeqEbX4?t=891) Your turn: the other side
-- [15:11](https://youtu.be/eEh0VeqEbX4?t=911) The walk from -0.5
-- [15:47](https://youtu.be/eEh0VeqEbX4?t=947) Global minimum and local minimum
-- [16:19](https://youtu.be/eEh0VeqEbX4?t=979) Check 2
-- [16:46](https://youtu.be/eEh0VeqEbX4?t=1006) Check 2: the answer
-- [17:25](https://youtu.be/eEh0VeqEbX4?t=1045) Part 3: what noise does
-- [17:58](https://youtu.be/eEh0VeqEbX4?t=1078) Noise: both sides
-- [18:32](https://youtu.be/eEh0VeqEbX4?t=1112) True or false?
-- [18:46](https://youtu.be/eEh0VeqEbX4?t=1126) The myth: the case for
-- [19:16](https://youtu.be/eEh0VeqEbX4?t=1156) The myth: the case against
-- [20:01](https://youtu.be/eEh0VeqEbX4?t=1201) No memory vs a rolling ball
-- [20:31](https://youtu.be/eEh0VeqEbX4?t=1231) Recap
-- [21:00](https://youtu.be/eEh0VeqEbX4?t=1260) Try this week
-- [21:29](https://youtu.be/eEh0VeqEbX4?t=1289) Next: momentum, by hand
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -277,13 +283,59 @@ The one mistake to avoid: reading a flat loss curve as finished.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"A smaller η keeps the walker safely on the ridge."** A smaller η feels safer. But z₂'s factor is 1 + 2η, which stays above 1 for every η above 0: at η = 0.1 it still passes 1 after 38 steps, and at η = 0.01 after 349 steps. It only comes later. [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#saddle&m=3)
+2. **"Half the learning rate means half the steps."** It is the other way round: a shorter step needs more of them. Half the step means twice the steps. [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#flat-stretch&m=3)
+3. **"Exactly on the hilltop, the walker rolls into the deep valley, the better one."** At exactly z = 0 the slope is 0, so the step is 0 and nothing pulls it either way. [Try it](https://kinvecta.github.io/how-llms-work/episodes/11/playground.html#two-valleys&m=5)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Ruder, "An overview of gradient descent optimization algorithms", arXiv:1609.04747 (2016), §2.1 (batch gradient descent), §2.2 (stochastic gradient descent) and §3 (challenges)
-- Dauphin et al., "Identifying and attacking the saddle point problem in high-dimensional non-convex optimization", arXiv:1406.2572 (2014), as reported by Ruder
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §8.2.2 (local minima)
-- 3Blue1Brown, *Neural networks*, "Gradient descent, how neural networks learn"
+**Start here (beginner)**
+
+- 3Blue1Brown, [Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent) (*Neural networks*, chapter 2): there is no guarantee that the minimum you land in is the lowest.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 8](https://www.deeplearningbook.org/contents/optimization.html): §8.2.2 (local minima) and §8.2.3 (plateaus, saddle points and other flat regions).
+- Ruder, ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747), arXiv:1609.04747 (2016), §2.1, §2.2 and §3 (challenges).
+
+**The paper**
+
+- Dauphin, Pascanu, Gulcehre, Cho, Ganguli and Bengio, ["Identifying and attacking the saddle point problem in high-dimensional non-convex optimization"](https://arxiv.org/abs/1406.2572), arXiv:1406.2572 (2014).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 11".
+
+## Corrections
+
+None yet.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 11: Where Gradient Descent Gets Stuck. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/eEh0VeqEbX4
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep11,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 11: Where Gradient Descent Gets Stuck},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/eEh0VeqEbX4}
+}
+```
+
+</details>
 
 ---
 

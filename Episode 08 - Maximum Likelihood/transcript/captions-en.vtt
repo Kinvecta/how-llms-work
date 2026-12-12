@@ -1,0 +1,889 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:11.600
+Take two probabilities from last episode:
+
+2
+00:00:11.630 --> 00:00:14.880
+zero point three zero,
+and zero point six zero.
+
+3
+00:00:14.910 --> 00:00:17.370
+Multiply them. Zero point one eight.
+
+4
+00:00:17.400 --> 00:00:20.720
+Take minus the log:
+one point seven one five.
+
+5
+00:00:20.750 --> 00:00:24.100
+Divide by two.
+Zero point eight five seven.
+
+6
+00:00:24.130 --> 00:00:28.220
+That's exactly the loss we computed
+last time, by averaging surprisals.
+
+7
+00:00:28.260 --> 00:00:31.260
+But this time we started by
+multiplying probabilities.
+
+8
+00:00:31.290 --> 00:00:34.170
+Same number,
+two completely different roads.
+
+9
+00:00:34.200 --> 00:00:35.840
+That's not a coincidence.
+
+10
+00:00:35.870 --> 00:00:38.340
+It's the reason the loss exists.
+
+11
+00:00:39.370 --> 00:00:41.700
+Last episode, we met two losses.
+
+12
+00:00:41.730 --> 00:00:45.100
+Squared error for numbers.
+Cross-entropy for words.
+
+13
+00:00:45.140 --> 00:00:47.960
+And honestly, they looked
+like two separate choices.
+
+14
+00:00:47.990 --> 00:00:50.540
+Why square the gaps? Why take a log?
+
+15
+00:00:50.580 --> 00:00:53.970
+Today we see they're one idea,
+wearing two outfits.
+
+16
+00:00:54.000 --> 00:00:56.708
+The idea is called maximum likelihood.
+
+17
+00:00:57.710 --> 00:01:01.960
+This is How Large Language Models Work,
+from math to transformers.
+
+18
+00:01:01.990 --> 00:01:04.330
+I'm Mark, and this is episode eight:
+
+19
+00:01:04.360 --> 00:01:07.680
+what learning means,
+part two, maximum likelihood.
+
+20
+00:01:07.710 --> 00:01:11.900
+Three parts. The likelihood,
+and why multiplying turns into averaging.
+
+21
+00:01:11.930 --> 00:01:15.160
+The bell curve, and where the
+square in squared error comes from.
+
+22
+00:01:15.190 --> 00:01:19.820
+And the fine print: the assumptions
+behind it all, plus a myth about low loss.
+
+23
+00:01:19.850 --> 00:01:23.322
+Every number is in the companion notebook,
+linked in the description.
+
+24
+00:01:24.300 --> 00:01:26.140
+Part one: the likelihood.
+
+25
+00:01:26.170 --> 00:01:27.700
+Here's the question it asks.
+
+26
+00:01:27.730 --> 00:01:31.740
+Of everything that could have happened,
+the data are what actually happened.
+
+27
+00:01:31.770 --> 00:01:34.400
+How much probability did
+the model give to that?
+
+28
+00:01:34.430 --> 00:01:39.390
+The data stay fixed. We turn the knobs,
+theta, and watch that probability change.
+
+29
+00:01:39.420 --> 00:01:42.787
+A good model gives the real
+data a lot of probability.
+
+30
+00:01:43.820 --> 00:01:46.810
+For text, episode four's
+chain rule does the work.
+
+31
+00:01:46.840 --> 00:01:49.700
+The probability of a whole
+sequence is exactly the product
+
+32
+00:01:49.930 --> 00:01:52.580
+of each word's probability
+given the words before it.
+
+33
+00:01:52.610 --> 00:01:55.670
+No shortcuts, no independence
+between the words needed.
+
+34
+00:01:55.700 --> 00:01:59.440
+So the likelihood is a product of the
+very probabilities we've been using.
+
+35
+00:01:59.470 --> 00:02:03.290
+For our two words: zero point three
+zero times zero point six zero.
+
+36
+00:02:03.320 --> 00:02:04.820
+Zero point one eight.
+
+37
+00:02:05.840 --> 00:02:07.490
+Now compare a second model.
+
+38
+00:02:07.520 --> 00:02:11.790
+It gives the same two words zero point
+four zero and zero point five zero.
+
+39
+00:02:11.820 --> 00:02:14.140
+Multiply: zero point two zero.
+
+40
+00:02:14.170 --> 00:02:18.150
+That's bigger than zero point one eight,
+so model two explains the data better.
+
+41
+00:02:18.200 --> 00:02:20.830
+Now its loss, from last
+episode's check question:
+
+42
+00:02:20.860 --> 00:02:25.250
+zero point eight zero five, below model
+one's zero point eight five seven.
+
+43
+00:02:25.280 --> 00:02:27.390
+Higher likelihood, lower loss.
+
+44
+00:02:27.420 --> 00:02:29.460
+Every time. Let's see why.
+
+45
+00:02:30.530 --> 00:02:34.360
+First problem: products of
+probabilities shrink fast.
+
+46
+00:02:34.390 --> 00:02:36.980
+Half times half, a thousand times over,
+
+47
+00:02:37.010 --> 00:02:39.730
+is about ten to the minus
+three hundred and one.
+
+48
+00:02:39.760 --> 00:02:42.190
+Keep going to one thousand
+seventy-five halves,
+
+49
+00:02:42.220 --> 00:02:44.990
+and an ordinary computer
+just rounds it to zero.
+
+50
+00:02:45.020 --> 00:02:46.510
+The log fixes that.
+
+51
+00:02:46.540 --> 00:02:48.750
+It turns a product into a sum.
+
+52
+00:02:48.780 --> 00:02:50.980
+Log of zero point three times zero point
+
+53
+00:02:51.390 --> 00:02:54.890
+six is log zero point three
+plus log zero point six.
+
+54
+00:02:54.920 --> 00:02:59.250
+Minus one point two zero four,
+plus minus zero point five one one.
+
+55
+00:02:59.280 --> 00:03:01.887
+Minus one point seven one five.
+
+56
+00:03:03.470 --> 00:03:06.020
+Does the log change who wins? No.
+
+57
+00:03:06.050 --> 00:03:07.920
+The log only goes up.
+
+58
+00:03:07.950 --> 00:03:09.870
+Bigger input, bigger output.
+
+59
+00:03:09.900 --> 00:03:13.400
+Zero point two zero beats zero
+point one eight, and its log,
+
+60
+00:03:13.430 --> 00:03:17.900
+minus one point six zero nine,
+beats minus one point seven one five.
+
+61
+00:03:17.930 --> 00:03:20.860
+Goodfellow, Bengio and
+Courville say it directly:
+
+62
+00:03:20.890 --> 00:03:23.750
+taking the logarithm
+doesn't change the arg max.
+
+63
+00:03:23.780 --> 00:03:28.388
+Whichever theta had the biggest likelihood
+still has the biggest log likelihood.
+
+64
+00:03:29.350 --> 00:03:32.820
+Two more moves. Divide by N,
+the number of terms.
+
+65
+00:03:32.850 --> 00:03:35.960
+That's just rescaling,
+so the winner still doesn't change.
+
+66
+00:03:35.990 --> 00:03:40.740
+Minus one point seven one five over two
+is minus zero point eight five seven.
+
+67
+00:03:40.770 --> 00:03:43.790
+Now flip the sign,
+so that big becomes small.
+
+68
+00:03:43.820 --> 00:03:45.750
+Plus zero point eight five seven.
+
+69
+00:03:45.780 --> 00:03:48.450
+That's the loss. Mean surprisal.
+
+70
+00:03:48.480 --> 00:03:53.000
+So maximizing the likelihood is exactly
+the same as minimizing the loss.
+
+71
+00:03:53.030 --> 00:03:56.100
+The two roads from the
+cold open are one road.
+
+72
+00:03:57.010 --> 00:03:58.410
+That's the punchline.
+
+73
+00:03:58.440 --> 00:04:01.950
+Goodfellow and colleagues name the
+cost "the negative log-likelihood,
+
+74
+00:04:01.980 --> 00:04:04.570
+equivalently described
+as the cross-entropy."
+
+75
+00:04:04.600 --> 00:04:06.850
+Cross-entropy wasn't an arbitrary pick.
+
+76
+00:04:06.880 --> 00:04:11.280
+It's what you get when you ask: which
+knobs make the real text most probable?
+
+77
+00:04:11.310 --> 00:04:13.140
+If that click just happened for you,
+
+78
+00:04:13.170 --> 00:04:16.460
+that's the moment to subscribe,
+or follow wherever you're watching.
+
+79
+00:04:18.270 --> 00:04:20.170
+Part two: numbers.
+
+80
+00:04:20.200 --> 00:04:22.180
+Where does the square come from?
+
+81
+00:04:22.210 --> 00:04:27.310
+Here's the assumption. The label y is
+the prediction y hat, plus some noise.
+
+82
+00:04:27.340 --> 00:04:31.390
+And the noise follows a bell curve,
+a Gaussian, with a fixed spread.
+
+83
+00:04:31.420 --> 00:04:33.240
+We'll call that spread tau.
+
+84
+00:04:33.270 --> 00:04:38.144
+Goodfellow writes sigma, but in this
+series sigma is saved for the sigmoid.
+
+85
+00:04:39.170 --> 00:04:44.560
+The bell curve's density at y is: one over
+the square root of two pi tau squared,
+
+86
+00:04:44.590 --> 00:04:49.620
+times e to the minus y minus y
+hat squared, over two tau squared.
+
+87
+00:04:49.650 --> 00:04:52.740
+Take minus the log,
+and the exponential disappears.
+
+88
+00:04:52.770 --> 00:04:57.971
+You get two pieces. A constant,
+one half log of two pi tau squared.
+
+89
+00:04:58.480 --> 00:05:01.820
+Plus the squared error,
+over two tau squared.
+
+90
+00:05:01.850 --> 00:05:06.104
+There it is. The square was
+hiding inside the bell curve.
+
+91
+00:05:07.100 --> 00:05:09.640
+Let's do it by hand with tau equals one.
+
+92
+00:05:09.670 --> 00:05:12.610
+The constant: one half log of two pi.
+
+93
+00:05:12.640 --> 00:05:15.010
+Two pi is about six point two eight three,
+
+94
+00:05:15.040 --> 00:05:17.510
+its log is about one
+point eight three eight,
+
+95
+00:05:17.540 --> 00:05:20.670
+and half of that is zero
+point nine one nine.
+
+96
+00:05:20.700 --> 00:05:24.180
+Line A's miss of one:
+zero point nine one nine,
+
+97
+00:05:24.210 --> 00:05:26.940
+plus one squared over two, a half.
+
+98
+00:05:26.970 --> 00:05:28.840
+One point four one nine.
+
+99
+00:05:28.870 --> 00:05:33.120
+A perfect hit pays just the constant,
+zero point nine one nine.
+
+100
+00:05:34.090 --> 00:05:35.770
+Now all three points.
+
+101
+00:05:35.800 --> 00:05:39.350
+Line A: three constants,
+two point seven five seven,
+
+102
+00:05:39.380 --> 00:05:42.010
+plus half its squared errors, half of one.
+
+103
+00:05:42.040 --> 00:05:44.640
+Total, three point two five seven.
+
+104
+00:05:44.670 --> 00:05:47.570
+Line B: the same two
+point seven five seven,
+
+105
+00:05:47.600 --> 00:05:50.930
+plus half of one sixth,
+zero point zero eight three.
+
+106
+00:05:50.960 --> 00:05:53.360
+Total, two point eight four zero.
+
+107
+00:05:53.390 --> 00:05:56.270
+The constant is identical for both lines.
+
+108
+00:05:56.300 --> 00:05:59.890
+The only part that differs is
+half the sum of squared errors.
+
+109
+00:05:59.920 --> 00:06:01.390
+So with a fixed tau,
+
+110
+00:06:01.420 --> 00:06:05.797
+the line with the highest likelihood
+is exactly the least-squares line.
+
+111
+00:06:06.740 --> 00:06:08.470
+Put the two side by side.
+
+112
+00:06:08.500 --> 00:06:09.910
+Predicting a real number?
+
+113
+00:06:09.940 --> 00:06:14.150
+Assume Gaussian noise, and maximum
+likelihood gives you mean squared error.
+
+114
+00:06:14.180 --> 00:06:16.350
+Predicting a word from a vocabulary?
+
+115
+00:06:16.380 --> 00:06:20.060
+The model's softmax output is
+a categorical distribution,
+
+116
+00:06:20.090 --> 00:06:22.651
+and maximum likelihood
+gives you cross-entropy.
+
+117
+00:06:23.620 --> 00:06:26.544
+Goodfellow notes a linear
+output "is often used to
+
+118
+00:06:26.860 --> 00:06:29.864
+produce the mean of a conditional
+Gaussian distribution."
+
+119
+00:06:30.050 --> 00:06:33.504
+Bishop calls the negative log
+likelihood "an error function."
+
+120
+00:06:33.810 --> 00:06:37.824
+One principle. Only the
+assumed distribution changes.
+
+121
+00:06:39.660 --> 00:06:41.784
+Part three: the fine print.
+
+122
+00:06:42.260 --> 00:06:45.064
+This equivalence rests
+on four assumptions.
+
+123
+00:06:45.480 --> 00:06:48.984
+One: the training sequences
+are drawn independently.
+
+124
+00:06:49.100 --> 00:06:53.060
+The words inside a sequence don't
+need to be, thanks to the chain rule.
+
+125
+00:06:53.090 --> 00:06:55.820
+Two: a fixed family of models.
+
+126
+00:06:55.850 --> 00:06:59.600
+If the truth lies outside it,
+the best you get is the closest member,
+
+127
+00:06:59.630 --> 00:07:02.131
+measured in cross-entropy, not the truth.
+
+128
+00:07:02.760 --> 00:07:05.650
+Three: it's fit on the training sample.
+
+129
+00:07:05.680 --> 00:07:09.096
+And four, for squared error:
+tau stays fixed.
+
+130
+00:07:09.126 --> 00:07:10.640
+Learn tau too,
+
+131
+00:07:10.736 --> 00:07:14.950
+and the loss is no longer
+plain squared error.
+
+132
+00:07:14.980 --> 00:07:19.211
+Now the myth. "A low training
+loss means a good model."
+
+133
+00:07:19.920 --> 00:07:22.944
+It's tempting, since low
+loss means high likelihood.
+
+134
+00:07:23.410 --> 00:07:26.864
+But look at what the loss is
+averaged over: the training data.
+
+135
+00:07:27.130 --> 00:07:31.344
+A model can memorize those and still
+stumble on text it has never seen.
+
+136
+00:07:31.610 --> 00:07:34.020
+Whether it generalizes
+is a separate question,
+
+137
+00:07:34.050 --> 00:07:36.464
+and it gets its own episode: episode ten.
+
+138
+00:07:38.140 --> 00:07:40.024
+One more detail that matters soon.
+
+139
+00:07:40.360 --> 00:07:43.500
+Dividing by N doesn't
+change which theta wins,
+
+140
+00:07:43.530 --> 00:07:47.384
+but it changes the size of the loss,
+and so the size of its gradient.
+
+141
+00:07:47.730 --> 00:07:50.770
+Our two-word sum,
+one point seven one five,
+
+142
+00:07:50.800 --> 00:07:54.970
+has a gradient twice as big as the mean,
+zero point eight five seven.
+
+143
+00:07:55.000 --> 00:07:58.890
+With millions of words, the sum
+would be millions of times bigger.
+
+144
+00:07:58.920 --> 00:08:02.420
+That's why the step size,
+eta, is set against the mean.
+
+145
+00:08:02.450 --> 00:08:04.557
+Next episode calls it the learning rate.
+
+146
+00:08:06.140 --> 00:08:07.430
+Let's put it together.
+
+147
+00:08:07.460 --> 00:08:09.744
+The likelihood is the
+probability the model
+
+148
+00:08:09.990 --> 00:08:12.060
+gives to the data that actually happened.
+
+149
+00:08:12.090 --> 00:08:16.940
+Take its log, divide by N,
+flip the sign, and you get the mean loss.
+
+150
+00:08:16.970 --> 00:08:20.340
+So maximizing likelihood
+is minimizing loss.
+
+151
+00:08:20.370 --> 00:08:23.040
+For words, that loss is cross-entropy.
+
+152
+00:08:23.070 --> 00:08:26.970
+For numbers with fixed Gaussian
+noise, it's mean squared error.
+
+153
+00:08:27.000 --> 00:08:29.130
+And it rests on independent samples,
+
+154
+00:08:29.160 --> 00:08:32.864
+a fixed model family,
+the training data, and a fixed tau.
+
+155
+00:08:34.480 --> 00:08:35.440
+Your turn.
+
+156
+00:08:35.470 --> 00:08:37.030
+A batch has three words,
+
+157
+00:08:37.060 --> 00:08:40.610
+and the model gives the observed
+words probabilities zero point five,
+
+158
+00:08:40.640 --> 00:08:43.440
+zero point two five, and zero point eight.
+
+159
+00:08:43.470 --> 00:08:45.550
+One: what's the likelihood?
+
+160
+00:08:45.580 --> 00:08:48.080
+Two: what's the mean loss, L?
+
+161
+00:08:48.110 --> 00:08:50.610
+Three: with tau equals one,
+
+162
+00:08:50.640 --> 00:08:55.064
+what does a prediction that misses by
+two pay in negative log likelihood?
+
+163
+00:08:55.310 --> 00:08:57.224
+Pause here and work it out.
+
+164
+00:08:58.890 --> 00:09:00.240
+Here's the answer.
+
+165
+00:09:00.270 --> 00:09:06.090
+The likelihood: zero point five times zero
+point two five is zero point one two five,
+
+166
+00:09:06.120 --> 00:09:09.710
+times zero point eight, zero point one.
+
+167
+00:09:09.740 --> 00:09:14.650
+The loss: minus log zero point
+one is two point three zero three,
+
+168
+00:09:14.680 --> 00:09:18.202
+over three terms,
+zero point seven six eight nats.
+
+169
+00:09:18.740 --> 00:09:22.640
+And the miss by two:
+the constant zero point nine one nine,
+
+170
+00:09:22.670 --> 00:09:25.580
+plus two squared over two, which is two.
+
+171
+00:09:25.610 --> 00:09:27.750
+Two point nine one nine.
+
+172
+00:09:27.780 --> 00:09:28.900
+If you got all three,
+
+173
+00:09:28.930 --> 00:09:32.762
+you can turn any model's probabilities
+into a likelihood and a loss.
+
+174
+00:09:34.390 --> 00:09:36.020
+Here's what to try this week.
+
+175
+00:09:36.050 --> 00:09:39.850
+One: multiply three probabilities,
+then add their logs,
+
+176
+00:09:39.880 --> 00:09:42.935
+and check you get the
+same answer both ways.
+
+177
+00:09:43.360 --> 00:09:44.160
+Two: in the notebook,
+
+178
+00:09:44.190 --> 00:09:46.560
+run the grid search and
+watch the lowest loss and
+
+179
+00:09:46.590 --> 00:09:50.135
+the highest likelihood
+land on the same line.
+
+180
+00:09:50.540 --> 00:09:54.770
+Three: work out the Gaussian negative log
+likelihood for line C from last episode,
+
+181
+00:09:54.800 --> 00:09:57.810
+W one point five and beta one half.
+
+182
+00:09:57.840 --> 00:10:02.860
+The one mistake to avoid: treating low
+training loss as proof the model is good.
+
+183
+00:10:02.890 --> 00:10:06.542
+It only says the model fits
+what it has already seen.
+
+184
+00:10:07.450 --> 00:10:12.670
+Next time, episode nine: gradient
+descent, walking downhill for real.
+
+185
+00:10:12.700 --> 00:10:14.940
+We have a loss. We have a gradient.
+
+186
+00:10:14.970 --> 00:10:18.670
+Now we let the model take thousands
+of steps, and meet the learning rate,
+
+187
+00:10:18.700 --> 00:10:22.260
+the one knob that decides
+whether it settles or blows up.
+
+188
+00:10:22.290 --> 00:10:23.610
+So tell me in the comments:
+
+189
+00:10:23.640 --> 00:10:26.145
+did you see it coming that
+multiplying probabilities
+
+190
+00:10:26.175 --> 00:10:28.760
+and averaging surprisals
+are the same road?
+
+191
+00:10:28.790 --> 00:10:31.380
+The notebook and every source
+are in the description.
+
+192
+00:10:31.410 --> 00:10:35.215
+Subscribe or follow so you don't miss
+episode nine, and I'll see you there.

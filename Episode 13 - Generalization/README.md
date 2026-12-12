@@ -1,6 +1,6 @@
 # Episode 13 · Generalization
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/PQ_nZeg30SM) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2013%20-%20Generalization%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/31u9k0hCwSY)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/PQ_nZeg30SM) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2013%20-%20Generalization/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2013%20-%20Generalization%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/31u9k0hCwSY)
 
 <a href="https://youtu.be/PQ_nZeg30SM"><img src="thumbnail.png" width="560" alt="Watch Episode 13: Generalization"></a>
 
@@ -15,6 +15,60 @@ Last episode ended with a promise: a low training loss, on its own, proves very 
 **Play with it:** [open the Episode 13 playground](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html): three scenes, *Held-out sentences*, *Three dots* and *The charge*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/13/playground.html"><img src="playground.jpg" width="560" alt="The Episode 13 playground: Held-out sentences · Three dots · The charge"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) (the loss and the three dots), [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) (one big step on one knob) and [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) (entropy). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (38 chapters)</summary>
+
+- [0:00](https://youtu.be/PQ_nZeg30SM?t=0) Ten steps on one sentence: guess · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=1)
+- [0:52](https://youtu.be/PQ_nZeg30SM?t=52) The loss on new sentences went up
+- [1:12](https://youtu.be/PQ_nZeg30SM?t=72) Episode 13: generalization
+- [1:42](https://youtu.be/PQ_nZeg30SM?t=102) The words so far
+- [2:10](https://youtu.be/PQ_nZeg30SM?t=130) Part 1: training set and held-out set
+- [2:41](https://youtu.be/PQ_nZeg30SM?t=161) Where the rest of the probability went · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=2)
+- [3:18](https://youtu.be/PQ_nZeg30SM?t=198) Twenty held-out sentences
+- [3:55](https://youtu.be/PQ_nZeg30SM?t=235) The learner, by hand
+- [4:37](https://youtu.be/PQ_nZeg30SM?t=277) The memorizer, by hand
+- [5:19](https://youtu.be/PQ_nZeg30SM?t=319) Why training loss fooled us
+- [5:40](https://youtu.be/PQ_nZeg30SM?t=340) Check 1 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=3)
+- [6:14](https://youtu.be/PQ_nZeg30SM?t=374) Check 1: the answer
+- [6:42](https://youtu.be/PQ_nZeg30SM?t=402) Part 2: Episode 7's three dots, three models
+- [7:12](https://youtu.be/PQ_nZeg30SM?t=432) The flat line, by hand
+- [7:45](https://youtu.be/PQ_nZeg30SM?t=465) Line B and the curve
+- [8:21](https://youtu.be/PQ_nZeg30SM?t=501) Your turn: the third dot
+- [8:36](https://youtu.be/PQ_nZeg30SM?t=516) Training loss zero · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#dots&m=1)
+- [9:11](https://youtu.be/PQ_nZeg30SM?t=551) A new dot: guess · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#dots&m=3)
+- [9:32](https://youtu.be/PQ_nZeg30SM?t=572) Line B wins · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#dots&m=2)
+- [10:08](https://youtu.be/PQ_nZeg30SM?t=608) Underfitting and overfitting · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#dots&m=4)
+- [10:46](https://youtu.be/PQ_nZeg30SM?t=646) Was 8 lucky? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#dots&m=5)
+- [11:21](https://youtu.be/PQ_nZeg30SM?t=681) The easy mistake: training loss zero
+- [11:49](https://youtu.be/PQ_nZeg30SM?t=709) Part 3: three sets
+- [12:20](https://youtu.be/PQ_nZeg30SM?t=740) Choosing uses it up
+- [12:53](https://youtu.be/PQ_nZeg30SM?t=773) No peeking at the test set · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=6)
+- [13:21](https://youtu.be/PQ_nZeg30SM?t=801) A new run: when to stop? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=4)
+- [13:49](https://youtu.be/PQ_nZeg30SM?t=829) Which step would you keep? Guess
+- [14:20](https://youtu.be/PQ_nZeg30SM?t=860) Keep step 3 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=5)
+- [15:00](https://youtu.be/PQ_nZeg30SM?t=900) Early stopping
+- [15:35](https://youtu.be/PQ_nZeg30SM?t=935) A charge on big knobs · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#charge&m=1)
+- [16:15](https://youtu.be/PQ_nZeg30SM?t=975) Why small knobs help · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#charge&m=6)
+- [16:52](https://youtu.be/PQ_nZeg30SM?t=1012) Check 2: true or false? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#charge&m=4)
+- [17:19](https://youtu.be/PQ_nZeg30SM?t=1039) Check 2: the answers
+- [17:50](https://youtu.be/PQ_nZeg30SM?t=1070) Myth check
+- [18:28](https://youtu.be/PQ_nZeg30SM?t=1108) What today does not prove
+- [19:07](https://youtu.be/PQ_nZeg30SM?t=1147) Recap
+- [19:38](https://youtu.be/PQ_nZeg30SM?t=1178) Try this week
+- [20:05](https://youtu.be/PQ_nZeg30SM?t=1205) Next: turning text into training examples
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -40,54 +94,6 @@ Last episode ended with a promise: a low training loss, on its own, proves very 
 - **Early stopping**: in a new run that starts out wrong, the training loss falls every step, from 2.303 to 0.477, but the validation loss is lowest at step 3 (1.336) and then climbs. Keep step 3.
 - **A charge on big knobs**: add λz² to the loss. It's often called a penalty, but it never looks at an example, only at the knob. For (z − 2)² the bottom moves to 2 ÷ (1 + λ): 2, 1.6, 1, 0.2 for λ = 0, ¼, 1, 9. λ = 9 underfits. In training, the charge shrinks the knobs a little before each usual step: **weight decay**.
 - The myth: if the training loss and the held-out loss are close, nothing was memorized. Carlini and colleagues found GPT-2's training loss only roughly 10% smaller than its test loss, yet of the 1,800 generated pieces most likely to be memorized, 604 were training text, word for word. An average can hide a few texts learned by heart.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (38 chapters)</summary>
-
-- [0:00](https://youtu.be/PQ_nZeg30SM?t=0) Ten steps on one sentence: guess
-- [0:52](https://youtu.be/PQ_nZeg30SM?t=52) The loss on new sentences went up
-- [1:12](https://youtu.be/PQ_nZeg30SM?t=72) Episode 13: generalization
-- [1:42](https://youtu.be/PQ_nZeg30SM?t=102) The words so far
-- [2:10](https://youtu.be/PQ_nZeg30SM?t=130) Part 1: training set and held-out set
-- [2:41](https://youtu.be/PQ_nZeg30SM?t=161) Where the rest of the probability went
-- [3:18](https://youtu.be/PQ_nZeg30SM?t=198) Twenty held-out sentences
-- [3:55](https://youtu.be/PQ_nZeg30SM?t=235) The learner, by hand
-- [4:37](https://youtu.be/PQ_nZeg30SM?t=277) The memorizer, by hand
-- [5:19](https://youtu.be/PQ_nZeg30SM?t=319) Why training loss fooled us
-- [5:40](https://youtu.be/PQ_nZeg30SM?t=340) Check 1
-- [6:14](https://youtu.be/PQ_nZeg30SM?t=374) Check 1: the answer
-- [6:42](https://youtu.be/PQ_nZeg30SM?t=402) Part 2: Episode 7's three dots, three models
-- [7:12](https://youtu.be/PQ_nZeg30SM?t=432) The flat line, by hand
-- [7:45](https://youtu.be/PQ_nZeg30SM?t=465) Line B and the curve
-- [8:21](https://youtu.be/PQ_nZeg30SM?t=501) Your turn: the third dot
-- [8:36](https://youtu.be/PQ_nZeg30SM?t=516) Training loss zero
-- [9:11](https://youtu.be/PQ_nZeg30SM?t=551) A new dot: guess
-- [9:32](https://youtu.be/PQ_nZeg30SM?t=572) Line B wins
-- [10:08](https://youtu.be/PQ_nZeg30SM?t=608) Underfitting and overfitting
-- [10:46](https://youtu.be/PQ_nZeg30SM?t=646) Was 8 lucky?
-- [11:21](https://youtu.be/PQ_nZeg30SM?t=681) The easy mistake: training loss zero
-- [11:49](https://youtu.be/PQ_nZeg30SM?t=709) Part 3: three sets
-- [12:20](https://youtu.be/PQ_nZeg30SM?t=740) Choosing uses it up
-- [12:53](https://youtu.be/PQ_nZeg30SM?t=773) No peeking at the test set
-- [13:21](https://youtu.be/PQ_nZeg30SM?t=801) A new run: when to stop?
-- [13:49](https://youtu.be/PQ_nZeg30SM?t=829) Which step would you keep? Guess
-- [14:20](https://youtu.be/PQ_nZeg30SM?t=860) Keep step 3
-- [15:00](https://youtu.be/PQ_nZeg30SM?t=900) Early stopping
-- [15:35](https://youtu.be/PQ_nZeg30SM?t=935) A charge on big knobs
-- [16:15](https://youtu.be/PQ_nZeg30SM?t=975) Why small knobs help
-- [16:52](https://youtu.be/PQ_nZeg30SM?t=1012) Check 2: true or false?
-- [17:19](https://youtu.be/PQ_nZeg30SM?t=1039) Check 2: the answers
-- [17:50](https://youtu.be/PQ_nZeg30SM?t=1070) Myth check
-- [18:28](https://youtu.be/PQ_nZeg30SM?t=1108) What today does not prove
-- [19:07](https://youtu.be/PQ_nZeg30SM?t=1147) Recap
-- [19:38](https://youtu.be/PQ_nZeg30SM?t=1178) Try this week
-- [20:05](https://youtu.be/PQ_nZeg30SM?t=1205) Next: turning text into training examples
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -310,12 +316,59 @@ The one mistake to avoid: making any choice with the test set.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"The training loss fell, so the model learned."** It fell from 1.204 to 0.016. But that loss counts only the one training sentence. The probability mat gained came out of floor, sofa and other, and 14 of the 20 held-out sentences end in one of those, so the held-out loss rose from 1.335 to 3.624. [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=1)
+2. **"Choose the model by its test score: the final exam is the most official."** Every choice made with the test set uses it up a little. Validation chooses; the test set is kept sealed for the one final report. [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#heldout&m=6)
+3. **"A bigger charge on the knobs can only help."** The charge fights overfitting, so it feels like it can only help. But at λ = 9 the bottom sits at 0.2, far from the data's 2: the data lost, and the model underfits. [Try it](https://kinvecta.github.io/how-llms-work/episodes/13/playground.html#charge&m=4)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 5](https://www.deeplearningbook.org/contents/ml.html), §5.2 (capacity, overfitting and underfitting), §5.2.2 (regularization) and §5.3 (validation sets); [chapter 7](https://www.deeplearningbook.org/contents/regularization.html), §7.1.1 (weight decay) and §7.8 (early stopping)
-- Carlini et al., "Extracting Training Data from Large Language Models", [arXiv:2012.07805](https://arxiv.org/abs/2012.07805), §2.1 and §6
-- Belkin, Hsu, Ma and Mandal, "Reconciling modern machine-learning practice and the classical bias–variance trade-off", PNAS (2019), [doi:10.1073/pnas.1903070116](https://doi.org/10.1073/pnas.1903070116)
+**Start here (beginner)**
+
+- Google for Developers, [Overfitting](https://developers.google.com/machine-learning/crash-course/overfitting/overfitting) (Machine Learning Crash Course).
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016): [chapter 5](https://www.deeplearningbook.org/contents/ml.html), §5.2 (capacity, overfitting and underfitting), §5.2.2 (regularization) and §5.3 (validation sets); [chapter 7](https://www.deeplearningbook.org/contents/regularization.html), §7.1.1 (weight decay) and §7.8 (early stopping).
+
+**The papers**
+
+- Carlini et al., ["Extracting Training Data from Large Language Models"](https://arxiv.org/abs/2012.07805), arXiv:2012.07805, §2.1 and §6.
+- Belkin, Hsu, Ma and Mandal, ["Reconciling modern machine-learning practice and the classical bias–variance trade-off"](https://arxiv.org/abs/1812.11118), arXiv:1812.11118; *PNAS* (2019), doi:10.1073/pnas.1903070116.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 13".
+
+## Corrections
+
+None yet.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 13: Generalization: Overfitting, Validation, Regularization. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/PQ_nZeg30SM
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep13,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 13: Generalization: Overfitting, Validation, Regularization},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/PQ_nZeg30SM}
+}
+```
+
+</details>
 
 ---
 

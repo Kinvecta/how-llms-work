@@ -12,7 +12,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  # The event is part of the key, so a push to main does not cancel the weekly scheduled run.
+  group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -33,10 +34,12 @@ jobs:
           python-version: ${{ matrix.python }}
       - name: Install
         run: python -m pip install -c requirements.txt numpy matplotlib nbclient nbformat ipykernel
-      - name: Run every notebook that needs no model download
+      - name: Run every notebook that needs no model download, and check that the saved outputs are current
         env:
           MPLBACKEND: Agg
-        run: python tools/check_notebooks.py --fast
+        # --stale: the text a fresh run prints must equal the text saved in each released notebook
+        # (to fix a stale file: pip install -r requirements.txt, then python tools/check_notebooks.py --write "<notebook>")
+        run: python tools/check_notebooks.py --fast --stale
 
   notebooks-full:
     name: All notebooks, with GPT-2 small (Python 3.12)
@@ -59,6 +62,32 @@ jobs:
         env:
           MPLBACKEND: Agg
           HF_HUB_DISABLE_PROGRESS_BARS: "1"
+        run: python tools/check_notebooks.py --stale
+
+  notebooks-colab:
+    name: Notebooks as Colab ships them (latest, unpinned libraries)
+    # Colab installs whatever is newest, not our pins. This weekly job runs every notebook against the
+    # latest numpy, matplotlib, torch and transformers, so a library update that breaks a notebook is
+    # found here before a learner finds it. The saved outputs are not compared (they come from the pins).
+    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the latest libraries (CPU-only PyTorch), no pins
+        run: |
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install numpy matplotlib transformers huggingface_hub safetensors tiktoken scikit-learn pandas pyarrow nbclient nbformat ipykernel
+          python -m pip list | grep -i -E "^(numpy|matplotlib|torch|transformers) "
+      - name: Run every notebook
+        env:
+          MPLBACKEND: Agg
+          HF_HUB_DISABLE_PROGRESS_BARS: "1"
         run: python tools/check_notebooks.py
 
   links:
@@ -76,6 +105,24 @@ jobs:
         run: python tools/check_links.py
       - name: Check that every playground has the current shared kit
         run: python tools/sync_playground_kit.py --check
+
+  content:
+    name: Content (worksheet answers and the source registry)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: python -m pip install -c requirements.txt numpy
+      - name: Recompute every worked answer in the worksheets and summaries
+        run: python tools/check_worksheets.py
+      - name: Check the source registry against every file that cites a source
+        run: python tools/check_sources.py
 
   lint:
     name: Lint (ruff)

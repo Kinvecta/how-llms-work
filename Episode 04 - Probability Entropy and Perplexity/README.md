@@ -1,6 +1,6 @@
 # Episode 4 · Probability, Entropy and Perplexity
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/WAzPH6pRwUc) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%2048%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/0p3KPutSE9c)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/WAzPH6pRwUc) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%2048%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/0p3KPutSE9c)
 
 <a href="https://youtu.be/WAzPH6pRwUc"><img src="thumbnail.png" width="560" alt="Watch Episode 4: Probability, Entropy and Perplexity"></a>
 
@@ -16,13 +16,58 @@
 
 Two models finish "The cat sat on the…". One says mat 30%, floor 20%, sofa 15%. The other says sofa 97%. Both have a tallest bar, but one is far more sure of itself. In 1948 Claude Shannon defined the number that measures how sure, and language models are still graded with it. Episode 4 works every step by hand: the chain rule with GPT-2's real probabilities, softmax four times with every exponential written out, entropy term by term for three models, and perplexity for one token, two tokens and a whole sentence. Then the myth: a model can be 97% sure and still score a perplexity of 100.
 
+## Before you watch
+
+> **You will need:** [Episode 1](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/) (a probability for every next token) and [Episode 3](../Episode%2003%20-%20Matrices%20as%20Machines/) (a layer's output h = Wu + β), plus what a natural logarithm is. Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (29 chapters)</summary>
+
+- [0:00](https://youtu.be/WAzPH6pRwUc?t=0) Intro, then: two models, which is more sure?
+- [0:39](https://youtu.be/WAzPH6pRwUc?t=39) One number for uncertainty
+- [1:02](https://youtu.be/WAzPH6pRwUc?t=62) Four parts
+- [1:32](https://youtu.be/WAzPH6pRwUc?t=92) Probability: numbers that add to one
+- [2:07](https://youtu.be/WAzPH6pRwUc?t=127) The chain rule: a sentence is a product
+- [2:29](https://youtu.be/WAzPH6pRwUc?t=149) By hand: multiply two real factors
+- [3:06](https://youtu.be/WAzPH6pRwUc?t=186) Why we use logs
+- [3:33](https://youtu.be/WAzPH6pRwUc?t=213) Scores are not probabilities
+- [3:52](https://youtu.be/WAzPH6pRwUc?t=232) Softmax: exponentiate, then divide
+- [4:20](https://youtu.be/WAzPH6pRwUc?t=260) By hand: softmax of (0, 1, 2) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#softmax&m=1)
+- [5:34](https://youtu.be/WAzPH6pRwUc?t=334) The shift check: add 5 to every score · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#softmax&m=2)
+- [6:10](https://youtu.be/WAzPH6pRwUc?t=370) How real code does it · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#softmax&m=6)
+- [6:41](https://youtu.be/WAzPH6pRwUc?t=401) Softmax of ln p gives p back
+- [7:26](https://youtu.be/WAzPH6pRwUc?t=446) Surprisal: rare means surprising
+- [8:08](https://youtu.be/WAzPH6pRwUc?t=488) Nats and bits · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#entropy&m=5)
+- [8:34](https://youtu.be/WAzPH6pRwUc?t=514) Entropy: average surprise · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#entropy&m=2)
+- [9:05](https://youtu.be/WAzPH6pRwUc?t=545) By hand: entropy, three models · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#entropy&m=1)
+- [11:08](https://youtu.be/WAzPH6pRwUc?t=668) The lumped bucket · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#entropy&m=7)
+- [11:34](https://youtu.be/WAzPH6pRwUc?t=694) The weather forecast
+- [12:09](https://youtu.be/WAzPH6pRwUc?t=729) Cross-entropy: model versus target
+- [12:48](https://youtu.be/WAzPH6pRwUc?t=768) By hand: perplexity of one token · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=1)
+- [13:28](https://youtu.be/WAzPH6pRwUc?t=808) Perplexity: e to the average surprise
+- [13:50](https://youtu.be/WAzPH6pRwUc?t=830) By hand: GPT-2 on "on the" · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=4)
+- [14:26](https://youtu.be/WAzPH6pRwUc?t=866) The whole sentence: perplexity 48 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=5)
+- [15:00](https://youtu.be/WAzPH6pRwUc?t=900) Myth check: perplexity = number of choices? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=7)
+- [16:13](https://youtu.be/WAzPH6pRwUc?t=973) Recap
+- [16:38](https://youtu.be/WAzPH6pRwUc?t=998) One question, and the answer
+- [17:28](https://youtu.be/WAzPH6pRwUc?t=1048) Try this week
+- [17:59](https://youtu.be/WAzPH6pRwUc?t=1079) Next: calculus for learning
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
+
 ## What you'll learn
 
 - What a probability distribution is, and how the chain rule turns a sentence into a product of next-token probabilities
 - Why those products shrink so fast (≈ 1.5 × 10⁻¹⁷ for our sentence on GPT-2 small), and why we switch to logs
 - Softmax by hand: exponentiate, add, divide; why adding the same number to every score changes nothing; and the stable form real code uses
 - Surprisal, −ln p, in nats and bits
-- Entropy as average surprise, worked for four equal outcomes, Episode 1's model and a confident model
+- Entropy as average surprise, worked for four equal outcomes, Model A (a toy four-word model made up for this episode) and a confident model
 - Cross-entropy, KL divergence, and why a model can tie the target's entropy but never beat it
 - Perplexity: 1/p for one token, ≈ 3.2 for two GPT-2 tokens, ≈ 48 for the whole sentence
 - Why "perplexity is the number of choices" is exact only for a uniform distribution, and why confident is not correct
@@ -51,7 +96,7 @@ Watch this part: [4:20 By hand: softmax of (0, 1, 2)](https://youtu.be/WAzPH6pRw
 | Shift by +5 | e⁵ = 148.4 · e⁶ = 403.4 · e⁷ = 1096.6; sum 1648.5 | same three numbers |
 | Stable form, −2 | e⁻² = 0.135 · e⁻¹ = 0.368 · e⁰ = 1; sum 1.503 | same three numbers |
 
-**Entropy, term by term** (probability × surprisal; Episode 1's probabilities are illustrative).
+**Entropy, term by term** (probability × surprisal; Model A is a toy distribution introduced in this episode, not Episode 1's measured GPT-2 numbers, where floor is 7.6% and "mat" is 0.40%, rank 31).
 
 Watch this part: [9:05 By hand: entropy, three models](https://youtu.be/WAzPH6pRwUc?t=545)
 
@@ -89,45 +134,6 @@ The GPT-2 small probabilities were measured in the [Episode 1 notebook](../Episo
 | Cross-entropy, H(q, p) | −Σ qᵢ ln pᵢ: surprise measured with the model's probabilities, averaged over what really happens |
 | KL divergence, D_KL(q ‖ p) | H(q, p) − H(q); never negative, zero only when p = q |
 | Perplexity | e to the average per-token cross-entropy of the observed text; 2^H in bits |
-
-## Chapters
-
-<details>
-<summary>29 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/WAzPH6pRwUc?t=0) Intro, then: two models, which is more sure?
-- [0:39](https://youtu.be/WAzPH6pRwUc?t=39) One number for uncertainty
-- [1:02](https://youtu.be/WAzPH6pRwUc?t=62) Four parts
-- [1:32](https://youtu.be/WAzPH6pRwUc?t=92) Probability: numbers that add to one
-- [2:07](https://youtu.be/WAzPH6pRwUc?t=127) The chain rule: a sentence is a product
-- [2:29](https://youtu.be/WAzPH6pRwUc?t=149) By hand: multiply two real factors
-- [3:06](https://youtu.be/WAzPH6pRwUc?t=186) Why we use logs
-- [3:33](https://youtu.be/WAzPH6pRwUc?t=213) Scores are not probabilities
-- [3:52](https://youtu.be/WAzPH6pRwUc?t=232) Softmax: exponentiate, then divide
-- [4:20](https://youtu.be/WAzPH6pRwUc?t=260) By hand: softmax of (0, 1, 2)
-- [5:34](https://youtu.be/WAzPH6pRwUc?t=334) The shift check: add 5 to every score
-- [6:10](https://youtu.be/WAzPH6pRwUc?t=370) How real code does it
-- [6:41](https://youtu.be/WAzPH6pRwUc?t=401) Softmax of ln p gives p back
-- [7:26](https://youtu.be/WAzPH6pRwUc?t=446) Surprisal: rare means surprising
-- [8:08](https://youtu.be/WAzPH6pRwUc?t=488) Nats and bits
-- [8:34](https://youtu.be/WAzPH6pRwUc?t=514) Entropy: average surprise
-- [9:05](https://youtu.be/WAzPH6pRwUc?t=545) By hand: entropy, three models
-- [11:08](https://youtu.be/WAzPH6pRwUc?t=668) The lumped bucket
-- [11:34](https://youtu.be/WAzPH6pRwUc?t=694) The weather forecast
-- [12:09](https://youtu.be/WAzPH6pRwUc?t=729) Cross-entropy: model versus target
-- [12:48](https://youtu.be/WAzPH6pRwUc?t=768) By hand: perplexity of one token
-- [13:28](https://youtu.be/WAzPH6pRwUc?t=808) Perplexity: e to the average surprise
-- [13:50](https://youtu.be/WAzPH6pRwUc?t=830) By hand: GPT-2 on "on the"
-- [14:26](https://youtu.be/WAzPH6pRwUc?t=866) The whole sentence: perplexity 48
-- [15:00](https://youtu.be/WAzPH6pRwUc?t=900) Myth check: perplexity = number of choices?
-- [16:13](https://youtu.be/WAzPH6pRwUc?t=973) Recap
-- [16:38](https://youtu.be/WAzPH6pRwUc?t=998) One question, and the answer
-- [17:28](https://youtu.be/WAzPH6pRwUc?t=1048) Try this week
-- [17:59](https://youtu.be/WAzPH6pRwUc?t=1079) Next: calculus for learning
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
 
 ## Run the notebook
 
@@ -181,12 +187,62 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"Adding 5 to every score changes the probabilities."** Softmax reads only the gaps between scores. (0, 1, 2) and (5, 6, 7) both give 0.090, 0.245, 0.665. [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#softmax&m=2)
+2. **"A model that is 97% sure must be doing well."** Low entropy is not accuracy. Model B has entropy of about 0.17 nats, but if the next word is "mat" (0.01), its perplexity on that token is 1 ÷ 0.01 = 100. [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=2)
+3. **"Perplexity is the number of choices the model is picking from."** That is exact only for equal choices (six equal outcomes give 6). For (0.5, 0.25, 0.25) it is about 2.83, not 3. [Try it](https://kinvecta.github.io/how-llms-work/episodes/04/playground.html#perplexity&m=7)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Shannon, "A Mathematical Theory of Communication," *Bell System Technical Journal* 27 (1948), and "Prediction and Entropy of Printed English" (1951)
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §3.6 and §3.13 (chain rule, information theory) and §6.2.2.3 (softmax and its stable form)
-- Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, chapter 3 (perplexity)
+**Start here (beginner)**
+
+- StatQuest, ["Entropy (for data science) Clearly Explained"](https://www.youtube.com/watch?v=YtebGVx-Fxw) (video).
+- StatQuest, ["Neural Networks Part 5: ArgMax and SoftMax"](https://www.youtube.com/watch?v=KpKog-L9veg) (video).
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016): [chapter 3](https://www.deeplearningbook.org/contents/prob.html) §3.6 and §3.13 (chain rule, information theory) and [chapter 6](https://www.deeplearningbook.org/contents/mlp.html) §6.2.2.3 (softmax and its stable form).
+- Jurafsky and Martin, [*Speech and Language Processing*, 3rd edition draft](https://web.stanford.edu/~jurafsky/slp3/), chapter 3, [N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/3.pdf) (perplexity).
+- MacKay, [*Information Theory, Inference, and Learning Algorithms*](http://www.inference.org.uk/itprnn/book.pdf) (2003), chapter 2.
+
+**The papers**
+
+- Shannon, ["A Mathematical Theory of Communication"](https://doi.org/10.1002/j.1538-7305.1948.tb01338.x), *Bell System Technical Journal* 27 (1948).
+- Shannon, ["Prediction and Entropy of Printed English"](https://doi.org/10.1002/j.1538-7305.1951.tb01366.x), *Bell System Technical Journal* 30 (1951).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 4".
+
+## Corrections
+
+- The video calls the toy probabilities after "The cat sat on the" (mat 0.30, floor 0.20, sofa 0.15, other 0.35) "episode one's distribution". They are the toy four-word model (Model A) introduced in this episode; Episode 1 measured GPT-2's real probabilities (floor 7.6%, "mat" 0.40%), which are different. Every number in this episode is unchanged. The [transcript](transcript/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity%20-%20transcript.txt) carries notes.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 4: Probability, Entropy and Perplexity. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/WAzPH6pRwUc
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep04,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 4: Probability, Entropy and Perplexity},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/WAzPH6pRwUc}
+}
+```
+
+</details>
 
 ---
 

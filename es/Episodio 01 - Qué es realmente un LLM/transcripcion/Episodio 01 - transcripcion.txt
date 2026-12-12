@@ -1,3 +1,8 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 1: Qué es realmente un LLM
+Narrado por Mark (clon de IA de su propia voz).
+Video: https://youtu.be/bCpj4ApGjfk
+Nota de la transcripción: cuando se grabó este video, el curso estaba planeado en 30 episodios y ahora tiene 35. Los números de episodio que cambiaron van seguidos del número actual entre corchetes, con la palabra "ahora". Las palabras habladas no cambian.
+
 Aquí va una oración, en inglés: "The cat sat on the." O sea: "El gato se sentó en el..." Cinco palabras... y luego, un hueco.
 
 Le di esas cinco palabras a un modelo de lenguaje pequeño, uno que puedes descargar y correr tú mismo, y le hice una sola pregunta: ¿qué sigue? No me contestó con una palabra. Me contestó con una lista. Floor, piso: 7.6%. Bed, cama: 6.5%. Couch, sillón: 5.4%. Ground, suelo: 5.2%. Y siguió, bajando por 50,000 posibles siguientes pedazos de texto, con un número junto a cada uno.
@@ -6,7 +11,7 @@ Mat, tapete, la palabra que seguramente esperabas, está muy abajo en la lista. 
 
 Luego escoge una, la agrega a la oración y vuelve a hacer la misma pregunta. Traducido del inglés: "El gato se sentó en el piso, y el gato seguía dormido."
 
-Entonces... ¿de dónde salieron esos números? En ese modelo no hay ninguna lista de oraciones sobre gatos guardada en ningún lado. No se buscó nada. Al final de este episodio vas a saber exactamente qué pasó ahí adentro, y vas a tener la idea sobre la que se construyen los próximos 29 episodios.
+Entonces... ¿de dónde salieron esos números? En ese modelo no hay ninguna lista de oraciones sobre gatos guardada en ningún lado. No se buscó nada. Al final de este episodio vas a saber exactamente qué pasó ahí adentro, y vas a tener la idea sobre la que se construyen los próximos 29 episodios [ahora 34].
 
 Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 1: qué es realmente un LLM.
 
@@ -18,7 +23,7 @@ El otro archivo es pequeño. Andrej Karpathy, que dirigió IA en Tesla y fue mie
 
 Así que esta es la imagen que hay que guardar. Un LLM es una función. Entra el texto que llevamos hasta ahora. Sale una probabilidad para cada posible siguiente pedazo de texto. Los parámetros, θ, son las perillas dentro de esa función. El entrenamiento es el proceso que ajustó las perillas. Correr el modelo, que es lo que haces cuando chateas con uno, nada más le da vuelta a la manivela.
 
-Dos palabras de vocabulario antes de las matemáticas, porque nos van a acompañar durante 30 episodios. Primero, el modelo no ve palabras. Ve tokens: pedacitos de texto, normalmente una palabra o un pedazo de palabra, con todo y el espacio pegado. Nuestra oración en inglés son 11 tokens, y el punto final es uno de ellos.
+Dos palabras de vocabulario antes de las matemáticas, porque nos van a acompañar durante 30 episodios [el curso ahora tiene 35]. Primero, el modelo no ve palabras. Ve tokens: pedacitos de texto, normalmente una palabra o un pedazo de palabra, con todo y el espacio pegado. Nuestra oración en inglés son 11 tokens, y el punto final es uno de ellos.
 
 Segundo, el conjunto de todos los tokens que el modelo puede producir se llama el vocabulario, y lo escribimos con una V mayúscula. Para el modelo que corrí, V mayúscula contiene 50,257 tokens. Por eso la lista del principio era tan larga: un número para cada uno.
 
@@ -44,9 +49,9 @@ Pero para hacer de verdad esas predicciones, necesitas gramática, porque a "el 
 
 ¿Cómo se ajustan las perillas? En tres etapas, y vamos a dedicarle una parte completa de la serie a cada una.
 
-La etapa 1 es el preentrenamiento. Toma una pila enorme de texto, y en cada posición, pídele al modelo que prediga el siguiente token. El propio texto trae sus respuestas, así que nadie tiene que etiquetar nada. Las conjeturas del modelo empiezan siendo aleatorias, y a lo largo de semanas de cómputo las perillas giran hasta que las conjeturas son buenas. Eso es de los episodios 6 al 14, más el 23.
+La etapa 1 es el preentrenamiento. Toma una pila enorme de texto, y en cada posición, pídele al modelo que prediga el siguiente token. El propio texto trae sus respuestas, así que nadie tiene que etiquetar nada. Las conjeturas del modelo empiezan siendo aleatorias, y a lo largo de semanas de cómputo las perillas giran hasta que las conjeturas son buenas. Eso es de los episodios 6 al 14, más el 23 [ahora los episodios 7 al 19, más el 28].
 
-La etapa 2 es el postentrenamiento. Un modelo preentrenado continúa texto; no sigue instrucciones. El artículo de InstructGPT de OpenAI, de 2022, marcó la pauta para arreglar eso. Contrata a unas 40 personas para escribir buenas respuestas a unos 13,000 prompts, y afina el modelo con ellas. Luego muéstrales las respuestas del modelo a esas mismas personas, pídeles que ordenen entre 4 y 9 candidatas por prompt, y entrena un segundo modelo para predecir ese orden. Después deja que el primer modelo practique contra la puntuación del segundo, con unos 31,000 prompts más. Eso es el episodio 26.
+La etapa 2 es el postentrenamiento. Un modelo preentrenado continúa texto; no sigue instrucciones. El artículo de InstructGPT de OpenAI, de 2022, marcó la pauta para arreglar eso. Contrata a unas 40 personas para escribir buenas respuestas a unos 13,000 prompts, y afina el modelo con ellas. Luego muéstrales las respuestas del modelo a esas mismas personas, pídeles que ordenen entre 4 y 9 candidatas por prompt, y entrena un segundo modelo para predecir ese orden. Después deja que el primer modelo practique contra la puntuación del segundo, con unos 31,000 prompts más. Eso es el episodio 26 [ahora el episodio 31].
 
 Los modelos más nuevos agregan una tercera etapa: aprendizaje por refuerzo con problemas de respuestas verificables, como matemáticas y código. El artículo de R1 de DeepSeek reportó que, solo con esta etapa, la puntuación de su modelo en un benchmark de matemáticas de competencia pasó de alrededor de 16% a 71%. Tómalo como un avance de 2025, no como una receta universal.
 
@@ -54,7 +59,7 @@ Y luego viene la inferencia, que es la etapa que tú usas. Correr las perillas y
 
 Tres cosas que la gente dice de estos modelos. Para cada una te voy a dar la evidencia más fuerte de los dos lados, porque ninguna está resuelta.
 
-Mito 1: es una base de datos que copia texto. Lo que es cierto: el modelo sí reproduce palabra por palabra parte del texto de entrenamiento. La memorización es real, y el episodio 29 trata de eso. Lo que está mal: ahí adentro no hay un corpus para consultar. 140 gigabytes de números no pueden guardar el internet. El entrenamiento comprimió patrones en perillas, y a veces un patrón reproduce exactamente aquello de donde salió. Acuérdate de "mat" en el lugar 31. Si nuestra oración estuviera guardada en algún lado, habría salido de vuelta.
+Mito 1: es una base de datos que copia texto. Lo que es cierto: el modelo sí reproduce palabra por palabra parte del texto de entrenamiento. La memorización es real, y el episodio 29 [ahora el episodio 34] trata de eso. Lo que está mal: ahí adentro no hay un corpus para consultar. 140 gigabytes de números no pueden guardar el internet. El entrenamiento comprimió patrones en perillas, y a veces un patrón reproduce exactamente aquello de donde salió. Acuérdate de "mat" en el lugar 31. Si nuestra oración estuviera guardada en algún lado, habría salido de vuelta.
 
 Mito 2: no entiende nada. Esta es la evidencia de que algo está pasando por dentro. Investigadores de Harvard, del MIT y de Northeastern entrenaron un GPT pequeño con transcripciones de partidas de Othello: solo listas de jugadas, sin reglas, sin tablero. Luego miraron por dentro. A partir de las activaciones internas del modelo, una sonda podía reconstruir el tablero actual con 1.7% de error, contra alrededor de 26% en una red sin entrenar. El modelo construyó un tablero que nunca le mostraron. Un estudio posterior encontró que si etiquetas cada casilla como "mía" o "tuya" en lugar de negra o blanca, el tablero queda codificado de forma tan simple que puedes editarlo con aritmética de vectores, y la siguiente jugada del modelo cambia para coincidir.
 

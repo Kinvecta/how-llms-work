@@ -1,4 +1,4 @@
-# Episode 2 on one page: Numbers as Geometry, Vectors
+# Episode 2 on one page: Numbers as Geometry: Vectors
 
 [Episode page](README.md) · [Video](https://youtu.be/onxRHQlY-TI) · [Practice worksheet](worksheet.md)
 

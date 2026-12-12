@@ -140,7 +140,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 | Ángulo, φ | El ángulo entre dos vectores (θ se reserva para los parámetros del modelo) |
 | Similitud coseno, cos φ | a · b / (‖a‖ ‖b‖): entre −1 y 1, no depende del largo. Conserva la dirección y quita el largo |
 | Proyección | Hasta dónde llega un vector a lo largo de otro; la "sombra" en la imagen del sol |
-| Hipótesis distribucional | Las palabras que aparecen en contextos parecidos tienden a tener significados parecidos (Harris, 1954) |
+| Hipótesis distribucional | Las palabras que aparecen en contextos parecidos tienden a tener significados parecidos (formulación de Turney y Pantel de la idea que Harris propuso en 1954) |
 | Desplazamiento vectorial (vector offset) | El método de la analogía: mujer − hombre + rey, y luego la palabra con el coseno más alto |
 | Dimensiones rebeldes | Unas cuantas coordenadas tan grandes que dominan la similitud coseno (Timkey y van Schijndel, 2021) |
 
@@ -207,7 +207,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 | Gradiente, ∇f | El vector de todas las derivadas parciales; apunta hacia la subida más empinada |
 | Derivada direccional, D_a f | La pendiente en una dirección unitaria a: ∇f · a = ‖∇f‖ cos φ |
 | Curva de nivel | Una curva donde f tiene un solo valor; en el tazón del episodio, elipses alrededor de (0, 0) |
-| Paso de gradiente | z → z − η∇f: un movimiento en contra del gradiente |
+| Paso de gradiente | z ← z − η∇f: un movimiento en contra del gradiente |
 | Tamaño del paso, η | Cuánto se mueve cada paso en contra del gradiente; el episodio 9 lo llama tasa de aprendizaje |
 | Curvatura | Qué tan rápido cambia la propia pendiente; es lo que hace que los pasos grandes vayan cuesta arriba |
 | Descenso de gradiente | Dar pasos de gradiente una y otra vez. El episodio 9 escribe la regla como θ ← θ − η ∇_θ L(θ), repetida hasta que el gradiente sea cero o casi cero |

@@ -28,8 +28,20 @@ Links between markdown files are rewritten to the generated URLs, and links to t
 notebook goes to Colab when the page itself has a Colab link for that notebook, otherwise to the file
 on GitHub; any other file that is not part of the site (LICENSE, docs/releases/, .github/) goes to GitHub.
 Remote images (README badges) become text chips, so the site makes no requests to other hosts.
-Mermaid blocks are kept as readable source inside a collapsed <details>: the site loads no scripts
-except tools/site/site.js, which only opens <details> for printing.
+A Mermaid "flowchart LR" is drawn as a plain HTML flow at build time; any other Mermaid block is kept as
+readable source inside a collapsed <details>.
+
+The site loads one script of its own, tools/site/site.js: it opens <details> for printing, loads a YouTube
+video (youtube-nocookie.com) only when a visitor presses play, shows a "swipe" cue on wide tables, adds an
+"open all answers" button to worksheets and pauses looping clips for visitors who ask for reduced motion.
+It makes no request to another host until someone presses play.
+
+Worksheets: each answer under "## Answers" (a line starting **N. Title.**) becomes its own reveal, and each
+"> **Hint.** ..." line under a problem becomes a small "Hint" reveal. Everything is expanded when printed.
+
+Optional tools, used when present (the build still works without them, and keeps the original files):
+    Pillow  -> PNG screenshots and thumbnails are written as JPEG on the site (the repository keeps the PNGs)
+    ffmpeg  -> README GIFs are written as MP4 and WebM loops on the site
 
 The output is deterministic: the same checkout gives byte-identical files (no build timestamps).
 Exit code: 1 if any internal link is broken (missing file, missing #anchor, or a markdown link to a
@@ -39,9 +51,12 @@ from __future__ import annotations
 
 import argparse
 import html
+import itertools
+import json
 import posixpath
 import re
 import shutil
+import subprocess
 import sys
 import unicodedata
 from dataclasses import dataclass
@@ -55,6 +70,11 @@ from markdown_it.token import Token
 from mdit_py_plugins.footnote import footnote_plugin
 from mdit_py_plugins.tasklists import tasklists_plugin
 
+try:                                   # optional: lighter images on the site
+    from PIL import Image
+except ImportError:                    # pragma: no cover
+    Image = None
+
 ROOT = Path(__file__).resolve().parent.parent
 SITE_DIR = Path(__file__).resolve().parent / "site"
 REPO = "Kinvecta/how-llms-work"
@@ -62,7 +82,24 @@ BRANCH = "main"
 GITHUB = f"https://github.com/{REPO}"
 SITE_URL = "https://kinvecta.github.io/how-llms-work/"
 COURSE = "How Large Language Models Work"
+COURSE_FULL = "How Large Language Models Work: From Math to Transformers"
+HOME_TITLE = "How LLMs Work: a free course from math to transformers | Kinvecta"
+KINVECTA = "https://kinvecta.ai"
+DISCUSSIONS = f"https://github.com/{REPO}/discussions"
+LICENSE_CONTENT = "https://creativecommons.org/licenses/by/4.0/"
+# Pages that stay out of search results and the sitemap (repo-relative markdown sources).
+NOINDEX_SRC = {"docs/community-threads.md"}
+# YouTube publish dates (YYYY-MM-DD) by episode number, for the VideoObject JSON-LD (Google asks for uploadDate).
+# Taken from the production notes; an episode missing here (Episode 1: date not recorded) simply has no uploadDate.
+# Add each new episode when it is scheduled.
+UPLOAD_DATES: dict[int, str] = {
+    2: "2026-10-28", 3: "2026-10-28", 4: "2026-10-29", 5: "2026-10-30", 6: "2026-10-31",
+    7: "2026-11-04", 8: "2026-11-05", 9: "2026-11-06", 10: "2026-11-11",
+    11: "2026-12-12", 12: "2026-12-13", 13: "2026-12-14",
+}
 SKIP_DIRS = {".git", ".github", "_site", "__pycache__", "node_modules", ".venv"}
+FAVICON = ("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 "
+           "height=%2732%27 rx=%276%27 fill=%27%230A1A2F%27/%3E%3Ccircle cx=%2716%27 cy=%2716%27 r=%276%27 fill=%27%23FFC400%27/%3E%3C/svg%3E")
 SCHEME = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 EPISODE_DIR = re.compile(r"^Episode (\d+) - (.+)$")
 ES_EPISODE_DIR = re.compile(r"^Episodio (\d+)\b")
@@ -86,8 +123,10 @@ LABELS = {
            "prev": "Previous", "next": "Next", "view": "See this page on GitHub", "edit": "Edit",
            "skip": "Skip to content", "nav_label": "Site", "anchor": "Link to this section", "print": "Print",
            "pdf": "PDF", "foot": "Free course. Code MIT, content CC BY 4.0.",
-           "mermaid": "Diagram source (Mermaid). GitHub draws this diagram; this site loads no scripts, "
-                      "so it is shown as text.",
+           "Discussions": "Discussions", "answer": "Answer", "hint": "Hint", "open_all": "Open all answers",
+           "close_all": "Close all answers", "swipe": "Swipe sideways to see the whole table",
+           "play": "Play the video", "play_note": "Loads YouTube only when you press play.",
+           "mermaid": "Diagram source (Mermaid). GitHub draws this diagram; this site shows it as text.",
            "desc": f"{COURSE}: a free video course that builds a large language model up from the math, "
                    "one idea at a time."},
     "es": {"Episodes": "Episodios", "Glossary": "Glosario", "Practice": "Práctica", "Playgrounds": "Laboratorios",
@@ -96,8 +135,10 @@ LABELS = {
            "prev": "Anterior", "next": "Siguiente", "view": "Ver esta página en GitHub", "edit": "Editar",
            "skip": "Ir al contenido", "nav_label": "Sitio", "anchor": "Enlace a esta sección", "print": "Imprimir",
            "pdf": "PDF", "foot": "Curso gratuito. Código MIT, contenido CC BY 4.0.",
-           "mermaid": "Código del diagrama (Mermaid). GitHub dibuja este diagrama; este sitio no carga scripts, "
-                      "así que se muestra como texto.",
+           "Discussions": "Discusiones", "answer": "Respuesta", "hint": "Pista", "open_all": "Abrir todas las respuestas",
+           "close_all": "Cerrar todas las respuestas", "swipe": "Desliza hacia los lados para ver toda la tabla",
+           "play": "Reproducir el video", "play_note": "Carga YouTube solo cuando pulsas reproducir.",
+           "mermaid": "Código del diagrama (Mermaid). GitHub dibuja este diagrama; este sitio lo muestra como texto.",
            "desc": "Cómo funcionan los modelos de lenguaje grandes: un curso gratuito en video que construye un "
                    "modelo de lenguaje desde las matemáticas, una idea a la vez."},
 }
@@ -114,6 +155,9 @@ class Page:
     title: str = ""
     html: str = ""
     description: str = ""
+    noindex: bool = False
+    yt: str = ""               # YouTube video id of an episode
+    duration: int = 0          # video length in seconds
 
 
 def slugify(text: str) -> str:
@@ -136,12 +180,60 @@ def github_slug(text: str) -> str:
 # ---------------------------------------------------------------------------------- markdown
 
 
+MERMAID_NODE = re.compile(r'^\s*(\w+)\["(.*)"\]\s*$')
+MERMAID_STYLE = re.compile(r"^\s*style\s+(\w+)\s+(.*)$")
+FLOW_TAGS = re.compile(r"<(/?)(b|i|br)\s*/?>", re.IGNORECASE)
+
+
+def mermaid_flow(code: str, label: str) -> str | None:
+    """Draw a simple `flowchart LR` (boxes joined by arrows, with `style` colours) as an HTML list.
+
+    Returns None for anything else (the caller then shows the source), so a diagram is never half-drawn.
+    """
+    lines = [ln for ln in code.splitlines() if ln.strip()]
+    if not lines or not re.match(r"^\s*flowchart\s+(LR|TD|TB)\s*$", lines[0]):
+        return None
+    labels: dict[str, str] = {}
+    order: list[str] = []
+    styles: dict[str, dict[str, str]] = {}
+    for ln in lines[1:]:
+        st = MERMAID_STYLE.match(ln)
+        if st:
+            styles[st.group(1)] = dict(kv.split(":", 1) for kv in st.group(2).split(",") if ":" in kv)
+            continue
+        # one or more nodes joined by -->; each may carry a label
+        for part in re.split(r"\s*-->\s*", ln.strip()):
+            m = MERMAID_NODE.match(part)
+            ident = m.group(1) if m else part.strip()
+            if not re.fullmatch(r"\w+", ident):
+                return None
+            if m:
+                labels[ident] = m.group(2)
+            if ident not in order:
+                order.append(ident)
+    if len(order) < 2 or any(i not in labels for i in order):
+        return None
+    items = []
+    for ident in order:
+        text = re.sub(r"<(?!/?(?:b|i|br)\s*/?>)[^>]*>", "", labels[ident])           # only <b>, <i>, <br/>
+        text = FLOW_TAGS.sub(lambda m: f"<{m.group(1)}{m.group(2).lower()}{'/' if m.group(2).lower() == 'br' else ''}>", text)
+        css = ";".join(f"--{k}:{v.strip()}" for k, v in (
+            ("f", styles.get(ident, {}).get("fill", "")), ("s", styles.get(ident, {}).get("stroke", "")),
+            ("c", styles.get(ident, {}).get("color", ""))) if v.strip() and re.fullmatch(r"#[0-9A-Fa-f]{3,8}", v.strip()))
+        items.append(f'<li style="{css}">{text}</li>')
+    return f'<ol class="flow">{"".join(items)}</ol>\n'
+
+
 def _fence(self, tokens, idx, options, env):
-    """Code blocks; Mermaid diagrams are shown as source in a collapsed <details>."""
+    """Code blocks; a Mermaid flowchart is drawn as HTML, other Mermaid is shown as source in a <details>."""
     tok = tokens[idx]
     lang = tok.info.strip().split()[0] if tok.info.strip() else ""
     code = escapeHtml(tok.content)
     if lang == "mermaid":
+        flow = mermaid_flow(tok.content, "Diagram")
+        if flow:
+            env["flow"] = env.get("flow", 0) + 1
+            return flow
         env["mermaid"] = env.get("mermaid", 0) + 1
         label = LABELS[env.get("lang", "en")]["mermaid"]
         return (f'<details class="mermaid-src"><summary>{label}</summary>'
@@ -178,9 +270,103 @@ def _alert(toks: list[Token], i: int, lang: str) -> None:
     toks.insert(i + 1, title)
 
 
+def _strip_lead_strong(inline: Token) -> str | None:
+    """If an inline starts with **bold**, remove it (and one following space) and return its plain text."""
+    kids = inline.children or []
+    while kids and kids[0].type == "text" and not kids[0].content:      # markdown-it leaves an empty text first
+        del kids[0]
+    if len(kids) < 3 or kids[0].type != "strong_open":
+        return None
+    end = next((i for i, c in enumerate(kids) if c.type == "strong_close"), None)
+    if end is None:
+        return None
+    text = "".join(c.content for c in kids[1:end] if c.type in ("text", "code_inline"))
+    del kids[:end + 1]
+    if kids and kids[0].type == "text":
+        kids[0].content = kids[0].content.lstrip()
+        if not kids[0].content:
+            del kids[0]
+    inline.content = re.sub(r"^\*\*.*?\*\*\s*", "", inline.content, count=1, flags=re.DOTALL)
+    return text
+
+
+def _html_block(content: str) -> Token:
+    t = Token("html_block", "", 0)
+    t.content = content
+    return t
+
+
+def _hints(toks: list[Token], lang: str) -> None:
+    """`> **Hint.** text` under a problem becomes its own small reveal."""
+    label = LABELS[lang]["hint"]
+    i = 0
+    while i < len(toks):
+        t = toks[i]
+        if (t.type == "blockquote_open" and t.level == 0 and i + 2 < len(toks) and toks[i + 1].type == "paragraph_open"
+                and re.match(r"\*\*Hint[.:]?\*\*", toks[i + 2].content or "")):
+            j = i + 1
+            while toks[j].type != "blockquote_close" or toks[j].level != 0:
+                j += 1
+            _strip_lead_strong(toks[i + 2])
+            if not (toks[i + 2].children or []):
+                del toks[i + 1:i + 4]       # the whole first paragraph was only "Hint."
+                j -= 3
+            toks[j] = _html_block("</details>\n")
+            toks[i] = _html_block(f'<details class="hint"><summary>{label}</summary>\n')
+        i += 1
+
+
+def _answers(toks: list[Token], lang: str) -> None:
+    """Under `## Answers`, each paragraph that starts **N. Title.** opens its own <details> reveal."""
+    L = LABELS[lang]
+    start = end = None
+    for i, t in enumerate(toks):
+        if t.type == "heading_open" and t.tag == "h2" and i + 1 < len(toks) and re.match(
+                r"(answers|respuestas)\b", toks[i + 1].content.strip(), re.IGNORECASE):
+            start = i + 3
+        elif t.type == "html_block" and t.content.lstrip().startswith("<details") and re.search(
+                r"(?i)answers|respuestas", t.content) and start is None:
+            start = i + 1       # the older layout: all answers inside one <details>
+            for k in range(i + 1, len(toks)):
+                if toks[k].type == "html_block" and toks[k].content.strip().startswith("</details>"):
+                    end = k
+                    break
+    if start is None:
+        return
+    end = len(toks) if end is None else end
+    starts = [i for i in range(start, end) if toks[i].type == "paragraph_open" and toks[i].level == 0
+              and re.match(r"\*\*\d+\.", toks[i + 1].content or "")]
+    if len(starts) < 2:
+        return
+    out: list[Token] = list(toks[:start])
+    out.append(_html_block(f'<div class="answers-list" data-open="{html.escape(L["open_all"])}" '
+                           f'data-close="{html.escape(L["close_all"])}">\n'))
+    bounds = starts + [end]
+    if starts[0] > start:
+        out.extend(toks[start:starts[0]])
+    for a, b in itertools.pairwise(bounds):
+        inline = toks[a + 1]
+        strong = _strip_lead_strong(inline) or ""
+        m = re.match(r"(\d+)\.\s*(.*?)\.?\s*$", strong)
+        n, title = (m.group(1), m.group(2)) if m else ("", strong)
+        summary = f'<span class="a-label">{L["answer"]} {n}</span>' + (f" {html.escape(title)}" if title else "")
+        out.append(_html_block(f'<details class="answer" id="answer-{n}"><summary>{summary}</summary>\n'))
+        body = toks[a:b]
+        if not (inline.children or []):
+            body = toks[a + 3:b]            # the paragraph held only the number and title
+        out.extend(body)
+        out.append(_html_block("</details>\n"))
+    out.append(_html_block("</div>\n"))
+    out.extend(toks[end:])
+    toks[:] = out
+
+
 def _site_extras(state) -> None:
     """Core rule: heading ids, GitHub alerts and :emoji: shortcodes."""
     toks = state.tokens
+    if state.env.get("sub") == "worksheet":
+        _hints(toks, state.env.get("lang", "en"))
+        _answers(toks, state.env.get("lang", "en"))
     seen: dict[str, int] = {}
     for i, t in enumerate(toks):
         if t.type == "heading_open" and i + 1 < len(toks):
@@ -242,23 +428,25 @@ def badges_to_chips(body: str) -> str:
 
     def chip(m: re.Match) -> str:
         alt = re.search(r'\balt="([^"]*)"', m.group(0))
-        return f'<span class="badge">{alt.group(1) if alt and alt.group(1) else "image"}</span>'
+        text = alt.group(1) if alt and alt.group(1) else "image"
+        return f'<span class="badge{" badge-wide" if len(text) > 26 else ""}">{text}</span>'
     body = re.sub(r"<img\b[^>]*?\bsrc=\"https?://[^\"]*\"[^>]*>", chip, body)
 
     def row(m: re.Match) -> str:
-        rest = re.sub(r"<span class=\"badge\">[^<]*</span>|</?a\b[^>]*>|</?picture>|\s", "", m.group(2))
+        rest = re.sub(r"<span class=\"badge[^\"]*\">[^<]*</span>|</?a\b[^>]*>|</?picture>|\s", "", m.group(2))
         return f'<p class="badges"{m.group(1)}>{m.group(2)}</p>' if not rest and "badge" in m.group(2) else m.group(0)
     return re.sub(r"<p((?: [^>]*)?)>((?:(?!</p>).)*)</p>", row, body, flags=re.DOTALL)
 
 
-def wrap_tables(body: str) -> str:
-    body = re.sub(r"<table\b", '<div class="table-wrap"><table', body)
+def wrap_tables(body: str, hint: str = "") -> str:
+    """Every table scrolls sideways inside its own box; site.js adds the swipe cue when it overflows."""
+    body = re.sub(r"<table\b", f'<div class="table-wrap" data-hint="{html.escape(hint)}"><table', body)
     return body.replace("</table>", "</table></div>")
 
 
 def mark_answers(body: str) -> str:
     """<details> whose summary mentions answers get class="answers" (printed on a new page)."""
-    return re.sub(r"<details([^>]*)>(\s*<summary[^>]*>(?:(?!</summary>).)*?(?:[Aa]nswer|[Rr]espuesta)"
+    return re.sub(r"<details(?![^>]*\bclass=\"(?:answer|hint)\")([^>]*)>(\s*<summary[^>]*>(?:(?!</summary>).)*?(?:[Aa]nswer|[Rr]espuesta)"
                   r"(?:(?!</summary>).)*?</summary>)",
                   lambda m: f'<details class="answers"{m.group(1)}>{m.group(2)}', body, flags=re.DOTALL)
 
@@ -270,13 +458,59 @@ def add_heading_anchors(body: str, label: str) -> str:
                   body, flags=re.DOTALL)
 
 
+SKIP_INTRO = ("back to", "volver", "practice", "práctica", "play with it", "juega", "length", "duración", "en español",
+              "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches")
+
+
 def describe(body: str, lang: str) -> str:
-    """Meta description: the first real paragraph, at most 200 characters."""
+    """Meta description: the intro paragraph (or "The idea to keep"), at most 200 characters.
+
+    Skips the lines that open an episode page but say nothing about it (Length, Practice and review, Play with
+    it, language links), quoted notes, and paragraphs that are only an image or a badge.
+    """
+    body = re.sub(r"<(blockquote|details|table)\b.*?</\1>", "", body, flags=re.DOTALL)
+    texts = []
     for p in re.findall(r"<p[^>]*>(.*?)</p>", body, re.DOTALL):
-        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
-        if len(t) >= 70 and not t.lower().startswith(("back to", "volver")):
-            return t if len(t) <= 200 else t[:197].rsplit(" ", 1)[0] + "..."
-    return LABELS[lang]["desc"]
+        t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip().lstrip("▶ ")
+        if len(t) >= 70 and not t.lower().startswith(SKIP_INTRO):
+            texts.append(t)
+    t = next((t for t in texts if not t.lower().startswith(("the idea to keep", "la idea para quedarte"))), None) \
+        or next(iter(texts), None)
+    if t is None:
+        return LABELS[lang]["desc"]
+    if len(t) <= 200:
+        return t
+    end = t[:200].rfind(". ")  # end on a whole sentence when one fits, else on a word
+    return t[:end + 1] if end >= 100 else t[:198].rsplit(" ", 1)[0].rstrip(",;:.") + "…"
+
+
+GIF_IMG = re.compile(r"<img\b([^>]*?)\bsrc=\"([^\"]+\.mp4)\"([^>]*)>")
+YT_THUMB = re.compile(r'<a href="https://youtu\.be/([\w-]+)"><img ([^>]*)></a>')
+
+
+def gifs_to_video(body: str) -> str:
+    """An <img> whose file was converted from a GIF (now .mp4) becomes a silent looping <video>."""
+    def repl(m: re.Match) -> str:
+        attrs = m.group(1) + m.group(3)
+        alt = re.search(r'\balt="([^"]*)"', attrs)
+        width = re.search(r'\bwidth="([^"]*)"', attrs)
+        mp4 = m.group(2)
+        label = f' role="img" aria-label="{alt.group(1)}"' if alt else ""
+        w = f' width="{width.group(1)}"' if width else ""
+        return (f'<video class="clip" autoplay loop muted playsinline preload="metadata"{w}{label} '
+                f'poster="{mp4[:-4]}.jpg"><source src="{mp4[:-4]}.webm" type="video/webm">'
+                f'<source src="{mp4}" type="video/mp4"></video>')
+    return GIF_IMG.sub(repl, body)
+
+
+def youtube_facade(body: str, play: str, note: str) -> str:
+    """The episode page's thumbnail link becomes a click-to-load player (youtube-nocookie, see site.js)."""
+    def repl(m: re.Match) -> str:
+        vid, img = m.group(1), re.sub(r'\s(?:width|height)="[^"]*"', "", m.group(2))
+        return (f'<div class="yt-facade" data-yt="{vid}" data-note="{html.escape(note)}">'
+                f'<a class="yt-link" href="https://youtu.be/{vid}"><img {img}>'
+                f'<span class="yt-play" aria-hidden="true"></span><span class="yt-label">{html.escape(play)}</span></a></div>')
+    return YT_THUMB.sub(repl, body, count=1)
 
 
 # -------------------------------------------------------------------------------- the site
@@ -298,6 +532,9 @@ class Site:
         self.errors: list[str] = []
         self.copied = 0
         self.has_interactive = False
+        self.html_assets: list[tuple[str, int | None]] = []   # copied .html files to complete: (path in _site, episode)
+        self.converted = {"png": 0, "gif": 0}
+        self.ffmpeg = shutil.which("ffmpeg")
 
     # ---- discovery
     def add(self, page: Page) -> Page:
@@ -317,7 +554,8 @@ class Site:
             self.add(Page("course/README.md", "course/", "course"))
             self.dir_map["course"] = "course/"
         for md in sorted((ROOT / "docs").glob("*.md")):
-            self.add(Page(md.relative_to(ROOT).as_posix(), f"{slugify(md.stem)}/", "doc"))
+            # review sheets use the worksheet format: hints and answers become separate reveals
+            self.add(Page(md.relative_to(ROOT).as_posix(), f"{slugify(md.stem)}/", "doc", sub="worksheet" if md.stem.startswith("review-part-") else ""))
         if (ROOT / "docs/assets").is_dir():
             self.dir_map["docs/assets"] = "assets/"
             self.copy_tree(ROOT / "docs/assets", "assets")
@@ -349,8 +587,8 @@ class Site:
             rf = f.relative_to(folder).as_posix()
             top = rf.split("/")[0]
             media = f.suffix.lower() in COPY_EXT and ("/" not in rf or top in ("transcript", "transcripcion"))
-            if f.is_file() and (media or rf == "playground.html"):   # playground.html: the episode's playground, as is
-                self.copy_file(f, url + rf)
+            if f.is_file() and (media or rf == "playground.html"):   # playground.html: the episode's playground
+                self.copy_file(f, url + rf, ep if rf == "playground.html" and lang == "en" else None)
 
     def discover_es(self, es: Path) -> None:
         """Spanish edition: es/README.md, es/*.md and one folder per translated episode."""
@@ -374,12 +612,86 @@ class Site:
             if self.page_at(en) and self.page_at(es):
                 self.alternates[en] = self.alternates[es] = (en, es)
 
-    def copy_file(self, src: Path, out_rel: str) -> None:
+    def copy_file(self, src: Path, out_rel: str, ep: int | None = None) -> None:
         dest = self.out / out_rel
         dest.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(src, dest)
+        suffix = src.suffix.lower()
+        if suffix == ".png" and self.to_jpeg(src, dest.with_suffix(".jpg")):
+            out_rel = out_rel[:-4] + ".jpg"
+        elif suffix == ".gif" and self.to_video(src, dest.with_suffix("")):
+            out_rel = out_rel[:-4] + ".mp4"
+        else:
+            shutil.copyfile(src, dest)
+        if suffix == ".html":
+            self.html_assets.append((out_rel, ep))
         self.file_map[src.relative_to(ROOT).as_posix()] = out_rel
         self.copied += 1
+
+    # ---- lighter media for the site (the repository keeps the originals)
+    @staticmethod
+    def cached(src: Path, tag: str, make) -> Path | None:
+        """Run make(path) once per (source bytes, tag); later builds reuse the result from the temp folder."""
+        import hashlib
+        import tempfile
+        key = hashlib.sha1(src.read_bytes() + tag.encode()).hexdigest()[:20]
+        folder = Path(tempfile.gettempdir()) / "how-llms-work-site-cache"
+        folder.mkdir(exist_ok=True)
+        out = folder / f"{key}{tag[tag.index('.'):]}" if "." in tag else folder / key
+        if not out.exists():
+            tmp = out.with_name("part-" + out.name)
+            if not make(tmp) or not tmp.exists():
+                tmp.unlink(missing_ok=True)
+                return None
+            tmp.replace(out)
+        return out
+
+    def to_jpeg(self, src: Path, dest: Path) -> bool:
+        """PNG screenshots and thumbnails as JPEG, at most 1280 px wide; only when that is smaller."""
+        if Image is None:
+            return False
+
+        def make(path: Path) -> bool:
+            with Image.open(src) as im:
+                if im.mode in ("RGBA", "LA", "P") and "transparency" in im.info or (
+                        im.mode in ("RGBA", "LA") and im.getchannel("A").getextrema()[0] < 255):
+                    return False        # real transparency: keep the PNG
+                im = im.convert("RGB")
+                if im.width > 1280:
+                    im = im.resize((1280, round(im.height * 1280 / im.width)), Image.LANCZOS)
+                im.save(path, "JPEG", quality=84, optimize=True, progressive=True)
+            return path.stat().st_size < src.stat().st_size * 0.8
+        out = self.cached(src, "jpeg-v1.jpg", make)
+        if out is None:
+            return False
+        shutil.copyfile(out, dest)
+        self.converted["png"] += 1
+        return True
+
+    def to_video(self, src: Path, stem: Path) -> bool:
+        """A GIF as MP4 + WebM loops and a JPEG poster (same base name); False if ffmpeg cannot do it."""
+        if not self.ffmpeg:
+            return False
+        base = [self.ffmpeg, "-y", "-v", "error", "-i", str(src), "-an", "-map_metadata", "-1", "-fflags", "+bitexact"]
+        scale = "scale=trunc(iw/2)*2:trunc(ih/2)*2:flags=lanczos"
+
+        def run(extra: list[str]):
+            def make(path: Path) -> bool:
+                return subprocess.run(base + extra + [str(path)], capture_output=True, check=False).returncode == 0
+            return make
+        parts = {
+            ".mp4": ["-vf", scale, "-c:v", "libx264", "-preset", "slow", "-crf", "22", "-pix_fmt", "yuv420p",
+                     "-movflags", "+faststart", "-flags:v", "+bitexact"],
+            ".webm": ["-vf", scale, "-c:v", "libvpx-vp9", "-crf", "34", "-b:v", "0", "-pix_fmt", "yuv420p",
+                      "-deadline", "good", "-cpu-used", "2"],
+            ".jpg": ["-vf", scale, "-frames:v", "1", "-q:v", "3"],
+        }
+        made = {ext: self.cached(src, f"ffmpeg-v1{ext}", run(args)) for ext, args in parts.items()}
+        if not all(made.values()):
+            return False
+        for ext, f in made.items():
+            shutil.copyfile(f, stem.with_suffix(ext))
+        self.converted["gif"] += 1
+        return True
 
     def copy_tree(self, src: Path, out_rel: str) -> None:
         for f in sorted(src.rglob("*")):
@@ -425,10 +737,19 @@ class Site:
     def render_page(self, page: Page) -> None:
         text = (ROOT / page.src).read_text(encoding="utf-8")
         text = re.sub(r"\A---\n.*?\n---\n", "", text, flags=re.DOTALL)
-        env: dict = {"lang": page.lang}
+        env: dict = {"lang": page.lang, "sub": page.sub}
         body = make_markdown().render(text, env)
         m = re.search(r"<h1[^>]*>(.*?)</h1>", body, re.DOTALL)
         page.title = html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip() if m else COURSE
+        if not m:       # the README opens with the banner image: give the page a heading for screen readers and search
+            body = f'<h1 class="sr-only">{html.escape(COURSE_FULL if page.lang == "en" else LABELS["es"]["desc"].split(":")[0])}</h1>\n' + body
+        page.noindex = page.src in NOINDEX_SRC
+        if page.kind in ("episode", "es") and page.sub == "" and page.ep is not None:
+            yt = re.search(r"https://youtu\.be/([\w-]+)", text)
+            length = re.search(r"\*\*(?:Length|Duración):\*\*\s*(?:(\d+):)?(\d+):(\d\d)", text)
+            page.yt = yt.group(1) if yt else ""
+            if length:
+                page.duration = int(length.group(1) or 0) * 3600 + int(length.group(2)) * 60 + int(length.group(3))
         colab = {unquote(x) for x in re.findall(
             r"colab\.research\.google\.com/github/" + re.escape(REPO) + r"/blob/[^/]+/([^\s)\"'#]+\.ipynb)", text)}
         body = re.sub(r"""\b(href|src)=("([^"]*)"|'([^']*)')""",
@@ -436,14 +757,21 @@ class Site:
                       body)
         body = badges_to_chips(body)
         body = re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy" decoding="async"', body)
-        for step in (wrap_tables, mark_answers, mark_note_lines, mark_chapter_lists):
+        body = gifs_to_video(body)
+        L = LABELS[page.lang]
+        body = wrap_tables(body, L["swipe"])
+        for step in (mark_answers, mark_note_lines, mark_chapter_lists):
             body = step(body)
+        if page.yt:
+            body = youtube_facade(body, L["play"], L["play_note"])
         page.html = add_heading_anchors(body, LABELS[page.lang]["anchor"])
         if env.get("mermaid"):
             print(f"  note: {page.src}: {env['mermaid']} mermaid block(s) shown as source", file=sys.stderr)
         page.description = describe(body, page.lang)
 
     def page_title(self, page: Page) -> str:
+        if page.kind == "home" and page.lang == "en":
+            return HOME_TITLE
         t = page.title or COURSE
         return t if t.startswith(COURSE) else f"{t} | {COURSE}"
 
@@ -489,6 +817,7 @@ class Site:
             if len(item) > 3:
                 attrs += f' hreflang="{LANG_TAG[item[3]]}" lang="{LANG_TAG[item[3]]}"'
             out.append(f'<a href="{self.href(url)}"{attrs}>{html.escape(name)}</a>')
+        out.append(f'<a href="{DISCUSSIONS}">{L["Discussions"]}</a>')
         out.append(f'<a href="{GITHUB}">GitHub</a>')
         return "".join(out)
 
@@ -579,12 +908,17 @@ class Site:
         L = LABELS[page.lang]
         cls = [f"page-{page.kind}"] + (["has-sidebar"] if eplist else []) + ([f"page-{page.sub}"] if page.sub else [])
         cls += {"glossary/": ["page-glossary"], "es/glosario/": ["page-glossary"], "practice/": ["page-practice"]}.get(page.url, [])
+        canonical = self.site_url + page.url
+        is404 = page.kind == "404"
         values = {
             "lang": LANG_TAG[page.lang], "title": html.escape(self.page_title(page)),
             "description": html.escape(page.description, quote=True),
-            "canonical": self.site_url + page.url, "og_image": self.site_url + "assets/social-preview.png",
+            "canonical_link": "" if is404 else f'<link rel="canonical" href="{canonical}">\n',
+            "og_url": "" if is404 else f'<meta property="og:url" content="{canonical}">\n',
+            "og_image": self.og_image(page),
             "og_locale": OG_LOCALE[page.lang], "alternates": self.head_alternates(page),
-            "robots": '<meta name="robots" content="noindex">\n' if page.kind == "404" else "",
+            "robots": '<meta name="robots" content="noindex">\n' if is404 or page.noindex else "",
+            "jsonld": self.jsonld_script(page),
             "base": self.base, "home_url": self.href(self.home_of(page.lang)), "nav": self.nav_html(page),
             "sidebar": f'<aside class="sidebar" aria-label="{L["Episodes"]}">{eplist}</aside>' if eplist else "",
             "mobile_eps": f'<details class="eps-mobile"><summary>{L["Episodes"]}</summary>{eplist}</details>' if eplist else "",
@@ -592,6 +926,111 @@ class Site:
             "edit": self.footer_links(page), "skip": L["skip"], "nav_label": L["nav_label"], "foot": L["foot"], "body_class": " ".join(cls),
         }
         return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], tpl)
+
+    def og_image(self, page: Page) -> str:
+        """The episode's own thumbnail for an episode page, else the course's social preview."""
+        if page.src and page.ep is not None and page.sub == "":
+            thumb = self.file_map.get(posixpath.dirname(page.src) + "/thumbnail.png")
+            if thumb:
+                return self.site_url + thumb
+        return self.site_url + self.file_map.get("docs/assets/social-preview.png", "assets/social-preview.png")
+
+    # ---- structured data (schema.org JSON-LD)
+    def org(self) -> dict:
+        return {"@type": "Organization", "name": "Kinvecta", "url": KINVECTA}
+
+    def course_ref(self) -> dict:
+        return {"@type": "Course", "name": COURSE_FULL, "url": self.site_url}
+
+    def total_seconds(self) -> int:
+        return sum(subs[""].duration for subs in self.series["en"].values() if "" in subs)
+
+    def jsonld(self, page: Page) -> dict | None:
+        """Course on the home and syllabus pages; VideoObject on an episode page; None elsewhere."""
+        author = {"@type": "Person", "name": "Mark D. Espinoza", "affiliation": self.org()}
+        if page.kind in ("home", "course") and page.lang == "en":
+            total = self.total_seconds()
+            data = {
+                "@context": "https://schema.org", "@type": "Course", "name": COURSE_FULL,
+                "description": LABELS["en"]["desc"], "url": self.site_url + page.url,
+                "provider": self.org(), "author": author, "inLanguage": "en", "isAccessibleForFree": True,
+                "educationalLevel": "Beginner", "license": LICENSE_CONTENT, "image": self.og_image(page),
+                "teaches": ["What a large language model computes", "Vectors, matrices, probability and calculus for machine learning",
+                            "Loss, gradient descent, momentum and generalization"],
+                "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "inLanguage": "en",
+                                      **({"courseWorkload": f"PT{total // 3600}H{total % 3600 // 60}M"} if total else {})},
+            }
+            return data
+        if page.yt and page.ep is not None and page.lang == "en":
+            thumb = self.file_map.get(posixpath.dirname(page.src) + "/thumbnail.png")
+            data = {
+                "@context": "https://schema.org", "@type": "VideoObject", "name": f"Episode {page.ep}: {self.ep_title(page)}",
+                "description": page.description, "embedUrl": f"https://www.youtube.com/embed/{page.yt}",
+                "url": self.site_url + page.url, "inLanguage": "en", "isAccessibleForFree": True,
+                "license": LICENSE_CONTENT, "author": author, "publisher": self.org(), "position": page.ep,
+                "isPartOf": self.course_ref(),
+            }
+            if thumb:
+                data["thumbnailUrl"] = [self.site_url + thumb]
+            if page.duration:
+                h, m, sec = page.duration // 3600, page.duration % 3600 // 60, page.duration % 60
+                data["duration"] = "PT" + (f"{h}H" if h else "") + f"{m}M{sec}S"
+            if page.ep in UPLOAD_DATES:
+                data["uploadDate"] = UPLOAD_DATES[page.ep]
+            return data
+        return None
+
+    @staticmethod
+    def jsonld_tag(data: dict | None) -> str:
+        if not data:
+            return ""
+        text = json.dumps(data, ensure_ascii=False, indent=1).replace("</", "<\\/")
+        return f'<script type="application/ld+json">\n{text}\n</script>\n'
+
+    def jsonld_script(self, page: Page) -> str:
+        return self.jsonld_tag(self.jsonld(page))
+
+    # ---- playground pages and the hub: the head tags they were built without
+    def complete_html_assets(self) -> None:
+        """Add canonical, favicon, Open Graph and Twitter tags (and JSON-LD) to the copied playground HTML.
+
+        The files in the repository are left alone; only the copy in _site is changed. Redirect stubs
+        (noindex) are skipped.
+        """
+        for out_rel, ep in self.html_assets:
+            f = self.out / out_rel
+            text = f.read_text(encoding="utf-8")
+            head = text[:text.find("</head>")] if "</head>" in text else text[:4000]
+            if 'name="robots" content="noindex"' in head or 'rel="canonical"' in head:
+                continue
+            title = html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<title>(.*?)</title>", head, re.DOTALL) or [None, COURSE])[1])).strip()
+            desc = re.search(r'<meta name="description" content="([^"]*)"', head)
+            desc = html.unescape(desc.group(1)) if desc else LABELS["en"]["desc"]
+            url = self.site_url + ("interactive/" if out_rel == "interactive/index.html" else out_rel)
+            folder = posixpath.dirname(out_rel)
+            image = (f"{folder}/playground.jpg" if ep is not None and (self.out / folder / "playground.jpg").exists()
+                     else self.file_map.get("docs/assets/social-preview.png", "assets/social-preview.png"))
+            image = self.site_url + image
+            q = lambda v: html.escape(v, quote=True)
+            tags = [f'<link rel="canonical" href="{url}">', f'<link rel="icon" href="{FAVICON}">',
+                    '<meta property="og:type" content="website">', f'<meta property="og:locale" content="{OG_LOCALE["en"]}">',
+                    f'<meta property="og:site_name" content="{COURSE}">', f'<meta property="og:title" content="{q(title)}">',
+                    f'<meta property="og:description" content="{q(desc)}">', f'<meta property="og:url" content="{url}">',
+                    f'<meta property="og:image" content="{image}">', '<meta name="twitter:card" content="summary_large_image">',
+                    f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(desc)}">',
+                    f'<meta name="twitter:image" content="{image}">']
+            data = None
+            if ep is not None and ep in self.series["en"]:
+                data = {"@context": "https://schema.org", "@type": "LearningResource", "name": title.split(" | ")[0],
+                        "description": desc, "url": url, "image": image, "inLanguage": "en", "isAccessibleForFree": True,
+                        "learningResourceType": "interactive simulation", "interactivityType": "active",
+                        "educationalLevel": "Beginner", "teaches": self.ep_title(self.series["en"][ep][""]),
+                        "license": LICENSE_CONTENT, "provider": self.org(), "isPartOf": self.course_ref()}
+            elif out_rel == "interactive/index.html":
+                data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title.split(" | ")[0],
+                        "description": desc, "url": url, "inLanguage": "en", "isPartOf": self.course_ref(), "publisher": self.org()}
+            block = "\n" + "\n".join(tags) + "\n" + self.jsonld_tag(data)
+            f.write_text(text.replace("</title>", "</title>" + block.rstrip("\n"), 1), encoding="utf-8")
 
     # ---- generated pages
     def practice_page(self) -> Page:
@@ -620,9 +1059,11 @@ class Site:
     def not_found_page(self) -> Page:
         es = (f'</p><p lang="es-MX">¿Buscas la edición en español? Ve a la <a href="{self.base}es/">página '
               'en español</a>.') if self.page_at("es/") else ""
+        play = (f'the <a href="{self.base}interactive/">playgrounds</a>, ' if self.has_interactive else "")
         nf = Page(None, "404.html", "404", title="Page not found", html=(
             f'<h1>Page not found</h1><p>That page is not here. Try the <a href="{self.base}">home page</a>, '
-            f'the <a href="{self.base}course/">syllabus</a> or the <a href="{self.base}glossary/">glossary</a>.{es}</p>'))
+            f'the <a href="{self.base}course/">syllabus</a>, {play}'
+            f'or the <a href="{self.base}glossary/">glossary</a>.{es}</p>'))
         nf.description = "Page not found."
         return nf
 
@@ -640,6 +1081,7 @@ class Site:
             self.render_page(page)
         if self.has_practice():
             self.pages.append(self.practice_page())
+        self.complete_html_assets()
         static = self.out / "static"
         static.mkdir(exist_ok=True)
         shutil.copyfile(SITE_DIR / "style.css", static / "site.css")
@@ -652,8 +1094,11 @@ class Site:
         self.write_sitemap()
 
     def write_sitemap(self) -> None:
-        urls = list(dict.fromkeys([self.site_url + p.url for p in self.pages]
-                                  + [self.site_url + u for u in self.interactive_urls()]))
+        def indexable(rel: str) -> bool:    # redirect stubs say noindex in their head
+            f = self.out / (rel + "index.html" if rel.endswith("/") else rel)
+            return 'name="robots" content="noindex"' not in f.read_text(encoding="utf-8", errors="ignore")[:3000]
+        urls = list(dict.fromkeys([self.site_url + p.url for p in self.pages if not p.noindex]
+                                  + [self.site_url + u for u in self.interactive_urls() if indexable(u)]))
         body = "\n".join(f"  <url><loc>{html.escape(u)}</loc></url>" for u in urls)
         (self.out / "sitemap.xml").write_text(
             f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{body}\n</urlset>\n',
@@ -680,6 +1125,10 @@ class Site:
                     errors.append(f"{where}: {problem}")
         return errors
 
+    @staticmethod
+    def is_app_page(rel: str) -> bool:
+        return rel.endswith("/playground.html") or (rel.startswith("interactive/") and rel.endswith(".html"))
+
     def check_link(self, link: str, page_file: Path, load) -> str | None:
         if link.startswith(("data:", "//")) or SCHEME.match(link):
             return None
@@ -695,6 +1144,12 @@ class Site:
             target = target / "index.html"
         if not target.is_file():
             return f"broken link {link}"
+        if parts.fragment and target.suffix == ".html" and self.is_app_page(rel):
+            # a playground reads its #scene&m=N from the address bar: it is a route, not an HTML anchor
+            scene = unquote(parts.fragment).split("&", 1)[0]
+            if scene and not re.search(r"\bid:\s*['\"]" + re.escape(scene) + r"['\"]", target.read_text(encoding="utf-8", errors="ignore")):
+                return f"unknown playground scene #{scene} in {rel}"
+            return None
         if parts.fragment and target.suffix == ".html" and unquote(parts.fragment) not in load(target).ids:
             return f"missing anchor #{parts.fragment} in {rel}"
         return None

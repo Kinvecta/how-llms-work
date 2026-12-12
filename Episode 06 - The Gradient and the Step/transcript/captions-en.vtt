@@ -1,0 +1,963 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:12.690
+You're standing in a valley shaped
+like a bowl, at height three.
+
+2
+00:00:12.720 --> 00:00:16.660
+You want to get lower. So you
+take one step, straight downhill.
+
+3
+00:00:16.690 --> 00:00:18.670
+And you land at height nineteen.
+
+4
+00:00:18.700 --> 00:00:20.320
+Higher than where you started.
+
+5
+00:00:20.350 --> 00:00:22.000
+Same direction, downhill.
+
+6
+00:00:22.030 --> 00:00:26.310
+Just a bigger step. How does
+a step downhill take you up?
+
+7
+00:00:26.340 --> 00:00:29.980
+That question is exactly what training
+a language model has to get right,
+
+8
+00:00:30.010 --> 00:00:31.780
+millions of times.
+
+9
+00:00:32.820 --> 00:00:37.080
+Last episode, we found the slope of mat's
+surprisal with respect to its score:
+
+10
+00:00:37.110 --> 00:00:39.130
+minus zero point seven zero.
+
+11
+00:00:39.160 --> 00:00:41.010
+One score, one slope.
+
+12
+00:00:41.040 --> 00:00:43.330
+But a model has millions of numbers.
+
+13
+00:00:43.360 --> 00:00:46.900
+Today we put all their slopes
+into one arrow, the gradient,
+
+14
+00:00:46.930 --> 00:00:50.770
+step against it, and find
+exactly when that step backfires.
+
+15
+00:00:50.800 --> 00:00:53.580
+By the end of this episode you'll
+compute a gradient by hand,
+
+16
+00:00:53.610 --> 00:00:55.180
+test directions by hand,
+
+17
+00:00:55.220 --> 00:00:59.340
+take two steps, and derive the curve
+that explains the jump to nineteen.
+
+18
+00:01:00.450 --> 00:01:04.780
+This is How Large Language Models Work,
+from math to transformers.
+
+19
+00:01:04.810 --> 00:01:09.280
+I'm Mark, and this is episode six:
+calculus for learning, part two.
+
+20
+00:01:09.310 --> 00:01:12.170
+Three parts. Partial
+derivatives and the gradient.
+
+21
+00:01:12.200 --> 00:01:14.490
+Why the gradient points steepest uphill.
+
+22
+00:01:14.520 --> 00:01:18.780
+And the gradient step, with the curve
+that tells you how big is too big.
+
+23
+00:01:18.810 --> 00:01:21.360
+Plus a myth about where
+the gradient points.
+
+24
+00:01:21.390 --> 00:01:24.922
+Every number is in the companion notebook,
+linked in the description.
+
+25
+00:01:25.900 --> 00:01:27.740
+Part one: the gradient.
+
+26
+00:01:27.770 --> 00:01:30.050
+A model has many numbers, not one.
+
+27
+00:01:30.080 --> 00:01:32.750
+So we need slopes in
+many directions at once.
+
+28
+00:01:32.780 --> 00:01:34.990
+The partial derivative
+with respect to z one
+
+29
+00:01:35.020 --> 00:01:37.920
+measures how f changes
+when only z one moves,
+
+30
+00:01:37.950 --> 00:01:39.550
+with everything else frozen.
+
+31
+00:01:39.580 --> 00:01:43.995
+Collect all the partial derivatives into
+one vector, and that's the gradient.
+
+32
+00:01:45.090 --> 00:01:48.690
+Here's your first real gradient,
+from last episode's softmax.
+
+33
+00:01:48.720 --> 00:01:51.560
+You can't push one
+probability up by itself.
+
+34
+00:01:51.590 --> 00:01:56.560
+Under softmax, if mat goes up, the others
+must go down, so the total stays one.
+
+35
+00:01:56.590 --> 00:01:58.800
+So the knob we turn is the score.
+
+36
+00:01:58.830 --> 00:02:01.940
+Do this calculation for all
+four words and the slopes are:
+
+37
+00:02:01.970 --> 00:02:04.240
+mat, minus zero point seven zero.
+
+38
+00:02:04.270 --> 00:02:06.600
+Floor, plus zero point two zero.
+
+39
+00:02:06.630 --> 00:02:09.020
+Sofa, plus zero point one five.
+
+40
+00:02:09.050 --> 00:02:11.260
+Other, plus zero point three five.
+
+41
+00:02:11.290 --> 00:02:13.900
+They add to zero.
+Keep that pattern in mind.
+
+42
+00:02:13.930 --> 00:02:17.156
+It comes back in episode fourteen,
+as backpropagation.
+
+43
+00:02:18.190 --> 00:02:20.080
+Our test landscape is a bowl.
+
+44
+00:02:20.110 --> 00:02:24.460
+f of z one, z two equals z one
+squared, plus two z two squared.
+
+45
+00:02:24.490 --> 00:02:27.800
+By the power rule,
+the partial in z one is two z one.
+
+46
+00:02:27.830 --> 00:02:31.500
+The partial in z two is four z two,
+because of that two out front.
+
+47
+00:02:31.560 --> 00:02:36.530
+Seen from above, the contour lines are
+ellipses around the bottom at zero, zero.
+
+48
+00:02:36.560 --> 00:02:38.647
+A bowl, stretched in one direction.
+
+49
+00:02:40.320 --> 00:02:42.240
+Stand at the point one, one.
+
+50
+00:02:42.270 --> 00:02:45.510
+The height: one squared
+plus two times one squared.
+
+51
+00:02:45.540 --> 00:02:47.780
+One plus two. Three.
+
+52
+00:02:47.810 --> 00:02:51.370
+The partial in z one: two times one, two.
+
+53
+00:02:51.400 --> 00:02:54.880
+The partial in z two:
+four times one, four.
+
+54
+00:02:54.910 --> 00:02:57.320
+So the gradient is two, four.
+
+55
+00:02:57.350 --> 00:02:58.560
+How steep is it?
+
+56
+00:02:58.590 --> 00:03:02.640
+The length of the gradient: the square
+root of two squared plus four squared.
+
+57
+00:03:02.670 --> 00:03:04.850
+Four plus sixteen, twenty.
+
+58
+00:03:04.880 --> 00:03:08.160
+The square root of twenty,
+about four point four seven.
+
+59
+00:03:08.190 --> 00:03:10.820
+That's the slope in
+the steepest direction.
+
+60
+00:03:11.810 --> 00:03:14.300
+Before the theory, let's test it by hand.
+
+61
+00:03:14.330 --> 00:03:18.550
+The slope in any unit direction
+a is the gradient dotted with a.
+
+62
+00:03:18.580 --> 00:03:21.940
+Go straight along z one: a is one, zero.
+
+63
+00:03:21.970 --> 00:03:25.130
+Two times one, plus four times zero. Two.
+
+64
+00:03:25.160 --> 00:03:28.490
+Go straight along z two: a is zero, one.
+
+65
+00:03:28.520 --> 00:03:31.810
+Two times zero, plus four times one. Four.
+
+66
+00:03:31.840 --> 00:03:35.097
+Now go along the gradient
+itself: two, four,
+
+67
+00:03:35.127 --> 00:03:39.500
+shrunk to length one by dividing by root
+twenty, about four point four seven.
+
+68
+00:03:39.530 --> 00:03:43.520
+The dot product: two times two
+plus four times four, twenty.
+
+69
+00:03:43.550 --> 00:03:45.790
+Divided by four point four seven.
+
+70
+00:03:45.820 --> 00:03:47.600
+Four point four seven.
+
+71
+00:03:47.630 --> 00:03:50.387
+Steeper than both. Let's see why.
+
+72
+00:03:51.360 --> 00:03:53.610
+Part two. Why steepest?
+
+73
+00:03:53.640 --> 00:03:57.550
+The slope in any unit direction
+a is the gradient dotted with a.
+
+74
+00:03:57.580 --> 00:03:58.820
+And from episode two,
+
+75
+00:03:58.850 --> 00:04:02.860
+a dot product is the two lengths times
+the cosine of the angle between them.
+
+76
+00:04:02.890 --> 00:04:05.250
+It's biggest when the angle is zero.
+
+77
+00:04:05.280 --> 00:04:07.340
+So the gradient points straight uphill,
+
+78
+00:04:07.370 --> 00:04:10.280
+and minus the gradient
+points steepest downhill.
+
+79
+00:04:10.310 --> 00:04:12.300
+Three fine-print conditions.
+
+80
+00:04:12.330 --> 00:04:14.410
+The function has to be smooth there.
+
+81
+00:04:14.440 --> 00:04:18.370
+The gradient can't be zero: at a flat
+point it has no direction at all,
+
+82
+00:04:18.400 --> 00:04:20.200
+and saddle points are flat too.
+
+83
+00:04:20.230 --> 00:04:23.780
+And "steepest" assumes ordinary,
+Euclidean distance.
+
+84
+00:04:25.510 --> 00:04:26.573
+Part three.
+
+85
+00:04:26.620 --> 00:04:31.490
+The gradient step: move from z to
+z minus eta times the gradient.
+
+86
+00:04:31.520 --> 00:04:33.280
+Eta is the step size.
+
+87
+00:04:33.310 --> 00:04:35.880
+Episode nine will call
+it the learning rate.
+
+88
+00:04:35.910 --> 00:04:39.120
+Goodfellow, Bengio and
+Courville put the catch plainly:
+
+89
+00:04:39.150 --> 00:04:42.509
+this lowers the function
+for a small enough step.
+
+90
+00:04:43.520 --> 00:04:45.130
+So take a small one.
+
+91
+00:04:45.160 --> 00:04:48.410
+Eta equals zero point one, from one, one.
+
+92
+00:04:48.440 --> 00:04:52.070
+Eta times the gradient is zero
+point two, zero point four.
+
+93
+00:04:52.100 --> 00:04:55.690
+Subtract: one minus zero
+point two is zero point eight.
+
+94
+00:04:55.720 --> 00:04:58.790
+One minus zero point
+four is zero point six.
+
+95
+00:04:58.820 --> 00:05:02.740
+The new height: zero point eight
+squared is zero point six four.
+
+96
+00:05:02.770 --> 00:05:06.600
+Two times zero point six squared
+is two times zero point three six,
+
+97
+00:05:06.630 --> 00:05:08.180
+zero point seven two.
+
+98
+00:05:08.210 --> 00:05:10.710
+Add them: one point three six.
+
+99
+00:05:10.740 --> 00:05:13.813
+Down from three. That's a good step.
+
+100
+00:05:14.710 --> 00:05:17.490
+Now get greedy. Eta equals one.
+
+101
+00:05:17.520 --> 00:05:19.960
+One, one minus two, four.
+
+102
+00:05:19.990 --> 00:05:22.390
+That lands at minus one, minus three.
+
+103
+00:05:22.420 --> 00:05:24.850
+Height: minus one squared is one.
+
+104
+00:05:24.880 --> 00:05:28.710
+Two times minus three squared
+is two times nine, eighteen.
+
+105
+00:05:28.740 --> 00:05:31.350
+Nineteen. We started at three.
+
+106
+00:05:31.380 --> 00:05:34.210
+One step against the gradient,
+and we went uphill.
+
+107
+00:05:34.240 --> 00:05:35.460
+A lot.
+
+108
+00:05:36.410 --> 00:05:37.380
+Here's why.
+
+109
+00:05:37.410 --> 00:05:40.236
+Along this line,
+the height is exactly three,
+
+110
+00:05:40.266 --> 00:05:43.110
+minus twenty eta,
+plus thirty-six eta squared.
+
+111
+00:05:43.140 --> 00:05:46.810
+The twenty is the gradient dotted
+with itself, the downhill pull.
+
+112
+00:05:46.840 --> 00:05:50.780
+The thirty-six eta squared is
+the curvature, and it grows fast.
+
+113
+00:05:50.810 --> 00:05:55.320
+The height falls for any eta between
+zero and zero point five five six.
+
+114
+00:05:55.350 --> 00:05:58.090
+The best step is about
+zero point two seven eight,
+
+115
+00:05:58.120 --> 00:06:01.190
+which gets down to about
+zero point two two two.
+
+116
+00:06:01.220 --> 00:06:05.240
+Goodfellow's warning, in their words:
+when the curvature term is too large,
+
+117
+00:06:05.270 --> 00:06:08.440
+the gradient descent step
+can actually move uphill.
+
+118
+00:06:08.470 --> 00:06:11.349
+Small means small compared
+with the curvature.
+
+119
+00:06:12.290 --> 00:06:14.550
+So where does that curve come from?
+
+120
+00:06:14.580 --> 00:06:16.173
+Let's derive it by hand.
+
+121
+00:06:16.290 --> 00:06:20.140
+After a step of size eta from one,
+one, the point is:
+
+122
+00:06:20.170 --> 00:06:23.213
+one minus two eta, and one minus four eta.
+
+123
+00:06:24.110 --> 00:06:28.333
+The height is the first one squared,
+plus two times the second one squared.
+
+124
+00:06:28.650 --> 00:06:33.470
+Expand the first: one,
+minus four eta, plus four eta squared.
+
+125
+00:06:33.500 --> 00:06:38.460
+Expand the second: one, minus eight eta,
+plus sixteen eta squared,
+
+126
+00:06:38.490 --> 00:06:43.160
+and doubled that's two, minus sixteen eta,
+plus thirty-two eta squared.
+
+127
+00:06:43.630 --> 00:06:48.653
+Add them up. Three, minus twenty eta,
+plus thirty-six eta squared.
+
+128
+00:06:48.770 --> 00:06:54.160
+Check it. Eta zero point one: three,
+minus two, plus zero point three six.
+
+129
+00:06:54.190 --> 00:06:55.900
+One point three six.
+
+130
+00:06:55.930 --> 00:06:59.440
+Eta one: three, minus twenty,
+plus thirty-six.
+
+131
+00:06:59.470 --> 00:07:02.893
+Nineteen. Both steps, from one formula.
+
+132
+00:07:04.380 --> 00:07:06.373
+And now the limits fall out by hand.
+
+133
+00:07:06.680 --> 00:07:09.030
+When does the height
+come back up to three?
+
+134
+00:07:09.060 --> 00:07:11.813
+When thirty-six eta
+squared equals twenty eta.
+
+135
+00:07:12.080 --> 00:07:15.570
+Divide by eta: eta equals
+twenty over thirty-six.
+
+136
+00:07:15.600 --> 00:07:17.733
+Zero point five five six.
+
+137
+00:07:17.980 --> 00:07:20.893
+Any step longer than that
+lands higher than you started.
+
+138
+00:07:20.980 --> 00:07:24.930
+The best step sits exactly halfway,
+at twenty over seventy-two,
+
+139
+00:07:24.960 --> 00:07:27.060
+about zero point two seven eight.
+
+140
+00:07:27.090 --> 00:07:31.730
+The height there: three, minus five point
+five six, plus two point seven eight.
+
+141
+00:07:31.760 --> 00:07:34.150
+About zero point two two two.
+
+142
+00:07:34.180 --> 00:07:36.650
+If this is the moment the
+uphill jump made sense,
+
+143
+00:07:36.680 --> 00:07:40.453
+that's the moment to subscribe,
+or follow wherever you're watching.
+
+144
+00:07:41.370 --> 00:07:45.890
+Remember our hiker. In the fog,
+she feels the tilt and steps downhill.
+
+145
+00:07:45.920 --> 00:07:49.010
+Small steps work:
+every one takes her lower.
+
+146
+00:07:49.040 --> 00:07:52.543
+But take one giant leap in the
+downhill direction and she sails
+
+147
+00:07:52.573 --> 00:07:55.890
+right over the valley floor and
+lands higher on the far slope.
+
+148
+00:07:55.920 --> 00:07:59.480
+And her map of the world is only
+ever the ground under her boots.
+
+149
+00:07:59.510 --> 00:08:01.160
+That's a gradient step.
+
+150
+00:08:01.190 --> 00:08:04.813
+Local knowledge, and a step
+size that has to respect it.
+
+151
+00:08:05.720 --> 00:08:08.880
+So here's the myth:
+the gradient points to the bottom.
+
+152
+00:08:08.910 --> 00:08:13.460
+It sounds right. Near any point, stepping
+against the gradient does go down.
+
+153
+00:08:13.490 --> 00:08:14.650
+But check our bowl.
+
+154
+00:08:14.680 --> 00:08:19.870
+At one, one, the downhill arrow, minus
+the gradient, is minus two, minus four.
+
+155
+00:08:19.900 --> 00:08:23.110
+The direction to the bottom
+is minus one, minus one.
+
+156
+00:08:23.140 --> 00:08:27.030
+By hand: their dot product
+is two plus four, six.
+
+157
+00:08:27.060 --> 00:08:29.450
+Their lengths are root
+twenty and root two,
+
+158
+00:08:29.480 --> 00:08:33.310
+which multiply to root forty,
+about six point three two five.
+
+159
+00:08:33.340 --> 00:08:37.620
+Six over six point three two five
+is zero point nine four nine.
+
+160
+00:08:37.650 --> 00:08:40.760
+That's an angle of about
+eighteen point four degrees.
+
+161
+00:08:40.790 --> 00:08:44.693
+Even in a simple bowl,
+the steepest way down misses the bottom.
+
+162
+00:08:46.390 --> 00:08:51.470
+The ellipses are why: steepest-down
+is always square to the contour line,
+
+163
+00:08:51.500 --> 00:08:53.830
+and these contours are stretched.
+
+164
+00:08:53.860 --> 00:08:55.520
+Add two more limits.
+
+165
+00:08:55.550 --> 00:09:00.740
+The gradient is local: it knows the slope
+here, not the shape over the next hill.
+
+166
+00:09:00.770 --> 00:09:03.880
+And at a flat point it
+gives no direction at all.
+
+167
+00:09:03.910 --> 00:09:06.910
+The gradient tells you
+which way is down from here.
+
+168
+00:09:06.940 --> 00:09:09.800
+It does not tell you where the bottom is.
+
+169
+00:09:10.780 --> 00:09:12.140
+Let's put it together.
+
+170
+00:09:12.170 --> 00:09:15.990
+The gradient collects every
+partial derivative into one arrow.
+
+171
+00:09:16.020 --> 00:09:17.670
+It points steepest uphill,
+
+172
+00:09:17.700 --> 00:09:19.680
+because the slope in direction a is the
+
+173
+00:09:20.130 --> 00:09:22.490
+gradient's length times
+the cosine of the angle.
+
+174
+00:09:22.520 --> 00:09:25.350
+Minus the gradient
+points steepest downhill.
+
+175
+00:09:25.380 --> 00:09:29.720
+A step against it goes down only if
+it's small compared with the curvature.
+
+176
+00:09:29.750 --> 00:09:33.240
+On our bowl: anything under
+zero point five five six,
+
+177
+00:09:33.270 --> 00:09:35.590
+best at zero point two seven eight.
+
+178
+00:09:35.620 --> 00:09:40.720
+And the gradient tells you which way is
+down from here, not where the bottom is.
+
+179
+00:09:41.630 --> 00:09:43.400
+One question to take with you.
+
+180
+00:09:43.430 --> 00:09:48.980
+Same bowl, z one squared plus two z two
+squared, but now at the point two, one.
+
+181
+00:09:49.010 --> 00:09:51.050
+First: what is the gradient?
+
+182
+00:09:51.080 --> 00:09:54.670
+Second: which unit
+direction lowers f fastest?
+
+183
+00:09:54.700 --> 00:09:59.470
+Third: roughly how much does f fall
+per unit of distance moved that way?
+
+184
+00:09:59.500 --> 00:10:01.960
+Pause here if you want to work it out.
+
+185
+00:10:02.890 --> 00:10:08.710
+Here's the answer. The gradient is two
+times two, four, and four times one, four.
+
+186
+00:10:08.740 --> 00:10:10.170
+Four, four.
+
+187
+00:10:10.200 --> 00:10:13.707
+The fastest way down is the
+opposite direction, minus one,
+
+188
+00:10:13.910 --> 00:10:16.920
+minus one, divided by root
+two to make it unit length.
+
+189
+00:10:16.950 --> 00:10:20.840
+And f falls at about the gradient's
+length per unit of distance:
+
+190
+00:10:20.870 --> 00:10:26.040
+root of sixteen plus sixteen,
+root thirty-two, about five point six six.
+
+191
+00:10:26.150 --> 00:10:30.347
+If you got all three, you can read the
+slope of any surface from its gradient.
+
+192
+00:10:31.850 --> 00:10:33.450
+Here's what to try this week.
+
+193
+00:10:33.480 --> 00:10:39.260
+One: from one, one, try eta of zero point
+five and zero point six with the formula,
+
+194
+00:10:39.290 --> 00:10:42.120
+and see which side of three each lands on.
+
+195
+00:10:42.680 --> 00:10:43.480
+Two: in the notebook,
+
+196
+00:10:43.510 --> 00:10:48.200
+run gradient descent with your own step
+size and watch it settle, or blow up.
+
+197
+00:10:48.230 --> 00:10:53.240
+Three: find the slope in the direction
+one, one, divided by root two, by hand.
+
+198
+00:10:53.330 --> 00:10:58.000
+The one mistake to avoid: assuming
+a bigger step means faster learning.
+
+199
+00:10:58.030 --> 00:11:00.680
+Past the curvature limit,
+it means going uphill.
+
+200
+00:11:02.180 --> 00:11:06.310
+Next time, episode seven:
+what learning actually means.
+
+201
+00:11:06.340 --> 00:11:08.330
+Mat's surprisal is one term.
+
+202
+00:11:08.360 --> 00:11:11.490
+Training averages thousands
+of them into a single number,
+
+203
+00:11:11.520 --> 00:11:15.290
+the loss, and we'll see why
+minimizing it is the whole game.
+
+204
+00:11:15.320 --> 00:11:17.960
+So tell me in the comments:
+which surprised you more,
+
+205
+00:11:17.990 --> 00:11:21.220
+one step of size one sending
+us from three to nineteen,
+
+206
+00:11:21.250 --> 00:11:23.710
+or the steepest way
+down missing the bottom?
+
+207
+00:11:23.740 --> 00:11:26.350
+The notebook and every source
+are in the description.
+
+208
+00:11:26.380 --> 00:11:30.080
+Subscribe or follow so you don't miss
+episode seven, and I'll see you there.

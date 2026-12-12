@@ -2,11 +2,11 @@
 
 ## Status
 
-This repository is course material for the video series **How Large Language Models Work: From Math to Transformers**. It is **not actively maintained**, has no supported versions and makes no security guarantees. Content and dependencies may be outdated, and dependencies may come to include known vulnerabilities. Review and scan anything you reuse.
+This repository is course material for the video series **How Large Language Models Work: From Math to Transformers**. It is maintained by one person alongside the videos, has no supported versions and makes no security guarantees. Content and dependencies may be outdated, and dependencies may come to include known vulnerabilities. Review and scan anything you reuse.
 
 ## Reporting a vulnerability
 
-Please do not open a public issue. Use GitHub's private reporting instead: go to the **Security** tab and choose **Report a vulnerability**, or open [a private report](https://github.com/Kinvecta/how-llms-work/security/advisories/new) directly. Reports are read on a best-effort basis, with no response or fix timeline. Content errors that are not security problems go through the [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose) instead.
+Please do not open a public issue. Use GitHub's private reporting instead: go to the **Security** tab and choose **Report a vulnerability**, or open [a private report](https://github.com/Kinvecta/how-llms-work/security/advisories/new) directly. Reports are read and triaged, with no response or fix timeline promised. Content errors that are not security problems go through the [content error report](https://github.com/Kinvecta/how-llms-work/issues/new/choose) instead.
 
 ## What the repository does to lower risk
 

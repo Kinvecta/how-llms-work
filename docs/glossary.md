@@ -66,11 +66,12 @@ Symbols in the order they first appear. "First used" links to that episode's ter
 | ← | "becomes" | An update: the new value on the left is worked out from the old values on the right, as in θ ← θ − η ∇_θ L(θ) | [Ep 9](#episode-9) |
 | κ | "kappa" | Steepness of the valley f(z) = κz²; κ > 0 | [Ep 9](#episode-9) |
 | 1 − 2ηκ | "the factor" | What one step multiplies z, the distance from the bottom, by | [Ep 9](#episode-9) |
+| c_max | "c max" | The largest curvature of the loss. The safe limit for the step is η < 2 ÷ c_max. Notebook only | [Ep 10](#episode-10) |
 | v | "v" | Velocity: the step the ball actually takes. It starts at 0 | [Ep 12](#episode-12) |
 | γ | "gamma" | A number between zero and one that says how much speed the ball keeps | [Ep 12](#episode-12) |
 | λ | "lambda" | How hard we charge: the charge on a knob z is λz². A hyperparameter, chosen with the validation set | [Ep 13](#episode-13) |
 
-Three look-alikes to keep apart: θ is always the model's parameters and φ is always an angle; β is the bias vector while b is an ordinary vector; and "the chain rule" means the chain rule of probability in Episodes 1 and 4, and the calculus chain rule from Episode 5 on.
+Three look-alikes to keep apart: θ is always the model's parameters and φ is always an angle; β is the bias vector while b is an ordinary vector; and "the chain rule" means the chain rule of probability in Episodes 1 and 4, and the calculus chain rule from Episode 5 on. And λ is only the charge of Episode 13: the largest curvature of Episode 10 is c_max, not λ.
 
 ## A to Z index
 
@@ -81,7 +82,7 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 
 **B** · [The ball](#episode-12) (12) · [Batch size](#episode-10) (10) · [Batched layer](#episode-3) (3) · Bell curve: see [Gaussian](#episode-8) (8) · [Bias, β](#episode-3) (3) · Bit: see [Nat, bit](#episode-4) (4)
 
-**C** · [Calculus chain rule](#episode-5) (5) · [Categorical distribution](#episode-8) (8) · [Chain rule of probability](#episode-1) (1) · [The charge, λz²](#episode-13) (13) · [Column picture](#episode-3) (3) · [Component, aᵢ](#episode-2) (2) · [Composition](#episode-3) (3) · [Conditional probability, p(xₜ \| x<ₜ)](#episode-4) (4) · [Contour line](#episode-6) (6) · [Converge (settle)](#episode-9) (9) · [Convex](#episode-11) (11) · [Cosine similarity, cos φ](#episode-2) (2) · [Cost](#episode-11) (11) · [Cross-entropy, H(q, p)](#episode-4) (4) · [Curvature](#episode-6) (6)
+**C** · [Calculus chain rule](#episode-5) (5) · [Categorical distribution](#episode-8) (8) · [Chain rule of probability](#episode-1) (1) · [The charge, λz²](#episode-13) (13) · [c_max, the largest curvature](#episode-10) (10) · [Column picture](#episode-3) (3) · [Component, aᵢ](#episode-2) (2) · [Composition](#episode-3) (3) · [Conditional probability, p(xₜ \| x<ₜ)](#episode-4) (4) · [Contour line](#episode-6) (6) · [Converge (settle)](#episode-9) (9) · [Convex](#episode-11) (11) · [Cosine similarity, cos φ](#episode-2) (2) · [Cost](#episode-11) (11) · [Cross-entropy, H(q, p)](#episode-4) (4) · [Curvature](#episode-6) (6)
 
 **D** · [Dampens oscillations](#episode-12) (12) · [Derivative, f′(z)](#episode-5) (5) · Dials: see [Parameters](#episode-1) (1) · [Dimension, d](#episode-2) (2) · [Directional derivative, D_a f](#episode-6) (6) · [Distributional hypothesis](#episode-2) (2) · [Diverge](#episode-9) (9) · [Dot product, a · b](#episode-2) (2)
 
@@ -165,7 +166,7 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 | Angle, φ | The angle between two vectors (θ is reserved for model parameters) |
 | Cosine similarity, cos φ | a · b / (‖a‖ ‖b‖): between −1 and 1, independent of length. It keeps direction and drops length |
 | Projection | How far one vector reaches along another; the "shadow" in the sun picture |
-| Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings (Harris, 1954) |
+| Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings. Turney and Pantel's wording, crediting Harris, 1954 |
 | Vector offset | The analogy method: woman − man + king, then the word with the highest cosine |
 | Rogue dimensions | A few coordinates so large that they dominate cosine similarity (Timkey and van Schijndel, 2021) |
 
@@ -232,7 +233,7 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 | Gradient, ∇f | The vector of all partial derivatives; points steepest uphill |
 | Directional derivative, D_a f | The slope in a unit direction a: ∇f · a = ‖∇f‖ cos φ |
 | Contour line | A curve where f has one value; on the episode's bowl, ellipses around (0, 0) |
-| Gradient step | z → z − η∇f: one move against the gradient |
+| Gradient step | z ← z − η∇f: one move against the gradient |
 | Step size, η | How far each step moves against the gradient; Episode 9 calls it the learning rate |
 | Curvature | How fast the slope itself changes; it is what makes big steps go uphill |
 | Gradient descent | Taking gradient steps over and over. Episode 9 writes the rule as θ ← θ − η ∇_θ L(θ), repeated until the gradient is zero or very close |
@@ -296,6 +297,7 @@ Three look-alikes to keep apart: θ is always the model's parameters and φ is a
 | Unbiased | Usually off on any one draw, but right on average |
 | Variance | The average squared distance from the mean. Squared, so misses above and below cannot cancel |
 | Typical miss | The square root of the variance (the standard deviation; for an average of draws, also called the standard error) |
+| c_max | The largest curvature of the loss (the largest eigenvalue of its curvature matrix). The safe limit is η < 2 ÷ c_max. Notebook only. Not λ: that letter is only the charge of Episode 13 |
 
 ### Episode 11
 

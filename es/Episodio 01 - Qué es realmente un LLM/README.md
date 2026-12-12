@@ -1,6 +1,6 @@
 # Episodio 1 · Qué es realmente un LLM
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/bCpj4ApGjfk) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2001%20-%20transcripcion.txt)
+[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/bCpj4ApGjfk) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2001%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/bCpj4ApGjfk](https://youtu.be/bCpj4ApGjfk) · [Versión en inglés de este episodio](https://youtu.be/ZJ4BbrnXBRo) · [Página del episodio en inglés](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)
 
@@ -12,24 +12,28 @@ Le di a un modelo de lenguaje pequeño cinco palabras, "The cat sat on the" ("El
 
 > **Un aviso sobre el inglés.** Las probabilidades de este episodio las midió GPT-2 small, que usa un tokenizador en inglés. Por eso las palabras del modelo ("floor", "bed", "mat"…) se quedan en inglés, entre comillas, con su traducción al lado. No inventamos salidas del modelo en español.
 
+## Antes de ver el video
+
+> **Necesitas:** nada. El episodio 1 parte de cero; si sabes sumar y multiplicar, ya puedes empezar. Los episodios siguientes se apoyan unos en otros, así que si entras a la mitad del curso, haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html) (en inglés); el enlace abre esa misión.
 
-- [0:00 The cat sat on the…](https://youtu.be/bCpj4ApGjfk?t=0)
-- [1:43 ¿Qué hay en tu disco?](https://youtu.be/bCpj4ApGjfk?t=103)
+- [0:00 The cat sat on the…](https://youtu.be/bCpj4ApGjfk?t=0) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
+- [1:43 ¿Qué hay en tu disco?](https://youtu.be/bCpj4ApGjfk?t=103) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=6)
 - [2:29 Un LLM es una función](https://youtu.be/bCpj4ApGjfk?t=149)
 - [2:55 Tokens y vocabulario](https://youtu.be/bCpj4ApGjfk?t=175)
 - [3:37 La única ecuación](https://youtu.be/bCpj4ApGjfk?t=217)
-- [4:21 Un prefijo que crece](https://youtu.be/bCpj4ApGjfk?t=261)
-- [4:48 El ciclo de generación](https://youtu.be/bCpj4ApGjfk?t=288)
-- [5:12 Sorteos al azar](https://youtu.be/bCpj4ApGjfk?t=312)
-- [5:41 Una oración completa](https://youtu.be/bCpj4ApGjfk?t=341)
+- [4:21 Un prefijo que crece](https://youtu.be/bCpj4ApGjfk?t=261) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=4)
+- [4:48 El ciclo de generación](https://youtu.be/bCpj4ApGjfk?t=288) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=1)
+- [5:12 Sorteos al azar](https://youtu.be/bCpj4ApGjfk?t=312) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=4)
+- [5:41 Una oración completa](https://youtu.be/bCpj4ApGjfk?t=341) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
 - [6:23 Por qué predecir es difícil](https://youtu.be/bCpj4ApGjfk?t=383)
 - [7:30 Cómo se ajustan las perillas](https://youtu.be/bCpj4ApGjfk?t=450)
 - [8:04 Postentrenamiento](https://youtu.be/bCpj4ApGjfk?t=484)
 - [8:45 Razonamiento e inferencia](https://youtu.be/bCpj4ApGjfk?t=525)
-- [9:24 Tres afirmaciones, revisadas](https://youtu.be/bCpj4ApGjfk?t=564)
+- [9:24 Tres afirmaciones, revisadas](https://youtu.be/bCpj4ApGjfk?t=564) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
 - [10:12 Othello: un tablero interno](https://youtu.be/bCpj4ApGjfk?t=612)
 - [11:01 El contraejemplo del mapa de taxis](https://youtu.be/bCpj4ApGjfk?t=661)
 - [11:38 Fluidez y comprensión](https://youtu.be/bCpj4ApGjfk?t=698)
@@ -171,12 +175,66 @@ Unos 15 minutos.
 
 </details>
 
+## Errores comunes
+
+Los tres errores que más detecta el playground, cada uno con la idea correcta.
+
+1. **"El modelo debería decir tapete: es la palabra de nuestra oración."** GPT-2 small califica cada token solo a partir del prefijo, y en ese punto todavía no ha visto "mat" (tapete). "Floor" (piso) saca 7.6%; "mat" saca 0.40%, lugar 31. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
+2. **"Busca la oración en una lista guardada."** Si lo hiciera, "mat" saldría primero. El modelo calcula una probabilidad para cada uno de sus 50,257 tokens a partir de patrones que aprendió; no guarda oraciones para consultar. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
+3. **"Una probabilidad de 1.5 × 10⁻¹⁷ para una oración significa que algo salió mal."** No hay ningún error. Una oración es una entre un número astronómico de oraciones posibles, y sus diez factores, casi todos muy por debajo de 0.3, multiplicados dan algo diminuto. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
+
 ## Para seguir leyendo
 
-- El [informe de investigación](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) (en inglés) de este episodio, con todas las fuentes
-- Karpathy, "Intro to Large Language Models" (2023)
-- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): GPT-2 small en tu navegador
-- Jurafsky y Martin, *Speech and Language Processing*, borrador de la 3.ª edición, capítulos sobre n-gramas y transformers
+Los títulos están en inglés.
+
+**Para empezar (principiante)**
+
+- 3Blue1Brown, ["Large Language Models explained briefly"](https://www.youtube.com/watch?v=LPZh9BOjkQs) (video).
+- Karpathy, ["Intro to Large Language Models"](https://www.youtube.com/watch?v=zjkBMFhNj_g) (charla, 2023): el archivo de 140 GB y las 500 líneas de C.
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): GPT-2 small en tu navegador.
+
+**Para profundizar (intermedio)**
+
+- Jurafsky y Martin, [*Speech and Language Processing*, borrador de la 3.ª edición](https://web.stanford.edu/~jurafsky/slp3/): capítulo 3, [N-gram Language Models](https://web.stanford.edu/~jurafsky/slp3/3.pdf), y los capítulos posteriores sobre transformers y modelos de lenguaje grandes.
+- Radford et al., ["Language Models are Unsupervised Multitask Learners"](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf) (OpenAI, 2019): GPT-2, el modelo que se mide en este episodio.
+
+**Los artículos**
+
+- Li et al., ["Emergent World Representations"](https://arxiv.org/abs/2210.13382), arXiv:2210.13382 (Othello-GPT).
+- Vafa et al., ["Evaluating the World Model Implicit in a Generative Model"](https://arxiv.org/abs/2406.03689), arXiv:2406.03689 (el mapa de taxis).
+- Bender, Gebru, McMillan-Major y Mitchell, ["On the Dangers of Stochastic Parrots"](https://doi.org/10.1145/3442188.3445922), FAccT 2021.
+- Ouyang et al., ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155), arXiv:2203.02155.
+
+Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) (en inglés).
+
+## Para conversar
+
+¿Dudas, tus respuestas a las preguntas o un error que crees haber encontrado? Escribe en las [discusiones del curso](https://github.com/Kinvecta/how-llms-work/discussions), en español o en inglés, y empieza el título con "Episodio 1".
+
+## Correcciones
+
+- Numeración: el video se grabó cuando el curso estaba planeado en 30 episodios; ahora son 35. Donde dice "los próximos 29 episodios", léase 34; el preentrenamiento, "los episodios 6 al 14, más el 23", es ahora los episodios 7 al 19, más el 28; el postentrenamiento, "el episodio 26", es el episodio 31; y la memorización, "el episodio 29", es el episodio 34. La [transcripción](transcripcion/Episodio%2001%20-%20transcripcion.txt) marca cada uno.
+
+¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cómo citar este episodio
+
+> Espinoza, M. D. (2026). Episodio 1: Qué es realmente un LLM. *Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers*. Kinvecta. https://youtu.be/bCpj4ApGjfk
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_es_ep01,
+  author = {Espinoza, Mark D.},
+  title  = {Episodio 1: Qué es realmente un LLM},
+  series = {Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/bCpj4ApGjfk}
+}
+```
+
+</details>
 
 ---
 

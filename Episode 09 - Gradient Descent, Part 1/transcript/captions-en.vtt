@@ -1,0 +1,1393 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:14.020
+Once upon a time, three hikers stood
+at the top of the same foggy hill.
+
+2
+00:00:14.090 --> 00:00:17.500
+The fog was so thick that none
+of them could see the valley.
+
+3
+00:00:17.540 --> 00:00:20.410
+All they could feel was the
+slope under their boots.
+
+4
+00:00:20.440 --> 00:00:22.630
+So each of them did the sensible thing:
+
+5
+00:00:22.660 --> 00:00:25.840
+feel which way is downhill,
+and take a step that way.
+
+6
+00:00:25.870 --> 00:00:28.920
+The first hiker took tiny, careful steps.
+
+7
+00:00:28.950 --> 00:00:31.789
+When the sun went down,
+she was still near the top.
+
+8
+00:00:31.830 --> 00:00:34.120
+The second hiker took giant leaps.
+
+9
+00:00:34.150 --> 00:00:38.113
+He flew right over the valley floor
+and landed high up on the far side.
+
+10
+00:00:38.170 --> 00:00:40.850
+The third hiker took steps
+that were just right.
+
+11
+00:00:40.880 --> 00:00:43.620
+Five steps, and she was
+standing at the bottom.
+
+12
+00:00:44.610 --> 00:00:46.850
+Here's what makes the story interesting.
+
+13
+00:00:46.880 --> 00:00:48.960
+All three felt the same slope.
+
+14
+00:00:48.990 --> 00:00:51.029
+All three walked in the same direction.
+
+15
+00:00:51.080 --> 00:00:54.280
+The only thing that was different
+was the size of the stride.
+
+16
+00:00:54.310 --> 00:00:57.030
+And the stride decided everything.
+
+17
+00:00:57.060 --> 00:00:58.460
+When a language model learns,
+
+18
+00:00:58.490 --> 00:01:01.990
+it walks downhill on its loss,
+exactly like these hikers.
+
+19
+00:01:02.020 --> 00:01:03.670
+And that stride has a name.
+
+20
+00:01:03.700 --> 00:01:05.740
+It's called the learning rate.
+
+21
+00:01:06.760 --> 00:01:09.720
+In episode six,
+we took one step down a bowl.
+
+22
+00:01:09.750 --> 00:01:11.310
+We started at height three.
+
+23
+00:01:11.340 --> 00:01:15.229
+A step of size zero point one brought
+us down to one point three six.
+
+24
+00:01:15.270 --> 00:01:18.250
+A step of size one
+threw us up to nineteen.
+
+25
+00:01:18.280 --> 00:01:20.650
+But training never takes just one step.
+
+26
+00:01:20.680 --> 00:01:24.520
+It takes thousands of them,
+and every one follows the same rule.
+
+27
+00:01:24.550 --> 00:01:26.510
+So today's question is simple to ask:
+
+28
+00:01:26.540 --> 00:01:30.190
+what happens when you take that
+step again, and again, and again?
+
+29
+00:01:30.220 --> 00:01:31.716
+And how big should it be?
+
+30
+00:01:32.750 --> 00:01:37.040
+This is How Large Language Models Work,
+from math to transformers.
+
+31
+00:01:37.070 --> 00:01:39.470
+I'm Mark, and this is episode nine:
+
+32
+00:01:39.500 --> 00:01:42.460
+gradient descent, part one,
+the learning rate.
+
+33
+00:01:42.490 --> 00:01:47.710
+We'll go in three parts. First, the update
+rule, read slowly, one piece at a time.
+
+34
+00:01:47.740 --> 00:01:51.950
+Second, a valley with just one knob,
+where we'll work out every step by hand,
+
+35
+00:01:51.980 --> 00:01:54.460
+until we can predict
+which step sizes work.
+
+36
+00:01:54.490 --> 00:01:56.920
+And third, the bowl from episode six,
+
+37
+00:01:56.950 --> 00:01:59.630
+where we'll find out who
+really sets the speed limit.
+
+38
+00:01:59.660 --> 00:02:01.840
+Plus a myth about playing it safe.
+
+39
+00:02:01.870 --> 00:02:05.369
+Every number is in the companion notebook,
+linked in the description.
+
+40
+00:02:06.350 --> 00:02:09.970
+Before the rule, one quick reminder,
+in case gradients are new to you.
+
+41
+00:02:10.000 --> 00:02:13.360
+The gradient is a list of slopes,
+one for every knob.
+
+42
+00:02:13.390 --> 00:02:18.269
+Each slope says: if I nudge this knob up
+a little, how fast does the loss go up?
+
+43
+00:02:18.300 --> 00:02:22.360
+Put together, the gradient points in the
+direction that goes uphill the fastest.
+
+44
+00:02:22.390 --> 00:02:24.700
+And the bigger it is,
+the steeper the ground.
+
+45
+00:02:24.730 --> 00:02:29.090
+So if the gradient points uphill,
+which way do we want to go?
+
+46
+00:02:29.120 --> 00:02:30.287
+The opposite way.
+
+47
+00:02:31.780 --> 00:02:33.500
+Part one: the rule.
+
+48
+00:02:33.530 --> 00:02:39.420
+Here it is. Theta gets replaced by theta,
+minus eta, times the gradient of the loss.
+
+49
+00:02:39.450 --> 00:02:41.310
+Let's read it piece by piece.
+
+50
+00:02:41.340 --> 00:02:43.170
+Theta is all the knobs.
+
+51
+00:02:43.200 --> 00:02:45.370
+The gradient is the list of slopes.
+
+52
+00:02:45.400 --> 00:02:49.330
+The minus sign turns us around,
+so we walk downhill instead of up.
+
+53
+00:02:49.360 --> 00:02:52.320
+And eta, the Greek letter
+that looks like a little n,
+
+54
+00:02:52.350 --> 00:02:54.790
+is the learning rate: how far to go.
+
+55
+00:02:54.820 --> 00:02:57.610
+Goodfellow, Bengio and
+Courville describe it as "a
+
+56
+00:02:57.640 --> 00:03:01.260
+positive scalar determining
+the size of the step."
+
+57
+00:03:02.230 --> 00:03:04.490
+Then you do it again. And again.
+
+58
+00:03:04.520 --> 00:03:08.180
+You stop when the gradient is zero,
+or very close to zero.
+
+59
+00:03:08.210 --> 00:03:09.780
+And here's something lovely.
+
+60
+00:03:09.810 --> 00:03:12.260
+The step is eta times the slope.
+
+61
+00:03:12.290 --> 00:03:14.980
+So as you get near the bottom,
+where the ground flattens out,
+
+62
+00:03:15.010 --> 00:03:18.790
+the slope shrinks, and your steps
+shrink with it, all by themselves.
+
+63
+00:03:18.820 --> 00:03:23.540
+Even with the same eta, the hiker
+naturally slows down as she arrives.
+
+64
+00:03:24.490 --> 00:03:26.970
+So why does eta need any care at all?
+
+65
+00:03:27.000 --> 00:03:29.630
+Because it can fail in two opposite ways.
+
+66
+00:03:29.660 --> 00:03:32.500
+Ruder's survey of gradient
+descent names both of them.
+
+67
+00:03:32.530 --> 00:03:36.080
+Too small leads to
+"painfully slow convergence."
+
+68
+00:03:36.110 --> 00:03:39.950
+Too large can make the loss fluctuate,
+"or even to diverge."
+
+69
+00:03:39.980 --> 00:03:43.330
+Diverge means the numbers run
+away and grow without end.
+
+70
+00:03:43.360 --> 00:03:47.120
+3Blue1Brown describes it as
+overshooting and oscillating.
+
+71
+00:03:47.150 --> 00:03:51.500
+We're going to watch both failures
+happen, by hand, with real numbers.
+
+72
+00:03:52.430 --> 00:03:55.090
+Part two: a valley with one knob.
+
+73
+00:03:55.120 --> 00:03:57.140
+Here's the simplest valley there is.
+
+74
+00:03:57.170 --> 00:03:59.900
+F of z equals kappa, times z squared.
+
+75
+00:03:59.930 --> 00:04:01.710
+Z is our one knob.
+
+76
+00:04:01.740 --> 00:04:04.260
+The bottom of the valley
+is at z equals zero.
+
+77
+00:04:04.290 --> 00:04:07.910
+And kappa, a positive number,
+says how steep the walls are.
+
+78
+00:04:07.940 --> 00:04:10.270
+Kappa equals one is a gentle valley.
+
+79
+00:04:10.300 --> 00:04:13.370
+Kappa equals three has
+walls three times as steep.
+
+80
+00:04:13.400 --> 00:04:16.010
+The slope of this valley is two kappa z.
+
+81
+00:04:16.040 --> 00:04:19.930
+That comes straight from episode five:
+the slope of z squared is two z,
+
+82
+00:04:19.960 --> 00:04:22.180
+and kappa just comes along for the ride.
+
+83
+00:04:23.930 --> 00:04:26.779
+Now let's take one step, slowly.
+
+84
+00:04:27.020 --> 00:04:31.379
+The new z is the old z,
+minus eta, times the slope.
+
+85
+00:04:31.420 --> 00:04:33.650
+The slope is two kappa z.
+
+86
+00:04:33.680 --> 00:04:38.160
+So the new z is z,
+minus eta times two kappa z.
+
+87
+00:04:38.190 --> 00:04:41.550
+Both terms have a z in them,
+so pull it out to the front.
+
+88
+00:04:41.580 --> 00:04:46.320
+The new z equals one minus two
+eta kappa, times the old z.
+
+89
+00:04:46.350 --> 00:04:51.500
+That bracket, one minus two eta kappa, is
+the most important number in this episode.
+
+90
+00:04:51.530 --> 00:04:53.387
+Let's call it the factor.
+
+91
+00:04:54.400 --> 00:04:56.200
+What does the factor mean?
+
+92
+00:04:56.230 --> 00:05:01.210
+Remember, the bottom is at zero, so z
+is simply your distance from the bottom.
+
+93
+00:05:01.240 --> 00:05:03.230
+If the factor is zero point eight,
+
+94
+00:05:03.260 --> 00:05:07.480
+every step keeps eighty percent of your
+distance, and removes twenty percent.
+
+95
+00:05:07.510 --> 00:05:10.050
+And because every step
+uses the same factor,
+
+96
+00:05:10.080 --> 00:05:12.760
+after two steps you multiply by it twice.
+
+97
+00:05:12.790 --> 00:05:15.140
+After k steps, k times.
+
+98
+00:05:15.170 --> 00:05:20.699
+So after k steps, z equals the factor
+to the power k, times where you started.
+
+99
+00:05:21.700 --> 00:05:24.000
+Let's run it. Kappa equals one.
+
+100
+00:05:24.030 --> 00:05:25.790
+Start at z equals one.
+
+101
+00:05:25.820 --> 00:05:28.240
+And try eta equals zero point one.
+
+102
+00:05:28.270 --> 00:05:32.840
+The factor is one minus two times zero
+point one, which is zero point eight.
+
+103
+00:05:32.870 --> 00:05:36.590
+Step one: one times zero point
+eight is zero point eight.
+
+104
+00:05:36.620 --> 00:05:41.160
+Step two: zero point eight times zero
+point eight is zero point six four.
+
+105
+00:05:41.190 --> 00:05:46.540
+Step three: zero point six four times zero
+point eight is zero point five one two.
+
+106
+00:05:46.570 --> 00:05:48.320
+Every step closer.
+
+107
+00:05:48.350 --> 00:05:51.867
+But slowly. This is our
+careful first hiker.
+
+108
+00:05:52.820 --> 00:05:56.580
+Now a bigger step:
+eta equals zero point two five.
+
+109
+00:05:56.610 --> 00:06:00.140
+The factor is one minus two
+times zero point two five.
+
+110
+00:06:00.170 --> 00:06:03.730
+That's one minus zero point five,
+so zero point five.
+
+111
+00:06:03.760 --> 00:06:05.930
+Step one: zero point five.
+
+112
+00:06:05.960 --> 00:06:08.290
+Step two: zero point two five.
+
+113
+00:06:08.320 --> 00:06:11.190
+Step three: zero point one two five.
+
+114
+00:06:11.220 --> 00:06:13.690
+Every step cuts the distance in half.
+
+115
+00:06:13.720 --> 00:06:15.587
+Much faster than before.
+
+116
+00:06:16.570 --> 00:06:19.660
+Bigger again: eta equals zero point five.
+
+117
+00:06:19.690 --> 00:06:22.960
+The factor is one minus
+two times zero point five.
+
+118
+00:06:22.990 --> 00:06:24.970
+One minus one. Zero.
+
+119
+00:06:25.000 --> 00:06:27.210
+Zero times anything is zero.
+
+120
+00:06:27.240 --> 00:06:30.950
+So after a single step, z is exactly zero.
+
+121
+00:06:30.980 --> 00:06:32.960
+You're at the bottom in one move.
+
+122
+00:06:32.990 --> 00:06:36.310
+Why? The slope at z equals one is two.
+
+123
+00:06:36.340 --> 00:06:38.080
+Half of two is one.
+
+124
+00:06:38.110 --> 00:06:40.970
+And one is exactly the
+distance to the bottom.
+
+125
+00:06:41.000 --> 00:06:43.966
+This is our third hiker,
+the one who got it just right.
+
+126
+00:06:45.410 --> 00:06:49.190
+Now let's be bold:
+eta equals zero point seven five.
+
+127
+00:06:49.220 --> 00:06:53.530
+The factor is one minus one point five:
+minus zero point five.
+
+128
+00:06:53.560 --> 00:06:56.120
+A negative factor. What does that mean?
+
+129
+00:06:56.150 --> 00:06:58.870
+It means z changes sign every step.
+
+130
+00:06:58.900 --> 00:07:01.560
+You jump past the bottom
+and land on the other side.
+
+131
+00:07:01.590 --> 00:07:03.220
+Minus zero point five.
+
+132
+00:07:03.250 --> 00:07:04.810
+Then zero point two five.
+
+133
+00:07:04.840 --> 00:07:07.250
+Then minus zero point one two five.
+
+134
+00:07:07.280 --> 00:07:10.270
+Hopping from side to side,
+but each hop is smaller.
+
+135
+00:07:10.300 --> 00:07:13.126
+You still arrive.
+Just with a little dance.
+
+136
+00:07:13.990 --> 00:07:18.400
+Eta equals one. The factor
+is one minus two: minus one.
+
+137
+00:07:18.430 --> 00:07:22.560
+So z goes from one, to minus one,
+to one, to minus one.
+
+138
+00:07:22.590 --> 00:07:23.550
+Forever.
+
+139
+00:07:23.580 --> 00:07:26.010
+Picture a ball rolling
+in a frictionless valley,
+
+140
+00:07:26.040 --> 00:07:29.780
+reaching exactly the same height
+on each side, never settling.
+
+141
+00:07:29.810 --> 00:07:32.530
+You never get closer and
+you never get further.
+
+142
+00:07:32.560 --> 00:07:34.274
+You're stuck bouncing.
+
+143
+00:07:35.140 --> 00:07:37.460
+And eta equals one point two five.
+
+144
+00:07:37.490 --> 00:07:41.470
+The factor is one minus two point five:
+minus one point five.
+
+145
+00:07:41.500 --> 00:07:43.850
+Step one: minus one point five.
+
+146
+00:07:43.880 --> 00:07:46.010
+Step two: two point two five.
+
+147
+00:07:46.040 --> 00:07:49.030
+Step three: minus three
+point three seven five.
+
+148
+00:07:49.060 --> 00:07:51.750
+Every step you're further
+from the bottom than before.
+
+149
+00:07:51.780 --> 00:07:53.490
+That's divergence.
+
+150
+00:07:53.520 --> 00:07:56.820
+This is our second hiker,
+flung up the far side of the valley,
+
+151
+00:07:56.850 --> 00:07:59.427
+again and again, higher every time.
+
+152
+00:08:00.350 --> 00:08:02.660
+Let's put all of that on one number line.
+
+153
+00:08:02.690 --> 00:08:06.810
+From zero up to one half over kappa,
+you slide in from one side.
+
+154
+00:08:06.840 --> 00:08:10.330
+At exactly one half over kappa,
+you land in one step.
+
+155
+00:08:10.360 --> 00:08:13.490
+Between that and one over kappa,
+you hop and shrink.
+
+156
+00:08:13.520 --> 00:08:15.820
+At one over kappa, you bounce forever.
+
+157
+00:08:15.850 --> 00:08:17.470
+Above it, you blow up.
+
+158
+00:08:17.500 --> 00:08:22.580
+So gradient descent settles exactly when
+eta is between zero and one over kappa.
+
+159
+00:08:22.610 --> 00:08:25.499
+If that number line just made
+the learning rate click for you,
+
+160
+00:08:25.660 --> 00:08:28.754
+that's the moment to subscribe,
+or follow wherever you're watching.
+
+161
+00:08:29.680 --> 00:08:31.510
+So small is safe.
+
+162
+00:08:31.540 --> 00:08:33.330
+But how slow is safe?
+
+163
+00:08:33.360 --> 00:08:37.010
+Let's count the steps until we're within
+zero point zero one of the bottom,
+
+164
+00:08:37.040 --> 00:08:38.070
+starting from one.
+
+165
+00:08:38.100 --> 00:08:42.370
+With eta equals zero point zero one,
+it takes two hundred twenty-eight steps.
+
+166
+00:08:42.400 --> 00:08:44.790
+With zero point two five, seven steps.
+
+167
+00:08:44.820 --> 00:08:46.970
+With zero point five, one step.
+
+168
+00:08:47.000 --> 00:08:50.910
+For small eta, the count is roughly
+two point three, divided by eta.
+
+169
+00:08:50.940 --> 00:08:55.179
+So make the step ten times smaller,
+and the walk takes about ten times longer.
+
+170
+00:08:56.870 --> 00:09:00.290
+Part three: the bowl from episode six.
+
+171
+00:09:00.320 --> 00:09:04.260
+F equals z one squared,
+plus two z two squared.
+
+172
+00:09:04.290 --> 00:09:08.930
+Two knobs now. We start at the
+point one, one, at height three.
+
+173
+00:09:08.960 --> 00:09:11.760
+Notice the two in front of z two squared.
+
+174
+00:09:11.790 --> 00:09:17.000
+That direction is steeper: its walls are
+twice as steep as the z one direction.
+
+175
+00:09:17.030 --> 00:09:20.370
+The gradient is two z one, and four z two.
+
+176
+00:09:20.400 --> 00:09:22.530
+One slope for each knob.
+
+177
+00:09:23.500 --> 00:09:25.190
+Here's the beautiful part.
+
+178
+00:09:25.220 --> 00:09:28.190
+Each knob only cares about its own slope.
+
+179
+00:09:28.220 --> 00:09:32.720
+So each one gets its own factor,
+exactly like our one-knob valley.
+
+180
+00:09:32.750 --> 00:09:35.980
+Z one is multiplied by one minus two eta.
+
+181
+00:09:36.010 --> 00:09:39.370
+Z two is multiplied by one minus four eta.
+
+182
+00:09:39.400 --> 00:09:41.390
+With eta equals zero point one,
+
+183
+00:09:41.420 --> 00:09:44.840
+those factors are zero point
+eight and zero point six.
+
+184
+00:09:44.870 --> 00:09:48.040
+So after one step, the height
+is zero point eight squared,
+
+185
+00:09:48.070 --> 00:09:49.850
+which is zero point six four,
+
+186
+00:09:49.880 --> 00:09:52.260
+plus two times zero point six squared,
+
+187
+00:09:52.290 --> 00:09:56.500
+which is two times zero point three six,
+or zero point seven two.
+
+188
+00:09:56.530 --> 00:09:58.970
+Add them: one point three six.
+
+189
+00:09:59.000 --> 00:10:01.930
+Exactly the step from episode six.
+
+190
+00:10:02.900 --> 00:10:07.490
+For the walk to settle, both factors
+have to stay smaller than one in size.
+
+191
+00:10:07.520 --> 00:10:10.150
+The z one factor needs eta below one.
+
+192
+00:10:10.180 --> 00:10:13.640
+The z two factor needs
+eta below zero point five.
+
+193
+00:10:13.670 --> 00:10:17.830
+So the limit is zero point five,
+set by the steeper direction.
+
+194
+00:10:17.860 --> 00:10:21.310
+The steepest direction sets
+the speed limit for everyone.
+
+195
+00:10:21.340 --> 00:10:26.150
+At eta equals zero point five, z two
+just flips between minus one and one,
+
+196
+00:10:26.180 --> 00:10:28.180
+and the height gets stuck at two.
+
+197
+00:10:28.210 --> 00:10:32.250
+At eta equals one,
+the heights go three, nineteen,
+
+198
+00:10:32.280 --> 00:10:35.837
+one hundred sixty-three,
+one thousand four hundred fifty-nine.
+
+199
+00:10:37.880 --> 00:10:41.000
+Now, episode six told us
+something that sounds different.
+
+200
+00:10:41.030 --> 00:10:45.720
+One step goes downhill for any eta
+below zero point five five six,
+
+201
+00:10:45.750 --> 00:10:49.370
+and the best single step is
+about zero point two seven eight.
+
+202
+00:10:49.400 --> 00:10:51.990
+That's still true, for one step.
+
+203
+00:10:52.020 --> 00:10:55.830
+But repeat the step, and the
+limit drops to zero point five.
+
+204
+00:10:55.860 --> 00:10:58.490
+Try eta equals zero point five two.
+
+205
+00:10:58.520 --> 00:11:01.860
+The heights go three,
+then two point three three four,
+
+206
+00:11:01.890 --> 00:11:05.830
+which is down, and then two point
+seven two one, which is back up.
+
+207
+00:11:05.860 --> 00:11:07.530
+The first step looked great.
+
+208
+00:11:07.560 --> 00:11:09.466
+The second one gave it back.
+
+209
+00:11:10.360 --> 00:11:13.050
+So what's the best step if
+you're going to repeat it?
+
+210
+00:11:13.080 --> 00:11:15.320
+Make both factors the same size.
+
+211
+00:11:15.350 --> 00:11:19.300
+One minus two eta, equals minus,
+one minus four eta.
+
+212
+00:11:19.330 --> 00:11:22.070
+Solve that, and eta equals one third.
+
+213
+00:11:22.100 --> 00:11:24.150
+Both factors become one third.
+
+214
+00:11:24.180 --> 00:11:28.370
+Every step, the height divides by nine:
+zero point three three three,
+
+215
+00:11:28.400 --> 00:11:32.130
+zero point zero three seven,
+zero point zero zero four.
+
+216
+00:11:32.160 --> 00:11:35.890
+And episode six's best single step,
+zero point two seven eight?
+
+217
+00:11:35.920 --> 00:11:39.670
+It starts faster, zero point
+two two two after one step.
+
+218
+00:11:39.700 --> 00:11:44.240
+But by step two it's already behind,
+and by step three it's twice as high:
+
+219
+00:11:44.270 --> 00:11:48.110
+zero point zero zero eight
+against zero point zero zero four.
+
+220
+00:11:48.140 --> 00:11:50.020
+Five steps at one third,
+
+221
+00:11:50.050 --> 00:11:54.137
+and both knobs are within zero
+point zero one of the bottom.
+
+222
+00:11:54.980 --> 00:11:57.320
+Our bowl was only stretched two to one.
+
+223
+00:11:57.350 --> 00:12:02.230
+What if it's stretched fifty to one:
+z one squared, plus fifty z two squared?
+
+224
+00:12:02.260 --> 00:12:05.570
+Now the best possible factor
+is zero point nine six one,
+
+225
+00:12:05.600 --> 00:12:08.300
+and it takes a hundred and sixteen steps.
+
+226
+00:12:08.330 --> 00:12:10.410
+And this isn't some made-up extreme.
+
+227
+00:12:10.440 --> 00:12:13.970
+Episode seven's loss for the three
+dots is a stretched bowl too,
+
+228
+00:12:14.160 --> 00:12:15.460
+about forty-six to one.
+
+229
+00:12:15.490 --> 00:12:19.810
+Best factor, zero point nine five eight,
+around a hundred and seven steps.
+
+230
+00:12:19.840 --> 00:12:21.820
+Goodfellow and colleagues say this kind of
+
+231
+00:12:21.850 --> 00:12:24.970
+ill-conditioning can leave
+gradient descent "stuck."
+
+232
+00:12:25.800 --> 00:12:27.080
+Here's a picture for that.
+
+233
+00:12:27.110 --> 00:12:31.090
+Think of a skateboarder in a long
+half-pipe that slopes gently downhill.
+
+234
+00:12:31.120 --> 00:12:33.550
+The walls are steep. The floor is gentle.
+
+235
+00:12:33.580 --> 00:12:35.590
+The slope across the half-pipe is big,
+
+236
+00:12:35.620 --> 00:12:39.640
+so even a modest learning rate sends
+her flying from one wall to the other.
+
+237
+00:12:39.670 --> 00:12:41.910
+To stop that, you have
+to shrink the stride,
+
+238
+00:12:41.940 --> 00:12:44.310
+and then she barely
+creeps along the floor.
+
+239
+00:12:44.340 --> 00:12:45.760
+That's a stretched bowl.
+
+240
+00:12:45.790 --> 00:12:49.730
+The steep walls set the speed limit,
+and the gentle floor pays for it.
+
+241
+00:12:51.410 --> 00:12:53.850
+Not every loss is a bowl, though.
+
+242
+00:12:53.880 --> 00:12:56.680
+Remember mat's surprisal
+from episode five?
+
+243
+00:12:56.710 --> 00:13:01.330
+Its slope with respect to mat's score
+was minus zero point seven zero.
+
+244
+00:13:01.360 --> 00:13:06.140
+So each step raises the score by
+zero point seven zero, times eta.
+
+245
+00:13:06.170 --> 00:13:08.210
+With eta equals zero point one,
+
+246
+00:13:08.240 --> 00:13:13.150
+mat's probability goes from zero point
+three zero to zero point three one five.
+
+247
+00:13:13.180 --> 00:13:16.620
+With eta equals one,
+to zero point four six three.
+
+248
+00:13:16.650 --> 00:13:21.680
+With eta equals five, to zero
+point nine three four, in one step.
+
+249
+00:13:21.710 --> 00:13:25.100
+Here, bigger was faster
+in every run we checked.
+
+250
+00:13:25.130 --> 00:13:26.980
+There's no bottom to fly past:
+
+251
+00:13:27.010 --> 00:13:30.520
+the loss keeps falling toward
+zero but never reaches it.
+
+252
+00:13:30.550 --> 00:13:33.099
+So the bowl is the hard case.
+
+253
+00:13:33.990 --> 00:13:38.330
+Now the myth. "A smaller
+learning rate is always safer."
+
+254
+00:13:38.360 --> 00:13:39.670
+There's something to it.
+
+255
+00:13:39.700 --> 00:13:44.640
+Anything between zero and one over kappa
+settles, and too large can blow up.
+
+256
+00:13:44.670 --> 00:13:49.090
+But look at the counts: two hundred
+twenty-eight steps at zero point zero one,
+
+257
+00:13:49.120 --> 00:13:51.840
+against seven at zero point two five.
+
+258
+00:13:51.870 --> 00:13:57.480
+Where the ground is nearly flat, the slope
+is already tiny, so a tiny eta crawls.
+
+259
+00:13:57.510 --> 00:14:01.760
+And on our bowl, the best step was
+one third, not the smallest step.
+
+260
+00:14:01.790 --> 00:14:04.070
+Real training runs have a budget.
+
+261
+00:14:04.100 --> 00:14:07.627
+Too small, and the budget
+runs out before you arrive.
+
+262
+00:14:08.540 --> 00:14:10.010
+Let's put it all together.
+
+263
+00:14:10.040 --> 00:14:14.770
+Gradient descent repeats one rule:
+theta, minus eta, times the gradient.
+
+264
+00:14:14.800 --> 00:14:16.920
+In a valley kappa z squared,
+
+265
+00:14:16.950 --> 00:14:20.810
+every step multiplies your distance
+from the bottom by the same factor,
+
+266
+00:14:20.840 --> 00:14:22.779
+one minus two eta kappa.
+
+267
+00:14:23.470 --> 00:14:26.510
+So eta has to stay below one over kappa,
+
+268
+00:14:26.540 --> 00:14:29.579
+and exactly half of
+that lands in one step.
+
+269
+00:14:29.710 --> 00:14:33.600
+In a bowl with several directions,
+the steepest one sets the limit.
+
+270
+00:14:33.630 --> 00:14:36.726
+And when a bowl is stretched,
+every eta is slow.
+
+271
+00:14:38.510 --> 00:14:42.259
+Your turn. Take f of z
+equals three z squared.
+
+272
+00:14:42.650 --> 00:14:46.419
+Question one: for which eta
+does gradient descent settle?
+
+273
+00:14:46.840 --> 00:14:49.989
+Question two: starting from z equals one,
+
+274
+00:14:50.019 --> 00:14:54.419
+with eta equals zero point one,
+what are z and f after one step?
+
+275
+00:14:54.840 --> 00:14:59.739
+Question three: which eta lands
+exactly at the bottom in a single step?
+
+276
+00:14:59.830 --> 00:15:02.739
+Pause here, grab a pencil,
+and work it out.
+
+277
+00:15:05.150 --> 00:15:10.486
+Here's the answer. Kappa is three, so
+eta has to be between zero and one third.
+
+278
+00:15:11.040 --> 00:15:12.930
+With eta equals zero point one,
+
+279
+00:15:12.960 --> 00:15:16.950
+the factor is one minus two
+times zero point one times three.
+
+280
+00:15:16.980 --> 00:15:20.610
+That's one minus zero point six,
+which is zero point four.
+
+281
+00:15:20.640 --> 00:15:25.580
+So z is zero point four, and f is
+three times zero point four squared:
+
+282
+00:15:25.610 --> 00:15:29.320
+three times zero point one six,
+which is zero point four eight.
+
+283
+00:15:29.350 --> 00:15:30.690
+Down from three.
+
+284
+00:15:30.720 --> 00:15:35.819
+And the one-step landing is half
+of one third: eta equals one sixth.
+
+285
+00:15:35.850 --> 00:15:36.920
+If you got all three,
+
+286
+00:15:36.950 --> 00:15:40.086
+you can predict a good learning
+rate before you ever press run.
+
+287
+00:15:42.150 --> 00:15:44.019
+Here's what to try this week.
+
+288
+00:15:44.530 --> 00:15:47.770
+One: pick your own kappa,
+find the eta that lands in one step,
+
+289
+00:15:47.800 --> 00:15:49.490
+and check it with a pencil.
+
+290
+00:15:49.520 --> 00:15:53.340
+Two: in the notebook,
+slide eta across one over kappa,
+
+291
+00:15:53.370 --> 00:15:57.059
+and watch the steps flip
+from settling to blowing up.
+
+292
+00:15:57.620 --> 00:15:58.420
+Three: on the bowl,
+
+293
+00:15:58.450 --> 00:16:02.750
+run five steps at zero point two seven
+eight and five steps at one third,
+
+294
+00:16:02.780 --> 00:16:04.730
+and see which one wins.
+
+295
+00:16:04.760 --> 00:16:08.880
+The one mistake to avoid: judging
+a learning rate by a single step.
+
+296
+00:16:08.910 --> 00:16:12.152
+One step can go down
+while the next ten go up.
+
+297
+00:16:14.890 --> 00:16:18.040
+Next time, episode ten:
+gradient descent, part two.
+
+298
+00:16:18.070 --> 00:16:22.720
+Why the very same eta can be fine
+on an average and explode on a sum.
+
+299
+00:16:22.750 --> 00:16:27.430
+And mini-batches: why real training never
+uses all its data for a single step,
+
+300
+00:16:27.460 --> 00:16:30.630
+and why that turns out to
+be a feature, not a bug.
+
+301
+00:16:30.660 --> 00:16:33.230
+So tell me in the comments:
+which hiker are you?
+
+302
+00:16:33.260 --> 00:16:36.390
+Tiny steps, giant leaps, or just right?
+
+303
+00:16:36.420 --> 00:16:39.270
+The notebook and every source
+are in the description.
+
+304
+00:16:39.300 --> 00:16:42.939
+Subscribe or follow so you don't miss
+episode ten, and I'll see you there.

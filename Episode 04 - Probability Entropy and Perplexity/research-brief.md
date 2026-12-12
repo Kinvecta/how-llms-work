@@ -1,6 +1,6 @@
 # Episode 4 research brief: Probability, Entropy, and Perplexity
 
-The facts behind Episode 4, with sources. The [companion notebook](notebook.ipynb) in this folder reproduces the worked numbers, and Transformer Explainer [S10] shows next-token probabilities live in your browser.
+The facts behind Episode 4, with sources. The [companion notebook](notebook.ipynb) in this folder reproduces the worked numbers, and Transformer Explainer [S72] shows next-token probabilities live in your browser.
 
 ## Learning objectives
 
@@ -15,7 +15,7 @@ By the end of this episode, you should be able to:
 
 > "The cat sat on the mat because it was tired."
 
-Episode 1 gave the next-word probabilities after "The cat sat on the": mat 0.30, floor 0.20, sofa 0.15, other 0.35. These are illustrative, and this episode reuses them exactly. The Episode 3 layer outputs are not probabilities and do not appear here.
+This episode introduces a toy four-word model, **Model A**, for the next word after "The cat sat on the": mat 0.30, floor 0.20, sofa 0.15, other 0.35. These numbers are illustrative, not measured. They are not Episode 1's: there, GPT-2 small gave floor 7.6%, couch 5.4% and mat 0.40% (rank 31). Later episodes reuse Model A exactly. The Episode 3 layer outputs are not probabilities and do not appear here.
 
 ## Notation introduced in this episode
 
@@ -37,7 +37,7 @@ Reused: V, x<ₜ, Σ, i and j, n (sequence length). Avoided: N (Episode 7 mean l
 
 ## 1. Cold open: which model is more sure?
 
-Take the four Episode 1 candidates, and a second model that puts 0.97 on one word. Which model is more sure of itself? Both have a tall bar. The question is how to measure the difference.
+Take the four candidates of Model A, and a second model that puts 0.97 on one word. Which model is more sure of itself? Both have a tall bar. The question is how to measure the difference.
 
 Shannon's 1951 paper, "Prediction and Entropy of Printed English," estimated how predictable English is [S2]. His 1948 paper defined the measure itself: a single number for any probability distribution, built to capture uncertainty [S30].
 
@@ -49,23 +49,23 @@ The chain rule of probability multiplies these factors [S31 Eq. 3.6; S33 Eq. 3.4
 
 > P(x₁, …, xₙ) = Π (t = 1 to n) p(xₜ | x<ₜ)
 
-The first factor has an empty prefix (Episode 14: with no start token, the model scores only the later factors). Each later factor conditions on everything before it. In the running example, the factor for "mat" after "The cat sat on the" is 0.30 (illustrative).
+The first factor has an empty prefix (Episode 14: with no start token, the model scores only the later factors). Each later factor conditions on everything before it. In the running example, the factor for "mat" after "The cat sat on the" is 0.30 (Model A; illustrative).
 
 Note: the calculus chain rule (Episode 5) is a different rule with the same name.
 
 ## 3. Softmax, from scores to probabilities
 
-The last layer of a language model produces a score vector h, one number per token in the vocabulary V. Scores can be negative and need not sum to anything. Softmax converts them into a distribution [S32 Eq. 6.29]:
+The last layer of a language model produces a score vector h, one number per token in the vocabulary V. Scores can be negative and need not sum to anything. Softmax converts them into a distribution [S28 §6.2.2.3, Eq. 6.29]:
 
 > softmax(h)ᵢ = exp(hᵢ) / Σⱼ exp(hⱼ)
 
-Goodfellow calls the same vector z [S32 Eq. 6.28]; this series calls it h. Three properties follow from the formula:
+Goodfellow calls the same vector z [S28 §6.2.2.3, Eq. 6.28]; this series calls it h. Three properties follow from the formula:
 
 - Every output is positive, since exp is positive.
 - The outputs sum to 1, since the denominator is the sum of the numerators.
-- The largest score gets the largest probability. Goodfellow notes that softmax is "more closely related to the arg max function than the max function" [S32].
+- The largest score gets the largest probability. Goodfellow notes that softmax is "more closely related to the arg max function than the max function" [S28 §6.2.2.3].
 
-Adding the same number s to every score changes nothing, because exp(s) cancels in the ratio (Math Lab, Step 3). This is why the numerically stable form subtracts the largest score [S32 Eq. 6.33].
+Adding the same number s to every score changes nothing, because exp(s) cancels in the ratio (Math Lab, Step 3). This is why the numerically stable form subtracts the largest score [S28 §6.2.2.3, Eq. 6.33].
 
 ## 4. Entropy as average surprise
 
@@ -75,7 +75,7 @@ Entropy is the average surprisal under a distribution [S31 Eq. 3.49]:
 
 > H(p) = −Σᵢ pᵢ ln pᵢ
 
-Shannon introduced this measure in 1948 as a measure of choice and uncertainty: H = −K Σ pᵢ log pᵢ, where the constant K "merely amounts to a choice of a unit of measure" [S30]. Base 2 gives bits [S30 §1]. Shannon also writes that "only when we are certain of the outcome does H vanish" [S30]. So H is zero for a certain outcome and grows as the outcomes spread out. The minus sign makes H non-negative, since ln p ≤ 0 for p ≤ 1; the sign is printed in the paper itself: on the rendered page of the MIT CSAIL copy, Theorem 2 reads H = −K Σ pᵢ log pᵢ, and the sentence defining entropy reads H = −Σ pᵢ log pᵢ [S30]. A secondary source agrees [S34]. One caution if you check this yourself: when you copy text from the web copies of the paper, the minus sign drops out, so look at the page image, not the copied text.
+Shannon introduced this measure in 1948 as a measure of choice and uncertainty: H = −K Σ pᵢ log pᵢ, where the constant K "merely amounts to a choice of a unit of measure" [S30]. Base 2 gives bits [S30 §1]. Shannon also writes that "only when we are certain of the outcome does H vanish" [S30]. So H is zero for a certain outcome and grows as the outcomes spread out. The minus sign makes H non-negative, since ln p ≤ 0 for p ≤ 1; the sign is printed in the paper itself: on the rendered page of the MIT CSAIL copy, Theorem 2 reads H = −K Σ pᵢ log pᵢ, and the sentence defining entropy reads H = −Σ pᵢ log pᵢ [S30]. One caution if you check this yourself: when you copy text from the web copies of the paper, the minus sign drops out, so look at the page image, not the copied text.
 
 ## 5. Cross-entropy and perplexity
 
@@ -83,11 +83,11 @@ Suppose outcomes come from a target distribution q, but the model says p. The cr
 
 > H(q, p) = −Σᵢ qᵢ ln pᵢ
 
-It splits into the target's own entropy plus a mismatch term [S31 Eqs. 3.50–3.51; S36]:
+It splits into the target's own entropy plus a mismatch term [S31 §3.13, Eqs. 3.50–3.51]:
 
 > H(q, p) = H(q) + D_KL(q ‖ p)
 
-KL divergence is never negative, and it is zero only when p = q [S35]. So cross-entropy is at least the target's entropy, with equality only when the model matches the target.
+KL divergence is never negative, and it is zero only when p = q [S31 §3.13; S71 §2.6, Eq. 2.46 (Gibbs' inequality)]. So cross-entropy is at least the target's entropy, with equality only when the model matches the target.
 
 For a test text of n tokens, the observed tokens give a per-token cross-entropy, CE = −(1/n) Σₜ ln p(xₜ | x<ₜ). Perplexity is its exponential [S33 Eqs. 3.14, 3.42]:
 
@@ -99,7 +99,7 @@ Two more points from the same chapter: perplexity can be thought of as the "weig
 
 ## Math Lab
 
-All probabilities are the illustrative Episode 1 values. Logs are natural.
+All probabilities are the illustrative Model A values (this episode's toy distribution, not Episode 1's measurements). Logs are natural.
 
 **Step 1, check the distribution.** p = (mat 0.30, floor 0.20, sofa 0.15, other 0.35). The sum is 1.00.
 
@@ -120,7 +120,7 @@ H(p) = 0.30(1.204) + 0.20(1.609) + 0.15(1.897) + 0.35(1.050) = 1.335 nats = 1.93
 
 The intuition is partly right. For one distribution, exp(H) is the number of equally likely choices that would give the same entropy. It is exact only for a uniform distribution (Step 5). Three limits:
 
-- **Scope.** For a model evaluated on text, perplexity is exp of the average surprisal of the observed tokens, not exp(H) of the model's own predictions. Since H(q, p) ≥ H(q) [S31; S35], perplexity is at least exp of the target's entropy, and equal to it only when the model matches the target.
+- **Scope.** For a model evaluated on text, perplexity is exp of the average surprisal of the observed tokens, not exp(H) of the model's own predictions. Since H(q, p) ≥ H(q) [S31; S71], perplexity is at least exp of the target's entropy, and equal to it only when the model matches the target.
 - **Confidence is not correctness.** Entropy depends only on the model's probabilities. If the model gives 0.97 to "sofa" and 0.01 to each other word, its entropy is 0.17 nats, which is low. If the observed token is "mat," its perplexity is 1/0.01 = 100 [derived from the definitions].
 - **Comparability.** Perplexities compare only on identical vocabularies [S33].
 
@@ -157,23 +157,18 @@ In one line: "Perplexity says how surprised the model is by the text it sees. It
 
 ## Sources
 
-Some sources are secondary or drafts. The Note column says so, so you know how much weight each one carries.
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
 
-| ID | Source | Used for | Note |
-|---|---|---|---|
-| S2 | Shannon, "Prediction and Entropy of Printed English," *Bell System Technical Journal*, 1951. https://sites.socsci.uci.edu/~rfutrell/teaching/itl-davis/readings/shannon1951prediction.pdf | Cold open | Also used in Episode 1. |
-| S6 | Vafa et al., NeurIPS 2024, arXiv:2406.03689. https://arxiv.org/html/2406.03689 | Taxi-map limit | Also used in Episode 1. |
-| S9 | Jurafsky & Martin, *Speech and Language Processing*, 3rd ed. draft (Aug 19, 2026), chapter list. https://web.stanford.edu/~jurafsky/slp3/ | Chapter numbers | A draft edition; chapter numbers can change between drafts. |
-| S10 | Transformer Explainer (Polo Club). https://poloclub.github.io/transformer-explainer/ | Live next-token probabilities | An interactive tool, not a paper. |
-| S11 | Medium, "Transformer architecture explained" (Amanatullah). https://medium.com/@amanatulla1606/transformer-architecture-explained-2c49e2257b4c | "Softmax ... probabilities (that add to 1)" | A blog post; used for one plain-language phrase only. |
-| S12 | DataCamp, "How transformers work." https://www.datacamp.com/tutorial/how-transformers-work | Background only | A tutorial, read for background; nothing in this brief rests on it. |
-| S30 | Shannon, "A Mathematical Theory of Communication," *Bell System Technical Journal* 27 (1948), pp. 379–423, 623–656. https://www.dcs.gla.ac.uk/~wpc/grcs/shannon1948.pdf (also https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf and https://www.cs.yale.edu/homes/yry/readings/general/shannon1948.pdf) | Entropy as choice and uncertainty; K as a unit; bits; H vanishes when certain | Read in three web copies. Their copied text drops the minus sign in H = −K Σ pᵢ log pᵢ; the sign is printed on the page image of the MIT CSAIL copy (printed p. 11, Theorem 2 and the entropy definition). Page numbers are from a reprint. |
-| S31 | Goodfellow, Bengio & Courville, *Deep Learning* (MIT Press, 2016), Ch 3 §3.6 (Eq 3.6) and §3.13 (Eqs 3.48–3.51). https://www.deeplearningbook.org/contents/prob.html | Chain rule; self-information; entropy; cross-entropy; KL; nats | Section start pages (§3.6 on p. 57, §3.13 on p. 70) are from S57. |
-| S32 | Goodfellow et al., Ch 6 §6.2.2.3 (Eqs 6.28, 6.29, 6.33). https://www.deeplearningbook.org/contents/mlp.html | Softmax; argmax; stable form | §6.2.2.3 read in full. |
-| S33 | Jurafsky & Martin (draft), Ch 3 §§3.3, 3.3.1, 3.7 (Eqs 3.4, 3.14, 3.42). https://web.stanford.edu/~jurafsky/slp3/3.pdf | Perplexity; base-2 form; branching factor; vocabulary caveat | A draft edition; section numbers were taken from the PDF text and can change between drafts. |
-| S34 | Ben Eggers, "A Mathematical Theory of Communication" (expository paper, not Shannon's text), §3.1. https://sites.math.washington.edu/~morrow/336_16/papers/ben.pdf | Minus sign in H = −K Σ p log p | Secondary source: an expository paper about Shannon, not Shannon's own text. |
-| S35 | "Nonnegativity of Information Measures," course wiki. https://classes.up-microlab.org/index.php/Nonnegativity_of_Information_Measures | KL ≥ 0; zero only when equal | A course wiki with no named author. |
-| S36 | Jacar, "Entropy, Cross-Entropy and KL Divergence." https://jacar.es/en/entropy-cross-entropy-kl-divergence/ | Identity H(P,Q) = H(P) + D_KL(P‖Q) | Secondary source; the identity was checked against the algebra in S31. |
-| S57 | Barnes & Noble, table of contents for Goodfellow et al., *Deep Learning*. https://valsec.barnesandnoble.com/w/deep-learning-ian-goodfellow/1126352242 | Section start pages for S31 | A retailer's table of contents, used only for page numbers. |
+| ID | Citation and link | Used for |
+|---|---|---|
+| S2 | Shannon, "Prediction and Entropy of Printed English," *Bell System Technical Journal* 30(1), 50–64 (1951). https://doi.org/10.1002/j.1538-7305.1951.tb01366.x | Cold open. Also used in Episode 1 |
+| S6 | Vafa et al., "Evaluating the World Model Implicit in a Generative Model," NeurIPS 2024, arXiv:2406.03689. https://arxiv.org/abs/2406.03689 | Taxi-map limit. Also used in Episode 1 |
+| S10 | Jurafsky and Martin, *Speech and Language Processing*, 3rd edition draft (chapters online). https://web.stanford.edu/~jurafsky/slp3/ | Chapter numbers. A draft edition (Aug 19, 2026): chapter numbers can change between drafts |
+| S72 | Polo Club, Transformer Explainer (interactive tool). https://poloclub.github.io/transformer-explainer/ | Live next-token probabilities. An interactive tool, not a paper |
+| S30 | Shannon, "A Mathematical Theory of Communication," *Bell System Technical Journal* 27 (1948), 379–423 and 623–656. https://doi.org/10.1002/j.1538-7305.1948.tb01338.x | Entropy as choice and uncertainty; K as a unit; bits; H vanishes when certain. Read in two free web copies (Glasgow, MIT CSAIL). Their copied text drops the minus sign in H = −K Σ pᵢ log pᵢ; the sign is printed on the page image of the MIT CSAIL copy (printed p. 11, Theorem 2 and the entropy definition). Page numbers are from a reprint |
+| S31 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 3, §3.6 (Eq 3.6) and §3.13 (Eqs 3.48–3.51). https://www.deeplearningbook.org/contents/prob.html | Chain rule; self-information; entropy; cross-entropy; KL divergence and the identity H(P,Q) = H(P) + D_KL(P‖Q) (stated just before Eq 3.51); KL is non-negative and zero only when P = Q; nats |
+| S28 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 6, §6.2.2.3 (Eqs 6.28, 6.29, 6.33). https://www.deeplearningbook.org/contents/mlp.html | Softmax; argmax; stable form. §6.2.2.3 read in full |
+| S33 | Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, ch. 3, §§3.3, 3.3.1, 3.7 (Eqs 3.4, 3.14, 3.42). https://web.stanford.edu/~jurafsky/slp3/3.pdf | Perplexity; base-2 form; branching factor; vocabulary caveat. A draft edition: section numbers were taken from the PDF text and can change between drafts |
+| S71 | MacKay, *Information Theory, Inference, and Learning Algorithms* (Cambridge University Press, 2003), §2.6 (Eqs 2.45–2.46). https://www.inference.org.uk/itprnn/book.pdf | Gibbs' inequality: D_KL(P‖Q) ≥ 0, with equality only if P = Q. A second source for the statement in S31 |
 
 

@@ -6,7 +6,7 @@
 
 Plain gradient descent is a walker: stop, feel the slope, step, forget. Momentum makes it a ball that keeps a share γ of its last step, so it speeds up under a steady push and calms a push that keeps flipping.
 
-## The rule
+## The rules
 
 - The push is η × slope: the walker's whole step.
 - The ball: **v ← γ·v + η × slope**, then **z ← z − v**, with v starting at 0. With γ = 0 the ball is the walker.
@@ -14,10 +14,14 @@ Plain gradient descent is a walker: stop, feel the slope, step, forget. Momentum
 
 ## The worked example
 
-- Flat stretch, slope 0.001, η = 0.1, γ = 0.9: the push is 0.0001. In ten-thousandths, v goes 1, 1.9, 2.71 and levels off at 10, ten times the walker's step. A distance of 1 takes 1,009 steps instead of 10,000.
-- Valley z², η = 0.25, γ = 0.5, from z = 1: z goes 1/2, 0, −1/4. The ball coasts past the bottom. To stay within 0.01 of it, the walker needs 7 steps and the ball 13.
-- Stretched bowl z₁² + 50z₂², η = 0.02, γ = 0.5: the ball needs 51 steps; the walker's best case needs 116.
-- Saddle z₁² − z₂², η = 0.25, γ = 0.9, from (1, 0.001): z₂ passes 1 at step 11, against 18 for the walker. On an exact ridge nothing moves, ball or walker.
+A flat stretch with slope 0.001, η = 0.1 and γ = 0.9. Count in ten-thousandths.
+
+1. The push is 0.1 × 0.001 = 0.0001, which is **1** ten-thousandth.
+2. Step 1: 0.9 × 0 + 1 = **1**. Step 2: 0.9 × 1 + 1 = **1.9**. Step 3: 0.9 × 1.9 + 1 = **2.71**.
+3. It levels off at push ÷ (1 − γ) = 1 ÷ 0.1 = **10**, ten times the walker's step.
+4. So a distance of 1 takes about 1,000 steps instead of 10,000 (1,009 exactly, counting the start-up).
+
+**Numbers from the episode.** Valley z², η = 0.25, γ = 0.5, from z = 1: z goes 1/2, 0, −1/4, so the ball coasts past the bottom; to stay within 0.01 of it, the walker needs 7 steps and the ball 13. Stretched bowl z₁² + 50z₂², η = 0.02, γ = 0.5: the ball needs 51 steps; the walker's best case needs 116. Saddle z₁² − z₂², η = 0.25, γ = 0.9, from (1, 0.001): z₂ passes 1 at step 11, against 18 for the walker.
 
 ## The mistake to avoid
 
@@ -25,14 +29,8 @@ Turning γ up because more sounds faster. In the valley z², γ = 0.9 gives z = 
 
 ## Key terms
 
-- **The walker and the ball:** plain gradient descent, and gradient descent with memory.
-- **The push:** η × slope.
-- **Velocity, v:** the step the ball actually takes.
-- **γ (gamma):** how much speed we keep.
-- **Top speed:** where v levels off under a steady push.
-
-Full definitions: [glossary, Episode 12](../docs/glossary.md#episode-12).
+The walker and the ball · the push · velocity (v) · γ (gamma) · top speed. Definitions: [glossary, Episode 12](../docs/glossary.md#episode-12).
 
 ## Where to go next
 
-[Episode 13, Generalization](../Episode%2013%20-%20Generalization/): why a low training loss, on its own, proves very little. [Watch it](https://youtu.be/PQ_nZeg30SM).
+[Episode 13: Generalization](../Episode%2013%20-%20Generalization/): why a low training loss, on its own, proves very little. [Watch it](https://youtu.be/PQ_nZeg30SM).

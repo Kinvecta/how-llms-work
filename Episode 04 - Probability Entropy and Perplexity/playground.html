@@ -1053,7 +1053,7 @@ const sciSup = (x, d = 2) => { if (!(x > 0)) return '0'; const e = Math.floor(Ma
 /* ====== data: from this episode's notebook (Setup cell and outputs), README and worksheet ====== */
 const WORDS = ['mat', 'floor', 'sofa', 'other'];
 const WCOL = ['#8FB4E8', '#C3CAD6', '#FF4D3D', '#8B98AE'];                  /* the video's colours */
-const MODEL_A = [0.30, 0.20, 0.15, 0.35];                                    /* Episode 1's model, illustrative */
+const MODEL_A = [0.30, 0.20, 0.15, 0.35];                                    /* toy Model A, introduced in Episode 4 */
 const MODEL_B = [0.01, 0.01, 0.97, 0.01];                                    /* the confident model */
 const GPT2 = [['cat', 0.000101484], ['sat', 0.000703646], ['on', 0.223966], ['the', 0.453700], ['mat', 0.00404395], ['because', 0.00116167], ['it', 0.217075], ['was', 0.319922], ['tired', 0.0226520], ['.', 0.273240]];
 const LN2 = Math.LN2;
@@ -1700,7 +1700,7 @@ PG.start({
   notebook: 'https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb',
   scenes: [
     { id: 'softmax', label: '1 · Softmax', intro: 'The last layer gives scores. Softmax exponentiates them, adds, and divides, so the results are positive and add to 1.', build: softmaxScene },
-    { id: 'entropy', label: '2 · Surprise and entropy', intro: 'Two models finish “The cat sat on the…”. Model A (illustrative, from Episode 1): mat 0.30, floor 0.20, sofa 0.15, other 0.35. Model B is the confident one. Drag the bars to see surprisal and entropy.', build: entropyScene },
+    { id: 'entropy', label: '2 · Surprise and entropy', intro: 'Two models finish “The cat sat on the…”. Model A (a toy model, made up for this episode): mat 0.30, floor 0.20, sofa 0.15, other 0.35. Model B is the confident one. Drag the bars to see surprisal and entropy.', build: entropyScene },
     { id: 'perplexity', label: '3 · Perplexity', intro: 'Perplexity is e to the average surprisal of the tokens that actually came. For one token it is just 1 ÷ p. Pick what to score; GPT-2 small’s probabilities were measured in the Episode 1 notebook.', build: perplexityScene },
     { id: 'draw', label: '4 · Draw from it', intro: 'Draw tokens one at a time from a distribution. The gold bars are the share of your draws and the mint lines are the true probabilities. Each draw is scored by the same distribution, so the running average surprisal settles at the entropy, and e to that (the perplexity here) is the effective number of choices.', build: drawScene }
   ]

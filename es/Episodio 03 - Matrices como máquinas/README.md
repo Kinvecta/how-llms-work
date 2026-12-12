@@ -1,6 +1,6 @@
 # Episodio 3 · Matrices como máquinas
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/xzxNgb1iA9s) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2003%20-%20Matrices%20as%20Machines/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2003%20-%20transcripcion.txt)
+[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/xzxNgb1iA9s) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2003%20-%20Matrices%20as%20Machines/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2003%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/xzxNgb1iA9s](https://youtu.be/xzxNgb1iA9s) · [Versión en inglés de este episodio](https://youtu.be/RwVAxe58lqE) · [Página del episodio en inglés](../../Episode%2003%20-%20Matrices%20as%20Machines/)
 
@@ -12,28 +12,32 @@ Cuatro números, acomodados en un cuadro, mueven todos los puntos del plano a la
 
 > **Equivalencias con el notebook.** El notebook está en inglés y usa las palabras de juguete originales: *cat* = gato, *mat* = tapete, *tired* = cansado. Los números son exactamente los mismos.
 
+## Antes de ver el video
+
+> **Necesitas:** el [episodio 2](../Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/) (el producto punto: multiplicar las entradas que se corresponden y sumar). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html) (en inglés); el enlace abre esa misión.
 
 - [0:00 Intro, y luego: cuatro números mueven cada punto](https://youtu.be/xzxNgb1iA9s?t=0)
 - [0:35 Una matriz es una máquina](https://youtu.be/xzxNgb1iA9s?t=35)
 - [1:02 Cuatro partes](https://youtu.be/xzxNgb1iA9s?t=62)
-- [1:45 Las rectas siguen rectas: la imagen de las columnas](https://youtu.be/xzxNgb1iA9s?t=105)
-- [2:23 Matriz × vector, de dos formas](https://youtu.be/xzxNgb1iA9s?t=143)
-- [3:02 Lo que una matriz no puede hacer](https://youtu.be/xzxNgb1iA9s?t=182)
+- [1:45 Las rectas siguen rectas: la imagen de las columnas](https://youtu.be/xzxNgb1iA9s?t=105) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=2)
+- [2:23 Matriz × vector, de dos formas](https://youtu.be/xzxNgb1iA9s?t=143) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=1)
+- [3:02 Lo que una matriz no puede hacer](https://youtu.be/xzxNgb1iA9s?t=182) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=3)
 - [3:40 El producto de matrices y la regla de las formas](https://youtu.be/xzxNgb1iA9s?t=220)
-- [4:18 A mano: las cuatro entradas de AB](https://youtu.be/xzxNgb1iA9s?t=258)
-- [6:12 Tres comprobaciones de forma](https://youtu.be/xzxNgb1iA9s?t=372)
-- [7:03 Composición, de derecha a izquierda](https://youtu.be/xzxNgb1iA9s?t=423)
-- [7:39 La capa lineal: h = Wu + β](https://youtu.be/xzxNgb1iA9s?t=459)
-- [8:19 W dobla la cuadrícula, β la mueve](https://youtu.be/xzxNgb1iA9s?t=499)
-- [9:02 La consola de mezcla](https://youtu.be/xzxNgb1iA9s?t=542)
+- [4:18 A mano: las cuatro entradas de AB](https://youtu.be/xzxNgb1iA9s?t=258) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=1)
+- [6:12 Tres comprobaciones de forma](https://youtu.be/xzxNgb1iA9s?t=372) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=3)
+- [7:03 Composición, de derecha a izquierda](https://youtu.be/xzxNgb1iA9s?t=423) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=7)
+- [7:39 La capa lineal: h = Wu + β](https://youtu.be/xzxNgb1iA9s?t=459) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=1)
+- [8:19 W dobla la cuadrícula, β la mueve](https://youtu.be/xzxNgb1iA9s?t=499) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=4)
+- [9:02 La consola de mezcla](https://youtu.be/xzxNgb1iA9s?t=542) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=3)
 - [9:54 Laboratorio de matemáticas: aplica W, luego suma el sesgo](https://youtu.be/xzxNgb1iA9s?t=594)
-- [11:16 Apila la oración en filas](https://youtu.be/xzxNgb1iA9s?t=676)
+- [11:16 Apila la oración en filas](https://youtu.be/xzxNgb1iA9s?t=676) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=6)
 - [12:06 U Wᵀ, la fila uno a mano](https://youtu.be/xzxNgb1iA9s?t=726)
 - [12:58 Toda la oración en un producto](https://youtu.be/xzxNgb1iA9s?t=778)
-- [13:40 Dos capas, una matriz](https://youtu.be/xzxNgb1iA9s?t=820)
+- [13:40 Dos capas, una matriz](https://youtu.be/xzxNgb1iA9s?t=820) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=5)
 - [14:32 Mito: ¿más capas lineales, más poder?](https://youtu.be/xzxNgb1iA9s?t=872)
 - [15:42 Resumen](https://youtu.be/xzxNgb1iA9s?t=942)
 - [16:17 Una pregunta, y la respuesta](https://youtu.be/xzxNgb1iA9s?t=977)
@@ -156,12 +160,58 @@ Unos 15 minutos.
 
 </details>
 
+## Errores comunes
+
+Los tres errores que más detecta el playground, cada uno con la idea correcta.
+
+1. **"Una matriz puede mover el origen."** Wu con u = (0, 0) siempre es (0, 0): los dos pesos valen 0. Solo el sesgo β puede deslizar la imagen. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=3)
+2. **"Hacer D y luego S es lo mismo que hacer S y luego D."** El orden importa. Si D duplica el primer número y S intercambia los dos, con u = (3, 5) se obtiene SD u = (5, 6) pero DS u = (10, 3). [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=7)
+3. **"3 números de entrada y 2 de salida, así que W es de 3×2."** La forma es filas × columnas, y las filas cuentan las salidas: W es de 2×3 (d_sal × d). [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=2)
+
 ## Para seguir leyendo
 
-- El [informe de investigación](../../Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md) (en inglés) de este episodio, con todas las fuentes
-- 3Blue1Brown, "Linear transformations and matrices" y "Matrix multiplication as composition", *Essence of linear algebra* (2016)
-- Goodfellow, Bengio y Courville, *Deep Learning* (MIT Press, 2016), capítulo 2 (álgebra lineal) y §6.1 (por qué las redes necesitan no linealidad)
-- MIT introml, notas de "Transformers", §9.4 (la convención por filas)
+Los títulos están en inglés.
+
+**Para empezar (principiante)**
+
+- 3Blue1Brown, ["Linear transformations and matrices"](https://www.3blue1brown.com/lessons/linear-transformations) y ["Matrix multiplication as composition"](https://www.3blue1brown.com/lessons/matrix-multiplication), *Essence of linear algebra* (2016).
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): productos de matrices dentro de GPT-2 small.
+
+**Para profundizar (intermedio)**
+
+- Goodfellow, Bengio y Courville, *Deep Learning* (MIT Press, 2016), [capítulo 2](https://www.deeplearningbook.org/contents/linear_algebra.html) (álgebra lineal) y §6.1 del [capítulo 6](https://www.deeplearningbook.org/contents/mlp.html) (por qué las redes necesitan algo no lineal).
+- MIT, notas de [Introduction to Machine Learning](https://introml.mit.edu/), "Transformers", §9.4 (la convención por filas).
+
+Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md) (en inglés).
+
+## Para conversar
+
+¿Dudas, tus respuestas a las preguntas o un error que crees haber encontrado? Escribe en las [discusiones del curso](https://github.com/Kinvecta/how-llms-work/discussions), en español o en inglés, y empieza el título con "Episodio 3".
+
+## Correcciones
+
+- Numeración: el video dice que el doblez no lineal entre capas es el "episodio 11". Ahora es el episodio 16, La neurona artificial y las funciones de activación. La [transcripción](transcripcion/Episodio%2003%20-%20transcripcion.txt) lleva una nota.
+
+¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cómo citar este episodio
+
+> Espinoza, M. D. (2026). Episodio 3: Matrices como máquinas. *Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers*. Kinvecta. https://youtu.be/xzxNgb1iA9s
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_es_ep03,
+  author = {Espinoza, Mark D.},
+  title  = {Episodio 3: Matrices como máquinas},
+  series = {Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/xzxNgb1iA9s}
+}
+```
+
+</details>
 
 ---
 

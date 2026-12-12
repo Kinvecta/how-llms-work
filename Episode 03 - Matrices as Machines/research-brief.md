@@ -69,7 +69,7 @@ So AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 
 > h = Wu + β
 
-u has d components, W has shape d_out × d, and β and h have d_out components. Goodfellow, Bengio and Courville write the same form as z = Wx + b and call it an affine transformation [S28, §6.3]; the symbols here differ because x and b are reserved in this series.
+u has d components, W has shape d_out × d, and β and h have d_out components. Goodfellow, Bengio and Courville write the same form as z = W⊤x + b and call it an affine transformation [S28, §6.3]. Note the transpose: their W is this series' W transposed, so with W as defined here no transpose is needed. The symbols here also differ because x and b are reserved in this series.
 
 "Linear layer" is the common name, and the book calls an affine map with no nonlinearity a "linear unit" [S28, §6.2.2.1]. Strictly, a linear map keeps the origin fixed [S25]; when β is not zero the origin moves, so the map is affine. W bends the grid; β moves it. A hidden layer then applies a fixed nonlinearity ψ, entry by entry, after the affine step [S28, §6.3]; Episode 16 covers ψ.
 
@@ -115,14 +115,16 @@ A layer takes 3-number inputs and returns 2-number outputs. (a) What shape is W?
 
 ## Sources
 
-| ID | Source | Used for |
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
+
+| ID | Citation and link | Used for |
 |---|---|---|
-| S19 | Wyss-Gallifent, "Section 11.3: Dot Product," Math 241 notes, University of Maryland. https://www.math.umd.edu/~immortal/MATH241/lecturenotes/ch11-3.pdf | Dot product (from Episode 2) |
-| S25 | 3Blue1Brown, "Linear transformations and matrices," Essence of linear algebra, chapter 3 (2016). https://www.3blue1brown.com/lessons/linear-transformations | Linearity test (informal); columns as landing points; matrix-vector as column combination |
-| S26 | 3Blue1Brown, "Matrix multiplication as composition," chapter 4 (2016). https://3blue1brown.com/lessons/matrix-multiplication | Product as composition; right-to-left order |
+| S19 | Wyss-Gallifent, "Section 11.3: Dot Product," Math 241 lecture notes, University of Maryland. https://www.math.umd.edu/~immortal/MATH241/lecturenotes/ch11-3.pdf | Dot product (from Episode 2) |
+| S25 | 3Blue1Brown, "Linear transformations and matrices," *Essence of linear algebra*, Chapter 3 (2016). https://www.3blue1brown.com/lessons/linear-transformations | Linearity test (informal); columns as landing points; matrix-vector as column combination |
+| S26 | 3Blue1Brown, "Matrix multiplication as composition," *Essence of linear algebra*, Chapter 4 (2016). https://3blue1brown.com/lessons/matrix-multiplication | Product as composition; right-to-left order |
 | S27 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 2, §§2.1–2.2, Eqs. 2.3–2.7. https://www.deeplearningbook.org/contents/linear_algebra.html | Product formula and shape rule; transpose; algebraic properties |
-| S28 | Goodfellow, Bengio and Courville, *Deep Learning*, ch. 6, §§6.1, 6.2.2.1, 6.3. https://www.deeplearningbook.org/contents/mlp.html | Affine layer; "linear units"; collapse argument; need for nonlinearity |
-| S29 | MIT introml, "Transformers" notes, §§9.3–9.4. https://introml.mit.edu/notes/transformers.html | Row convention and n × d shapes; row-wise softmax |
-| S54 | 3Blue1Brown, "Essence of linear algebra preview," Chapter 0. https://www.3blue1brown.com/lessons/eola-preview | Series name |
+| S28 | Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), ch. 6, §§6.1, 6.2.2.1, 6.3. https://www.deeplearningbook.org/contents/mlp.html | Affine layer; "linear units"; collapse argument; need for nonlinearity. §6.3 writes the affine step as z = W⊤x + b, with a transpose (the book's W is this series' W transposed) |
+| S29 | MIT 6.390 *Intro to Machine Learning*, ch. 9, "Transformers" notes, §§9.3–9.4. https://introml.mit.edu/notes/transformers.html | Row convention and n × d shapes; row-wise softmax |
+| S54 | 3Blue1Brown, "Essence of linear algebra preview," Chapter 0 (2016). https://www.3blue1brown.com/lessons/eola-preview | Series name |
 
 **Further exploration:** the 3Blue1Brown *Essence of linear algebra* series [S54] for the geometry; Goodfellow et al., chapter 2, for the algebra in full.

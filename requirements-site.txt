@@ -2,3 +2,4 @@
 markdown-it-py==4.3.0
 mdit-py-plugins==0.7.0
 linkify-it-py==2.2.0
+pillow==13.0.0  # optional: smaller JPEG copies of thumbnails on the site

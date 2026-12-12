@@ -1,6 +1,6 @@
 # Episode 9 · Gradient Descent, Part 1: The Learning Rate, by Hand
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/9H0EDfR4wFo) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/xgkeDlXSpdU)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/9H0EDfR4wFo) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/xgkeDlXSpdU)
 
 <a href="https://youtu.be/9H0EDfR4wFo"><img src="thumbnail.png" width="560" alt="Watch Episode 9: Gradient Descent, Part 1: The Learning Rate, by Hand"></a>
 
@@ -13,6 +13,55 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 **Play with it:** [open the Episode 9 playground](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html): four scenes, *The valley*, *Two knobs*, *The stretched bowl* and *Four walkers*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/09/playground.html"><img src="playground.jpg" width="560" alt="The Episode 9 playground: The valley · Two knobs · The stretched bowl · Four walkers"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) (the slope of z²), [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) (the gradient and one step down a bowl) and [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) (the loss). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (33 chapters)</summary>
+
+- [0:00](https://youtu.be/9H0EDfR4wFo?t=0) Intro, then: three hikers, one slope
+- [0:44](https://youtu.be/9H0EDfR4wFo?t=44) The stride decides everything
+- [1:06](https://youtu.be/9H0EDfR4wFo?t=66) One step, then thousands
+- [1:32](https://youtu.be/9H0EDfR4wFo?t=92) Three parts
+- [2:05](https://youtu.be/9H0EDfR4wFo?t=125) A quick reminder: what a gradient is
+- [2:31](https://youtu.be/9H0EDfR4wFo?t=151) The update rule, one piece at a time
+- [3:01](https://youtu.be/9H0EDfR4wFo?t=181) Again and again: steps shrink by themselves
+- [3:24](https://youtu.be/9H0EDfR4wFo?t=204) Two ways to fail
+- [3:52](https://youtu.be/9H0EDfR4wFo?t=232) The simplest valley: f(z) = κz²
+- [4:23](https://youtu.be/9H0EDfR4wFo?t=263) One step, slowly: the factor 1 − 2ηκ
+- [4:53](https://youtu.be/9H0EDfR4wFo?t=293) What the factor means
+- [5:21](https://youtu.be/9H0EDfR4wFo?t=321) η = 0.1 by hand: slowly · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#valley&m=1)
+- [5:52](https://youtu.be/9H0EDfR4wFo?t=352) η = 0.25: halving
+- [6:16](https://youtu.be/9H0EDfR4wFo?t=376) η = 0.5: one step · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#valley&m=2)
+- [6:44](https://youtu.be/9H0EDfR4wFo?t=404) η = 0.75: hop and shrink
+- [7:13](https://youtu.be/9H0EDfR4wFo?t=433) η = 1: bounce forever · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#valley&m=3)
+- [7:34](https://youtu.be/9H0EDfR4wFo?t=454) η = 1.25: blow up · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#four-walkers&m=2)
+- [7:59](https://youtu.be/9H0EDfR4wFo?t=479) The whole story: one number line for η · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#four-walkers&m=3)
+- [8:29](https://youtu.be/9H0EDfR4wFo?t=509) How slow is safe? Counting steps · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#valley&m=4)
+- [8:55](https://youtu.be/9H0EDfR4wFo?t=535) The bowl: two knobs, two steepnesses
+- [9:23](https://youtu.be/9H0EDfR4wFo?t=563) Each knob, its own factor: 1.36
+- [10:02](https://youtu.be/9H0EDfR4wFo?t=602) The steepest direction sets the limit · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#bowl&m=1)
+- [10:36](https://youtu.be/9H0EDfR4wFo?t=636) One good step isn’t enough · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#bowl&m=2)
+- [11:09](https://youtu.be/9H0EDfR4wFo?t=669) The best repeated step: η = 1/3 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#bowl&m=3)
+- [11:54](https://youtu.be/9H0EDfR4wFo?t=714) Stretched bowls are slow · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#stretched&m=1)
+- [12:25](https://youtu.be/9H0EDfR4wFo?t=745) A skateboarder in a half-pipe
+- [12:50](https://youtu.be/9H0EDfR4wFo?t=770) Not every loss is a bowl
+- [13:33](https://youtu.be/9H0EDfR4wFo?t=813) Myth: a smaller learning rate is always safer · [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#four-walkers&m=1)
+- [14:08](https://youtu.be/9H0EDfR4wFo?t=848) Recap
+- [14:37](https://youtu.be/9H0EDfR4wFo?t=877) Your turn
+- [15:03](https://youtu.be/9H0EDfR4wFo?t=903) The answer
+- [15:41](https://youtu.be/9H0EDfR4wFo?t=941) Try this week
+- [16:13](https://youtu.be/9H0EDfR4wFo?t=973) Next: mean vs sum, and mini-batches
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -35,49 +84,6 @@ Three hikers stand at the top of the same foggy hill. All three feel the same sl
 - One step is not the walk. Episode 6's one step goes down for any η below 0.556, but repeated, η = 0.52 goes 3, 2.334, 2.721. The best repeated step makes both factors the same size: η = 1/3.
 - A stretched bowl is slow for every η. Stretched 50 to 1, the best factor is 0.961 and it takes 116 steps; Episode 7's loss for the three dots is stretched about 46 to 1 (best factor 0.958, about 107 steps). Goodfellow et al.: ill-conditioning can leave SGD "stuck".
 - Not every loss is a bowl. On mat's surprisal, bigger η was faster in every run checked: the loss keeps falling toward zero and never reaches it, so there is no bottom to fly past.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (33 chapters)</summary>
-
-- [0:00](https://youtu.be/9H0EDfR4wFo?t=0) Intro, then: three hikers, one slope
-- [0:44](https://youtu.be/9H0EDfR4wFo?t=44) The stride decides everything
-- [1:06](https://youtu.be/9H0EDfR4wFo?t=66) One step, then thousands
-- [1:32](https://youtu.be/9H0EDfR4wFo?t=92) Three parts
-- [2:05](https://youtu.be/9H0EDfR4wFo?t=125) A quick reminder: what a gradient is
-- [2:31](https://youtu.be/9H0EDfR4wFo?t=151) The update rule, one piece at a time
-- [3:01](https://youtu.be/9H0EDfR4wFo?t=181) Again and again: steps shrink by themselves
-- [3:24](https://youtu.be/9H0EDfR4wFo?t=204) Two ways to fail
-- [3:52](https://youtu.be/9H0EDfR4wFo?t=232) The simplest valley: f(z) = κz²
-- [4:23](https://youtu.be/9H0EDfR4wFo?t=263) One step, slowly: the factor 1 − 2ηκ
-- [4:53](https://youtu.be/9H0EDfR4wFo?t=293) What the factor means
-- [5:21](https://youtu.be/9H0EDfR4wFo?t=321) η = 0.1 by hand: slowly
-- [5:52](https://youtu.be/9H0EDfR4wFo?t=352) η = 0.25: halving
-- [6:16](https://youtu.be/9H0EDfR4wFo?t=376) η = 0.5: one step
-- [6:44](https://youtu.be/9H0EDfR4wFo?t=404) η = 0.75: hop and shrink
-- [7:13](https://youtu.be/9H0EDfR4wFo?t=433) η = 1: bounce forever
-- [7:34](https://youtu.be/9H0EDfR4wFo?t=454) η = 1.25: blow up
-- [7:59](https://youtu.be/9H0EDfR4wFo?t=479) The whole story: one number line for η
-- [8:29](https://youtu.be/9H0EDfR4wFo?t=509) How slow is safe? Counting steps
-- [8:55](https://youtu.be/9H0EDfR4wFo?t=535) The bowl: two knobs, two steepnesses
-- [9:23](https://youtu.be/9H0EDfR4wFo?t=563) Each knob, its own factor: 1.36
-- [10:02](https://youtu.be/9H0EDfR4wFo?t=602) The steepest direction sets the limit
-- [10:36](https://youtu.be/9H0EDfR4wFo?t=636) One good step isn’t enough
-- [11:09](https://youtu.be/9H0EDfR4wFo?t=669) The best repeated step: η = 1/3
-- [11:54](https://youtu.be/9H0EDfR4wFo?t=714) Stretched bowls are slow
-- [12:25](https://youtu.be/9H0EDfR4wFo?t=745) A skateboarder in a half-pipe
-- [12:50](https://youtu.be/9H0EDfR4wFo?t=770) Not every loss is a bowl
-- [13:33](https://youtu.be/9H0EDfR4wFo?t=813) Myth: a smaller learning rate is always safer
-- [14:08](https://youtu.be/9H0EDfR4wFo?t=848) Recap
-- [14:37](https://youtu.be/9H0EDfR4wFo?t=877) Your turn
-- [15:03](https://youtu.be/9H0EDfR4wFo?t=903) The answer
-- [15:41](https://youtu.be/9H0EDfR4wFo?t=941) Try this week
-- [16:13](https://youtu.be/9H0EDfR4wFo?t=973) Next: mean vs sum, and mini-batches
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -215,12 +221,59 @@ The one mistake to avoid: judging a learning rate by a single step. One step can
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"A small step is the careful, safe choice."** Small feels careful. But with η = 0.01 the factor is 0.98 per step, which still leaves 0.55 of the distance after 30 steps. [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#four-walkers&m=1)
+2. **"A big step covers more ground, so η = 1 is fastest."** With η = 1 the factor is −1: the walker only flips sign and never gets closer. [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#valley&m=3)
+3. **"Bigger still is better: η = 1.25."** Past η = 1 the factor is −1.5, which puts the walker 1.5 times farther away on every step. [Try it](https://kinvecta.github.io/how-llms-work/episodes/09/playground.html#four-walkers&m=2)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §4.3 (gradient-based optimization: the update rule, eq. 4.5, and the learning rate) and §8.2.1 (ill-conditioning)
-- Ruder, "An overview of gradient descent optimization algorithms", arXiv:1609.04747 (2016), §2 (gradient descent variants) and §3 (challenges: choosing the learning rate)
-- 3Blue1Brown, *Neural networks*, chapter 2, "Gradient descent, how neural networks learn"
+**Start here (beginner)**
+
+- 3Blue1Brown, [Gradient descent, how neural networks learn](https://www.3blue1brown.com/lessons/gradient-descent) (*Neural networks*, chapter 2): overshooting and oscillating.
+- Andrej Karpathy, [The spelled-out intro to neural networks and backpropagation: building micrograd](https://www.youtube.com/watch?v=VMj-3S1tku0) (video, a code-along that trains a tiny network by gradient descent).
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016): [chapter 4](https://www.deeplearningbook.org/contents/numerical.html), §4.3 (gradient-based optimization: the update rule, eq. 4.5, and the learning rate) and [chapter 8](https://www.deeplearningbook.org/contents/optimization.html), §8.2.1 (ill-conditioning).
+
+**The paper**
+
+- Ruder, ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747), arXiv:1609.04747 (2016), §2 (gradient descent variants) and §3 (challenges: choosing the learning rate).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 9".
+
+## Corrections
+
+None yet.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 9: Gradient Descent, Part 1: The Learning Rate, by Hand. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/9H0EDfR4wFo
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep09,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 9: Gradient Descent, Part 1: The Learning Rate, by Hand},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/9H0EDfR4wFo}
+}
+```
+
+</details>
 
 ---
 

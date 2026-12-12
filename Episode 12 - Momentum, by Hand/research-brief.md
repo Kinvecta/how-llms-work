@@ -59,7 +59,7 @@ Episode 11's flat stretch: slope 0.001 everywhere, η = 0.1. The push is 0.1 × 
 
 ## Section 2: The rule (Part 1)
 
-**The picture.** A ball rolling down the same ground. The picture is Ruder's: his survey describes momentum as pushing a ball down a hill [S58, §4.1]. The episode credits him for the picture and does not quote the sentence.
+**The picture.** A ball rolling down the same ground. The picture is Ruder's: his survey describes momentum as pushing a ball down a hill [S58, §4.1]. The episode credits him for the picture and does not quote the sentence. The idea itself is older: Polyak's 1964 "heavy ball" method [S74]; Ruder cites Qian (1999) for the update he writes [S58, §4.1].
 
 **The rule.** v ← γ·v + η × slope, then z ← z − v. v starts at 0. In words: keep part of the last step, add the walker's step on top, then move by v. This is Ruder's momentum update [S58, §4.1, equation 4], with his θ written as z and his gradient written as "slope".
 
@@ -204,7 +204,7 @@ What it does do: it speeds up long, gentle slopes, and it calms a steep back-and
 
 ## Outro: a pointer to Adam
 
-Ruder: Adam "computes adaptive learning rates for each parameter" [S58, §4.6]. Parameter is the formal word for a knob. The episode adds, in its own words, that Adam keeps a running memory for every knob and adds one more idea; Ruder's section says Adam also keeps a decaying average of past gradients, similar to momentum [S58, §4.6]. Adam comes later in the series; the episode gives no episode number.
+Ruder: Adam "computes adaptive learning rates for each parameter" [S58, §4.6]. Parameter is the formal word for a knob. The episode adds, in its own words, that Adam keeps a running memory for every knob and adds one more idea; Ruder's section says Adam also keeps a decaying average of past gradients, similar to momentum [S58, §4.6]. Adam is the method of Kingma and Ba [S75]. Adam comes later in the series; the episode gives no episode number.
 
 ## What is illustrative
 
@@ -249,9 +249,13 @@ The answers to the first two "try this week" exercises (the top speeds for γ = 
 
 ## Sources
 
+Source IDs are course-wide: each ID means the same source in every episode. The [source registry](../docs/sources.md) has the full entry and a stable link for every ID.
+
 | ID | Citation and link | Used for |
 |---|---|---|
-| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (2016). https://arxiv.org/abs/1609.04747 | §4.1: the ball picture; the momentum update (equation 4); momentum "helps accelerate SGD in the relevant direction and dampens oscillations"; the momentum term γ "is usually set to 0.9 or a similar value". §4.6: Adam "computes adaptive learning rates for each parameter" |
+| S58 | Ruder, "An overview of gradient descent optimization algorithms," arXiv:1609.04747 (v1 2016; v2 Jun 15, 2017). https://arxiv.org/abs/1609.04747 | §4.1: the ball picture; the momentum update (equation 4); momentum "helps accelerate SGD in the relevant direction and dampens oscillations"; the momentum term γ "is usually set to 0.9 or a similar value". §4.6: Adam "computes adaptive learning rates for each parameter" |
+| S74 | Polyak, "Some methods of speeding up the convergence of iteration methods," *USSR Computational Mathematics and Mathematical Physics* 4(5), 1–17 (1964). https://doi.org/10.1016/0041-5553(64)90137-5 | The origin of the momentum idea (the "heavy ball" method). Named, not quoted; Ruder (§4.1) cites Qian (1999) for the update |
+| S75 | Kingma and Ba, "Adam: A Method for Stochastic Optimization," arXiv:1412.6980 (2014). https://arxiv.org/abs/1412.6980 | Adam, the method Ruder describes in §4.6. Named, not quoted |
 
 Every quoted phrase is short and was checked word for word against the source. Section numbers are given because page numbers differ between versions. Everything else in the episode is arithmetic on the toy landscapes, marked [derived] above and asserted in the notebook.
 

@@ -1243,7 +1243,7 @@ function flat12Scene(A) {
     if (!S.veil) K.draw(g, 'main', V);
     if (S.veil) lbl('the ball’s top speed: run to see it', cb.y + fs + 8, C.flame, 'left');
     else if (S.gamma > 0) PG.callout(g, cb.x + cb.w * (phone ? .9 : .5), V.Y(topV), `top speed = push ÷ (1 − γ) = ${fmt(topV, 3)}`, { dx: -26, dy: phone ? 22 : 20, color: C.flame, align: 'right', size: phone ? 11 : 12 });
-    if (topV > 2.2 || S.gamma === 0) PG.callout(g, cb.x + cb.w * .86, V.Y(1), 'walker: always 1 push', { dx: -14, dy: S.gamma === 0 || phone ? -20 : 20, color: WK, align: 'right', size: phone ? 11 : 12 });
+    if (topV > 2.2 || S.gamma === 0) PG.callout(g, cb.x + cb.w * .86, V.Y(1), 'walker: always 1 push', { dx: -14, dy: -20, color: WK, align: 'right', size: phone ? 11 : 12 });  /* above the line: below it runs into the axis caption */
     text(g, phone ? `ball speed v, in pushes (first ${fint(shown)} steps)` : `ball speed v after each step, in pushes (first ${fint(shown)} steps)`, cb.x + 8, cb.y + cb.h + fs + 4, { color: C.mut, size: fs });
     if (!S.veil && V.Y(1) - V.Y(ymax / 1.25) > 14) text(g, fmt(ymax / 1.25, 3), cb.x - 5, V.Y(ymax / 1.25) + 4, { color: C.mut, size: fs, align: 'right' });
     if (V.Y(0) - V.Y(1) > 14) text(g, '0', cb.x - 5, V.Y(0) + 4, { color: C.mut, size: fs, align: 'right' });

@@ -1,6 +1,6 @@
 # Episodio 5 · Derivadas y la regla de la cadena, a mano
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/_1gPsO11-Ek) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2005%20-%20transcripcion.txt)
+[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/_1gPsO11-Ek) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2005%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/_1gPsO11-Ek](https://youtu.be/_1gPsO11-Ek) · [Versión en inglés de este episodio](https://youtu.be/gYxNFd3bLk8) · [Página del episodio en inglés](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/)
 
@@ -12,29 +12,33 @@ Una excursionista está en la ladera de una montaña, en una neblina espesa. No 
 
 > **Equivalencias con el notebook.** El notebook está en inglés y usa las palabras de juguete originales: *mat* = tapete, *floor* = piso, *sofa* = sofá, *other* = otro. Los números son exactamente los mismos.
 
+## Antes de ver el video
+
+> **Necesitas:** el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (softmax y sorpresa, −ln p) y álgebra de la escuela: desarrollar (z + h)². ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html) (en inglés); el enlace abre esa misión.
 
 - [0:00 Intro, y luego: una excursionista en la neblina](https://youtu.be/_1gPsO11-Ek?t=0)
 - [0:39 La inclinación tiene nombre: la derivada](https://youtu.be/_1gPsO11-Ek?t=39)
 - [1:15 Dos partes](https://youtu.be/_1gPsO11-Ek?t=75)
 - [1:48 Un velocímetro: razón de cambio ahorita](https://youtu.be/_1gPsO11-Ek?t=108)
-- [2:22 Una derivada es una pendiente](https://youtu.be/_1gPsO11-Ek?t=142)
-- [2:50 A mano: una pendiente por el camino lento](https://youtu.be/_1gPsO11-Ek?t=170)
-- [3:41 Demostración en 3 líneas: por qué z² tiene pendiente 2z](https://youtu.be/_1gPsO11-Ek?t=221)
+- [2:22 Una derivada es una pendiente](https://youtu.be/_1gPsO11-Ek?t=142) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=2)
+- [2:50 A mano: una pendiente por el camino lento](https://youtu.be/_1gPsO11-Ek?t=170) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=1)
+- [3:41 Demostración en 3 líneas: por qué z² tiene pendiente 2z](https://youtu.be/_1gPsO11-Ek?t=221) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=4)
 - [4:35 La regla de la potencia y la regla del logaritmo](https://youtu.be/_1gPsO11-Ek?t=275)
-- [4:56 La pendiente de la sorpresa, −ln p](https://youtu.be/_1gPsO11-Ek?t=296)
-- [5:20 Predice y luego mide](https://youtu.be/_1gPsO11-Ek?t=320)
-- [5:51 La regla de la cadena del cálculo](https://youtu.be/_1gPsO11-Ek?t=351)
-- [6:34 A mano: una cadena chiquita](https://youtu.be/_1gPsO11-Ek?t=394)
+- [4:56 La pendiente de la sorpresa, −ln p](https://youtu.be/_1gPsO11-Ek?t=296) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=1)
+- [5:20 Predice y luego mide](https://youtu.be/_1gPsO11-Ek?t=320) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=2)
+- [5:51 La regla de la cadena del cálculo](https://youtu.be/_1gPsO11-Ek?t=351) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#graph&m=3)
+- [6:34 A mano: una cadena chiquita](https://youtu.be/_1gPsO11-Ek?t=394) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=3)
 - [7:11 La cadena real: puntuación → probabilidad → sorpresa](https://youtu.be/_1gPsO11-Ek?t=431)
-- [7:58 Laboratorio de matemáticas: los eslabones externo e interno](https://youtu.be/_1gPsO11-Ek?t=478)
+- [7:58 Laboratorio de matemáticas: los eslabones externo e interno](https://youtu.be/_1gPsO11-Ek?t=478) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=1)
 - [8:30 De dónde sale p(1 − p): la regla del cociente](https://youtu.be/_1gPsO11-Ek?t=510)
 - [9:13 Sustituye, cancela, da 0.21](https://youtu.be/_1gPsO11-Ek?t=553)
 - [10:00 Es simplemente p(1 − p)](https://youtu.be/_1gPsO11-Ek?t=600)
-- [10:37 Multiplica los eslabones: −0.70](https://youtu.be/_1gPsO11-Ek?t=637)
-- [11:16 Prueba la predicción, en pequeño y en grande](https://youtu.be/_1gPsO11-Ek?t=676)
+- [10:37 Multiplica los eslabones: −0.70](https://youtu.be/_1gPsO11-Ek?t=637) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=2)
+- [11:16 Prueba la predicción, en pequeño y en grande](https://youtu.be/_1gPsO11-Ek?t=676) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#chain&m=5)
 - [12:02 Resumen](https://youtu.be/_1gPsO11-Ek?t=722)
 - [12:35 Una pregunta](https://youtu.be/_1gPsO11-Ek?t=755)
 - [12:58 La respuesta](https://youtu.be/_1gPsO11-Ek?t=778)
@@ -78,7 +82,7 @@ La pendiente de la sorpresa en p = 0.30 es −1 ÷ 0.30 = −3.33. Mueve p a 0.3
 
 **La regla de la cadena del cálculo.** Primero un ejemplo chiquito: g(z) = 3z, f(u) = u², en z = 1, así que g = 3, g′ = 3, f′(3) = 6, y 6 × 3 = **18**. Por el camino largo: f(g(z)) = 9z², derivada 18z, en 1: 18.
 
-**Laboratorio de matemáticas: a través del softmax.** z es la puntuación de tapete; R = 0.20 + 0.15 + 0.35 = 0.70 se mantiene fija; g(z) = eᶻ ÷ (eᶻ + R) y f(p) = −ln p. Empieza en z = ln 0.30, así que g = 0.30 (las probabilidades del episodio 1 son ilustrativas).
+**Laboratorio de matemáticas: a través del softmax.** z es la puntuación de tapete; R = 0.20 + 0.15 + 0.35 = 0.70 se mantiene fija; g(z) = eᶻ ÷ (eᶻ + R) y f(p) = −ln p. Empieza en z = ln 0.30, así que g = 0.30 (las cuatro probabilidades son el modelo A, la distribución de juguete del episodio 4, no los números medidos de GPT-2 del episodio 1).
 
 | Eslabón | Cuenta | Resultado |
 |---|---|---|
@@ -157,12 +161,57 @@ Unos 15 minutos.
 
 </details>
 
+## Errores comunes
+
+Los tres errores que más detecta el playground, cada uno con la idea correcta.
+
+1. **"La pendiente de la secante de z² es 2z − h, o solo 2z."** (z + h)² − z² es 2zh + h², así que al dividir entre h la pendiente de la secante es exactamente 2z + h: la h extra se suma, no se resta. Con z = 3 y h = 0.1 vale 6.1; solo cuando h se achica se acerca a 2z = 6. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#slope&m=4)
+2. **"La predicción en línea recta de la sorpresa falló, así que la pendiente debe estar mal."** La pendiente −1 ÷ 0.50 = −2 es correcta en 0.50. El paso de 0.50 a 0.90 es demasiado grande para ella: la pendiente es un dato local (de 0.30 a 0.32 la predicción da 1.137 contra 1.139 real). [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#surprisal&m=5)
+3. **"En una cadena se suman las pendientes."** Cada eslabón escala el empujón, así que las escalas se multiplican. Para g(z) = 3z y f(u) = u² en z = 1 la pendiente es 6 × 3 = 18, no 6 + 3 = 9. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/05/playground.html#graph&m=3)
+
 ## Para seguir leyendo
 
-- El [informe de investigación](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md) (en inglés) de este episodio, con todas las fuentes
-- Goodfellow, Bengio y Courville, *Deep Learning* (MIT Press, 2016), capítulo 4, §4.3 (la derivada y la regla del cambio pequeño)
-- 3Blue1Brown, *Essence of calculus*, capítulo 5: "Visualizing the chain rule and product rule"
-- OpenStax, *Calculus Volume 1*, capítulo 3 (derivadas)
+Los títulos están en inglés.
+
+**Para empezar (principiante)**
+
+- 3Blue1Brown, ["The paradox of the derivative"](https://www.3blue1brown.com/lessons/derivatives) y ["Visualizing the chain rule and product rule"](https://www.3blue1brown.com/lessons/chain-rule-and-product-rule), *Essence of calculus*.
+
+**Para profundizar (intermedio)**
+
+- Goodfellow, Bengio y Courville, *Deep Learning* (MIT Press, 2016), [capítulo 4](https://www.deeplearningbook.org/contents/numerical.html), §4.3 (la derivada y la regla del cambio pequeño).
+- OpenStax, [*Calculus Volume 1*](https://openstax.org/books/calculus-volume-1/pages/3-introduction), capítulo 3 (derivadas).
+
+Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md) (en inglés).
+
+## Para conversar
+
+¿Dudas, tus respuestas a las preguntas o un error que crees haber encontrado? Escribe en las [discusiones del curso](https://github.com/Kinvecta/how-llms-work/discussions), en español o en inglés, y empieza el título con "Episodio 5".
+
+## Correcciones
+
+Por ahora, ninguna.
+
+¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cómo citar este episodio
+
+> Espinoza, M. D. (2026). Episodio 5: Derivadas y la regla de la cadena, a mano. *Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers*. Kinvecta. https://youtu.be/_1gPsO11-Ek
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_es_ep05,
+  author = {Espinoza, Mark D.},
+  title  = {Episodio 5: Derivadas y la regla de la cadena, a mano},
+  series = {Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/_1gPsO11-Ek}
+}
+```
+
+</details>
 
 ---
 

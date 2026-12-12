@@ -1,6 +1,6 @@
 # Episode 12 · Momentum, by Hand
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/pBH-ymomNUA)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/NdmZ15SWEsU) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2012%20-%20Momentum%2C%20by%20Hand%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/pBH-ymomNUA)
 
 <a href="https://youtu.be/NdmZ15SWEsU"><img src="thumbnail.png" width="560" alt="Watch Episode 12: Momentum, by Hand"></a>
 
@@ -15,6 +15,59 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 **Play with it:** [open the Episode 12 playground](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html): six scenes, *The flat stretch*, *The valley*, *The stretched bowl*, *The saddle*, *Two valleys* and *The momentum map*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/12/playground.html"><img src="playground.jpg" width="560" alt="The Episode 12 playground: The flat stretch · The valley · The stretched bowl · The saddle · Two valleys · The momentum map"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) (the stretched bowl) and [Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) (the flat stretch, the saddle and the two valleys). [Episode 10](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) helps for the mini-batch mention. Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (37 chapters)</summary>
+
+- [0:00](https://youtu.be/NdmZ15SWEsU?t=0) Same slope, one extra line: how many steps?
+- [0:42](https://youtu.be/NdmZ15SWEsU?t=42) About one thousand: the extra line is memory · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=3)
+- [1:05](https://youtu.be/NdmZ15SWEsU?t=65) Episode 12: momentum, by hand
+- [1:34](https://youtu.be/NdmZ15SWEsU?t=94) The words: loss, slope, eta, z
+- [2:06](https://youtu.be/NdmZ15SWEsU?t=126) Part 1: picture a rolling ball
+- [2:39](https://youtu.be/NdmZ15SWEsU?t=159) The whole rule, in two lines
+- [3:18](https://youtu.be/NdmZ15SWEsU?t=198) The flat stretch, by hand · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=1)
+- [4:02](https://youtu.be/NdmZ15SWEsU?t=242) Does v level off? Guess · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=6)
+- [4:29](https://youtu.be/NdmZ15SWEsU?t=269) It levels off at ten times
+- [5:07](https://youtu.be/NdmZ15SWEsU?t=307) Top speed = push ÷ (1 − gamma) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=2)
+- [5:37](https://youtu.be/NdmZ15SWEsU?t=337) A valley: will the ball cross the bottom? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#valley&m=1)
+- [6:06](https://youtu.be/NdmZ15SWEsU?t=366) It coasts past, step by step · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#valley&m=2)
+- [6:47](https://youtu.be/NdmZ15SWEsU?t=407) Arrives first, settles last · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#valley&m=3)
+- [7:27](https://youtu.be/NdmZ15SWEsU?t=447) The easy mistake: more momentum · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#valley&m=4)
+- [7:56](https://youtu.be/NdmZ15SWEsU?t=476) Check 1 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#flat-stretch&m=4)
+- [8:22](https://youtu.be/NdmZ15SWEsU?t=502) Check 1: the answer
+- [8:57](https://youtu.be/NdmZ15SWEsU?t=537) Part 2: Episode 9's stretched bowl
+- [9:34](https://youtu.be/NdmZ15SWEsU?t=574) The steep knob, by hand
+- [10:13](https://youtu.be/NdmZ15SWEsU?t=613) Your turn: step three · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#stretched-bowl&m=1)
+- [10:32](https://youtu.be/NdmZ15SWEsU?t=632) Step three: the swings shrink
+- [11:12](https://youtu.be/NdmZ15SWEsU?t=672) The gentle knob: the speed builds
+- [11:49](https://youtu.be/NdmZ15SWEsU?t=709) Guess: how many steps for the ball? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#stretched-bowl&m=2)
+- [12:09](https://youtu.be/NdmZ15SWEsU?t=729) 51 steps, and two honest notes · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#stretched-bowl&m=3)
+- [12:52](https://youtu.be/NdmZ15SWEsU?t=772) Part 3: the saddle again. Guess · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#saddle&m=1)
+- [13:25](https://youtu.be/NdmZ15SWEsU?t=805) 11 steps instead of 18
+- [13:55](https://youtu.be/NdmZ15SWEsU?t=835) Step two: the ball pulls ahead · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#saddle&m=2)
+- [14:28](https://youtu.be/NdmZ15SWEsU?t=868) Exactly on the ridge: nothing to keep · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#saddle&m=3)
+- [14:53](https://youtu.be/NdmZ15SWEsU?t=893) The two valleys: stay or cross? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#two-valleys&m=1)
+- [15:30](https://youtu.be/NdmZ15SWEsU?t=930) The ball crosses the hilltop · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#two-valleys&m=4)
+- [16:08](https://youtu.be/NdmZ15SWEsU?t=968) Let's test that fix · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#two-valleys&m=5)
+- [16:30](https://youtu.be/NdmZ15SWEsU?t=990) Out of the deep valley, into the shallow one · [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#two-valleys&m=3)
+- [17:09](https://youtu.be/NdmZ15SWEsU?t=1029) Check 2: true or false?
+- [17:33](https://youtu.be/NdmZ15SWEsU?t=1053) Check 2: all three are false
+- [17:56](https://youtu.be/NdmZ15SWEsU?t=1076) What momentum can't do
+- [18:26](https://youtu.be/NdmZ15SWEsU?t=1106) Recap
+- [18:57](https://youtu.be/NdmZ15SWEsU?t=1137) Try this week
+- [19:24](https://youtu.be/NdmZ15SWEsU?t=1164) Next: generalization
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -44,53 +97,6 @@ Last episode left a walker on a long, nearly flat stretch of ground. The slope w
 - On Episode 11's two valleys (η = 0.01), the walker from z = 2 lands at 1.04 and settles in the shallow valley, loss 27. The ball, with γ = 0.8, goes 1.04, then about 0.26, then about −0.32: over the hilltop, and it settles at z = −2, loss 0.
 - The twist: the same ball from z = −3, where the walker ends at −2 with loss 0. The first step lands at −1.56, already past the valley floor, and the ball keeps going: −0.619, −0.032, +0.43, over the hilltop at step 4. It settles at z = 1, loss 27. Momentum doesn't know which valley is better.
 - What momentum can't do: leave an exact ridge; pick the better valley; and too much γ bounces, because more memory means more overshoot. The right γ depends on ground we can't see (Episode 9's hikers in the fog). What it does do: it speeds up long, gentle slopes, and it calms a steep back-and-forth.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (37 chapters)</summary>
-
-- [0:00](https://youtu.be/NdmZ15SWEsU?t=0) Same slope, one extra line: how many steps?
-- [0:42](https://youtu.be/NdmZ15SWEsU?t=42) About one thousand: the extra line is memory
-- [1:05](https://youtu.be/NdmZ15SWEsU?t=65) Episode 12: momentum, by hand
-- [1:34](https://youtu.be/NdmZ15SWEsU?t=94) The words: loss, slope, eta, z
-- [2:06](https://youtu.be/NdmZ15SWEsU?t=126) Part 1: picture a rolling ball
-- [2:39](https://youtu.be/NdmZ15SWEsU?t=159) The whole rule, in two lines
-- [3:18](https://youtu.be/NdmZ15SWEsU?t=198) The flat stretch, by hand
-- [4:02](https://youtu.be/NdmZ15SWEsU?t=242) Does v level off? Guess
-- [4:29](https://youtu.be/NdmZ15SWEsU?t=269) It levels off at ten times
-- [5:07](https://youtu.be/NdmZ15SWEsU?t=307) Top speed = push ÷ (1 − gamma)
-- [5:37](https://youtu.be/NdmZ15SWEsU?t=337) A valley: will the ball cross the bottom?
-- [6:06](https://youtu.be/NdmZ15SWEsU?t=366) It coasts past, step by step
-- [6:47](https://youtu.be/NdmZ15SWEsU?t=407) Arrives first, settles last
-- [7:27](https://youtu.be/NdmZ15SWEsU?t=447) The easy mistake: more momentum
-- [7:56](https://youtu.be/NdmZ15SWEsU?t=476) Check 1
-- [8:22](https://youtu.be/NdmZ15SWEsU?t=502) Check 1: the answer
-- [8:57](https://youtu.be/NdmZ15SWEsU?t=537) Part 2: Episode 9's stretched bowl
-- [9:34](https://youtu.be/NdmZ15SWEsU?t=574) The steep knob, by hand
-- [10:13](https://youtu.be/NdmZ15SWEsU?t=613) Your turn: step three
-- [10:32](https://youtu.be/NdmZ15SWEsU?t=632) Step three: the swings shrink
-- [11:12](https://youtu.be/NdmZ15SWEsU?t=672) The gentle knob: the speed builds
-- [11:49](https://youtu.be/NdmZ15SWEsU?t=709) Guess: how many steps for the ball?
-- [12:09](https://youtu.be/NdmZ15SWEsU?t=729) 51 steps, and two honest notes
-- [12:52](https://youtu.be/NdmZ15SWEsU?t=772) Part 3: the saddle again. Guess
-- [13:25](https://youtu.be/NdmZ15SWEsU?t=805) 11 steps instead of 18
-- [13:55](https://youtu.be/NdmZ15SWEsU?t=835) Step two: the ball pulls ahead
-- [14:28](https://youtu.be/NdmZ15SWEsU?t=868) Exactly on the ridge: nothing to keep
-- [14:53](https://youtu.be/NdmZ15SWEsU?t=893) The two valleys: stay or cross?
-- [15:30](https://youtu.be/NdmZ15SWEsU?t=930) The ball crosses the hilltop
-- [16:08](https://youtu.be/NdmZ15SWEsU?t=968) Let's test that fix
-- [16:30](https://youtu.be/NdmZ15SWEsU?t=990) Out of the deep valley, into the shallow one
-- [17:09](https://youtu.be/NdmZ15SWEsU?t=1029) Check 2: true or false?
-- [17:33](https://youtu.be/NdmZ15SWEsU?t=1053) Check 2: all three are false
-- [17:56](https://youtu.be/NdmZ15SWEsU?t=1076) What momentum can't do
-- [18:26](https://youtu.be/NdmZ15SWEsU?t=1106) Recap
-- [18:57](https://youtu.be/NdmZ15SWEsU?t=1137) Try this week
-- [19:24](https://youtu.be/NdmZ15SWEsU?t=1164) Next: generalization
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -285,10 +291,60 @@ The one mistake to avoid: turning γ up because more sounds faster.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"A bad step size blows up."** A factor of exactly −1 keeps the size the same. At η = 0.02 the steep knob flips sign and never grows, so the walker bounces forever instead of blowing up. [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#stretched-bowl&m=3)
+2. **"More memory is always better."** More memory helped on the flat stretch. But on the stretched bowl the best cell with γ above 0.8 needs 42 steps, twice the overall best of 20. [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#momentum-map&m=1)
+3. **"On the ridge, momentum is much faster than the plain walker."** Speed is built from pushes, and on the ridge every push is 0. With a nudge of exactly 0, there is no wobble for the ball to grow. [Try it](https://kinvecta.github.io/how-llms-work/episodes/12/playground.html#saddle&m=3)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Ruder, "An overview of gradient descent optimization algorithms", arXiv:1609.04747 (2016), §4.1 (momentum) and §4.6 (Adam)
+**Start here (beginner)**
+
+- Gabriel Goh, ["Why Momentum Really Works"](https://distill.pub/2017/momentum/), *Distill* (2017): interactive figures of a ball rolling down a valley. Start with the figures; the later sections are harder.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 8](https://www.deeplearningbook.org/contents/optimization.html), §8.3.2 (momentum).
+- Ruder, ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747), arXiv:1609.04747 (2016), §4.1 (momentum) and §4.6 (Adam).
+
+**The papers**
+
+- Polyak, "Some methods of speeding up the convergence of iteration methods", *USSR Computational Mathematics and Mathematical Physics* 4 (1964), [doi:10.1016/0041-5553(64)90137-5](https://doi.org/10.1016/0041-5553(64)90137-5): the heavy-ball method.
+- Kingma and Ba, ["Adam: A Method for Stochastic Optimization"](https://arxiv.org/abs/1412.6980), arXiv:1412.6980 (2014): the optimizer most models train with today, which builds on momentum.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 12".
+
+## Corrections
+
+None yet.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 12: Momentum, by Hand. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/NdmZ15SWEsU
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep12,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 12: Momentum, by Hand},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/NdmZ15SWEsU}
+}
+```
+
+</details>
 
 ---
 

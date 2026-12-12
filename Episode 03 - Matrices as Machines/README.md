@@ -1,6 +1,6 @@
 # Episode 3 · Matrices as Machines
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/RwVAxe58lqE) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2003%20-%20Matrices%20as%20Machines%20-%20transcript.txt)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/RwVAxe58lqE) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2003%20-%20Matrices%20as%20Machines%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt)
 
 <a href="https://youtu.be/RwVAxe58lqE"><img src="thumbnail.png" width="560" alt="Watch Episode 3: Matrices as Machines"></a>
 
@@ -15,6 +15,45 @@
 **Length:** 15:11 · **Part I:** Foundations · **Math:** one product rule, one layer formula · **Code:** NumPy only, runs anywhere
 
 Four numbers, arranged in a square, move every point in the plane at once. Lines stay lines, the origin stays put. That square is a matrix, and every layer of every transformer is one: numbers in, transformed numbers out, by a rule written as a grid. Episode 3 multiplies matrices by hand, entry by entry, learns the shape rule that says when a product even exists, writes the one line every neural network is built from, and shows why two linear layers with nothing between them collapse into one.
+
+## Before you watch
+
+> **You will need:** [Episode 2](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/) (the dot product: multiply matching entries and add). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (23 chapters)</summary>
+
+- [0:00](https://youtu.be/RwVAxe58lqE?t=0) Intro, then: four numbers move every point
+- [0:32](https://youtu.be/RwVAxe58lqE?t=32) A matrix is a machine
+- [0:55](https://youtu.be/RwVAxe58lqE?t=55) Four parts
+- [1:29](https://youtu.be/RwVAxe58lqE?t=89) Lines stay lines: the column picture · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=2)
+- [1:59](https://youtu.be/RwVAxe58lqE?t=119) Matrix × vector, two ways · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=1)
+- [2:30](https://youtu.be/RwVAxe58lqE?t=150) What a matrix can't do · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=3)
+- [3:01](https://youtu.be/RwVAxe58lqE?t=181) The matrix product and the shape rule
+- [3:32](https://youtu.be/RwVAxe58lqE?t=212) By hand: all four entries of AB · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=1)
+- [5:09](https://youtu.be/RwVAxe58lqE?t=309) Three shape checks · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=3)
+- [5:46](https://youtu.be/RwVAxe58lqE?t=346) Composition, right to left · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=7)
+- [6:14](https://youtu.be/RwVAxe58lqE?t=374) The linear layer: h = Wu + β · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=1)
+- [6:47](https://youtu.be/RwVAxe58lqE?t=407) W bends the grid, β moves it · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=4)
+- [7:22](https://youtu.be/RwVAxe58lqE?t=442) The mixing board · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=3)
+- [8:02](https://youtu.be/RwVAxe58lqE?t=482) Math Lab: apply W, then add the bias
+- [9:11](https://youtu.be/RwVAxe58lqE?t=551) Stack the sentence as rows · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=6)
+- [9:53](https://youtu.be/RwVAxe58lqE?t=593) U Wᵀ, row one by hand
+- [10:40](https://youtu.be/RwVAxe58lqE?t=640) The whole sentence in one product
+- [11:15](https://youtu.be/RwVAxe58lqE?t=675) Two layers, one matrix · [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#product&m=5)
+- [11:56](https://youtu.be/RwVAxe58lqE?t=716) Myth check: more linear layers, more power?
+- [12:56](https://youtu.be/RwVAxe58lqE?t=776) Recap
+- [13:24](https://youtu.be/RwVAxe58lqE?t=804) One question, and the answer
+- [14:12](https://youtu.be/RwVAxe58lqE?t=852) Try this week
+- [14:42](https://youtu.be/RwVAxe58lqE?t=882) Next: probability, entropy, perplexity
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -89,39 +128,6 @@ Watch this part: [11:15 Two layers, one matrix](https://youtu.be/RwVAxe58lqE?t=6
 | Transpose, Aᵀ | Rows become columns: (Aᵀ)ᵢⱼ = Aⱼᵢ |
 | Batched layer | U Wᵀ + β, one row per token; shape (n×d)(d×d_out) = n×d_out |
 
-## Chapters
-
-<details>
-<summary>23 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/RwVAxe58lqE?t=0) Intro, then: four numbers move every point
-- [0:32](https://youtu.be/RwVAxe58lqE?t=32) A matrix is a machine
-- [0:55](https://youtu.be/RwVAxe58lqE?t=55) Four parts
-- [1:29](https://youtu.be/RwVAxe58lqE?t=89) Lines stay lines: the column picture
-- [1:59](https://youtu.be/RwVAxe58lqE?t=119) Matrix × vector, two ways
-- [2:30](https://youtu.be/RwVAxe58lqE?t=150) What a matrix can't do
-- [3:01](https://youtu.be/RwVAxe58lqE?t=181) The matrix product and the shape rule
-- [3:32](https://youtu.be/RwVAxe58lqE?t=212) By hand: all four entries of AB
-- [5:09](https://youtu.be/RwVAxe58lqE?t=309) Three shape checks
-- [5:46](https://youtu.be/RwVAxe58lqE?t=346) Composition, right to left
-- [6:14](https://youtu.be/RwVAxe58lqE?t=374) The linear layer: h = Wu + β
-- [6:47](https://youtu.be/RwVAxe58lqE?t=407) W bends the grid, β moves it
-- [7:22](https://youtu.be/RwVAxe58lqE?t=442) The mixing board
-- [8:02](https://youtu.be/RwVAxe58lqE?t=482) Math Lab: apply W, then add the bias
-- [9:11](https://youtu.be/RwVAxe58lqE?t=551) Stack the sentence as rows
-- [9:53](https://youtu.be/RwVAxe58lqE?t=593) U Wᵀ, row one by hand
-- [10:40](https://youtu.be/RwVAxe58lqE?t=640) The whole sentence in one product
-- [11:15](https://youtu.be/RwVAxe58lqE?t=675) Two layers, one matrix
-- [11:56](https://youtu.be/RwVAxe58lqE?t=716) Myth check: more linear layers, more power?
-- [12:56](https://youtu.be/RwVAxe58lqE?t=776) Recap
-- [13:24](https://youtu.be/RwVAxe58lqE?t=804) One question, and the answer
-- [14:12](https://youtu.be/RwVAxe58lqE?t=852) Try this week
-- [14:42](https://youtu.be/RwVAxe58lqE?t=882) Next: probability, entropy, perplexity
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
-
 ## Run the notebook
 
 The [companion notebook](notebook.ipynb) builds the toy matrices in NumPy and reproduces every number in the episode, with an `assert` on each one. No model download; it runs in seconds.
@@ -175,12 +181,56 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"A matrix can move the origin."** Wu with u = (0, 0) is always (0, 0): both weights are 0. Only the bias β can slide the picture. [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=3)
+2. **"Doing D then S is the same as doing S then D."** Order matters. With D doubling the first number and S swapping the two, u = (3, 5) gives SD u = (5, 6) but DS u = (10, 3). [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#grid&m=7)
+3. **"3 numbers in, 2 out, so W is 3×2."** Shape is rows × columns, and rows count the outputs: W is 2×3 (d_out × d). [Try it](https://kinvecta.github.io/how-llms-work/episodes/03/playground.html#layer&m=2)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- 3Blue1Brown, "Linear transformations and matrices" and "Matrix multiplication as composition," *Essence of linear algebra* (2016)
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), chapter 2 (linear algebra) and §6.1 (why networks need nonlinearity)
-- MIT introml, "Transformers" notes, §9.4 (the row convention)
+**Start here (beginner)**
+
+- 3Blue1Brown, ["Linear transformations and matrices"](https://www.3blue1brown.com/lessons/linear-transformations) and ["Matrix multiplication as composition"](https://www.3blue1brown.com/lessons/matrix-multiplication), *Essence of linear algebra* (2016).
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): matrix products inside GPT-2 small.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 2](https://www.deeplearningbook.org/contents/linear_algebra.html) (linear algebra) and §6.1 in [chapter 6](https://www.deeplearningbook.org/contents/mlp.html) (why networks need nonlinearity).
+- MIT, [Introduction to Machine Learning](https://introml.mit.edu/) notes, "Transformers", §9.4 (the row convention).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 3".
+
+## Corrections
+
+- Numbering: the video says the nonlinear bend between layers is "episode eleven". It is now Episode 16, The Artificial Neuron and Activation Functions. The [transcript](transcript/Episode%2003%20-%20Matrices%20as%20Machines%20-%20transcript.txt) carries a note.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 3: Matrices as Machines. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/RwVAxe58lqE
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep03,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 3: Matrices as Machines},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/RwVAxe58lqE}
+}
+```
+
+</details>
 
 ---
 

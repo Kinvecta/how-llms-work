@@ -1,6 +1,6 @@
 # Episode 6 · The Gradient and the Step
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/5emurxC67Mw) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2006%20-%20The%20Gradient%20and%20the%20Step%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%2047%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/QMFLrOGVr0o)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/5emurxC67Mw) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2006%20-%20The%20Gradient%20and%20the%20Step%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%2047%20s%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/QMFLrOGVr0o)
 
 <a href="https://youtu.be/5emurxC67Mw"><img src="thumbnail.png" width="560" alt="Watch Episode 6: The Gradient and the Step"></a>
 
@@ -15,6 +15,45 @@
 **Length:** 11:31 · **Part I:** Foundations · **Math:** ∂f/∂z₁, ∇f, ∇f · a = ‖∇f‖ cos φ and z − η∇f · **Code:** NumPy and matplotlib, runs anywhere
 
 You stand in a valley shaped like a bowl, at height 3. You take one step, straight downhill, and land at height 19. Same direction, just a bigger step. Episode 5 found one slope, −0.70 for mat's score; a real model has millions of numbers. This episode, part 2 of Calculus for Learning, puts all their slopes into one arrow, the gradient, steps against it, and finds exactly when that step backfires. Every step is worked by hand: the four-word softmax gradient, a gradient and three directions on a bowl, two steps, one down to 1.36 and one up to 19, and the curve 3 − 20η + 36η² derived line by line. Then the myth: the steepest way down misses the bottom by 18.4°.
+
+## Before you watch
+
+> **You will need:** [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) (a slope, the power rule and the chain rule) and [Episode 2](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/) (the dot product and the cosine). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (23 chapters)</summary>
+
+- [0:00](https://youtu.be/5emurxC67Mw?t=0) Intro, then: one step downhill, land higher?
+- [0:32](https://youtu.be/5emurxC67Mw?t=32) From one slope to millions
+- [0:59](https://youtu.be/5emurxC67Mw?t=59) Three parts
+- [1:25](https://youtu.be/5emurxC67Mw?t=85) Partial derivatives and the gradient
+- [1:44](https://youtu.be/5emurxC67Mw?t=104) Your first real gradient: softmax scores
+- [2:17](https://youtu.be/5emurxC67Mw?t=137) A stretched bowl · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=3)
+- [2:39](https://youtu.be/5emurxC67Mw?t=159) By hand: the gradient at (1, 1) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=1)
+- [3:11](https://youtu.be/5emurxC67Mw?t=191) By hand: slopes in three directions · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#directions&m=1)
+- [3:50](https://youtu.be/5emurxC67Mw?t=230) Why the gradient points uphill · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#directions&m=4)
+- [4:24](https://youtu.be/5emurxC67Mw?t=264) The gradient step
+- [4:43](https://youtu.be/5emurxC67Mw?t=283) By hand: a small step (η = 0.1) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=1)
+- [5:14](https://youtu.be/5emurxC67Mw?t=314) By hand: a greedy step (η = 1) · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=2)
+- [5:35](https://youtu.be/5emurxC67Mw?t=335) Curvature sets the limit · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=3)
+- [6:11](https://youtu.be/5emurxC67Mw?t=371) Deriving 3 − 20η + 36η² · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=6)
+- [7:03](https://youtu.be/5emurxC67Mw?t=423) By hand: the limit 0.556 and the best step 0.278 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=4)
+- [7:40](https://youtu.be/5emurxC67Mw?t=460) The hiker in the fog
+- [8:05](https://youtu.be/5emurxC67Mw?t=485) Myth check: the gradient points to the bottom? · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=5)
+- [8:45](https://youtu.be/5emurxC67Mw?t=525) Why it misses: stretched contours · [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=4)
+- [9:10](https://youtu.be/5emurxC67Mw?t=550) Recap
+- [9:41](https://youtu.be/5emurxC67Mw?t=581) One question
+- [10:02](https://youtu.be/5emurxC67Mw?t=602) The answer
+- [10:31](https://youtu.be/5emurxC67Mw?t=631) Try this week
+- [11:01](https://youtu.be/5emurxC67Mw?t=661) Next: what learning means
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -31,13 +70,13 @@ You stand in a valley shaped like a bowl, at height 3. You take one step, straig
 - The partial derivative ∂f/∂z₁ measures how f changes when only z₁ moves, with everything else frozen. The gradient ∇f is the vector of all the partials.
 - For mat's surprisal under softmax, the partial with respect to each score is that word's probability minus its target: mat −0.70, floor +0.20, sofa +0.15, other +0.35. They add to zero.
 - The slope in a unit direction a is ∇f · a = ‖∇f‖ cos φ, largest at φ = 0. So ∇f points steepest uphill and −∇f steepest downhill (for a smooth f, a nonzero gradient and ordinary Euclidean distance).
-- A gradient step z → z − η∇f lowers f only for a small enough η, small compared with the curvature. Too big, and the step moves uphill.
+- A gradient step z ← z − η∇f lowers f only for a small enough η, small compared with the curvature. Too big, and the step moves uphill.
 - Along the step from (1, 1), the height is 3 − 20η + 36η²: the 20 is ∇f · ∇f, the downhill pull; the 36η² is the curvature term, and it grows fast.
 - The gradient is local: it tells you which way is down from here, not where the bottom is.
 
 ## Worked by hand
 
-**The four-word softmax gradient** (slope of mat's surprisal with respect to each score; Episode 1's probabilities are illustrative).
+**The four-word softmax gradient** (slope of mat's surprisal with respect to each score; the four probabilities are Model A, Episode 4's toy distribution, not Episode 1's measured GPT-2 numbers).
 
 Watch this part: [1:44 Your first real gradient: softmax scores](https://youtu.be/5emurxC67Mw?t=104)
 
@@ -87,43 +126,10 @@ Watch this part: [4:43 By hand: a small step (η = 0.1)](https://youtu.be/5emurx
 | Gradient, ∇f | The vector of all partial derivatives; points steepest uphill |
 | Directional derivative, D_a f | The slope in a unit direction a: ∇f · a = ‖∇f‖ cos φ |
 | Contour line | A curve where f has one value; on this bowl, ellipses around (0, 0) |
-| Gradient step | z → z − η∇f |
+| Gradient step | z ← z − η∇f |
 | Step size, η | How far each step moves against the gradient; Episode 9 calls it the learning rate |
 | Curvature | How fast the slope itself changes; in f(η) = 3 − 20η + 36η² it is the 36η² term that makes big steps go uphill |
 | Gradient descent | Taking gradient steps over and over |
-
-## Chapters
-
-<details>
-<summary>23 chapters, with links to each moment in the video</summary>
-
-- [0:00](https://youtu.be/5emurxC67Mw?t=0) Intro, then: one step downhill, land higher?
-- [0:32](https://youtu.be/5emurxC67Mw?t=32) From one slope to millions
-- [0:59](https://youtu.be/5emurxC67Mw?t=59) Three parts
-- [1:25](https://youtu.be/5emurxC67Mw?t=85) Partial derivatives and the gradient
-- [1:44](https://youtu.be/5emurxC67Mw?t=104) Your first real gradient: softmax scores
-- [2:17](https://youtu.be/5emurxC67Mw?t=137) A stretched bowl
-- [2:39](https://youtu.be/5emurxC67Mw?t=159) By hand: the gradient at (1, 1)
-- [3:11](https://youtu.be/5emurxC67Mw?t=191) By hand: slopes in three directions
-- [3:50](https://youtu.be/5emurxC67Mw?t=230) Why the gradient points uphill
-- [4:24](https://youtu.be/5emurxC67Mw?t=264) The gradient step
-- [4:43](https://youtu.be/5emurxC67Mw?t=283) By hand: a small step (η = 0.1)
-- [5:14](https://youtu.be/5emurxC67Mw?t=314) By hand: a greedy step (η = 1)
-- [5:35](https://youtu.be/5emurxC67Mw?t=335) Curvature sets the limit
-- [6:11](https://youtu.be/5emurxC67Mw?t=371) Deriving 3 − 20η + 36η²
-- [7:03](https://youtu.be/5emurxC67Mw?t=423) By hand: the limit 0.556 and the best step 0.278
-- [7:40](https://youtu.be/5emurxC67Mw?t=460) The hiker in the fog
-- [8:05](https://youtu.be/5emurxC67Mw?t=485) Myth check: the gradient points to the bottom?
-- [8:45](https://youtu.be/5emurxC67Mw?t=525) Why it misses: stretched contours
-- [9:10](https://youtu.be/5emurxC67Mw?t=550) Recap
-- [9:41](https://youtu.be/5emurxC67Mw?t=581) One question
-- [10:02](https://youtu.be/5emurxC67Mw?t=602) The answer
-- [10:31](https://youtu.be/5emurxC67Mw?t=631) Try this week
-- [11:01](https://youtu.be/5emurxC67Mw?t=661) Next: what learning means
-
-<sub>Timestamps follow the video's chapter list.</sub>
-
-</details>
 
 ## Run the notebook
 
@@ -176,11 +182,55 @@ About 15 minutes.
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"The gradient points along the contour line."** The gradient is at right angles to the contour. Walking along the contour does not change f, so the slope there is 0, and the angle with the gradient is exactly 90°. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=4)
+2. **"Minus the gradient points at the bottom of the bowl."** It points steepest downhill from here. At (1, 1) that is (−2, −4), while the bottom is in direction (−1, −1): about 18.4° off, because the bowl is stretched. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=5)
+3. **"A step against the gradient always lands lower."** Only a small enough step. From height 3, η = 0.1 lands at 1.36; η = 1 lands at 19. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=3)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), chapter 4, §4.3 (gradient-based optimization) and §4.3.1 (curvature, and why a gradient step can move uphill)
-- Guichard, *Calculus: Early Transcendentals*, §14.5 (directional derivatives and the gradient)
+**Start here (beginner)**
+
+- 3Blue1Brown, ["Gradient descent, how neural networks learn"](https://www.3blue1brown.com/lessons/gradient-descent) (video and lesson).
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 4](https://www.deeplearningbook.org/contents/numerical.html), §4.3 (gradient-based optimization) and §4.3.1 (curvature, and why a gradient step can move uphill).
+- OpenStax, [*Calculus Volume 3*](https://openstax.org/books/calculus-volume-3/pages/4-6-directional-derivatives-and-the-gradient), §4.6 (directional derivatives and the gradient).
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 6".
+
+## Corrections
+
+- Numbering: the video says backpropagation is "episode fourteen". It is now Episode 17, Deep Networks and Backpropagation. The [transcript](transcript/Episode%2006%20-%20The%20Gradient%20and%20the%20Step%20-%20transcript.txt) carries a note.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 6: Calculus for Learning, Part 2: The Gradient and the Step. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/5emurxC67Mw
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep06,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 6: Calculus for Learning, Part 2: The Gradient and the Step},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/5emurxC67Mw}
+}
+```
+
+</details>
 
 ---
 

@@ -1,6 +1,6 @@
 # Episode 10 · Gradient Descent, Part 2: Mean vs Sum, and Mini-batches
 
-[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/775cpR2pelw) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/ADgzE4Fm898)
+[![Watch on YouTube](https://img.shields.io/badge/watch-YouTube-red?logo=youtube&logoColor=white)](https://youtu.be/775cpR2pelw) [![Open in Colab](https://img.shields.io/badge/open-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) [![Open in Kaggle](https://img.shields.io/badge/open-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) [![Download notebook](https://img.shields.io/badge/download-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) [![Slides](https://img.shields.io/badge/view-slides%20%28PDF%29-8A2BE2)](slides.pdf) [![Research brief](https://img.shields.io/badge/read-brief-blue)](research-brief.md) [![Transcript](https://img.shields.io/badge/read-transcript-lightgrey)](transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) [![Captions (WebVTT)](https://img.shields.io/badge/read-captions%20%28WebVTT%29-lightgrey)](transcript/captions-en.vtt) [![Short](https://img.shields.io/badge/watch-the%20Short-red?logo=youtube&logoColor=white)](https://youtu.be/ADgzE4Fm898)
 
 <a href="https://youtu.be/775cpR2pelw"><img src="thumbnail.png" width="560" alt="Watch Episode 10: Gradient Descent, Part 2: Mean vs Sum, and Mini-batches"></a>
 
@@ -15,6 +15,59 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 **Play with it:** [open the Episode 10 playground](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html): three scenes, *Mean or sum*, *Mini-batches* and *The jiggle*. Missions to predict and check, the math worked live as you drag, and it works on a phone.
 
 <a href="https://kinvecta.github.io/how-llms-work/episodes/10/playground.html"><img src="playground.jpg" width="560" alt="The Episode 10 playground: Mean or sum · Mini-batches · The jiggle"></a>
+
+## Before you watch
+
+> **You will need:** [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) (the learning rate and the valley κz²) and [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) (the loss on three dots, and why it is a mean). Not sure? Take the ten-minute check in [Start where you are](../docs/start-where-you-are.md).
+
+## Chapters
+
+Chapters with a **Try it** link match a mission in the [playground](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html); the link opens that mission.
+
+<details>
+<summary>Jump to a part of the video (37 chapters)</summary>
+
+- [0:00](https://youtu.be/775cpR2pelw?t=0) Intro, then: an experiment. Take a guess
+- [0:45](https://youtu.be/775cpR2pelw?t=45) One word, and the loss explodes
+- [1:08](https://youtu.be/775cpR2pelw?t=68) Second puzzle: a chef tasting stew
+- [1:39](https://youtu.be/775cpR2pelw?t=99) Two parts today
+- [2:11](https://youtu.be/775cpR2pelw?t=131) Reminder: the steeper the valley, the smaller the safe step
+- [2:46](https://youtu.be/775cpR2pelw?t=166) Part 1: the slope of an average
+- [3:20](https://youtu.be/775cpR2pelw?t=200) The slope for one dot, piece by piece
+- [3:59](https://youtu.be/775cpR2pelw?t=239) Dot 3 by hand: 6 for W, 2 for β
+- [4:32](https://youtu.be/775cpR2pelw?t=272) Your turn: dot 1
+- [4:44](https://youtu.be/775cpR2pelw?t=284) One gradient per dot
+- [5:06](https://youtu.be/775cpR2pelw?t=306) Mean vs sum: same direction, 3× longer
+- [5:37](https://youtu.be/775cpR2pelw?t=337) One step with the mean: a calm step · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=1)
+- [6:03](https://youtu.be/775cpR2pelw?t=363) Your turn: the sum step
+- [6:23](https://youtu.be/775cpR2pelw?t=383) The sum step by hand: we flew over the valley · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=2)
+- [6:59](https://youtu.be/775cpR2pelw?t=419) Why it exploded: a valley N times as steep · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=3)
+- [7:36](https://youtu.be/775cpR2pelw?t=456) The rule: η on the sum = N × η on the mean · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=4)
+- [8:01](https://youtu.be/775cpR2pelw?t=481) A teacher and the class average
+- [8:35](https://youtu.be/775cpR2pelw?t=515) In real code, and the common mistake · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=6)
+- [8:58](https://youtu.be/775cpR2pelw?t=538) Check 1: four copies of one valley · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=5)
+- [9:25](https://youtu.be/775cpR2pelw?t=565) Check 1: the answer
+- [9:59](https://youtu.be/775cpR2pelw?t=599) Part 2: billions of terms
+- [10:25](https://youtu.be/775cpR2pelw?t=625) Stir, spoonful, step: the mini-batch
+- [10:54](https://youtu.be/775cpR2pelw?t=654) Wrong direction? Quick steps, leaning downhill
+- [11:28](https://youtu.be/775cpR2pelw?t=688) A mini-batch of one, by hand
+- [12:00](https://youtu.be/775cpR2pelw?t=720) 60 draws: the average settles on 2 · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=1)
+- [12:16](https://youtu.be/775cpR2pelw?t=736) Unbiased, and why the chef has to stir
+- [12:42](https://youtu.be/775cpR2pelw?t=762) The cost: variance, by hand · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=2)
+- [13:15](https://youtu.be/775cpR2pelw?t=795) Your turn: two dots per batch · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=3)
+- [13:37](https://youtu.be/775cpR2pelw?t=817) Nine pairs: half the variance
+- [14:16](https://youtu.be/775cpR2pelw?t=856) The typical miss shrinks slowly · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=4)
+- [14:39](https://youtu.be/775cpR2pelw?t=879) 100× the work for 10× the precision · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=5)
+- [14:59](https://youtu.be/775cpR2pelw?t=899) Check 2: your turn again · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=6)
+- [15:21](https://youtu.be/775cpR2pelw?t=921) Check 2: the answer
+- [15:53](https://youtu.be/775cpR2pelw?t=953) A surprise at the bottom: the jiggle never stops · [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#jiggle&m=2)
+- [16:31](https://youtu.be/775cpR2pelw?t=991) Recap
+- [16:58](https://youtu.be/775cpR2pelw?t=1018) Try this week
+- [17:24](https://youtu.be/775cpR2pelw?t=1044) Next: where gradient descent gets stuck
+
+</details>
+
+<sub>Timestamps follow the video's chapter list.</sub>
 
 ## What you'll learn
 
@@ -39,53 +92,6 @@ Take Episode 7's three dots and line A, and take one step of gradient descent wi
 - A mini-batch gradient is unbiased. Draw one of the W slopes 0, 0, 6 at random: you never get the full gradient, 2, but the long-run average is exactly 2. It needs random picks: the chef has to stir.
 - The cost is noise. The variance of one draw is 8; with two per batch it is 4; with eight it is 1. The variance falls like 1/batch size, but the typical miss is its square root: about 2.8, then 2, then 1. Goodfellow, Bengio and Courville: 100× more examples cut the standard error only 10×. Many quick steps beat a few perfect ones.
 - At the best line, line B, the full gradient is 0, but no single dot's slope is. A mini-batch step still moves at the bottom, and the noise "does not vanish even when we arrive at a minimum" (Goodfellow et al.), so the learning rate is lowered over time.
-
-## Chapters
-
-<details>
-<summary>Jump to a part of the video (37 chapters)</summary>
-
-- [0:00](https://youtu.be/775cpR2pelw?t=0) Intro, then: an experiment. Take a guess
-- [0:45](https://youtu.be/775cpR2pelw?t=45) One word, and the loss explodes
-- [1:08](https://youtu.be/775cpR2pelw?t=68) Second puzzle: a chef tasting stew
-- [1:39](https://youtu.be/775cpR2pelw?t=99) Two parts today
-- [2:11](https://youtu.be/775cpR2pelw?t=131) Reminder: the steeper the valley, the smaller the safe step
-- [2:46](https://youtu.be/775cpR2pelw?t=166) Part 1: the slope of an average
-- [3:20](https://youtu.be/775cpR2pelw?t=200) The slope for one dot, piece by piece
-- [3:59](https://youtu.be/775cpR2pelw?t=239) Dot 3 by hand: 6 for W, 2 for β
-- [4:32](https://youtu.be/775cpR2pelw?t=272) Your turn: dot 1
-- [4:44](https://youtu.be/775cpR2pelw?t=284) One gradient per dot
-- [5:06](https://youtu.be/775cpR2pelw?t=306) Mean vs sum: same direction, 3× longer
-- [5:37](https://youtu.be/775cpR2pelw?t=337) One step with the mean: a calm step
-- [6:03](https://youtu.be/775cpR2pelw?t=363) Your turn: the sum step
-- [6:23](https://youtu.be/775cpR2pelw?t=383) The sum step by hand: we flew over the valley
-- [6:59](https://youtu.be/775cpR2pelw?t=419) Why it exploded: a valley N times as steep
-- [7:36](https://youtu.be/775cpR2pelw?t=456) The rule: η on the sum = N × η on the mean
-- [8:01](https://youtu.be/775cpR2pelw?t=481) A teacher and the class average
-- [8:35](https://youtu.be/775cpR2pelw?t=515) In real code, and the common mistake
-- [8:58](https://youtu.be/775cpR2pelw?t=538) Check 1: four copies of one valley
-- [9:25](https://youtu.be/775cpR2pelw?t=565) Check 1: the answer
-- [9:59](https://youtu.be/775cpR2pelw?t=599) Part 2: billions of terms
-- [10:25](https://youtu.be/775cpR2pelw?t=625) Stir, spoonful, step: the mini-batch
-- [10:54](https://youtu.be/775cpR2pelw?t=654) Wrong direction? Quick steps, leaning downhill
-- [11:28](https://youtu.be/775cpR2pelw?t=688) A mini-batch of one, by hand
-- [12:00](https://youtu.be/775cpR2pelw?t=720) 60 draws: the average settles on 2
-- [12:16](https://youtu.be/775cpR2pelw?t=736) Unbiased, and why the chef has to stir
-- [12:42](https://youtu.be/775cpR2pelw?t=762) The cost: variance, by hand
-- [13:15](https://youtu.be/775cpR2pelw?t=795) Your turn: two dots per batch
-- [13:37](https://youtu.be/775cpR2pelw?t=817) Nine pairs: half the variance
-- [14:16](https://youtu.be/775cpR2pelw?t=856) The typical miss shrinks slowly
-- [14:39](https://youtu.be/775cpR2pelw?t=879) 100× the work for 10× the precision
-- [14:59](https://youtu.be/775cpR2pelw?t=899) Check 2: your turn again
-- [15:21](https://youtu.be/775cpR2pelw?t=921) Check 2: the answer
-- [15:53](https://youtu.be/775cpR2pelw?t=953) A surprise at the bottom: the jiggle never stops
-- [16:31](https://youtu.be/775cpR2pelw?t=991) Recap
-- [16:58](https://youtu.be/775cpR2pelw?t=1018) Try this week
-- [17:24](https://youtu.be/775cpR2pelw?t=1044) Next: where gradient descent gets stuck
-
-</details>
-
-<sub>Timestamps follow the video's chapter list.</sub>
 
 ## Worked by hand
 
@@ -247,13 +253,60 @@ The one mistake to avoid: reusing a learning rate without checking whether the l
 
 </details>
 
+## Common misconceptions
+
+Three wrong turns the playground catches most often, each with the right idea.
+
+1. **"The sum points a different way, so the step went uphill."** The sum looks like a new gradient. But it points the same way as the mean, just 3 times longer for 3 dots, and a longer step overshoots the valley. [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#meansum&m=3)
+2. **"100 times the work buys 100 times the precision."** The typical miss only falls by the square root: 100 times the dots buys 10 times the precision. [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#minibatch&m=5)
+3. **"Start exactly on the bottom and nothing moves."** The full gradient is 0 there. But a mini-batch step uses just one dot, whose slope is not 0, so the walker jiggles around the bottom. [Try it](https://kinvecta.github.io/how-llms-work/episodes/10/playground.html#jiggle&m=2)
+
 ## Further reading
 
-- The [research brief](research-brief.md) for this episode, with every source
-- Ruder, "An overview of gradient descent optimization algorithms", arXiv:1609.04747 (2016), §2.1 (batch gradient descent) and §2.3 (mini-batch gradient descent)
-- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), §8.1.3 (batch and minibatch algorithms) and §8.3.1 (stochastic gradient descent)
-- 3Blue1Brown, *Neural networks*, "What is backpropagation really doing?" (the section on stochastic gradient descent)
-- PyTorch documentation, `torch.nn.CrossEntropyLoss` (the default is `reduction='mean'`)
+**Start here (beginner)**
+
+- 3Blue1Brown, [Backpropagation, intuitively](https://www.3blue1brown.com/lessons/backpropagation) (*Neural networks*; the video "What is backpropagation really doing?"), the section on stochastic gradient descent.
+
+**Go deeper (intermediate)**
+
+- Goodfellow, Bengio and Courville, *Deep Learning* (MIT Press, 2016), [chapter 8](https://www.deeplearningbook.org/contents/optimization.html): §8.1.3 (batch and minibatch algorithms) and §8.3.1 (stochastic gradient descent).
+- PyTorch documentation, [`torch.nn.CrossEntropyLoss`](https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html) (version 2.15, the version the notebooks pin): the default is `reduction='mean'`.
+
+**The papers**
+
+- Ruder, ["An overview of gradient descent optimization algorithms"](https://arxiv.org/abs/1609.04747), arXiv:1609.04747 (2016), §2.1 (batch) and §2.3 (mini-batch gradient descent).
+- Bottou, Curtis and Nocedal, ["Optimization Methods for Large-Scale Machine Learning"](https://arxiv.org/abs/1606.04838), arXiv:1606.04838: a survey of stochastic gradient methods.
+
+Every source behind this episode is in the [research brief](research-brief.md).
+
+## Discuss
+
+Questions, your answers to the checks, or a mistake you think you found? Post in the [course discussions](https://github.com/Kinvecta/how-llms-work/discussions) and start the title with "Episode 10".
+
+## Corrections
+
+- Numbering: the video says momentum will come in Episode 11. It now has its own episode, [Episode 12](../Episode%2012%20-%20Momentum%2C%20by%20Hand/); Episode 11 is where gradient descent gets stuck. The [transcript](transcript/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202%20-%20transcript.txt) carries a note.
+
+Found a mistake? [Report it](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cite this episode
+
+> Espinoza, M. D. (2026). Episode 10: Gradient Descent, Part 2: Mean vs Sum, and Mini-batches. *How Large Language Models Work: From Math to Transformers*. Kinvecta. https://youtu.be/775cpR2pelw
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_ep10,
+  author = {Espinoza, Mark D.},
+  title  = {Episode 10: Gradient Descent, Part 2: Mean vs Sum, and Mini-batches},
+  series = {How Large Language Models Work: From Math to Transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/775cpR2pelw}
+}
+```
+
+</details>
 
 ---
 

@@ -1,0 +1,1644 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:08.900 --> 00:00:13.860
+Last time, we left a walker on a long,
+nearly flat stretch of ground.
+
+2
+00:00:13.900 --> 00:00:16.820
+The slope was one thousandth, everywhere.
+
+3
+00:00:16.870 --> 00:00:19.860
+Eta, the learning rate,
+was zero point one.
+
+4
+00:00:19.910 --> 00:00:25.007
+Every step moved one ten-thousandth, so a
+distance of one took ten thousand steps.
+
+5
+00:00:25.740 --> 00:00:27.700
+Today we change one thing.
+
+6
+00:00:27.740 --> 00:00:29.850
+Same slope. Same learning rate.
+
+7
+00:00:29.880 --> 00:00:31.940
+One extra line in the rule.
+
+8
+00:00:31.990 --> 00:00:34.650
+How many steps now? About five thousand?
+
+9
+00:00:34.680 --> 00:00:37.807
+About one thousand?
+About one hundred? Take a guess.
+
+10
+00:00:43.150 --> 00:00:46.820
+It takes about one thousand steps,
+a tenth of the crawl.
+
+11
+00:00:46.890 --> 00:00:49.930
+The exact count is one thousand and nine.
+
+12
+00:00:49.960 --> 00:00:51.920
+Nothing about the ground changed.
+
+13
+00:00:51.950 --> 00:00:54.580
+The extra line is memory.
+
+14
+00:00:54.610 --> 00:00:58.380
+Each step remembers the step
+before it, and keeps most of it.
+
+15
+00:00:58.410 --> 00:01:00.340
+Today we'll build that line by hand,
+
+16
+00:01:00.450 --> 00:01:04.580
+find out where the ten comes from,
+and find out where it lets us down.
+
+17
+00:01:05.590 --> 00:01:09.840
+This is How Large Language Models Work,
+from math to transformers.
+
+18
+00:01:09.870 --> 00:01:14.430
+I'm Mark, and this is episode
+twelve: momentum, by hand.
+
+19
+00:01:14.460 --> 00:01:15.600
+Three parts today.
+
+20
+00:01:15.630 --> 00:01:20.170
+Part one is the rule itself, tried on
+the flat stretch and on a simple valley.
+
+21
+00:01:20.200 --> 00:01:23.210
+Part two takes it to episode
+nine's stretched bowl.
+
+22
+00:01:23.240 --> 00:01:26.710
+Part three sends it back to last
+episode's saddle and two valleys,
+
+23
+00:01:26.740 --> 00:01:29.513
+and gets honest about
+what momentum can't do.
+
+24
+00:01:29.610 --> 00:01:30.960
+Keep a pencil nearby.
+
+25
+00:01:30.990 --> 00:01:34.388
+Every number is in the companion notebook,
+linked in the description.
+
+26
+00:01:35.440 --> 00:01:37.190
+A quick reminder of the words.
+
+27
+00:01:37.220 --> 00:01:39.410
+Loss is how wrong the model is.
+
+28
+00:01:39.440 --> 00:01:41.800
+Picture it as your height on a landscape.
+
+29
+00:01:41.830 --> 00:01:44.820
+Slope is which way is
+uphill, and how steep.
+
+30
+00:01:44.850 --> 00:01:48.000
+Eta, the learning rate,
+is how big a step we take.
+
+31
+00:01:48.030 --> 00:01:51.149
+And z is the position:
+the knob we're turning.
+
+32
+00:01:51.180 --> 00:01:54.780
+Episode six's rule: the new
+position is the old position,
+
+33
+00:01:55.160 --> 00:01:56.640
+minus eta times the slope.
+
+34
+00:01:56.670 --> 00:01:59.471
+That rule, repeated, is gradient descent.
+
+35
+00:01:59.510 --> 00:02:01.480
+Last time we called it the walker.
+
+36
+00:02:01.510 --> 00:02:05.780
+The walker stops, feels the
+slope, steps, and forgets.
+
+37
+00:02:06.790 --> 00:02:08.650
+Part one is about the rule.
+
+38
+00:02:08.680 --> 00:02:10.970
+Picture a ball rolling
+down the same ground.
+
+39
+00:02:11.000 --> 00:02:14.530
+That's the picture Sebastian Ruder
+uses in his survey of these methods.
+
+40
+00:02:14.560 --> 00:02:17.880
+A ball carries its speed from
+one moment into the next.
+
+41
+00:02:17.910 --> 00:02:20.610
+So we give our walker
+one more number to carry.
+
+42
+00:02:20.640 --> 00:02:22.770
+We call it v, for velocity.
+
+43
+00:02:22.800 --> 00:02:25.180
+Velocity is speed with a direction.
+
+44
+00:02:25.210 --> 00:02:28.030
+Think of v as the step we actually take.
+
+45
+00:02:28.060 --> 00:02:31.410
+And there's one new setting:
+gamma, another Greek letter.
+
+46
+00:02:31.440 --> 00:02:35.040
+It's a number between zero and one
+that says how much speed we keep.
+
+47
+00:02:35.070 --> 00:02:38.700
+With gamma at zero point nine,
+we keep nine tenths.
+
+48
+00:02:39.700 --> 00:02:41.890
+Here's the whole rule, in two lines.
+
+49
+00:02:41.920 --> 00:02:45.860
+First, a name. Eta times the
+slope is the walker's whole step.
+
+50
+00:02:46.240 --> 00:02:47.380
+I'll call it the push.
+
+51
+00:02:48.290 --> 00:02:53.260
+Line one: the new v is gamma
+times the old v, plus the push.
+
+52
+00:02:53.290 --> 00:02:58.240
+In words: keep part of the
+last step, then add the push.
+
+53
+00:02:58.270 --> 00:03:02.313
+Line two: the new position
+is the old position, minus v.
+
+54
+00:03:03.160 --> 00:03:07.170
+V starts at zero: before the first
+step there's nothing to keep.
+
+55
+00:03:07.200 --> 00:03:12.330
+And if gamma is zero, v is just the push,
+and we're back to episode six's rule.
+
+56
+00:03:12.360 --> 00:03:15.290
+So the walker is a ball with gamma zero.
+
+57
+00:03:15.320 --> 00:03:17.807
+And the ball's rule has a name: momentum.
+
+58
+00:03:19.690 --> 00:03:21.500
+Let's try it on the flat stretch.
+
+59
+00:03:21.530 --> 00:03:26.410
+Slope one thousandth, eta zero
+point one, gamma zero point nine.
+
+60
+00:03:26.440 --> 00:03:29.911
+The push is eta times the slope:
+one ten-thousandth.
+
+61
+00:03:30.440 --> 00:03:34.330
+I'll count in ten-thousandths, the way
+you'd count cents instead of dollars.
+
+62
+00:03:34.360 --> 00:03:35.687
+So the push is one.
+
+63
+00:03:36.410 --> 00:03:41.140
+Step one. Old v is zero,
+and nine tenths of zero is zero.
+
+64
+00:03:41.170 --> 00:03:43.810
+Add the push: v is one.
+
+65
+00:03:43.840 --> 00:03:47.500
+Step two. Nine tenths of
+one is zero point nine.
+
+66
+00:03:47.530 --> 00:03:50.670
+Add the push: v is one point nine.
+
+67
+00:03:50.700 --> 00:03:55.260
+Step three. Nine tenths of one
+point nine is one point seven one.
+
+68
+00:03:55.290 --> 00:03:58.610
+Add the push: v is two point seven one.
+
+69
+00:03:58.640 --> 00:04:01.740
+Nearly three times the walker's step.
+
+70
+00:04:02.720 --> 00:04:07.160
+The steps went one, then one point nine,
+then two point seven one.
+
+71
+00:04:07.190 --> 00:04:09.360
+First v gained zero point nine.
+
+72
+00:04:09.390 --> 00:04:11.770
+Then it gained zero point eight one.
+
+73
+00:04:11.800 --> 00:04:14.970
+The steps are growing,
+but the gains are shrinking.
+
+74
+00:04:15.000 --> 00:04:18.170
+Does v keep growing forever,
+or does it level off?
+
+75
+00:04:18.200 --> 00:04:20.030
+And if it levels off, where?
+
+76
+00:04:20.060 --> 00:04:22.570
+At twice the walker's step? Ten times?
+
+77
+00:04:22.600 --> 00:04:25.460
+A hundred times? Take a guess.
+
+78
+00:04:30.210 --> 00:04:33.480
+It levels off at ten
+times the walker's step.
+
+79
+00:04:33.510 --> 00:04:35.880
+Every step does two things to v.
+
+80
+00:04:35.910 --> 00:04:39.450
+It throws away one tenth,
+because we only keep nine tenths.
+
+81
+00:04:39.480 --> 00:04:42.100
+And it adds the push, which is one.
+
+82
+00:04:42.130 --> 00:04:47.630
+While v is small, a tenth of it is less
+than one, so v gains more than it loses.
+
+83
+00:04:47.660 --> 00:04:52.290
+It stops growing when the two balance:
+when a tenth of v equals the push.
+
+84
+00:04:52.320 --> 00:04:55.930
+A tenth of v is one, so v is ten.
+
+85
+00:04:55.960 --> 00:05:00.180
+Check: nine tenths of ten
+is nine, plus one is ten.
+
+86
+00:05:00.210 --> 00:05:03.110
+It creeps toward ten and never passes it.
+
+87
+00:05:03.140 --> 00:05:06.618
+And ten ten-thousandths is one thousandth.
+
+88
+00:05:07.580 --> 00:05:11.530
+So the top speed is the push,
+divided by one minus gamma.
+
+89
+00:05:11.560 --> 00:05:14.020
+One minus zero point nine is one tenth,
+
+90
+00:05:14.050 --> 00:05:17.160
+and dividing by a tenth
+is multiplying by ten.
+
+91
+00:05:17.190 --> 00:05:18.530
+That's the cold open.
+
+92
+00:05:18.560 --> 00:05:22.860
+At one thousandth per step,
+a distance of one takes a thousand steps,
+
+93
+00:05:22.890 --> 00:05:25.370
+plus nine more to make
+up for the slow start.
+
+94
+00:05:25.400 --> 00:05:28.900
+With gamma zero point five,
+we throw away half each step,
+
+95
+00:05:28.930 --> 00:05:31.690
+so the top speed is only
+twice the walker's step.
+
+96
+00:05:31.720 --> 00:05:36.834
+Ruder's survey says gamma "is usually set
+to zero point nine or a similar value."
+
+97
+00:05:37.780 --> 00:05:40.280
+Now a valley instead of a flat stretch.
+
+98
+00:05:40.310 --> 00:05:45.260
+The loss is z squared, so the slope
+is two z, and the bottom is at zero.
+
+99
+00:05:45.290 --> 00:05:46.780
+Eta is one quarter.
+
+100
+00:05:46.810 --> 00:05:48.740
+We start at z equals one.
+
+101
+00:05:48.770 --> 00:05:53.750
+The walker halves its distance every step:
+one half, one quarter, one eighth.
+
+102
+00:05:53.780 --> 00:05:55.650
+It never crosses the bottom.
+
+103
+00:05:55.680 --> 00:05:58.150
+Now roll the ball, with gamma one half.
+
+104
+00:05:58.180 --> 00:06:02.210
+Will the ball cross the bottom?
+And if it does, how far past does it go?
+
+105
+00:06:02.240 --> 00:06:03.354
+Take a guess.
+
+106
+00:06:07.320 --> 00:06:11.480
+Yes, the ball crosses the bottom,
+and it coasts to minus one quarter.
+
+107
+00:06:11.510 --> 00:06:15.578
+Here the push is a quarter
+of two z: half of z.
+
+108
+00:06:16.080 --> 00:06:18.260
+Step one. Nothing to keep.
+
+109
+00:06:18.290 --> 00:06:21.110
+The push is half of one: one half.
+
+110
+00:06:21.140 --> 00:06:24.498
+V is one half, and z drops to one half.
+
+111
+00:06:24.630 --> 00:06:28.240
+Step two. Keep half of v: one quarter.
+
+112
+00:06:28.270 --> 00:06:31.330
+The push is half of one half: one quarter.
+
+113
+00:06:31.360 --> 00:06:35.125
+V is one half again, and z lands on zero.
+
+114
+00:06:35.640 --> 00:06:39.210
+Step three. Keep half of v: one quarter.
+
+115
+00:06:39.240 --> 00:06:42.980
+At the bottom the slope is zero,
+so the push is zero.
+
+116
+00:06:43.010 --> 00:06:47.098
+V is one quarter,
+and z goes to minus one quarter.
+
+117
+00:06:48.020 --> 00:06:50.540
+At the bottom,
+the walker would have stopped.
+
+118
+00:06:50.570 --> 00:06:54.230
+The ball still had speed,
+so it rolled up the far side.
+
+119
+00:06:54.260 --> 00:06:56.670
+Step four. Keep one eighth.
+
+120
+00:06:56.700 --> 00:07:00.450
+The push is half of minus one
+quarter: minus one eighth.
+
+121
+00:07:00.480 --> 00:07:04.870
+They cancel. V is zero, and the
+ball hangs at minus one quarter.
+
+122
+00:07:04.900 --> 00:07:08.160
+Then it rolls back:
+z goes to minus one eighth,
+
+123
+00:07:08.190 --> 00:07:11.330
+to zero again, and out
+to plus one sixteenth.
+
+124
+00:07:11.360 --> 00:07:14.890
+The swings go one, a quarter, a sixteenth.
+
+125
+00:07:14.920 --> 00:07:16.340
+But look at the trade.
+
+126
+00:07:16.370 --> 00:07:20.680
+To stay within one hundredth of the
+bottom, the walker needs seven steps.
+
+127
+00:07:20.710 --> 00:07:22.640
+The ball needs thirteen.
+
+128
+00:07:22.670 --> 00:07:27.000
+In this valley, the ball
+arrives first and settles last.
+
+129
+00:07:27.880 --> 00:07:32.460
+Which brings us to an easy mistake:
+thinking more momentum is always better.
+
+130
+00:07:32.490 --> 00:07:35.390
+Try gamma zero point
+nine in this same valley.
+
+131
+00:07:35.420 --> 00:07:38.720
+Z goes to one half,
+then minus zero point two,
+
+132
+00:07:38.750 --> 00:07:42.890
+then minus zero point seven three,
+then minus zero point eight four.
+
+133
+00:07:42.920 --> 00:07:44.360
+It started at one,
+
+134
+00:07:44.390 --> 00:07:48.520
+and four steps later it's nearly
+as far away, on the other side.
+
+135
+00:07:48.550 --> 00:07:51.060
+The flat stretch wanted a lot of memory.
+
+136
+00:07:51.090 --> 00:07:53.000
+This valley wanted very little.
+
+137
+00:07:53.030 --> 00:07:55.666
+The right gamma depends on the ground.
+
+138
+00:07:56.560 --> 00:07:59.370
+Quick check on part one.
+A new flat stretch.
+
+139
+00:07:59.400 --> 00:08:02.000
+The slope is two thousandths, everywhere.
+
+140
+00:08:02.030 --> 00:08:05.360
+Eta is zero point one,
+and gamma is one half.
+
+141
+00:08:05.390 --> 00:08:08.390
+One: what's the walker's step, the push?
+
+142
+00:08:08.420 --> 00:08:11.778
+Two: what are the ball's
+first three velocities?
+
+143
+00:08:12.270 --> 00:08:14.350
+Three: where does the velocity level off?
+
+144
+00:08:14.380 --> 00:08:15.760
+The questions are on screen.
+
+145
+00:08:15.790 --> 00:08:18.018
+Pause here and try them.
+
+146
+00:08:22.540 --> 00:08:26.730
+The push is two ten-thousandths,
+and the velocity levels off at twice that.
+
+147
+00:08:26.760 --> 00:08:28.420
+Count in ten-thousandths again.
+
+148
+00:08:28.450 --> 00:08:33.720
+Zero point one times two thousandths is
+two ten-thousandths, so the push is two.
+
+149
+00:08:33.750 --> 00:08:36.930
+Step one: nothing to keep, so v is two.
+
+150
+00:08:36.960 --> 00:08:40.920
+Step two: half of two is one,
+plus two is three.
+
+151
+00:08:40.950 --> 00:08:45.730
+Step three: half of three is one and
+a half, plus two is three and a half.
+
+152
+00:08:45.760 --> 00:08:49.040
+The top speed: half of
+v must equal the push.
+
+153
+00:08:49.070 --> 00:08:51.830
+Half of v is two, so v is four.
+
+154
+00:08:51.860 --> 00:08:54.698
+If that clicked, it's a
+good moment to subscribe,
+
+155
+00:08:54.990 --> 00:08:56.578
+or follow wherever you're watching.
+
+156
+00:08:58.270 --> 00:09:01.670
+Part two is about episode
+nine's stretched bowl.
+
+157
+00:09:01.700 --> 00:09:04.590
+Two knobs, z one and z two.
+
+158
+00:09:04.620 --> 00:09:08.550
+The loss is z one squared,
+plus fifty z two squared.
+
+159
+00:09:08.580 --> 00:09:13.670
+Gentle in the z one direction, steep
+in the z two direction, fifty to one.
+
+160
+00:09:13.700 --> 00:09:17.460
+The walker's trouble was that one
+eta has to serve both directions.
+
+161
+00:09:17.490 --> 00:09:21.080
+Small enough for the steep one
+means a crawl in the gentle one.
+
+162
+00:09:21.110 --> 00:09:22.250
+Remember the factor,
+
+163
+00:09:22.280 --> 00:09:25.510
+the number each step multiplies
+your distance from the bottom by?
+
+164
+00:09:25.540 --> 00:09:28.880
+The walker's best factor
+was zero point nine six one.
+
+165
+00:09:28.910 --> 00:09:31.289
+That meant a hundred and
+sixteen steps to bring
+
+166
+00:09:31.329 --> 00:09:34.018
+both knobs within one
+hundredth of the bottom.
+
+167
+00:09:34.980 --> 00:09:39.310
+Now roll the ball, with gamma one
+half and eta zero point zero two.
+
+168
+00:09:39.340 --> 00:09:42.340
+Both knobs start at one,
+each with its own v.
+
+169
+00:09:42.370 --> 00:09:43.710
+The steep knob first.
+
+170
+00:09:43.740 --> 00:09:47.120
+The slope of fifty z two
+squared is a hundred z two,
+
+171
+00:09:47.150 --> 00:09:49.540
+and eta times that is twice z two.
+
+172
+00:09:49.570 --> 00:09:51.680
+That's the push. Step one.
+
+173
+00:09:51.710 --> 00:09:56.000
+Nothing to keep. The push is
+two times one, so v is two.
+
+174
+00:09:56.030 --> 00:10:00.300
+One minus two: z two lands
+at minus one. Step two.
+
+175
+00:10:00.330 --> 00:10:02.260
+Keep half of two: one.
+
+176
+00:10:02.290 --> 00:10:05.809
+The push is two times
+minus one: minus two.
+
+177
+00:10:05.969 --> 00:10:07.660
+Together, v is minus one.
+
+178
+00:10:07.690 --> 00:10:13.257
+Subtract v, and a negative adds:
+minus one, plus one is zero.
+
+179
+00:10:14.170 --> 00:10:16.980
+Step three is yours. V is minus one.
+
+180
+00:10:17.010 --> 00:10:18.580
+Z two is zero.
+
+181
+00:10:18.610 --> 00:10:23.630
+The rule: keep half of v, then add
+the push, and the push is twice z two.
+
+182
+00:10:23.660 --> 00:10:26.160
+Then subtract the new v from z two.
+
+183
+00:10:26.190 --> 00:10:29.537
+What's the new v, and where
+does z two land? Try it.
+
+184
+00:10:33.520 --> 00:10:37.830
+The new v is minus one half,
+and z two lands on plus one half.
+
+185
+00:10:37.860 --> 00:10:40.340
+Half of minus one is minus one half.
+
+186
+00:10:40.370 --> 00:10:43.020
+The push is two times zero: nothing.
+
+187
+00:10:43.050 --> 00:10:45.929
+Subtract minus a half
+from zero: plus a half.
+
+188
+00:10:46.020 --> 00:10:49.750
+Then z two goes to minus a
+quarter, minus an eighth,
+
+189
+00:10:49.780 --> 00:10:52.260
+then about plus zero point one nine.
+
+190
+00:10:52.290 --> 00:10:53.790
+The swings shrink.
+
+191
+00:10:53.820 --> 00:10:57.490
+Each time the push flips direction,
+the kept half works against it.
+
+192
+00:10:57.520 --> 00:10:59.540
+Compare the walker at this same eta.
+
+193
+00:10:59.570 --> 00:11:02.530
+Its whole step is the push: twice z two.
+
+194
+00:11:02.560 --> 00:11:06.110
+Z two, minus twice z two, is minus z two.
+
+195
+00:11:06.140 --> 00:11:09.200
+One, minus one, one, minus one.
+
+196
+00:11:09.230 --> 00:11:11.636
+That's episode nine's bounce, forever.
+
+197
+00:11:13.450 --> 00:11:15.830
+Now the gentle knob
+gets the same treatment.
+
+198
+00:11:15.860 --> 00:11:18.750
+The slope of z one squared is two z one.
+
+199
+00:11:18.780 --> 00:11:21.460
+Eta times that is four
+hundredths of z one.
+
+200
+00:11:21.490 --> 00:11:23.996
+That's the push,
+and I'll count v in hundredths.
+
+201
+00:11:24.540 --> 00:11:26.490
+Step one. Nothing to keep.
+
+202
+00:11:26.520 --> 00:11:31.640
+The push is four, so v is four,
+and z one drops to zero point nine six.
+
+203
+00:11:31.670 --> 00:11:34.600
+Step two. Keep half of four: two.
+
+204
+00:11:34.630 --> 00:11:38.660
+The push is four times zero point
+nine six: three point eight four.
+
+205
+00:11:38.690 --> 00:11:40.650
+Together, five point eight four.
+
+206
+00:11:40.680 --> 00:11:43.000
+Step three gives about six and a half.
+
+207
+00:11:43.030 --> 00:11:45.620
+Here the push keeps pointing the same way,
+
+208
+00:11:45.650 --> 00:11:48.182
+so the speed builds,
+like the flat stretch.
+
+209
+00:11:49.770 --> 00:11:52.900
+So in the steep direction,
+the swinging dies down.
+
+210
+00:11:52.930 --> 00:11:55.590
+In the gentle direction,
+the speed builds up.
+
+211
+00:11:55.620 --> 00:11:58.030
+The walker's best case
+was a hundred and sixteen
+
+212
+00:11:58.060 --> 00:12:00.630
+steps to bring both knobs
+within one hundredth.
+
+213
+00:12:00.660 --> 00:12:02.200
+How many does this ball need?
+
+214
+00:12:02.230 --> 00:12:04.110
+About a hundred? About fifty?
+
+215
+00:12:04.140 --> 00:12:06.489
+About ten? Take a guess.
+
+216
+00:12:10.360 --> 00:12:14.540
+The ball needs fifty-one steps,
+less than half of the walker's best.
+
+217
+00:12:14.570 --> 00:12:16.490
+That count is the notebook's.
+
+218
+00:12:16.520 --> 00:12:19.480
+Ruder's survey puts both
+knobs in one sentence.
+
+219
+00:12:19.510 --> 00:12:23.850
+He uses the short name SGD,
+for stochastic gradient descent,
+
+220
+00:12:23.880 --> 00:12:26.040
+the mini-batch descent from episode ten.
+
+221
+00:12:26.070 --> 00:12:27.540
+Momentum, he writes,
+
+222
+00:12:27.570 --> 00:12:32.190
+"helps accelerate SGD in the relevant
+direction and dampens oscillations."
+
+223
+00:12:32.220 --> 00:12:35.260
+Dampens oscillations
+means calms the swinging.
+
+224
+00:12:35.290 --> 00:12:36.760
+Two honest notes.
+
+225
+00:12:36.790 --> 00:12:38.660
+I compared with the walker's best case,
+
+226
+00:12:38.690 --> 00:12:41.700
+because at our eta the
+walker never settles.
+
+227
+00:12:41.730 --> 00:12:44.100
+And gamma zero point nine,
+the common choice,
+
+228
+00:12:44.130 --> 00:12:47.950
+does worse than one half on this bowl:
+about ninety steps to settle.
+
+229
+00:12:47.980 --> 00:12:51.529
+We'll check parts two and three
+together, after the two valleys.
+
+230
+00:12:52.440 --> 00:12:55.380
+Part three goes back to
+last episode's two puzzles.
+
+231
+00:12:55.410 --> 00:12:56.880
+First, the saddle.
+
+232
+00:12:56.910 --> 00:12:59.980
+The loss is z one squared,
+minus z two squared:
+
+233
+00:13:00.010 --> 00:13:02.480
+a valley in one direction,
+a hill in the other.
+
+234
+00:13:02.510 --> 00:13:03.990
+Eta is one quarter.
+
+235
+00:13:04.020 --> 00:13:07.510
+We started with z two at one
+thousandth, almost on the ridge.
+
+236
+00:13:07.540 --> 00:13:10.800
+The walker multiplied z two
+by one and a half each step.
+
+237
+00:13:10.830 --> 00:13:13.790
+It took eighteen steps
+for z two to pass one.
+
+238
+00:13:13.820 --> 00:13:16.170
+Now the ball, with gamma zero point nine.
+
+239
+00:13:16.200 --> 00:13:18.390
+How many steps this time? About fifteen?
+
+240
+00:13:18.420 --> 00:13:20.529
+About ten? About two?
+
+241
+00:13:20.770 --> 00:13:21.809
+Take a guess.
+
+242
+00:13:26.440 --> 00:13:30.430
+The ball needs eleven steps,
+where the walker needed eighteen.
+
+243
+00:13:30.460 --> 00:13:33.890
+Count z two in thousandths,
+so it starts at one.
+
+244
+00:13:33.920 --> 00:13:39.040
+The slope is minus two z two, and a
+quarter of that is minus half of z two.
+
+245
+00:13:39.070 --> 00:13:41.390
+That's the push. Step one.
+
+246
+00:13:41.420 --> 00:13:45.110
+Nothing to keep, so v is
+the push: minus a half.
+
+247
+00:13:45.140 --> 00:13:47.260
+Line two says subtract v.
+
+248
+00:13:47.290 --> 00:13:51.890
+Subtracting a negative adds,
+so z two goes from one to one and a half.
+
+249
+00:13:51.920 --> 00:13:54.884
+So far, that's exactly the walker's step.
+
+250
+00:13:55.780 --> 00:13:58.890
+Step two is where the ball
+pulls ahead of the walker.
+
+251
+00:13:58.920 --> 00:14:03.180
+Keep nine tenths of minus a half:
+minus zero point four five.
+
+252
+00:14:03.210 --> 00:14:07.560
+The push is minus half of one and a half:
+minus zero point seven five.
+
+253
+00:14:07.590 --> 00:14:10.350
+Together, v is minus one point two.
+
+254
+00:14:10.380 --> 00:14:14.280
+Subtract it, and z two goes from
+one and a half to two point seven.
+
+255
+00:14:14.310 --> 00:14:16.200
+The walker had two and a quarter.
+
+256
+00:14:16.230 --> 00:14:20.640
+On a hill the push grows every step,
+and the ball keeps most of each one.
+
+257
+00:14:20.670 --> 00:14:21.940
+One fair warning:
+
+258
+00:14:21.970 --> 00:14:25.890
+gamma zero point nine makes the valley
+direction swing, as we just saw.
+
+259
+00:14:25.920 --> 00:14:28.372
+Here we're only watching z two.
+
+260
+00:14:29.310 --> 00:14:33.090
+But start exactly on the ridge,
+with z two at zero.
+
+261
+00:14:33.120 --> 00:14:35.690
+The slope is zero, so the push is zero.
+
+262
+00:14:35.720 --> 00:14:39.300
+V starts at zero,
+and nine tenths of zero is zero.
+
+263
+00:14:39.330 --> 00:14:42.730
+Zero slope, zero velocity,
+nothing to keep.
+
+264
+00:14:42.760 --> 00:14:45.400
+Z two stays at zero forever.
+
+265
+00:14:45.430 --> 00:14:48.150
+Momentum makes a small nudge grow faster.
+
+266
+00:14:48.180 --> 00:14:50.010
+It can't make a nudge out of nothing.
+
+267
+00:14:50.040 --> 00:14:52.652
+That still takes the
+noise from episode ten.
+
+268
+00:14:53.540 --> 00:14:55.100
+Now the two valleys.
+
+269
+00:14:55.130 --> 00:14:59.520
+The slope is twelve z,
+times z minus one, times z plus two.
+
+270
+00:14:59.550 --> 00:15:02.740
+A deep valley sits at minus two,
+with loss zero.
+
+271
+00:15:02.770 --> 00:15:05.970
+A shallow valley sits at one,
+with loss twenty-seven.
+
+272
+00:15:06.000 --> 00:15:10.010
+Between them is a hilltop at zero,
+with loss thirty-two.
+
+273
+00:15:10.040 --> 00:15:11.724
+Eta is one hundredth.
+
+274
+00:15:12.620 --> 00:15:17.180
+From z equals two, the walker took
+one big step to one point zero four,
+
+275
+00:15:17.210 --> 00:15:19.190
+and settled in the shallow valley.
+
+276
+00:15:19.220 --> 00:15:22.870
+Now roll the ball from the same spot,
+with gamma zero point eight.
+
+277
+00:15:22.900 --> 00:15:26.151
+Does it stay in the shallow valley,
+or does it cross the hilltop?
+
+278
+00:15:31.090 --> 00:15:34.660
+The ball crosses the hilltop
+and ends in the deep valley.
+
+279
+00:15:34.690 --> 00:15:38.660
+Step one is the walker's step:
+v is zero point nine six,
+
+280
+00:15:38.690 --> 00:15:40.951
+and z lands at one point zero four.
+
+281
+00:15:41.520 --> 00:15:43.500
+Step two is where they part.
+
+282
+00:15:43.530 --> 00:15:48.060
+Keep eight tenths of zero point nine six:
+about zero point seven seven.
+
+283
+00:15:48.090 --> 00:15:50.220
+The slope here is about one and a half,
+
+284
+00:15:50.250 --> 00:15:53.540
+so the push is about
+zero point zero one five.
+
+285
+00:15:53.570 --> 00:15:56.284
+Together, about zero point seven eight.
+
+286
+00:15:56.700 --> 00:15:58.630
+Almost all of that is memory.
+
+287
+00:15:58.660 --> 00:16:04.290
+Z goes to zero point two six, then to
+minus zero point three two: over the top.
+
+288
+00:16:04.320 --> 00:16:06.444
+It settles at minus two.
+
+289
+00:16:06.730 --> 00:16:08.124
+Loss zero.
+
+290
+00:16:08.970 --> 00:16:11.580
+That looks like a fix. Let's test it.
+
+291
+00:16:11.610 --> 00:16:15.040
+Same curve, same ball,
+gamma zero point eight.
+
+292
+00:16:15.070 --> 00:16:19.840
+This time start at z equals minus
+three, on the deep valley's side.
+
+293
+00:16:19.870 --> 00:16:23.580
+From there the walker ends in
+the deep valley, at loss zero.
+
+294
+00:16:23.610 --> 00:16:25.370
+So where does the ball end?
+
+295
+00:16:25.400 --> 00:16:27.204
+Take a guess.
+
+296
+00:16:31.020 --> 00:16:35.070
+The ball rolls out of the deep
+valley and ends in the shallow one.
+
+297
+00:16:35.100 --> 00:16:38.810
+Step one is the walker's step,
+and last episode's homework:
+
+298
+00:16:38.840 --> 00:16:42.780
+it lands at minus one point five six,
+past the valley floor.
+
+299
+00:16:42.810 --> 00:16:44.590
+The walker turns back.
+
+300
+00:16:44.620 --> 00:16:47.700
+The ball keeps eight tenths
+of a one point four four step,
+
+301
+00:16:47.730 --> 00:16:50.290
+and the push back is about zero point two.
+
+302
+00:16:50.320 --> 00:16:54.670
+Onward: minus zero point six two,
+minus zero point zero three,
+
+303
+00:16:54.700 --> 00:16:58.020
+then over the hilltop to
+plus zero point four three.
+
+304
+00:16:58.050 --> 00:16:59.530
+It settles at one.
+
+305
+00:16:59.560 --> 00:17:01.200
+Loss twenty-seven.
+
+306
+00:17:01.230 --> 00:17:04.740
+From the good side,
+momentum made things worse.
+
+307
+00:17:04.770 --> 00:17:09.372
+Does being carried over a hilltop
+lead to the right valley? Sometimes.
+
+308
+00:17:10.210 --> 00:17:11.990
+Check on parts two and three.
+
+309
+00:17:12.020 --> 00:17:16.530
+Three statements. For each one,
+decide true or false, and give a reason.
+
+310
+00:17:16.560 --> 00:17:19.990
+One: momentum always
+finds the deeper valley.
+
+311
+00:17:20.020 --> 00:17:23.884
+Two: momentum gets a
+point off an exact ridge.
+
+312
+00:17:24.400 --> 00:17:26.960
+Three: a bigger gamma is always faster.
+
+313
+00:17:26.990 --> 00:17:30.164
+They're on screen. Pause here and decide.
+
+314
+00:17:34.090 --> 00:17:36.844
+All three of those statements are false.
+
+315
+00:17:37.290 --> 00:17:38.340
+One: from minus three,
+
+316
+00:17:38.370 --> 00:17:41.950
+the ball rolled out of the deep
+valley and ended at twenty-seven.
+
+317
+00:17:41.980 --> 00:17:47.780
+Two: on the exact ridge the slope is
+zero and v is zero, so z two never moves.
+
+318
+00:17:47.810 --> 00:17:52.360
+Three: on the stretched bowl,
+gamma one half took fifty-one steps,
+
+319
+00:17:52.390 --> 00:17:55.804
+and gamma zero point nine
+took about ninety to settle.
+
+320
+00:17:57.380 --> 00:18:00.800
+So here's the plain list
+of what momentum can't do.
+
+321
+00:18:00.830 --> 00:18:04.290
+It can't leave an exact ridge,
+because it has nothing to keep.
+
+322
+00:18:04.320 --> 00:18:06.170
+It can't pick the better valley.
+
+323
+00:18:06.200 --> 00:18:10.290
+Sometimes it carries you past a level
+place, and where you land is luck.
+
+324
+00:18:10.320 --> 00:18:14.280
+And too much gamma bounces:
+more memory, more overshoot.
+
+325
+00:18:14.310 --> 00:18:17.210
+And the right gamma depends
+on ground we can't see.
+
+326
+00:18:17.240 --> 00:18:19.140
+Remember the hikers in the fog.
+
+327
+00:18:19.170 --> 00:18:21.180
+What it does do is real.
+
+328
+00:18:21.210 --> 00:18:25.879
+It speeds up long, gentle slopes,
+and it calms a steep back-and-forth.
+
+329
+00:18:26.780 --> 00:18:30.070
+Let's put it together.
+The ball keeps a velocity, v.
+
+330
+00:18:30.100 --> 00:18:35.660
+Each step: keep gamma times the old v,
+add eta times the slope, then move by v.
+
+331
+00:18:35.690 --> 00:18:37.720
+With gamma zero, it's the walker.
+
+332
+00:18:37.750 --> 00:18:41.480
+On the flat stretch, the speed builds
+to ten times the walker's step:
+
+333
+00:18:41.510 --> 00:18:44.370
+one thousand and nine steps,
+not ten thousand.
+
+334
+00:18:44.400 --> 00:18:47.810
+On the stretched bowl, fifty-one
+against a hundred and sixteen.
+
+335
+00:18:47.840 --> 00:18:50.490
+On the saddle, eleven against eighteen.
+
+336
+00:18:50.520 --> 00:18:52.200
+And it cuts both ways.
+
+337
+00:18:52.230 --> 00:18:55.591
+It rolled into the deep valley,
+and from the other side, right out of
+
+338
+00:18:57.030 --> 00:18:58.480
+it. Here's what to try this week.
+
+339
+00:18:58.510 --> 00:19:02.480
+One: in the notebook, run the flat
+stretch with gamma zero point five,
+
+340
+00:19:02.510 --> 00:19:07.460
+then zero point nine, then zero point nine
+nine, and predict each top speed first.
+
+341
+00:19:07.490 --> 00:19:12.010
+Two: on the stretched bowl, try gamma
+zero point seven and count the steps.
+
+342
+00:19:12.040 --> 00:19:13.430
+Three: by hand,
+
+343
+00:19:13.460 --> 00:19:14.940
+take the ball's first three steps in the
+
+344
+00:19:14.970 --> 00:19:17.841
+valley z squared with
+gamma zero point nine,
+
+345
+00:19:17.871 --> 00:19:19.390
+and check them against today's.
+
+346
+00:19:19.420 --> 00:19:24.118
+The one mistake to avoid: turning
+gamma up because more sounds faster.
+
+347
+00:19:25.000 --> 00:19:27.890
+One pointer before we go,
+to a method called Adam.
+
+348
+00:19:27.920 --> 00:19:29.970
+Ruder's survey says Adam "computes
+
+349
+00:19:30.000 --> 00:19:32.578
+adaptive learning rates
+for each parameter."
+
+350
+00:19:33.120 --> 00:19:34.550
+Parameter is the formal word for a knob.
+
+351
+00:19:34.580 --> 00:19:37.340
+In plain words: each knob
+gets its own step size,
+
+352
+00:19:37.370 --> 00:19:39.260
+and it adjusts as training goes.
+
+353
+00:19:39.290 --> 00:19:43.240
+Adam also keeps a running memory of
+past slopes, much like today's v.
+
+354
+00:19:43.270 --> 00:19:44.920
+That comes later in the series.
+
+355
+00:19:44.950 --> 00:19:48.150
+Next time, episode thirteen:
+generalization.
+
+356
+00:19:48.180 --> 00:19:51.740
+Why a low training loss,
+on its own, proves very little.
+
+357
+00:19:51.770 --> 00:19:55.080
+So tell me in the comments:
+in the cold open, what was your guess?
+
+358
+00:19:55.110 --> 00:19:57.650
+Five thousand, one thousand,
+or one hundred?
+
+359
+00:19:57.680 --> 00:19:59.860
+The notebook and sources
+are in the description.
+
+360
+00:19:59.890 --> 00:20:03.831
+Subscribe or follow so you don't miss
+episode thirteen, and I'll see you there.

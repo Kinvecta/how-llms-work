@@ -11,7 +11,7 @@ The gradient collects the slope for every number the model can turn into one arr
 - Partial derivative ∂f/∂z₁: how f changes when only z₁ moves, with everything else frozen.
 - Gradient ∇f: the vector of all the partial derivatives.
 - Slope in a unit direction a: ∇f · a = ‖∇f‖ cos φ, largest when a points along ∇f.
-- Gradient step: z → z − η∇f.
+- Gradient step: z ← z − η∇f.
 
 ## The worked example
 

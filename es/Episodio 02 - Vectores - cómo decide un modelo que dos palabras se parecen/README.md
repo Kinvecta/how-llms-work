@@ -1,6 +1,6 @@
 # Episodio 2 · Vectores: cómo decide un modelo que dos palabras se parecen
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/-x8oTuH07MQ) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2002%20-%20transcripcion.txt)
+[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/-x8oTuH07MQ) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2002%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/-x8oTuH07MQ](https://youtu.be/-x8oTuH07MQ) · [Versión en inglés de este episodio](https://youtu.be/onxRHQlY-TI) · [Página del episodio en inglés](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/)
 
@@ -12,25 +12,29 @@ Tres palabras: gato, tapete, cansado. ¿Cuáles dos se parecen más? Tú puedes 
 
 > **Equivalencias con el notebook.** El notebook está en inglés y usa las palabras de juguete originales: *cat* = gato, *mat* = tapete, *tired* = cansado. Los números son exactamente los mismos.
 
+## Antes de ver el video
+
+> **Necesitas:** el [episodio 1](../Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) (qué entrega un modelo en cada paso) y aritmética de la escuela: cuadrados y raíces cuadradas. ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html) (en inglés); el enlace abre esa misión.
 
 - [0:00 Intro, y luego: gato, tapete, cansado](https://youtu.be/-x8oTuH07MQ?t=0)
 - [0:47 Cuatro partes](https://youtu.be/-x8oTuH07MQ?t=47)
 - [1:26 Un vector: una lista, un punto, una flecha](https://youtu.be/-x8oTuH07MQ?t=86)
 - [2:20 Una advertencia honesta: los vectores reales son largos](https://youtu.be/-x8oTuH07MQ?t=140)
-- [3:07 El producto punto, a mano](https://youtu.be/-x8oTuH07MQ?t=187)
-- [3:55 Qué significa el número: largo × largo × cos φ](https://youtu.be/-x8oTuH07MQ?t=235)
-- [4:38 Sombras al mediodía: la prueba del sol](https://youtu.be/-x8oTuH07MQ?t=278)
-- [5:20 La norma](https://youtu.be/-x8oTuH07MQ?t=320)
-- [5:55 Similitud coseno](https://youtu.be/-x8oTuH07MQ?t=355)
-- [6:48 La prueba de escala](https://youtu.be/-x8oTuH07MQ?t=408)
+- [3:07 El producto punto, a mano](https://youtu.be/-x8oTuH07MQ?t=187) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=2)
+- [3:55 Qué significa el número: largo × largo × cos φ](https://youtu.be/-x8oTuH07MQ?t=235) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=6)
+- [4:38 Sombras al mediodía: la prueba del sol](https://youtu.be/-x8oTuH07MQ?t=278) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=3)
+- [5:20 La norma](https://youtu.be/-x8oTuH07MQ?t=320) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=1)
+- [5:55 Similitud coseno](https://youtu.be/-x8oTuH07MQ?t=355) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=1)
+- [6:48 La prueba de escala](https://youtu.be/-x8oTuH07MQ?t=408) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=3)
 - [7:50 Lo que dice el laboratorio](https://youtu.be/-x8oTuH07MQ?t=470)
 - [8:39 Contextos parecidos, vectores parecidos (Harris, 1954)](https://youtu.be/-x8oTuH07MQ?t=519)
 - [9:33 rey − hombre + mujer ≈ reina](https://youtu.be/-x8oTuH07MQ?t=573)
 - [10:19 La letra chiquita](https://youtu.be/-x8oTuH07MQ?t=619)
-- [11:06 Mito: palabras al azar, dimensiones rebeldes](https://youtu.be/-x8oTuH07MQ?t=666)
+- [11:06 Mito: palabras al azar, dimensiones rebeldes](https://youtu.be/-x8oTuH07MQ?t=666) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
 - [12:08 Resumen](https://youtu.be/-x8oTuH07MQ?t=728)
 - [12:53 Una pregunta, y la respuesta](https://youtu.be/-x8oTuH07MQ?t=773)
 - [13:49 Prueba esta semana](https://youtu.be/-x8oTuH07MQ?t=829)
@@ -42,7 +46,7 @@ Cada tiempo te lleva a ese momento del video en español.
 - El producto punto, a · b = Σᵢ aᵢbᵢ, y su lectura geométrica a · b = ‖a‖ ‖b‖ cos φ
 - La norma, ‖a‖ = √(a · a)
 - La similitud coseno, cos φ = a · b / (‖a‖ ‖b‖), y la prueba de escala que muestra por qué dividimos
-- De dónde salen los vectores aprendidos: la hipótesis distribucional (Harris, 1954)
+- De dónde salen los vectores aprendidos: la hipótesis distribucional (propuesta por Harris, 1954; con esta formulación en Turney y Pantel, 2010)
 - rey − hombre + mujer ≈ reina (Mikolov, Yih y Zweig, 2013), y dos críticas a esa prueba
 - Por qué el coseno puede leer dos palabras al azar como casi idénticas en GPT-2 (Ethayarajh, 2019; Timkey y van Schijndel, 2021)
 
@@ -89,7 +93,7 @@ Cada tiempo te lleva a ese momento del video en español.
 | Ángulo, φ | El ángulo entre dos vectores (θ se reserva para los parámetros del modelo) |
 | Similitud coseno, cos φ | a · b / (‖a‖ ‖b‖): entre −1 y 1, no depende del largo |
 | Proyección | Hasta dónde llega un vector a lo largo de otro; la "sombra" en la imagen del sol |
-| Hipótesis distribucional | Las palabras que aparecen en contextos parecidos tienden a tener significados parecidos (Harris, 1954) |
+| Hipótesis distribucional | Las palabras que aparecen en contextos parecidos tienden a tener significados parecidos (formulación de Turney y Pantel de la idea que Harris propuso en 1954) |
 | Desplazamiento vectorial (vector offset) | El método de la analogía: mujer − hombre + rey, y luego la palabra con el coseno más alto |
 | Dimensiones rebeldes | Unas cuantas coordenadas tan grandes que dominan la similitud coseno (Timkey y van Schijndel, 2021) |
 
@@ -145,13 +149,65 @@ Unos 15 minutos.
 
 </details>
 
+## Errores comunes
+
+Los tres errores que más detecta el playground, cada uno con la idea correcta.
+
+1. **"Gato y cansado se sienten relacionados, así que su ángulo es de 0°."** Un ángulo de 0° necesita flechas que apunten hacia el mismo lado. gato = (1, 1, 0) y cansado = (0, 0, 1) no comparten ningún eje, así que gato · cansado = 0 y el ángulo es de 90°. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=2)
+2. **"Si el gato se alarga, se parece más a tapete."** Solo cambia el producto punto: con gato′ = (3, 3, 0) pasa de 1 a 3. El coseno conserva solo la dirección y se queda en alrededor de 0.71. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=4)
+3. **"Un coseno de 0.9996 significa que dos palabras quieren decir casi lo mismo."** Un coseno se acerca a 1 siempre que una coordenada enorme aplasta a las demás: x = (100, 1, −1) y y = (100, −1, 1) dan 9,998 ÷ 10,002. Una puntuación alta es una pista por revisar, no una prueba. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
+
 ## Para seguir leyendo
 
-- El [informe de investigación](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) (en inglés) de este episodio, con todas las fuentes
-- 3Blue1Brown, "Dot products and duality", *Essence of linear algebra* (2016)
-- Mikolov, Chen, Corrado y Dean, "Efficient Estimation of Word Representations in Vector Space" (2013)
-- Mikolov, Yih y Zweig, "Linguistic Regularities in Continuous Space Word Representations" (NAACL 2013)
-- Timkey y van Schijndel, "All Bark and No Bite: Rogue Dimensions in Transformer Language Models" (2021)
+Los títulos están en inglés.
+
+**Para empezar (principiante)**
+
+- 3Blue1Brown, ["Dot products and duality"](https://www.3blue1brown.com/lessons/dot-products), *Essence of linear algebra* (2016).
+- [Transformer Explainer](https://poloclub.github.io/transformer-explainer/): mira el vector de un token dentro de GPT-2 small.
+
+**Para profundizar (intermedio)**
+
+- Goodfellow, Bengio y Courville, *Deep Learning* (MIT Press, 2016), [capítulo 2](https://www.deeplearningbook.org/contents/linear_algebra.html) (álgebra lineal: vectores, normas, el producto punto).
+- Jurafsky y Martin, [*Speech and Language Processing*, borrador de la 3.ª edición](https://web.stanford.edu/~jurafsky/slp3/): el capítulo sobre semántica vectorial y embeddings (similitud coseno).
+
+**Los artículos**
+
+- Harris, "Distributional Structure", *Word* 10 (1954), [doi:10.1080/00437956.1954.11659520](https://doi.org/10.1080/00437956.1954.11659520).
+- Mikolov, Yih y Zweig, ["Linguistic Regularities in Continuous Space Word Representations"](https://aclanthology.org/N13-1090/), NAACL 2013.
+- Ethayarajh, ["How Contextual are Contextualized Word Representations?"](https://arxiv.org/abs/1909.00512), arXiv:1909.00512.
+- Timkey y van Schijndel, ["All Bark and No Bite: Rogue Dimensions in Transformer Language Models Obscure Representational Quality"](https://arxiv.org/abs/2109.04404), arXiv:2109.04404.
+
+Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) (en inglés).
+
+## Para conversar
+
+¿Dudas, tus respuestas a las preguntas o un error que crees haber encontrado? Escribe en las [discusiones del curso](https://github.com/Kinvecta/how-llms-work/discussions), en español o en inglés, y empieza el título con "Episodio 2".
+
+## Correcciones
+
+- Numeración: el video dice que la atención llega en el "episodio 17". Ahora es el episodio 22, y el entrenamiento que, según el video, ocupa "los próximos diez episodios" ahora va del episodio 7 al 19. La [transcripción](transcripcion/Episodio%2002%20-%20transcripcion.txt) lleva notas.
+
+¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
+
+## Cómo citar este episodio
+
+> Espinoza, M. D. (2026). Episodio 2: Vectores: cómo decide un modelo que dos palabras se parecen. *Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers*. Kinvecta. https://youtu.be/-x8oTuH07MQ
+
+<details><summary>BibTeX</summary>
+
+```bibtex
+@misc{espinoza2026llm_es_ep02,
+  author = {Espinoza, Mark D.},
+  title  = {Episodio 2: Vectores: cómo decide un modelo que dos palabras se parecen},
+  series = {Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers},
+  publisher = {Kinvecta},
+  year   = {2026},
+  url    = {https://youtu.be/-x8oTuH07MQ}
+}
+```
+
+</details>
 
 ---
 

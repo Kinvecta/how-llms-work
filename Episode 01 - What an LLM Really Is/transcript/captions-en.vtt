@@ -1,0 +1,1022 @@
+WEBVTT
+Kind: captions
+Language: en
+
+1
+00:00:09.900 --> 00:00:13.390
+Here's a sentence. "The cat sat on the."
+
+2
+00:00:13.420 --> 00:00:16.059
+Five words... and then a gap.
+
+3
+00:00:16.110 --> 00:00:18.699
+I gave those five words
+to a small language model,
+
+4
+00:00:18.730 --> 00:00:23.899
+one you can download and run yourself, and
+asked it one question: what comes next?
+
+5
+00:00:23.970 --> 00:00:26.420
+It didn't answer with a word.
+
+6
+00:00:26.900 --> 00:00:28.910
+It answered with a list.
+
+7
+00:00:28.940 --> 00:00:31.010
+Floor, seven point six percent.
+
+8
+00:00:31.040 --> 00:00:32.650
+Bed, six and a half.
+
+9
+00:00:32.680 --> 00:00:34.280
+Couch, five point four.
+
+10
+00:00:34.310 --> 00:00:36.090
+Ground, five point two.
+
+11
+00:00:36.120 --> 00:00:40.679
+And it kept going, down through fifty
+thousand possible next pieces of text,
+
+12
+00:00:40.720 --> 00:00:43.079
+with a number next to every single one.
+
+13
+00:00:43.610 --> 00:00:47.440
+Mat, the word you were probably
+expecting, is way down the list.
+
+14
+00:00:47.470 --> 00:00:51.200
+Rank thirty-one. Less than half a percent.
+
+15
+00:00:51.780 --> 00:00:54.170
+Then it picks one,
+adds it to the sentence,
+
+16
+00:00:54.200 --> 00:00:56.170
+and asks the same question again.
+
+17
+00:00:56.200 --> 00:01:01.270
+"The cat sat on the floor,
+and the cat was still asleep." So...
+
+18
+00:01:01.300 --> 00:01:03.119
+where did those numbers come from?
+
+19
+00:01:03.170 --> 00:01:06.470
+There's no list of cat sentences
+stored anywhere in that model.
+
+20
+00:01:06.500 --> 00:01:07.932
+Nothing was looked up.
+
+21
+00:01:07.970 --> 00:01:11.010
+By the end of this episode you'll
+know exactly what happened in there,
+
+22
+00:01:11.040 --> 00:01:15.840
+and you'll have the one idea that the
+next twenty-nine episodes are built on.
+
+23
+00:01:16.953 --> 00:01:21.073
+This is How Large Language Models Work,
+from math to transformers.
+
+24
+00:01:21.103 --> 00:01:26.073
+I'm Mark, and this is episode one:
+what an LLM really is.
+
+25
+00:01:27.830 --> 00:01:30.330
+Let's start with the most
+literal answer possible.
+
+26
+00:01:30.360 --> 00:01:32.600
+If you download an open
+model, say Llama two,
+
+27
+00:01:32.630 --> 00:01:36.120
+seventy billion, what lands
+on your disk is two files.
+
+28
+00:01:36.150 --> 00:01:40.080
+One is big. About a hundred
+and forty gigabytes.
+
+29
+00:01:40.110 --> 00:01:44.760
+It's nothing but numbers. Seventy billion
+of them, each stored in two bytes.
+
+30
+00:01:44.790 --> 00:01:46.359
+Those numbers are the parameters,
+
+31
+00:01:46.390 --> 00:01:50.572
+and in this series we'll write all of
+them together as one Greek letter, theta.
+
+32
+00:01:50.610 --> 00:01:52.290
+The other file is small.
+
+33
+00:01:52.320 --> 00:01:56.610
+Andrej Karpathy, who led AI at Tesla
+and was a founding member of OpenAI,
+
+34
+00:01:56.640 --> 00:01:59.180
+makes the point in his twenty
+twenty-three intro talk:
+
+35
+00:01:59.210 --> 00:02:02.210
+the code to run the network is
+about five hundred lines of C,
+
+36
+00:02:02.240 --> 00:02:03.970
+with no other dependencies.
+
+37
+00:02:04.000 --> 00:02:08.240
+Everything the model "knows" is
+in the numbers, not the code.
+
+38
+00:02:09.253 --> 00:02:12.413
+So here's the picture to keep.
+An LLM is a function.
+
+39
+00:02:12.443 --> 00:02:14.003
+In goes the text so far.
+
+40
+00:02:14.033 --> 00:02:17.813
+Out comes a probability for every
+possible next piece of text.
+
+41
+00:02:17.843 --> 00:02:21.263
+The parameters, theta,
+are the dials inside that function.
+
+42
+00:02:21.293 --> 00:02:23.693
+Training is the process
+that set the dials.
+
+43
+00:02:23.723 --> 00:02:26.313
+Running the model, which is what
+you do when you chat with one,
+
+44
+00:02:26.343 --> 00:02:27.787
+just turns the crank.
+
+45
+00:02:29.270 --> 00:02:31.340
+Two words of vocabulary before the math,
+
+46
+00:02:31.370 --> 00:02:33.639
+because they'll be with
+us for thirty episodes.
+
+47
+00:02:33.670 --> 00:02:36.119
+First, the model doesn't see words.
+
+48
+00:02:36.290 --> 00:02:39.130
+It sees tokens: small chunks of text,
+
+49
+00:02:39.160 --> 00:02:42.679
+usually a word or a piece of a word,
+with the space attached.
+
+50
+00:02:43.070 --> 00:02:46.919
+Our sentence is eleven tokens,
+and the final period is one of them.
+
+51
+00:02:47.400 --> 00:02:52.610
+Second, the set of every token the model
+can ever output is called the vocabulary,
+
+52
+00:02:52.640 --> 00:02:54.359
+and we write it with a capital V.
+
+53
+00:02:54.810 --> 00:02:56.020
+For the model I ran,
+
+54
+00:02:56.050 --> 00:02:59.719
+V holds fifty thousand two
+hundred and fifty-seven tokens.
+
+55
+00:03:00.030 --> 00:03:03.959
+That's why the list in the cold open
+was so long: one number for each.
+
+56
+00:03:06.100 --> 00:03:07.426
+Now the equation.
+
+57
+00:03:07.590 --> 00:03:12.150
+This is the only one in the episode,
+and it's the one everything else serves.
+
+58
+00:03:12.180 --> 00:03:17.470
+We number the tokens in a sentence:
+x one, x two, up to x t.
+
+59
+00:03:17.500 --> 00:03:22.800
+Everything before position t,
+we write as x less than t, the prefix.
+
+60
+00:03:22.830 --> 00:03:27.450
+And the model's output is a probability
+for the next token, given the prefix.
+
+61
+00:03:27.480 --> 00:03:33.067
+Here it is. p sub theta,
+of x t, given x less than t.
+
+62
+00:03:33.500 --> 00:03:37.360
+Read it out loud: "the probability,
+according to the dials theta,
+
+63
+00:03:37.390 --> 00:03:40.310
+of token t, given everything before it."
+
+64
+00:03:40.340 --> 00:03:43.200
+That's the whole model.
+Not a metaphor for it.
+
+65
+00:03:43.230 --> 00:03:45.267
+The thing itself.
+
+66
+00:03:46.823 --> 00:03:48.323
+Watch it on our sentence.
+
+67
+00:03:48.353 --> 00:03:52.733
+After "The cat sat," the model
+gives "on" twenty-two percent.
+
+68
+00:03:52.763 --> 00:03:57.133
+After "The cat sat on," it
+gives "the" forty-five percent.
+
+69
+00:03:57.163 --> 00:04:00.473
+After "because," it gives
+"it" twenty-two percent,
+
+70
+00:04:00.503 --> 00:04:03.683
+and after "it," it gives
+"was" thirty-two percent.
+
+71
+00:04:03.713 --> 00:04:06.999
+Each time, the prefix grew
+by one token and the whole
+
+72
+00:04:07.240 --> 00:04:09.880
+distribution was recomputed from scratch.
+
+73
+00:04:11.040 --> 00:04:14.100
+Generation is that same
+equation run in a loop.
+
+74
+00:04:14.130 --> 00:04:16.760
+Predict the distribution.
+Pick a token from it.
+
+75
+00:04:16.790 --> 00:04:19.610
+Append the token to the prefix. Repeat.
+
+76
+00:04:19.640 --> 00:04:23.010
+We write "pick a token from the
+distribution" with a little tilde:
+
+77
+00:04:23.040 --> 00:04:25.600
+x t is drawn from p theta.
+
+78
+00:04:25.630 --> 00:04:27.606
+Four steps, over and over,
+
+79
+00:04:27.740 --> 00:04:32.047
+is all that's happening when a
+chatbot "types" its answer to you.
+
+80
+00:04:32.633 --> 00:04:36.383
+And because the pick is random,
+you don't always get the same text.
+
+81
+00:04:36.413 --> 00:04:40.819
+Here are three continuations the same
+model gave me from the same five words.
+
+82
+00:04:41.003 --> 00:04:44.493
+"The cat sat on the far side
+of the door with its head."
+
+83
+00:04:44.523 --> 00:04:45.992
+"The cat sat on the bench."
+
+84
+00:04:47.023 --> 00:04:51.819
+And my favorite: "The cat sat on the
+ceiling when it died, said Lew Gold."
+
+85
+00:04:52.053 --> 00:04:55.940
+Same dials, same prefix, different draws.
+
+86
+00:04:57.273 --> 00:05:00.879
+One more line for the Math Lab,
+and then we're done with equations.
+
+87
+00:05:01.093 --> 00:05:03.663
+If you want the probability
+of a whole sentence,
+
+88
+00:05:03.693 --> 00:05:06.783
+you multiply the per-token
+probabilities together:
+
+89
+00:05:06.813 --> 00:05:08.593
+the probability of the first token,
+
+90
+00:05:08.623 --> 00:05:11.353
+times the probability of
+the second given the first,
+
+91
+00:05:11.383 --> 00:05:14.213
+times the third given
+the first two, and so on.
+
+92
+00:05:14.243 --> 00:05:16.333
+That's just the chain rule of probability,
+
+93
+00:05:16.363 --> 00:05:18.683
+and we'll meet it
+properly in episode four.
+
+94
+00:05:18.713 --> 00:05:24.393
+For our cat sentence, GPT-2 small gives a
+number around ten to the minus seventeen.
+
+95
+00:05:24.423 --> 00:05:30.003
+Tiny, because every sentence is one of an
+astronomical number of possible sentences.
+
+96
+00:05:30.033 --> 00:05:31.893
+Later we'll learn how
+to turn a number like
+
+97
+00:05:31.923 --> 00:05:34.386
+that into a score we can actually compare.
+
+98
+00:05:36.593 --> 00:05:41.543
+At this point a reasonable person asks:
+predicting the next word? That's it?
+
+99
+00:05:41.573 --> 00:05:43.419
+That sounds like autocomplete.
+
+100
+00:05:44.323 --> 00:05:49.153
+It is autocomplete. The surprise is how
+much you have to know to do it well.
+
+101
+00:05:49.183 --> 00:05:50.499
+In nineteen fifty-one,
+
+102
+00:05:50.553 --> 00:05:53.150
+Claude Shannon measured
+how predictable English is
+
+103
+00:05:53.180 --> 00:05:55.933
+by having people guess
+the next letter of a text.
+
+104
+00:05:55.963 --> 00:05:58.073
+His estimate: with a long context,
+
+105
+00:05:58.103 --> 00:05:59.819
+English carries somewhere between zero
+
+106
+00:06:00.253 --> 00:06:02.773
+point six and one point
+three bits per letter,
+
+107
+00:06:02.803 --> 00:06:05.312
+meaning roughly three
+quarters of the letters are,
+
+108
+00:06:05.433 --> 00:06:09.020
+in principle, predictable
+from what came before.
+
+109
+00:06:09.800 --> 00:06:12.730
+But to actually make those
+predictions, you need grammar,
+
+110
+00:06:12.760 --> 00:06:16.180
+because "the cat sat on" is
+followed by a noun phrase.
+
+111
+00:06:16.210 --> 00:06:21.200
+You need facts, because "the capital
+of Texas is" has one good continuation.
+
+112
+00:06:21.230 --> 00:06:25.360
+You need to track a story, because
+"it" in our sentence means the cat.
+
+113
+00:06:25.390 --> 00:06:29.250
+And you need to know that a question
+is usually followed by an answer.
+
+114
+00:06:29.280 --> 00:06:31.010
+Prediction is the goal.
+
+115
+00:06:31.040 --> 00:06:34.426
+Everything else is what the
+goal forces the model to learn.
+
+116
+00:06:36.450 --> 00:06:38.390
+How do the dials get set?
+
+117
+00:06:38.420 --> 00:06:42.100
+Three stages, and we'll spend a
+whole part of the series on each.
+
+118
+00:06:42.130 --> 00:06:44.240
+Stage one is pretraining.
+
+119
+00:06:44.270 --> 00:06:47.490
+Take an enormous pile of text,
+and at every position,
+
+120
+00:06:47.520 --> 00:06:49.990
+ask the model to predict the next token.
+
+121
+00:06:50.020 --> 00:06:54.160
+The text supplies its own answers,
+so nobody has to label anything.
+
+122
+00:06:54.190 --> 00:06:56.213
+The model's guesses start out random,
+
+123
+00:06:56.243 --> 00:07:00.210
+and over weeks of compute the dials
+turn until the guesses are good.
+
+124
+00:07:00.240 --> 00:07:03.843
+That's episodes six through
+fourteen, plus twenty-three.
+
+125
+00:07:05.087 --> 00:07:07.397
+Stage two is post-training.
+
+126
+00:07:07.427 --> 00:07:11.727
+A pretrained model continues text;
+it doesn't follow instructions.
+
+127
+00:07:11.757 --> 00:07:13.977
+The twenty twenty-two
+InstructGPT paper from
+
+128
+00:07:14.007 --> 00:07:16.917
+OpenAI set the template for fixing that.
+
+129
+00:07:16.947 --> 00:07:18.727
+Hire about forty people to write good
+
+130
+00:07:18.757 --> 00:07:21.457
+answers to about thirteen
+thousand prompts,
+
+131
+00:07:21.487 --> 00:07:23.267
+and fine-tune on those.
+
+132
+00:07:23.297 --> 00:07:26.147
+Then show the model's
+answers to those same people,
+
+133
+00:07:26.177 --> 00:07:29.427
+have them rank between four
+and nine candidates per prompt,
+
+134
+00:07:29.457 --> 00:07:32.277
+and train a second model
+to predict the rankings.
+
+135
+00:07:32.307 --> 00:07:35.647
+Then let the first model practice
+against the second one's score,
+
+136
+00:07:35.677 --> 00:07:38.157
+on about thirty-one thousand more prompts.
+
+137
+00:07:38.187 --> 00:07:40.290
+That's episode twenty-six.
+
+138
+00:07:41.543 --> 00:07:43.673
+Newer models add a third stage:
+
+139
+00:07:43.703 --> 00:07:48.193
+reinforcement learning on problems with
+checkable answers, like math and code.
+
+140
+00:07:48.223 --> 00:07:51.823
+DeepSeek's R one paper reported that,
+with this stage alone,
+
+141
+00:07:51.853 --> 00:07:54.393
+their model's score on a
+competition math benchmark
+
+142
+00:07:54.423 --> 00:07:57.803
+went from about sixteen
+percent to seventy-one percent.
+
+143
+00:07:57.833 --> 00:08:02.183
+Treat that as a twenty twenty- five
+development, not a universal recipe.
+
+144
+00:08:02.213 --> 00:08:05.343
+And then inference,
+which is the stage you use.
+
+145
+00:08:05.373 --> 00:08:08.363
+Running the finished dials,
+one token at a time.
+
+146
+00:08:08.393 --> 00:08:12.416
+Every stage before it exists
+to make those tokens good.
+
+147
+00:08:14.457 --> 00:08:16.777
+Three things people
+say about these models.
+
+148
+00:08:16.807 --> 00:08:20.607
+For each one I'll give you the
+strongest evidence on both sides,
+
+149
+00:08:20.637 --> 00:08:22.429
+because none of them is settled.
+
+150
+00:08:24.017 --> 00:08:27.089
+Myth one: it's a database
+that copies text.
+
+151
+00:08:27.317 --> 00:08:32.017
+What's true: the model does reproduce
+some training text word for word.
+
+152
+00:08:32.047 --> 00:08:35.809
+Memorization is real,
+and episode twenty-nine is about it.
+
+153
+00:08:35.987 --> 00:08:39.147
+What's wrong: there's no
+corpus in there to look up.
+
+154
+00:08:39.177 --> 00:08:43.467
+A hundred and forty gigabytes of
+numbers cannot store the internet.
+
+155
+00:08:43.497 --> 00:08:46.129
+Training compressed patterns into dials,
+
+156
+00:08:46.367 --> 00:08:49.837
+and sometimes a pattern reproduces
+exactly what it came from.
+
+157
+00:08:49.867 --> 00:08:52.097
+Remember "mat" at rank thirty-one.
+
+158
+00:08:52.127 --> 00:08:56.290
+If our sentence were stored somewhere,
+it would have come back.
+
+159
+00:08:57.433 --> 00:09:00.233
+Myth two: it understands nothing.
+
+160
+00:09:00.263 --> 00:09:03.323
+Here's the evidence that
+something is going on inside.
+
+161
+00:09:03.353 --> 00:09:04.775
+Researchers at Harvard,
+
+162
+00:09:05.093 --> 00:09:09.843
+MIT and Northeastern trained a small
+GPT on transcripts of Othello games,
+
+163
+00:09:09.873 --> 00:09:12.963
+just lists of moves, no rules, no board.
+
+164
+00:09:12.993 --> 00:09:14.853
+Then they looked inside.
+
+165
+00:09:14.883 --> 00:09:17.095
+From the model's internal activations,
+
+166
+00:09:17.193 --> 00:09:21.503
+a probe could reconstruct the current
+board with one point seven percent error,
+
+167
+00:09:21.533 --> 00:09:24.683
+versus about twenty-six percent
+for an untrained network.
+
+168
+00:09:24.713 --> 00:09:27.743
+The model built a board
+it was never shown.
+
+169
+00:09:27.773 --> 00:09:30.135
+A follow-up found that
+if you label each square
+
+170
+00:09:30.216 --> 00:09:32.893
+"mine" or "yours" instead
+of black or white,
+
+171
+00:09:32.923 --> 00:09:35.946
+the board is encoded so simply
+that you can edit it with
+
+172
+00:09:35.976 --> 00:09:39.715
+vector arithmetic and the model's
+next move changes to match.
+
+173
+00:09:41.303 --> 00:09:43.515
+And here's the evidence
+for the other side.
+
+174
+00:09:43.723 --> 00:09:44.955
+A team at Harvard,
+
+175
+00:09:45.243 --> 00:09:50.133
+MIT and Cornell trained transformers on
+turn-by-turn taxi directions in Manhattan.
+
+176
+00:09:50.163 --> 00:09:52.993
+Next-turn prediction
+was essentially perfect.
+
+177
+00:09:53.023 --> 00:09:56.773
+But when they reconstructed the street
+map the models had implicitly learned,
+
+178
+00:09:56.803 --> 00:09:59.043
+it bore little resemblance to Manhattan,
+
+179
+00:09:59.073 --> 00:10:03.115
+and adding small random detours
+made performance collapse.
+
+180
+00:10:03.603 --> 00:10:07.303
+So: models can build real internal
+structure from text alone.
+
+181
+00:10:07.333 --> 00:10:12.836
+And strong prediction does not
+guarantee a coherent model of the world.
+
+182
+00:10:13.920 --> 00:10:16.540
+Myth three: it thinks like a person.
+
+183
+00:10:16.570 --> 00:10:19.442
+The best-known case against
+this is the twenty twenty-one
+
+184
+00:10:19.523 --> 00:10:22.170
+paper that coined the
+phrase "stochastic parrot."
+
+185
+00:10:22.200 --> 00:10:26.293
+Its authors describe a language model
+as a system for haphazardly stitching
+
+186
+00:10:26.323 --> 00:10:30.130
+together sequences of linguistic forms
+it has observed in its training data,
+
+187
+00:10:30.160 --> 00:10:33.500
+according to probabilistic
+information about how they combine,
+
+188
+00:10:33.530 --> 00:10:35.790
+but without any reference to meaning.
+
+189
+00:10:35.820 --> 00:10:37.900
+That's one serious position.
+
+190
+00:10:37.930 --> 00:10:40.550
+The Othello result is a serious reply.
+
+191
+00:10:40.580 --> 00:10:42.710
+Fluency is not thinking,
+
+192
+00:10:42.740 --> 00:10:44.482
+and whether these systems understand
+
+193
+00:10:44.723 --> 00:10:47.540
+anything is a question
+researchers still argue about.
+
+194
+00:10:47.570 --> 00:10:49.940
+I'm not going to settle
+it for you in episode one.
+
+195
+00:10:49.970 --> 00:10:53.602
+I'm going to give you the math so
+you can weigh the arguments yourself.
+
+196
+00:10:55.577 --> 00:10:58.317
+So, what is an LLM?
+
+197
+00:10:58.347 --> 00:11:00.827
+A file of dials and a bit of code.
+
+198
+00:11:00.857 --> 00:11:03.235
+A function from the text so far to a
+
+199
+00:11:03.857 --> 00:11:06.087
+probability for every
+token in the vocabulary.
+
+200
+00:11:06.117 --> 00:11:11.517
+Generation is that function in a loop:
+predict, pick, append, repeat.
+
+201
+00:11:11.547 --> 00:11:14.777
+The dials are set in
+three stages: pretraining,
+
+202
+00:11:14.807 --> 00:11:17.767
+post-training,
+and a newer reasoning stage.
+
+203
+00:11:17.797 --> 00:11:22.516
+And none of the three myths survives
+contact with the evidence in one piece.
+
+204
+00:11:24.100 --> 00:11:25.940
+One question to take with you.
+
+205
+00:11:25.970 --> 00:11:28.970
+If a model is trained only
+to predict the next token,
+
+206
+00:11:29.000 --> 00:11:31.600
+why might it still learn
+to answer questions?
+
+207
+00:11:31.630 --> 00:11:33.208
+Pause here if you want to think about it.
+
+208
+00:11:37.057 --> 00:11:41.687
+Here's my answer. Text is full
+of questions followed by answers.
+
+209
+00:11:41.717 --> 00:11:44.377
+The cheapest way to predict
+what comes after a question,
+
+210
+00:11:44.407 --> 00:11:48.757
+across millions of them, is to learn the
+structure that produces good answers.
+
+211
+00:11:48.787 --> 00:11:51.008
+Prediction is the objective.
+
+212
+00:11:51.497 --> 00:11:53.756
+Capability is what the objective rewards.
+
+213
+00:11:55.403 --> 00:11:57.563
+Next time, episode two.
+
+214
+00:11:57.593 --> 00:12:00.623
+We take the word "cat" and
+turn it into a list of numbers,
+
+215
+00:12:00.653 --> 00:12:04.413
+and we see why "close in space"
+can mean "similar in meaning."
+
+216
+00:12:04.443 --> 00:12:08.473
+That's vectors, and it's the first
+piece of real math in the series.
+
+217
+00:12:08.503 --> 00:12:11.083
+There's a companion notebook for
+this episode in the description,
+
+218
+00:12:11.113 --> 00:12:14.493
+with the exact code that produced
+every number you saw today.
+
+219
+00:12:14.523 --> 00:12:17.861
+Subscribe so you don't miss episode two,
+and I'll see you there.
