@@ -217,7 +217,7 @@ As knobs are added, the training loss only goes down; the new dot's loss goes do
 
 <details class="deeper"><summary>Going deeper: a floor under the new dot</summary>
 
-**A floor under the new dot.** [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) pictures each label as the model's prediction plus noise of spread τ, independent from dot to dot. A new dot then arrives with noise of its own, which no knob can predict. If the noise has mean 0, even a model that knew the exact prediction behind each label (a line's prediction plus noise makes the label) would have an expected squared miss of τ² on it, and any other model's is τ² plus the square of its own gap from that prediction. So, averaged over many new dots, the squared miss cannot fall below τ², however good the knobs; any one dot can still land closer by luck. Nothing here says these three dots came from a line plus noise; the picture shows what to expect, not what happened.
+**A floor under the new dot.** [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) pictures each label as the model's prediction plus noise of spread τ, independent from dot to dot. A new dot brings noise of its own, which no knob can predict. If the noise has mean 0, even a model that knew the exact prediction behind each label would have an expected squared miss of τ² on it; any other model's is τ² plus the square of its own gap from that prediction. So, averaged over many new dots, the squared miss cannot fall below τ², however good the knobs; any one dot can still land closer by luck. Nothing here says these three dots came from a line plus noise; the picture shows what to expect, not what happened.
 
 </details>
 

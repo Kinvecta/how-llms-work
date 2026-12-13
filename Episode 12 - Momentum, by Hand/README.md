@@ -132,7 +132,7 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <details class="deeper"><summary>Going deeper: the top speed, exactly</summary>
 
-**The top speed, exactly.** Under a steady push p, unrolling the rule gives vₙ = p(1 − γⁿ) ÷ (1 − γ), a geometric series, so v climbs toward p ÷ (1 − γ) for any γ from 0 up to (but not including) 1. Adding the speeds, a distance D takes about D ÷ (top speed) + γ ÷ (1 − γ) steps once the run-up is over (γⁿ near 0): here 1,000 + 9 = 1,009. All of this needs a steady push, as on the flat stretch of [Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/); where the slope changes from step to step, the top speed is a guide, not a promise. The update itself is Ruder's equation 4 (§4.1).
+**The top speed, exactly.** Under a steady push, unrolling the rule gives v[n] = push × (1 − γⁿ) ÷ (1 − γ) after n steps, a geometric series, so v climbs toward push ÷ (1 − γ) for any γ from 0 up to (but not including) 1. Adding the speeds, a distance D takes about D ÷ (top speed) + γ ÷ (1 − γ) steps once the run-up is over (γⁿ near 0): here 1,000 + 9 = 1,009. All of this needs a steady push, as on the flat stretch of [Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/); where the slope changes from step to step, the top speed is a guide, not a promise. The update itself is Ruder's equation 4 (§4.1).
 
 </details>
 

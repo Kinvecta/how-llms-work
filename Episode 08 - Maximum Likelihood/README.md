@@ -74,7 +74,7 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 - One principle, two losses. Only the assumed distribution changes: Gaussian for a real number, categorical (the softmax output) for a word.
 - Dividing by N doesn't change the winner, but it sets the size of the loss and its gradient, which is why the step size η is set against the mean.
 
-> **In plain words.** Picture the two observed words as the sides of a rectangle: 0.30 wide and 0.60 tall. Its area, 0.18, is how likely the model thought it was that both words would turn up. Training turns the knobs θ to make that area bigger, and the loss is minus the log of that area, divided by the number of words, so a bigger area always means a smaller loss.
+> **In plain words.** Picture the two observed words' probabilities as the sides of a rectangle: 0.30 wide and 0.60 tall. Its area, 0.18, is how likely the model thought it was that both words would turn up. Training turns the knobs θ to make that area bigger, and the loss is minus the log of that area, divided by the number of words, so a bigger area always means a smaller loss.
 
 ## Worked by hand
 
@@ -82,7 +82,7 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [1:23 The likelihood: how probable was what happened?](https://youtu.be/u1bSbpKfF6g?t=83) · [1:43 The chain rule does the work: 0.18](https://youtu.be/u1bSbpKfF6g?t=103)</sub>
 
-> **In plain words.** Road 1 multiplies the two probabilities first, the area of the rectangle, and takes one log at the end. Road 2 takes the log of each word first, how surprised the model was, and then averages. Two ways of reading the same rectangle, and they end on one number.
+> **In plain words.** Road 1 multiplies the two probabilities first, the area of the rectangle, and takes one log at the end. Road 2 first finds each word's surprisal, minus the log of its probability, and then averages. Two ways of reading the same rectangle, and they end on one number.
 
 | Road | Work | Result |
 |---|---|---|
@@ -180,7 +180,7 @@ The constant is the same for both lines; only half the sum of squared errors dif
 
 <details class="deeper"><summary>Going deeper: likelihood and KL divergence</summary>
 
-**One new point.** Write p for the model's probabilities over the vocabulary and q for the one-hot target of [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/): 1 for the observed word and 0 for every other. The cross-entropy −Σ_w q(w) ln p(w) keeps one term, −ln p(observed word), which is the loss (Goodfellow, Bengio and Courville, §6.2.1.1, Eq. 6.12; Bishop §4.3.4, Eq. 4.108). Maximum likelihood goes one step further: it minimises D_KL(p̂_data ‖ p_model), the gap between the data's own distribution and the model's (Goodfellow, Bengio and Courville §5.5, Eqs. 5.59–5.60).
+**One new point.** Write p for the model's probabilities over the vocabulary and q for the one-hot target of [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/): 1 for the observed word and 0 for every other. The cross-entropy −Σ_w q(w) ln p(w) keeps one term, −ln p(observed word), that word's term of the loss (Goodfellow, Bengio and Courville, §6.2.1.1, Eq. 6.12; Bishop §4.3.4, Eq. 4.108). Seen another way, maximum likelihood minimizes D_KL(p̂_data ‖ p_model), the gap between the training data's own distribution and the model's (Goodfellow, Bengio and Courville §5.5, Eqs. 5.59–5.60).
 
 </details>
 

@@ -160,7 +160,7 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 
 **What to notice:** read the columns one at a time. z₁ falls by half at every step and z₂ grows by half at every step, even across the rows the table skips. The loss, z₁² − z₂², is one falling piece minus one rising piece.
 
-<!--fig new:ep11-looks-finished | The same run, two views of the same steps. Top: the loss sits within 0.01 of zero from step 4 to step 11 (shaded), then drops to −2.18 at step 18. Bottom, on a log scale where each gridline is 100 times the last: z₁ halves at every step, and z₂ is multiplied by 1.5 at every step, 17 times bigger between step 4 and step 11.-->
+<!--fig new:ep11-looks-finished | The same run, two views of the same steps. Top: the loss sits within 0.01 of zero from step 4 to step 11 (shaded), then drops to −2.18 at step 18. Bottom, on a log scale where each gridline is 100 times the one below it: z₁ halves at every step, and z₂ is multiplied by 1.5 at every step, 17 times bigger between step 4 and step 11.-->
 
 **Why 18.** 1.5 × 1.5 × 1.5 × 1.5 × 1.5 × 1.5 ≈ 11, call it 10: every 6 steps, z₂ gains a zero. 0.001 → 0.01 → 0.1 → 1 is three zeros, and 3 × 6 = 18.
 
@@ -180,7 +180,7 @@ From step 4 to step 11 the loss is within 0.01 of zero: eight steps that look fi
 
 <details class="deeper"><summary>Going deeper: where the nudge comes from</summary>
 
-**Where the nudge comes from.** On a real run nobody sets z₂ to 0.001. Mini-batch noise can do it ([Episode 10](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)): the batch slope is usually a little off, in a random direction, and its average is the true slope. One such push puts z₂ off zero, and the factor 1 + 2η does the rest. In the notebook's seeded stand-in (a random error of about a millionth added to the z₂ slope, not a real mini-batch), every one of the 200 runs from exactly z₂ = 0 got off the ridge (z₂ passed 1 in size) after 35 to 51 steps, about half to each side. Ruder (§3) notes that saddle points are usually surrounded by a plateau where the gradient is close to zero in every direction, which makes them hard for stochastic gradient descent to leave.
+**Where the nudge comes from.** On a real run nobody sets z₂ to 0.001. Mini-batch noise can do it ([Episode 10](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/)): the batch slope is usually a little off, in a random direction, and its average is the true slope. One such push puts z₂ off zero, and the factor 1 + 2η does the rest. In the notebook's seeded stand-in (a random error of about a millionth in the z₂ slope), all 200 runs from exactly z₂ = 0 got off the ridge (z₂ passed 1 in size) after 35 to 51 steps, about half to each side. Ruder (§3) notes that saddle points are usually surrounded by a plateau where the gradient is close to zero in every direction, which makes them hard for stochastic gradient descent to leave.
 
 </details>
 

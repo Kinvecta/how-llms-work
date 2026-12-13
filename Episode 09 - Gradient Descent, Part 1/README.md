@@ -166,7 +166,7 @@ For small η, the count is roughly 2.3 / η.
 
 <details class="deeper"><summary>Going deeper: why the repeated limit is tighter</summary>
 
-**Why the repeated limit is tighter.** Let C be the curvature matrix (the Hessian; not H, which is entropy), diagonal here with 2 and 4. Repeating the rule multiplies each knob by 1 − η × its curvature: 1 − 2η and 1 − 4η. On a quadratic bowl with positive curvatures, repeated steps settle exactly when 0 < η < 2 ÷ (largest curvature) = 0.5. [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/)'s one-step limit, 40/72 ≈ 0.556, is 2 ÷ an average of the curvatures weighted by the gradient's squared pieces, (2 × 2² + 4 × 4²) ÷ 20 = 3.6, so it is never below 0.5. After one step at η = 0.52 the gradient is (−0.08, −4.32), nearly all steep knob, so the one-step limit there is 2 ÷ 3.9993 ≈ 0.5001, below 0.52, and the next step goes up.
+**Why the repeated limit is tighter.** Let C be the curvature matrix (the Hessian; not H, which is entropy), diagonal here with 2 and 4, that is 2κ for each knob. Repeating the rule multiplies each knob by 1 − η × its curvature: 1 − 2η and 1 − 4η. On a quadratic bowl with positive curvatures, repeated steps settle exactly when 0 < η < 2 ÷ (largest curvature) = 0.5. [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/)'s one-step limit, 40/72 ≈ 0.556, is 2 ÷ an average of the curvatures weighted by the gradient's squared pieces, (2 × 2² + 4 × 4²) ÷ 20 = 3.6, so it is never below 0.5. After one step at η = 0.52 the gradient is (−0.08, −4.32), so the one-step limit there is 2 ÷ 3.9993 ≈ 0.5001, below 0.52, and the next step goes up.
 
 </details>
 
@@ -198,7 +198,7 @@ For small η, the count is roughly 2.3 / η.
 
 <details class="deeper"><summary>Going deeper: no bottom to overshoot</summary>
 
-**No bottom to overshoot.** Write p = e^z ÷ (e^z + R) with R = 0.70, so the surprisal is L = −ln p and its slope is dL/dz = −(1 − p), negative for every z. Each step z ← z + η(1 − p) therefore raises z and lowers L, whatever η > 0 is. That part is derived for one step but only checked numerically after 10 steps (η from 0.01 to 1000), not proved. And this toy has one knob: in a real model z comes from many weights (Episode 17), where bottoms, and overshooting them, can return.
+**No bottom to overshoot.** Write p = e^z ÷ (e^z + R) with R = 0.70, so the surprisal is L = −ln p and its slope is dL/dz = −(1 − p), negative for every z. So every step raises z and lowers L, whatever η > 0 is. That a bigger η is also further ahead is derived for one step only; after 10 steps it was checked numerically (η from 0.01 to 1000), not proved. And this toy has one knob: in a real model z comes from many weights (Episode 17), where bottoms, and overshooting them, can return.
 
 </details>
 

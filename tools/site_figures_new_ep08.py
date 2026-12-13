@@ -204,7 +204,7 @@ def four_moves(uid: str, stack: bool = False) -> str:
             if i < len(rows) - 1:
                 s.line(cx[j] + cw / 2, y + ch + 2, cx[j] + cw / 2, y + ch + 14, stroke=NAVY, w=1.2, arrow=True)
         y += ch + 16
-    s.text(0, y + 1, "the right-hand column (model 2) is ahead after each move.", size=sz, fill=GREY)
+    s.text(0, y + 1, "The right-hand column (model 2) is ahead after each move.", size=sz, fill=GREY)
     s.text(0, y + 14, "Last row: a lower loss is better.", size=sz, fill=GREY)
     return s.render()
 

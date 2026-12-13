@@ -134,7 +134,7 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [5:37 One step with the mean: a calm step](https://youtu.be/775cpR2pelw?t=337) · [6:23 The sum step by hand: we flew over the valley](https://youtu.be/775cpR2pelw?t=383)</sub>
 
-> **In plain words.** Both steps leave line A in the same direction with the same step size; only the length of the step differs. The mean step is short and careful, and the loss comes down. The sum step is three times as long, a leap past the bottom of the valley, and the loss goes up.
+> **In plain words.** Both steps use the same step size, 0.1, and leave line A in the same direction. But the sum's gradient is three times longer, so its step goes three times as far: a leap past the bottom of the valley, and the loss goes up. The mean's step is short and careful, and the loss comes down.
 
 | | New W | New β | Errors | Loss |
 |---|---|---|---|---|

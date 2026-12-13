@@ -165,7 +165,7 @@ One term is not the loss. The loss, 0.857, sits between the two surprisals, 1.20
 
 <sub>Watch this part: [7:54 A bet: the penalty for words](https://youtu.be/ia7aFhn_20k?t=474) · [8:27 Myth: the loss counts wrong answers](https://youtu.be/ia7aFhn_20k?t=507) · [9:29 Your turn](https://youtu.be/ia7aFhn_20k?t=569) · [9:51 The answer](https://youtu.be/ia7aFhn_20k?t=591)</sub>
 
-> **In plain words.** The bet makes the chips real. You stack them on the four words, the true word is revealed, and you pay −ln of the share that was on it. The bill is a payment, not a tally of right and wrong answers.
+> **In plain words.** Picture the probabilities as one stack of chips spread over the four words. The true word is revealed, and you pay −ln of the share that was on it. The bill is a payment, not a tally of right and wrong answers.
 
 | Step | Work | Result |
 |---|---|---|

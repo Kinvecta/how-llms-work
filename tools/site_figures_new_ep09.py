@@ -302,7 +302,7 @@ NEW_FIGURES: dict[str, Callable[..., str]] = {
     "ep09-mat-curve": mat_curve,
 }
 # Phone versions. The two multi-panel figures stack their panels and are drawn larger, labels 10.6 units or more in a
-# drawing about 262 units wide, so they print at 10px or more on a 390px phone. The factor line and the bowl's bars are
+# drawing about 262 units wide, so they print at 10px or more on a 390px phone. The bowl's bars are
 # single panels already 300 to 306 units wide with labels of 10.2 or more (10.2px on a phone), so their phone version is
 # the same drawing (tools/test_site_features.py wants every site figure to have one).
 NEW_STACKED: dict[str, Callable[[str], str]] = {name: (lambda uid, fn=fn: fn(uid, True)) for name, fn in NEW_FIGURES.items()}
