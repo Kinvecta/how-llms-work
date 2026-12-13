@@ -9,7 +9,7 @@ afterwards: the site copies the PDFs and links them from the episode pages and t
 
 The PDFs use the site's own print stylesheet (tools/site/style.css): US Letter, no navigation,
 every <details> expanded, the answers on a new page, and a footer with the episode title,
-"How Large Language Models Work · kinvecta" and the page number. A summary must fit on one page:
+"How Large Language Models Work" and the page number, and the Kinvecta logo at the top right. A summary must fit on one page:
 the script says so and exits with 1 if one does not (tune the print CSS, not the content).
 
 The files are reproducible: Chromium runs in UTC and the creation and modification dates written
@@ -36,7 +36,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_site  # after the sys.path line above
 
 ROOT = build_site.ROOT
-FOOTER_RIGHT = "How Large Language Models Work · kinvecta"
+FOOTER_RIGHT = "How Large Language Models Work"
+# The Kinvecta logo for the page header, recoloured for white paper (the site's logo has white letters).
+LOGO_PRINT = (Path(__file__).resolve().parent / "playground-kit" / "logo.svg").read_text().replace('fill="white"', 'fill="#0A1A2F"')
 MARGINS = {"top": "15mm", "bottom": "17mm", "left": "16mm", "right": "16mm"}
 FIXED_DATE = b"D:20000101000000"   # replaces Chromium's build time in /CreationDate and /ModDate
 
@@ -46,6 +48,12 @@ class Quiet(SimpleHTTPRequestHandler):
 
     def log_message(self, *args):
         pass
+
+
+def header() -> str:
+    """Chromium header template: the real Kinvecta logo, top right of every page."""
+    logo = LOGO_PRINT.replace("<svg ", '<svg style="height:17px;width:auto;display:block" ', 1)
+    return f'<div style="box-sizing:border-box;width:100%;padding:0 16mm;display:flex;justify-content:flex-end;">{logo}</div>'
 
 
 def footer(left: str) -> str:
@@ -82,7 +90,7 @@ def render(browser, port: int, site: build_site.Site, page: build_site.Page) -> 
                  "new Promise(r => { i.onload = i.onerror = r; })))")
     overview = site.series[page.lang].get(page.ep, {}).get("")
     tab.pdf(path=str(out), format="Letter", print_background=True, display_header_footer=True,
-            header_template="<span></span>", footer_template=footer(overview.title if overview else page.title),
+            header_template=header(), footer_template=footer(overview.title if overview else page.title),
             margin=MARGINS)
     tab.close()
     return out, make_reproducible(out)
