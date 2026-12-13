@@ -221,6 +221,6 @@ Todas las fuentes de este episodio están en el [informe de investigación](../.
 
 **Anterior:** [Episodio 5, Derivadas y la regla de la cadena, a mano](https://youtu.be/_1gPsO11-Ek) · [página del episodio](../Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/)
 
-**Siguiente:** [Episodio 7, What Learning Means, Part 1: The Loss, by Hand](https://youtu.be/ia7aFhn_20k) (por ahora solo en inglés) · [página del episodio, en inglés](../../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/). La sorpresa de tapete es un solo término; el entrenamiento promedia miles de ellos en un solo número, la pérdida.
+**Siguiente:** [Episodio 7, La pérdida, a mano](https://youtu.be/ia7aFhn_20k) (video en inglés) · [página del episodio](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/). La sorpresa de tapete es un solo término; el entrenamiento promedia miles de ellos en un solo número, la pérdida.
 
 [← Volver al inicio en español](../README.md) · [Back to the course (English)](../../README.md) · [Glosario](../glosario.md)

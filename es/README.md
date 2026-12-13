@@ -3,7 +3,7 @@
 **Edición en español (México)** · un curso gratuito en video de Kinvecta · [English README](../README.md)
 
 > [!NOTE]
-> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 13 existen por ahora solo en inglés: abajo tienes sus enlaces. Los notebooks, las diapositivas y los informes de investigación están en inglés; las páginas de los episodios 1 al 6, sus transcripciones y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** El episodio 7 ya tiene su edición en español (página, notebook, hoja de ejercicios, resumen, informe de investigación y playground); su video en español llega pronto. Los episodios 8 al 13 existen por ahora solo en inglés: abajo tienes sus enlaces. Los notebooks de los episodios 1 al 6, las diapositivas y sus informes de investigación están en inglés; las páginas de los episodios 1 al 6, sus transcripciones y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 ## ¿Qué es este curso?
 
@@ -26,7 +26,7 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 
 ## Los videos en español
 
-| # | Episodio | Duración | Video | Página del episodio | Notebook (en inglés) |
+| # | Episodio | Duración | Video | Página del episodio | Notebook |
 |:--:|---|:--:|---|---|---|
 | 0 | Tráiler de la serie animada | 3:55 | [Ver en YouTube](https://youtu.be/k53jY7kW7eA) | | |
 | 1 | Qué es realmente un LLM | 14:01 | [Ver en YouTube](https://youtu.be/bCpj4ApGjfk) | [Página](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) · [archivo](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) |
@@ -35,16 +35,16 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 | 4 | Probabilidad, entropía y perplejidad, resueltas a mano | 21:44 | [Ver en YouTube](https://youtu.be/eG2uJ_21SJU) | [Página](Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) · [archivo](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) |
 | 5 | Derivadas y la regla de la cadena, a mano | 14:43 | [Ver en YouTube](https://youtu.be/_1gPsO11-Ek) | [Página](Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) · [archivo](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) |
 | 6 | El gradiente y el paso, a mano | 13:31 | [Ver en YouTube](https://youtu.be/SQzDj2jtptc) | [Página](Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) · [archivo](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) |
+| 7 | La pérdida, a mano | 11:21 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/ia7aFhn_20k) | [Página](Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/notebook.ipynb) |
 
 Todos están en el mismo canal de Kinvecta, en la [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug). Cada página de episodio trae también la transcripción en español y enlaces a las diapositivas y al informe de investigación, que están en inglés.
 
-## Los episodios 7 al 13: por ahora solo en inglés
+## Los episodios 8 al 13: por ahora solo en inglés
 
-Estos episodios ya están publicados, pero todavía no tienen versión en español: los videos, las páginas y los notebooks están en inglés. Debajo de cada título en inglés va su traducción, solo como referencia. Cuando salga la versión en español de un episodio, esta tabla se actualiza.
+Estos episodios ya están publicados, pero todavía no tienen versión en español: los videos, las páginas y los notebooks están en inglés. (El episodio 7 ya está arriba, en su edición en español.) Debajo de cada título en inglés va su traducción, solo como referencia. Cuando salga la versión en español de un episodio, esta tabla se actualiza.
 
 | # | Episodio (en inglés) | Duración | Video (inglés) | Página (inglés) | Notebook (inglés) |
 |:--:|---|:--:|---|---|---|
-| 7 | What Learning Means, Part 1: The Loss, by Hand<br><sub>Qué significa aprender, 1 de 2: la pérdida, a mano</sub> | 11:21 | [Watch](https://youtu.be/ia7aFhn_20k) | [Page](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb) |
 | 8 | What Learning Means, Part 2: Maximum Likelihood, by Hand<br><sub>Qué significa aprender, 2 de 2: máxima verosimilitud, a mano</sub> | 10:36 | [Watch](https://youtu.be/u1bSbpKfF6g) | [Page](../Episode%2008%20-%20Maximum%20Likelihood/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2008%20-%20Maximum%20Likelihood/notebook.ipynb) |
 | 9 | Gradient Descent, Part 1: The Learning Rate, by Hand<br><sub>Descenso de gradiente, 1 de 2: la tasa de aprendizaje, a mano</sub> | 16:44 | [Watch](https://youtu.be/9H0EDfR4wFo) | [Page](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/notebook.ipynb) |
 | 10 | Gradient Descent, Part 2: Mean vs Sum, and Mini-batches<br><sub>Descenso de gradiente, 2 de 2: media contra suma, y minilotes</sub> | 17:47 | [Watch](https://youtu.be/775cpR2pelw) | [Page](../Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2010%20-%20Gradient%20Descent%2C%20Part%202/notebook.ipynb) |

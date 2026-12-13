@@ -1,0 +1,78 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 7: Qué significa aprender, 1 de 2: la pérdida, a mano
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/ia7aFhn_20k
+Nota de la transcripción: una atribución dicha en el video es incorrecta, y una nota entre corchetes la sigue. Las palabras habladas no cambian. Los tiempos son los del video en inglés.
+
+[0:00] Intro, y luego: dos rectas, ¿cuál es mejor?
+Tres puntos en una cuadrícula. Dos rectas que pasan entre ellos. Una recta falla un solo punto, por uno. La otra falla los tres, pero solo un poquito. ¿Cuál recta es mejor? Seguro tienes una corazonada. Una computadora no. Necesita un número. Y no solo "mejor": cuánto mejor. Al final de este episodio vas a tener ese número, resuelto a mano: un tercio para la primera recta, un dieciochoavo para la segunda. Seis veces más chico.
+
+[0:35] ¿La altura de qué? La pérdida
+En el episodio anterior aprendimos a dar un paso cuesta abajo. El gradiente te dice hacia dónde es abajo, y un paso pequeño en su contra baja la altura. Pero ¿la altura de qué? El entrenamiento necesita un número que empujar hacia abajo, un solo número que diga qué tan mal le va al modelo con sus datos. Ese número es la pérdida. Y en el episodio 5 ya conocimos una pieza: la sorpresa de tapete, 1.204 nats. Hoy vamos a ver para qué sirve ese número.
+
+[1:01] Tres partes
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 7: qué significa aprender, 1 de 2: la pérdida. Tres partes. Qué cambia realmente el aprendizaje. La pérdida para números, el error cuadrático medio, todo a mano. Y la pérdida para palabras, la entropía cruzada, que resulta ser la sorpresa que ya conoces. Además, un mito sobre lo que cuenta la pérdida. Cada número está en el notebook complementario; el enlace está en la descripción.
+
+[1:28] Un modelo es una función con perillas
+Primera parte: qué cambia el aprendizaje. Un modelo es una función con perillas. En el episodio 3 construimos una capa lineal: y gorro es igual a W por u, más beta. La entrada es u. La salida es y gorro, la predicción. W y beta son las perillas. En un modelo de lenguaje hay millones, y a todas juntas les llamamos theta.
+
+[1:48] Entrenamiento contra inferencia
+Aquí van dos palabras que vas a escuchar todo el tiempo. El entrenamiento cambia theta. La inferencia corre el modelo con theta fijo. Jurafsky y Martin describen el entrenamiento como pesos "adjusted to minimize this average cross-entropy loss over the batch via gradient descent", es decir, ajustados para minimizar esta pérdida de entropía cruzada promedio sobre el lote mediante descenso de gradiente. Y en la inferencia, el modelo genera "the next tokens one at a time", los siguientes tokens, uno a la vez. Así que aprender significa una sola cosa: mover las perillas para que la pérdida sea chica.
+
+[2:11] Tres ejemplos
+Segunda parte: la pérdida para números. Vamos a hacerlo concreto con el conjunto de datos más chico que se me ocurre. Tres ejemplos. Entrada uno, la respuesta correcta es dos. Entrada dos, la respuesta es cuatro. Entrada tres, la respuesta es cinco. Cada respuesta correcta se llama la etiqueta, y. Nuestro modelo es un peso y un sesgo: y gorro es igual a W u más beta. Dos perillas. Nuestro trabajo: encontrar buenos valores.
+
+[2:37] La recta A a mano: predicciones y errores
+La recta A. Pon W en dos y beta en cero. Ahora predice. Entrada uno: dos por uno, dos. Entrada dos: dos por dos, cuatro. Entrada tres: dos por tres, seis. Ahora los errores, etiqueta menos predicción. Dos menos dos, cero. Cuatro menos cuatro, cero. Cinco menos seis, menos uno. Dos aciertos perfectos y una falla.
+
+[3:06] Eleva al cuadrado, suma, divide: MSE = 1/3
+Ahora elevamos cada error al cuadrado. Cero al cuadrado, cero. Cero al cuadrado, cero. Menos uno al cuadrado, uno. ¿Por qué al cuadrado? Porque una falla por abajo y una por arriba no deberían cancelarse. Al cuadrado, cada distancia cuenta como un castigo positivo. Súmalos: uno. Divide entre el número de ejemplos, N igual a tres. El error cuadrático medio de la recta A es un tercio, más o menos 0.333.
+
+[3:34] La recta B a mano
+La recta B. W es igual a 1.5, y beta es igual a dos tercios. Se ven extrañamente específicos. No lo olvides. Predice. Entrada uno: 1.5 más dos tercios, que es trece sextos. Entrada dos: tres más dos tercios, once tercios. Entrada tres: 4.5 más dos tercios, treinta y un sextos. Errores: dos menos trece sextos es menos un sexto. Cuatro menos once tercios es más un tercio. Cinco menos treinta y un sextos es menos un sexto.
+
+[4:07] La pérdida de la recta B: 1/18
+Elévalos al cuadrado. Un sexto al cuadrado es un treintaiseisavo. Un tercio al cuadrado es un noveno, que son cuatro treintaiseisavos. Y otra vez un treintaiseisavo. Súmalos: seis treintaiseisavos, un sexto. Divide entre tres. Un dieciochoavo, más o menos 0.056. La recta B falla todos los puntos, y su pérdida es seis veces más chica que la de la recta A.
+
+[4:31] Fallar un poco en todos gana (mínimos cuadrados, recta C)
+Esa es la respuesta a la pregunta del principio. La recta que falla un poco en todos lados le gana a la que acierta dos veces y falla una por una unidad completa. Y la recta B no fue suerte. Es el ajuste de mínimos cuadrados: ningún otro par de W y beta da un error cuadrático medio más chico para estos tres puntos. Prueba una más a mano: W 1.5, beta un medio. Los errores son cero, un medio, cero, y la pérdida es un doceavo, más o menos 0.083. Todavía peor que la recta B. Si acabas de calcular una pérdida por primera vez, es el momento de suscribirte, o de seguirme donde sea que estés viendo esto.
+
+[5:09] Dardos: una imagen del error al cuadrado
+Aquí va una imagen. Piensa en dardos. Cada tiro cae a cierta distancia del centro. Eleva esa distancia al cuadrado, promédiala sobre tus tiros, y ese es tu error cuadrático medio. La recta A es alguien que le da al centro dos veces y luego falla por mucho. La recta B queda cerca en cada tiro. Elevar al cuadrado hace caro el error grande.
+
+[5:30] La pérdida para palabras
+Tercera parte. Un modelo de lenguaje no predice un número. Predice una palabra. Entonces, ¿qué significa siquiera fallar? Acuérdate de nuestra oración: el gato se sentó en el tapete. Después de "el gato se sentó en el", el modelo reparte probabilidades. En nuestro ejemplo ilustrativo del episodio 1: tapete 0.30, piso 0.20, sofá 0.15, todo lo demás 0.35.
+[Nota: la distribución de juguete de arriba (tapete 0.30, piso 0.20, sofá 0.15, otro 0.35) es el modelo A, el modelo de juguete de cuatro palabras que presentó el episodio 4. No es una medición del episodio 1; el video dice "episodio 1".]
+
+[5:55] Entropía cruzada: solo sobrevive un término
+Los datos nos dicen la respuesta correcta: tapete. Escríbelo como un objetivo, q, que pone todo su peso en la palabra observada. Uno para tapete, cero para todo lo demás. El episodio 4 nos dio la entropía cruzada: menos la suma de q por el logaritmo de p. Escribe los cuatro términos. Uno por el logaritmo de 0.30. Cero por el logaritmo de 0.20. Cero, cero. Todos los términos menos uno se multiplican por cero. Así que la entropía cruzada es solo menos el logaritmo de la probabilidad de la palabra observada.
+
+[6:27] −ln 0.30 a mano = 1.204 nats
+Menos el logaritmo de 0.30. Vamos a hacerlo a mano. 0.3 es tres entre diez, así que su logaritmo es el logaritmo de tres menos el logaritmo de diez. El logaritmo de tres es más o menos 1.099. El logaritmo de diez es más o menos 2.303. La diferencia: menos 1.204. Cámbiale el signo: 1.204 nats. Es la sorpresa de tapete, el mismo número del episodio 4. La entropía cruzada para una palabra es la sorpresa de la palabra que de verdad llegó después.
+
+[7:00] Un término contra la pérdida: 0.857
+Pero una palabra es un término. El entrenamiento promedia muchos. Supón que la siguiente palabra observada recibió una probabilidad de 0.60. Menos el logaritmo de 0.6: el logaritmo de seis menos el logaritmo de diez, 1.792 menos 2.303, así que 0.511 nats. Promedia los dos: 1.204 más 0.511 es 1.715. Divide entre N igual a dos. La pérdida es 0.857 nats. 1.204 es un término. La pérdida es el promedio.
+
+[7:37] Pérdida y perplejidad
+Y aquí va una conexión. La perplejidad del episodio 4 es e elevado a esta media. E a la 0.857 es más o menos 2.36. Así que la pérdida y la perplejidad son la misma medida, en dos unidades. Si bajas la pérdida, la perplejidad baja con ella.
+
+[7:54] Una apuesta: el castigo para palabras
+Los dardos no sirven para palabras, porque un dardo no lleva probabilidades. Así que mejor imagina una apuesta. Repartes una pila de fichas entre cuatro palabras. Luego se revela la palabra verdadera, y pagas menos el logaritmo de tu parte en ella. Si pones 0.9 en la palabra correcta, pagas 0.105. 0.5, pagas 0.693. 0.1, 2.303. 0.01, 4.605. Entre menos le apostaste a la verdad, más rápido crece la cuenta. Las fichas representan probabilidad, no dinero.
+
+[8:27] Mito: la pérdida cuenta respuestas equivocadas
+Ahora el mito. "La pérdida cuenta respuestas equivocadas". Algo de razón tiene. Un ajuste perfecto tiene error al cuadrado cero. Un modelo que pone toda su probabilidad en la palabra observada tiene entropía cruzada cero. Pero mira esto. La palabra observada es la primera opción del modelo, con 0.45. Le atinó. Y aun así paga menos el logaritmo de 0.45: 0.799 nats. La pérdida es un castigo que el entrenamiento empuja hacia abajo. No es un conteo de errores.
+
+[8:58] Resumen
+Juntemos todo. Aprender significa cambiar las perillas, theta, para que un solo número sea chico: la pérdida, la media sobre N términos. Para un número, cada término es un error al cuadrado. En nuestros tres puntos, un tercio para la recta A y un dieciochoavo para la recta B. Para una palabra, cada término es la sorpresa de la palabra observada, menos el logaritmo de p. 1.204 y 0.511, con media 0.857. Y un modelo puede acertar y aun así pagar.
+
+[9:29] Tu turno
+Tu turno. Un lote tiene dos términos. El modelo le da a la palabra observada una probabilidad de 0.25 la primera vez, y de 0.50 la segunda. Uno: ¿cuál es la sorpresa de cada término? Dos: ¿cuál es la pérdida? Tres: si la primera probabilidad sube a 0.40, ¿la pérdida baja? Ponle pausa aquí y resuélvelo.
+
+[9:51] La respuesta
+Aquí está la respuesta. Menos el logaritmo de 0.25 es 1.386. Menos el logaritmo de 0.50 es 0.693. La pérdida es su media: 1.040 nats. Sube la primera a 0.40: menos el logaritmo de 0.4 es 0.916. La nueva media: 0.916 más 0.693, entre dos, es 0.805. Sí, la pérdida baja. Eso es exactamente lo que hace el entrenamiento, un empujoncito a la vez.
+
+[10:25] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: elige tus propios W y beta para los tres puntos y calcula a mano el error cuadrático medio. ¿Puedes bajar de un dieciochoavo? Dos: en el notebook, mueve la probabilidad de tapete y mira cómo cambia su sorpresa. Tres: calcula la pérdida para tres palabras que tú elijas, luego e elevado a esa pérdida, y compárala con la perplejidad. El error que debes evitar: leer la pérdida como un conteo de errores. Un modelo que acierta con 0.45 todavía paga.
+
+[10:53] Siguiente: ¿por qué estas dos pérdidas?
+La próxima vez, episodio 8: qué significa aprender, 2 de 2: máxima verosimilitud. ¿Por qué estas dos pérdidas, y no otras? Multiplica 0.30 por 0.60, saca un logaritmo, y sale algo sorprendente. Se llama máxima verosimilitud, y es la razón por la que existen las dos pérdidas. Así que cuéntame en los comentarios: ¿esperabas que ganara la recta que falla todos los puntos? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 8, y nos vemos ahí.
