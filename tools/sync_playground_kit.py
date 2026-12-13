@@ -15,6 +15,11 @@ Besides the kit, sync writes two things that come from the handout figures (tool
   - docs/interactive/index.html gets the same figure as the cover of each episode card (between <!--pg-cover--> markers).
 Both are inlined, so every page stays one self-contained file. FIGS below says which figure each episode uses.
 
+Translated playgrounds (es/Episodio NN - .../playground.html, <html lang="es">) get the same kit, plus
+<script id="pg-i18n"> right before it: window.PG_I18N, the kit's interface text in the page's language, from
+tools/i18n/<lang>.json "playground_kit" (kit.js looks every label up there, keyed on <html lang>). Their hero figure,
+if FIGS gives the episode one, is drawn with its words translated (tools/i18n/epNN_<lang>.json).
+
 The playgrounds are predict-first, so a figure on the page or on the episode's hub card must never show a mission's
 answer. tools/sync_playground_kit.py only places figures that were audited against the missions (see FIGS); the audit
 table is kept in the pull request that last changed FIGS. A figure is picked, cropped and thinned (`drop`) so that
@@ -196,17 +201,39 @@ def figure_svg(ep: int, uid: str, kind: str, label: str | None = None) -> str:
         svg = svg.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
     return svg
 
-def hero_template(ep: int) -> str:
-    """The <template> the page header's figure comes from, or "" for an episode with no figure in its header."""
+def hero_template(ep: int, lang: str = "en") -> str:
+    """The <template> the page header's figure comes from, or "" for an episode with no figure in its header.
+    lang: a translated page gets the figure and its caption in its language (a missing string stops the sync)."""
     hero = FIGS[ep]["hero"]
     if not hero:
         return ""
-    cap = html.escape(FIGS[ep]["caption"], quote=True)
+    svg, cap = figure_svg(ep, "hero", "hero"), FIGS[ep]["caption"]
+    if lang != "en":
+        import i18n
+        tr = i18n.Translator(f"ep{ep:02d}", lang)
+        svg, cap = tr.svg(svg), tr(cap)
+        if tr.errors():
+            raise SystemExit("\n".join(tr.errors()))
+    cap = html.escape(cap, quote=True)
     h = f' data-h="{hero[3]}"' if hero[3] else ""
-    return f'<template id="pg-hero-fig" data-caption="{cap}"{h}>{figure_svg(ep, "hero", "hero")}</template>'
+    return f'<template id="pg-hero-fig" data-caption="{cap}"{h}>{svg}</template>'
 
 def cover(ep: int) -> str:
     return f'<!--pg-cover--><span class="cfig">{figure_svg(ep, f"cv{ep}", "cover", label="")}</span><!--/pg-cover-->'
+
+I18N_TAG = re.compile(r'<script id="pg-i18n">.*?</script>\n?', re.DOTALL)
+
+
+def i18n_script(lang: str) -> str:
+    """<script id="pg-i18n"> with the kit's interface text in `lang` (tools/i18n/<lang>.json "playground_kit")."""
+    import json
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    import i18n
+    table = i18n.shared(lang).get("playground_kit", {})
+    data = json.dumps({lang: table}, ensure_ascii=False, sort_keys=True).replace("</", "<\\/")
+    return f'<script id="pg-i18n">window.PG_I18N = {data};</script>\n'
+
 
 KIT_STYLE = re.compile(r'(<style id="pg-kit">).*?(</style>)', re.DOTALL)
 KIT_SCRIPT = re.compile(r'(<script id="pg-kit">).*?(</script>)', re.DOTALL)
@@ -216,14 +243,21 @@ CARD = re.compile(r'(<article class="card"[^>]*data-ep="(\d+)"[^>]*>\s*<a class=
 def refresh(path: Path, text: str, css: str, js: str) -> tuple[str, list[str]]:
     """The page with its kit, hero figure and covers brought up to date, and what changed (for the report)."""
     out, what = text, []
+    lm = re.search(r'<html\b[^>]*\blang="([a-z]{2})', text)
+    lang = lm.group(1) if lm else "en"
+    if lang != "en":            # a translated page: the kit's own words come from tools/i18n, just before the kit
+        n = I18N_TAG.sub("", out).replace('<script id="pg-kit">', i18n_script(lang) + '<script id="pg-kit">', 1)
+        if n != out:
+            what.append("kit text")
+        out = n
     n = KIT_STYLE.sub(lambda m: m.group(1) + "\n" + css + "\n" + m.group(2), out, count=1)
     n = KIT_SCRIPT.sub(lambda m: m.group(1) + "\n" + js + "\n" + m.group(2), n, count=1)
     if n != out:
         what.append("kit")
     out = n
-    m = re.fullmatch(r"Episode (\d+) - .*", path.parent.name) if path.name == "playground.html" else None
+    m = re.fullmatch(r"Episod(?:e|io) (\d+) - .*", path.parent.name) if path.name == "playground.html" else None
     if m and int(m.group(1)) in FIGS:
-        tpl = hero_template(int(m.group(1)))
+        tpl = hero_template(int(m.group(1)), lang)
         n = HERO_TPL.sub(lambda g: g.group(1) + ("\n" + tpl if tpl else ""), out, count=1)
         if n != out:
             what.append("hero figure")
@@ -236,7 +270,8 @@ def refresh(path: Path, text: str, css: str, js: str) -> tuple[str, list[str]]:
     return out, what
 
 def pages(src: Path, only: list[str]) -> list[Path]:
-    found = sorted(src.glob("Episode */playground.html")) + sorted(src.glob("docs/interactive/*.html"))
+    found = (sorted(src.glob("Episode */playground.html")) + sorted(src.glob("es/Episodio */playground.html"))
+             + sorted(src.glob("docs/interactive/*.html")))
     if only:   # --only PATH [PATH ...]: refresh just these pages
         want = {(src / a).resolve() for a in only}
         found = [p for p in found if p.resolve() in want]

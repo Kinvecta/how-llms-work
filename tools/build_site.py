@@ -19,6 +19,8 @@ What it builds (everything is found at build time; a missing file is simply skip
       playground.html (the episode's interactive playground) and playground.jpg -> episodes/NN/
     es/README.md, es/glosario.md   -> es/, es/glosario/      (Spanish edition, lang="es-MX")
     es/Episodio NN - .../README.md -> es/NN/                 (with hreflang links to episodes/NN/)
+      worksheet.md, summary.md, research-brief.md, playground.html, PDFs, transcripcion/ -> as for English, under es/NN/;
+      an episode with a string table in tools/i18n/ gets the English figures with Spanish words
     docs/assets/                   -> assets/
     docs/interactive/              -> interactive/           (the playground hub and redirects from old links)
     plus practice/ (an index of worksheets and summaries), sitemap.xml, robots.txt, 404.html.
@@ -65,6 +67,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
+import i18n  # tools/i18n: the strings of the translated editions (figures, section ids)
 import site_figures  # tools/site_figures.py: the handout figures on the dark theme
 from markdown_it import MarkdownIt
 from markdown_it.common.utils import escapeHtml
@@ -85,6 +88,8 @@ GITHUB = f"https://github.com/{REPO}"
 SITE_URL = "https://kinvecta.github.io/how-llms-work/"
 COURSE = "How Large Language Models Work"
 COURSE_FULL = "How Large Language Models Work: From Math to Transformers"
+SITE_NAME = {"en": COURSE, "es": "Cómo funcionan los LLM"}   # header, footer, <title> suffix and og:site_name
+BRAND_BY = {"en": "by Kinvecta", "es": "de Kinvecta"}
 HOME_TITLE = "How LLMs Work: a free course from math to transformers | Kinvecta"
 KINVECTA = "https://kinvecta.ai"
 DISCUSSIONS = f"https://github.com/{REPO}/discussions"
@@ -134,9 +139,9 @@ LABELS = {
            "deeper": "Going deeper", "deeper_tag": "for experienced readers",
            "desc": f"{COURSE}: a free video course that builds a large language model up from the math, "
                    "one idea at a time."},
-    "es": {"Episodes": "Episodios", "Glossary": "Glosario", "Practice": "Práctica", "Playgrounds": "Laboratorios",
+    "es": {"Episodes": "Episodios", "Glossary": "Glosario", "Practice": "Práctica", "Playgrounds": "Playgrounds",
            "Start": "Empieza aquí", "switch": "English", "Overview": "Episodio",
-           "worksheet": "Hoja de trabajo", "summary": "Resumen", "brief": "Informe de investigación", "Part": "Parte",
+           "worksheet": "Hoja de ejercicios", "summary": "Resumen", "brief": "Informe de investigación", "Part": "Parte",
            "prev": "Anterior", "next": "Siguiente", "view": "Ver esta página en GitHub", "edit": "Editar",
            "skip": "Ir al contenido", "nav_label": "Sitio", "anchor": "Enlace a esta sección", "print": "Imprimir",
            "pdf": "PDF", "foot": "Curso gratuito. Código MIT, contenido CC BY 4.0.",
@@ -313,7 +318,7 @@ def _hints(toks: list[Token], lang: str) -> None:
     while i < len(toks):
         t = toks[i]
         if (t.type == "blockquote_open" and t.level == 0 and i + 2 < len(toks) and toks[i + 1].type == "paragraph_open"
-                and re.match(r"\*\*Hint[.:]?\*\*", toks[i + 2].content or "")):
+                and re.match(r"\*\*(?:Hint|Pista)[.:]?\*\*", toks[i + 2].content or "")):
             j = i + 1
             while toks[j].type != "blockquote_close" or toks[j].level != 0:
                 j += 1
@@ -506,16 +511,16 @@ def mark_plain_words(body: str) -> str:
     card with a lightbulb line icon (inline SVG, so it prints), for the same idea said without jargon. The label's full
     stop stays in the markdown (GitHub shows it) and in the HTML, in a span the stylesheet hides: an uppercase label
     reads better without it."""
-    return re.sub(r"<blockquote>(\s*<p><strong>In plain words)\.(</strong>)",
+    return re.sub(r"<blockquote>(\s*<p><strong>(?:In plain words|En palabras sencillas))\.(</strong>)",
                   lambda m: f'<blockquote class="plain">{PLAIN_ICON}{m.group(1)}<span class="plain-dot">.</span>{m.group(2)}', body)
 
 
 def mark_notice(body: str) -> str:
-    """<p><strong>What to notice:</strong> ...</p> gets class="notice" (a gold rule on its left)."""
-    return re.sub(r"<p>(<strong>What to notice:</strong>)", r'<p class="notice">\1', body)
+    """<p><strong>What to notice:</strong> ...</p> (Spanish: Qué observar:) gets class="notice" (a gold rule on its left)."""
+    return re.sub(r"<p>(<strong>(?:What to notice|Qué observar):</strong>)", r'<p class="notice">\1', body)
 
 
-DEEPER_LEAD = re.compile(r"^\s*going deeper\b\s*[:.\u2013\u2014-]?\s*", re.IGNORECASE)
+DEEPER_LEAD = re.compile(r"^\s*(?:going deeper|para profundizar)\b\s*[:.\u2013\u2014-]?\s*", re.IGNORECASE)
 
 
 def mark_deeper(body: str, lang: str) -> str:
@@ -675,7 +680,8 @@ def figure_html(src: str, caption: str, alt: str = "") -> str:
 
 
 SKIP_INTRO = ("back to", "volver", "practice", "práctica", "play with it", "juega", "length", "duración", "en español",
-              "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches", "what to notice")
+              "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches", "what to notice",
+              "video en", "qué observar")
 
 
 def describe(body: str, lang: str) -> str:
@@ -831,10 +837,11 @@ class Site:
             self.dir_map["es"] = "es/"
 
     def pair_languages(self) -> None:
-        """English and Spanish versions of the same page link to each other (hreflang, language switch)."""
+        """English and Spanish versions of the same page link to each other (hreflang, language switch): the episode
+        page and each of its worksheet, summary and brief that exists in both languages."""
         pairs = [("", "es/"), ("glossary/", "es/glosario/")]
-        pairs += [(en[""].url, self.series["es"][n][""].url) for n, en in self.series["en"].items()
-                  if n in self.series["es"]]
+        pairs += [(en[sub].url, self.series["es"][n][sub].url) for n, en in self.series["en"].items()
+                  if n in self.series["es"] for sub in en if sub in self.series["es"][n]]
         for en, es in pairs:
             if self.page_at(en) and self.page_at(es):
                 self.alternates[en] = self.alternates[es] = (en, es)
@@ -1019,19 +1026,23 @@ class Site:
             url = self.rewrite_link(m.group(1), page, colab)
             return figure_html(html.unescape(url), m.group(2), m.group(3) or "")
         body = FIGURE_MARK.sub(repl, body)
-        # The handout figures (tools/site_figures.py): worksheets and review sheets, summaries and episode overviews,
-        # English pages only (the figures are English drawings and there are no Spanish worksheets or summaries).
-        if page.lang == "en" and page.src and (page.kind == "episode" or (page.kind == "doc" and page.sub == "worksheet")):
+        # The handout figures (tools/site_figures.py): worksheets and review sheets, summaries and episode overviews.
+        # A Spanish episode gets them when tools/i18n has its string table (the same drawings, with Spanish words).
+        translated = (page.lang != "en" and page.kind == "es" and page.ep is not None
+                      and i18n.has_episode(site_figures.kit_key(page), page.lang))
+        if page.src and ((page.lang == "en" and (page.kind == "episode" or (page.kind == "doc" and page.sub == "worksheet")))
+                         or translated):
             md = make_markdown()
-            body = site_figures.place_figures(site_figures.kit_key(page), page.sub, body, LABELS["en"],
-                                              md.renderInline, self.fig_stats, self.errors)
+            body = site_figures.place_figures(site_figures.kit_key(page), page.sub, body, LABELS[page.lang],
+                                              md.renderInline, self.fig_stats, self.errors, page.lang)
         return body
 
     def page_title(self, page: Page) -> str:
         if page.kind == "home" and page.lang == "en":
             return HOME_TITLE
-        t = page.title or COURSE
-        return t if t.startswith(COURSE) else f"{t} | {COURSE}"
+        name = SITE_NAME[page.lang]
+        t = page.title or name
+        return t if t.startswith((COURSE, name)) else f"{t} | {name}"
 
     @staticmethod
     def ep_title(page: Page) -> str:
@@ -1182,7 +1193,8 @@ class Site:
             "mobile_eps": f'<details class="eps-mobile"><summary>{L["Episodes"]}</summary>{eplist}</details>' if eplist else "",
             "tabs": self.tabs_html(page),
             "content": page.html if page.kind in ("home", "404", "generated") or page.url == "es/" else sectionize(page.html), "prevnext": self.prevnext_html(page),
-            "edit": self.footer_links(page), "skip": L["skip"], "nav_label": L["nav_label"], "foot": L["foot"], "body_class": " ".join(cls),
+            "edit": self.footer_links(page), "site_name": html.escape(SITE_NAME[page.lang]),
+            "brand_by": BRAND_BY[page.lang], "skip": L["skip"], "nav_label": L["nav_label"], "foot": L["foot"], "body_class": " ".join(cls),
         }
         return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], tpl)
 
@@ -1263,6 +1275,7 @@ class Site:
             if 'name="robots" content="noindex"' in head or 'rel="canonical"' in head:
                 continue
             title = html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<title>(.*?)</title>", head, re.DOTALL) or [None, COURSE])[1])).strip()
+            lang = "es" if re.search(r'<html\b[^>]*\blang="es', head) else "en"   # a Spanish playground: es_MX, no JSON-LD
             desc = re.search(r'<meta name="description" content="([^"]*)"', head)
             desc = html.unescape(desc.group(1)) if desc else LABELS["en"]["desc"]
             url = self.site_url + ("interactive/" if out_rel == "interactive/index.html" else out_rel)
@@ -1272,14 +1285,14 @@ class Site:
             image = self.site_url + image
             q = lambda v: html.escape(v, quote=True)
             tags = [f'<link rel="canonical" href="{url}">', f'<link rel="icon" href="{FAVICON}">',
-                    '<meta property="og:type" content="website">', f'<meta property="og:locale" content="{OG_LOCALE["en"]}">',
-                    f'<meta property="og:site_name" content="{COURSE}">', f'<meta property="og:title" content="{q(title)}">',
+                    '<meta property="og:type" content="website">', f'<meta property="og:locale" content="{OG_LOCALE[lang]}">',
+                    f'<meta property="og:site_name" content="{SITE_NAME[lang]}">', f'<meta property="og:title" content="{q(title)}">',
                     f'<meta property="og:description" content="{q(desc)}">', f'<meta property="og:url" content="{url}">',
                     f'<meta property="og:image" content="{image}">', '<meta name="twitter:card" content="summary_large_image">',
                     f'<meta name="twitter:title" content="{q(title)}">', f'<meta name="twitter:description" content="{q(desc)}">',
                     f'<meta name="twitter:image" content="{image}">']
             data = None
-            if ep is not None and ep in self.series["en"]:
+            if ep is not None and ep in self.series["en"] and lang == "en":
                 data = {"@context": "https://schema.org", "@type": "LearningResource", "name": title.split(" | ")[0],
                         "description": desc, "url": url, "image": image, "inLanguage": "en", "isAccessibleForFree": True,
                         "learningResourceType": "interactive simulation", "interactivityType": "active",

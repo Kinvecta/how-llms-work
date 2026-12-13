@@ -1,7 +1,7 @@
 """Run every notebook top to bottom and fail if any cell (or any assert) fails.
 
-The notebooks are the released episodes' "Episode NN - .../notebook.ipynb" files and the
-get-ahead notebooks in notebooks/. They are run in memory: no notebook file is changed.
+The notebooks are the released episodes' "Episode NN - .../notebook.ipynb" files, their Spanish editions
+("es/Episodio NN - .../notebook.ipynb") and the get-ahead notebooks in notebooks/. They are run in memory: no notebook file is changed.
 
 Usage:
     python tools/check_notebooks.py                 # all notebooks
@@ -51,12 +51,12 @@ ANSI = re.compile(r"\x1b\[[0-9;]*m")   # colour codes in a kernel's traceback
 FIGSIZE = re.compile(r"figsize\s*=\s*\(\s*([0-9.]+)")
 FONTSIZE = re.compile(r"(?<![A-Za-z_])(?:fontsize|labelsize)\s*=\s*([0-9.]+)")
 MAX_WIDTH, MIN_FONT = 7.5, 11
-VOLATILE = re.compile(r"^Versions: ")   # the versions line: checked against requirements.txt instead
+VOLATILE = re.compile(r"^(?:Versions|Versiones): ")   # the versions line (English or Spanish): checked against requirements.txt instead
 PINNED = ("numpy", "matplotlib", "torch", "transformers")
 
 
 def find_notebooks() -> list[Path]:
-    eps = sorted(ROOT.glob("Episode */notebook.ipynb"))
+    eps = sorted(ROOT.glob("Episode */notebook.ipynb")) + sorted(ROOT.glob("es/Episodio */notebook.ipynb"))
     return eps + sorted((ROOT / "notebooks").glob("*.ipynb"))
 
 
@@ -71,8 +71,9 @@ def shown(path: Path) -> str:
 
 
 def is_released(path: Path) -> bool:
-    """True for the "Episode NN - */notebook.ipynb" files (not the get-ahead notebooks in notebooks/)."""
-    return path.resolve().name == "notebook.ipynb" and path.resolve().parent.name.startswith("Episode ")
+    """True for the "Episode NN - */notebook.ipynb" files and their Spanish editions "es/Episodio NN - */notebook.ipynb"
+    (not the get-ahead notebooks in notebooks/)."""
+    return path.resolve().name == "notebook.ipynb" and path.resolve().parent.name.startswith(("Episode ", "Episodio "))
 
 
 def lint(nb: nbformat.NotebookNode) -> list[str]:
@@ -134,7 +135,7 @@ def version_problems(nb: nbformat.NotebookNode) -> list[str]:
         for o in c.get("outputs", []) if c.cell_type == "code" else []:
             text = "".join(o.text) if o.output_type == "stream" and o.name == "stdout" else ""
             for line in text.splitlines():
-                if line.startswith("Versions: "):
+                if VOLATILE.match(line):
                     seen = True
                     for name, ver in want.items():
                         m = re.search(rf"\b{name} ([0-9][^,\s]*)", line)

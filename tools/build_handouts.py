@@ -6,11 +6,13 @@ and tools/handout-kit/, one figures/epNN/handout.py per episode) is the default:
     python3 tools/build_handouts.py 3 5                      # only Episodes 3 and 5
     python3 tools/build_handouts.py review                   # only the two review sheets
     python3 tools/build_handouts.py --out /tmp/proto 9       # Episode 9, into another folder
+    python3 tools/build_handouts.py --lang es 7              # only the Spanish edition of Episode 7 (--lang en: only English)
     python3 tools/build_handouts.py --classic 3              # the old layout (the site's print CSS)
     python3 tools/build_handouts.py --help                   # this text; builds nothing
 
 Output: worksheet.pdf and summary.pdf in the same folder as worksheet.md and summary.md
-(English episode folders and, when present, the Spanish ones under es/). Run tools/build_site.py
+(English episode folders and, when present, the Spanish ones under es/). A Spanish sheet uses the same layout, with the
+interface words, the markdown keywords and the figures' words from tools/i18n/ (see tools/i18n/README.md). Run tools/build_site.py
 afterwards: the site copies the PDFs and links them from the episode pages and the Practice page.
 
 The PDFs use the site's own print stylesheet (tools/site/style.css): US Letter, no navigation,
@@ -118,13 +120,18 @@ def main_design(argv: list[str]) -> int:
         argv = argv[:i] + argv[i + 2:]
         out_dir.mkdir(parents=True, exist_ok=True)
     keep_html = "--html" in argv
+    langs = None
+    if "--lang" in argv:
+        i = argv.index("--lang")
+        langs = {argv[i + 1]}
+        argv = argv[:i] + argv[i + 2:]
     only = {int(a) for a in argv if a.isdigit()}
     reviews = "review" in argv
     from playwright.sync_api import sync_playwright
     with tempfile.TemporaryDirectory(prefix="handouts-") as tmp:
         site = build_site.Site(build_site.SITE_URL, build_site.SITE_URL, Path(tmp))
         site.discover()
-        targets = [p for p in site.pages if p.sub in build_site.HANDOUTS and p.src and p.lang == "en"
+        targets = [p for p in site.pages if p.sub in build_site.HANDOUTS and p.src and (p.lang in langs if langs else True)
                    and ((p.ep is not None and (not only or p.ep in only) and (only or not reviews))
                         or (p.ep is None and (reviews or not only)))]
         problems = []
@@ -151,14 +158,15 @@ def main_design(argv: list[str]) -> int:
     return 1 if problems else 0
 
 
-KNOWN_OPTIONS = {"--design", "--classic", "--out", "--html", "-h", "--help"}
+KNOWN_OPTIONS = {"--design", "--classic", "--out", "--html", "--lang", "-h", "--help"}
 
 
 def usage() -> str:
     """The usage lines at the top of this file's docstring."""
     doc = __doc__.split("\n\nOutput:")[0]
     return doc + "\n\nOptions: --classic (the old layout), --out DIR (write the PDFs there), " \
-                 "--html (keep the laid-out HTML), -h/--help (this text; builds nothing). --design is the default."
+                 "--html (keep the laid-out HTML), --lang en|es (one language only), -h/--help (this text; builds nothing). " \
+                 "--design is the default."
 
 
 def main(argv: list[str]) -> int:

@@ -8,7 +8,10 @@ Two checks run on every number:
 Tags name the sheet: "e7 p3" is Episode 7's worksheet, "e7 sum ..." (second word "sum") its summary.md, "r1"/"r2" the
 review sheets docs/review-part-1.md and docs/review-part-2.md.
 
-Run from the repository root:  python3 tools/check_worksheets.py   (exit 1 on any MISMATCH or MISSING)
+A Spanish edition (es/Episodio NN - .../worksheet.md, summary.md) is checked the same way: every stated value must
+appear in it too (MISSING ... (es)), and the numbers it prints must be the numbers the English sheet prints (NUMBERS).
+
+Run from the repository root:  python3 tools/check_worksheets.py   (exit 1 on any MISMATCH, MISSING or NUMBERS)
 Check a copy instead:           python3 tools/check_worksheets.py --root /path/to/copy"""
 import math
 import re
@@ -410,9 +413,20 @@ def sheet(tag):
     folder = next(ROOT.glob(f"Episode {ep:02d} - *"))
     return folder / ("summary.md" if tag.split()[1] == "sum" else "worksheet.md")
 
-def numbers_in(path):
-    """Every number written in a sheet, as (value, half of its last printed digit)."""
+def es_sheet(path):
+    """The Spanish edition of an English episode sheet (es/Episodio NN - .../same name), or None."""
+    m = re.match(r"Episode (\d+) - ", path.parent.name)
+    if not m:
+        return None
+    folder = next(iter(sorted((ROOT / "es").glob(f"Episodio {m.group(1)} - *"))), None)
+    return folder / path.name if folder and (folder / path.name).exists() else None
+
+def numbers_in(path, links=True):
+    """Every number written in a sheet, as (value, half of its last printed digit). links=False leaves out the
+    targets of markdown links (URLs), whose digits are not numbers the reader sees."""
     s = path.read_text(encoding="utf-8").replace("\u2212", "-").replace("**", "")
+    if not links:
+        s = re.sub(r"\]\([^)\s]*\)", "]", s)
     s = re.sub(r"(\d+(?:\.\d+)?) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: m.group(1) + "e" + m.group(2).translate(SUP), s)
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
     out = []
@@ -436,13 +450,26 @@ def needed(x):
     if x == int(x): return sig(str(int(abs(x))), integer=True)
     return min(sig(format(abs(x), ".6g").split("e")[0]), 3)
 
-cache, missing, linked = {}, [], 0
+cache, missing, linked, lookups = {}, [], 0, 0
 for tag, stated in stated_values:
     if tag in SKIP: continue
     path = sheet(tag)
-    if path not in cache: cache[path] = numbers_in(path)
-    s = float(stated); linked += 1
-    if not any(abs(v - s) < half and digits >= needed(s) for v, half, digits in cache[path]):
-        missing.append(tag); print(f"MISSING {tag}: {stated} is not written in {path.relative_to(ROOT)}")
-print(f"{linked} stated values looked up in {len(cache)} sheets, {len(missing)} missing: {missing}")
-if bad or bad2 or missing: sys.exit(1)
+    linked += 1
+    for where, pth in (("", path), (" (es)", es_sheet(path))):
+        if pth is None: continue
+        if pth not in cache: cache[pth] = numbers_in(pth)
+        s = float(stated); lookups += 1
+        if not any(abs(v - s) < half and digits >= needed(s) for v, half, digits in cache[pth]):
+            missing.append(tag + where); print(f"MISSING {tag}{where}: {stated} is not written in {pth.relative_to(ROOT)}")
+print(f"{linked} stated values looked up in {len(cache)} sheets ({lookups} lookups, English and Spanish), {len(missing)} missing: {missing}")
+
+# ---------- a Spanish sheet prints exactly the numbers its English sheet prints ----------
+diffs = []
+for en in sorted({sheet(t) for t, _ in stated_values if t not in SKIP and not t.startswith("r")}):
+    es = es_sheet(en)
+    if es is None: continue
+    a, b = (Counter(round(v, 9) for v, _, _ in numbers_in(x, links=False)) for x in (en, es))
+    if a != b:
+        diffs.append(es); print(f"NUMBERS {es.relative_to(ROOT)}: only in English {sorted((a - b).elements())}, only in Spanish {sorted((b - a).elements())}")
+print(f"{len(diffs)} Spanish sheet(s) whose numbers differ from the English")
+if bad or bad2 or missing or diffs: sys.exit(1)

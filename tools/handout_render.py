@@ -38,13 +38,14 @@ from icons import icon
 
 sys.path.insert(0, str(TOOLS))
 import build_site
+import i18n
 
 BLANK = ""           # placeholder for "__" while markdown runs
 LOGO = (TOOLS / "playground-kit" / "logo.svg").read_text().replace('fill="white"', 'fill="#0A1A2F"')
 LOGO_URI = "data:image/svg+xml;base64," + base64.b64encode(LOGO.encode()).decode()
 SITE_SHORT = "kinvecta.github.io/how-llms-work"
 
-L = {  # interface text (English; add "es" when the Spanish handouts exist)
+L = {  # interface text (English; another language's comes from tools/i18n/<lang>.json "handout", see use_language)
     "practice": "Practice", "one_page": "On one page", "review": "Review",
     "how": "How to use this sheet", "name": "Name", "date": "Date",
     "flow": [("video", "Watch", "the episode first"), ("predict", "Predict", "write a guess down"),
@@ -69,6 +70,33 @@ L = {  # interface text (English; add "es" when the Spanish handouts exist)
     "episode_map": "Episode map", "page": "Page {p} of {n}", "foot": "How Large Language Models Work · a free course by Kinvecta",
 }
 LEVEL = {"core": ("Core", 1), "stretch": ("Stretch", 2), "earlier": ("From earlier", 0), "pro": ("Professional", 3)}
+# The fixed wording of the markdown sources that the parsers below look for (headings, labels, the hint and link lines).
+# A translated worksheet or summary uses its own language's words: tools/i18n/<lang>.json "handout_markdown".
+KW = {"before": "before you start", "worked": "problem 0", "problems": "problems", "answers": "answers",
+      "hint": "> **Hint.**", "need": "**You need:**", "back": "**Back to:**", "time": "**Time:**",
+      "step": r"\*\*Step \d+: (.+?)\*\*\s*(.*)$", "step_start": "**Step", "live": "Check it live:", "code": "In code:",
+      "minutes": r"\(about (\d+)(?: more)? minutes\)", "review_minutes": r"about (\d+) minutes", "predict": "predict first",
+      "title": r"Episode (\d+) (?:practice|on one page): (.+)$", "title_review": r"Part (\w+) review: (.+)$",
+      "badge": "Episode {n} · ", "part_badge": "Part {n} · ", "idea": "the big idea", "rules": "the rules",
+      "example": "the worked example", "terms": "key terms", "next": "where to go next", "mistake": "the mistake to avoid",
+      "definitions": "Definitions", "core": "core", "stretch": "stretch", "earlier": "earlier", "pro": "professional",
+      "notebook": "notebook"}
+_EN = (L, KW, LEVEL)
+
+
+def use_language(lang: str) -> None:
+    """Point L, KW and LEVEL at one language's words (English: the dicts above, unchanged). render() calls it for each
+    handout and puts English back afterwards."""
+    global L, KW, LEVEL
+    if lang == "en":
+        L, KW, LEVEL = _EN
+        return
+    t = i18n.shared(lang)
+    L = {**_EN[0], **t.get("handout", {})}
+    KW = {**_EN[1], **t.get("handout_markdown", {})}
+    LEVEL = {k: (t.get("handout_levels", {}).get(k, v[0]), v[1]) for k, v in _EN[2].items()}
+
+
 DEFAULT_SPACE = {"core": "M", "stretch": "L", "earlier": "M", "pro": "L", "": "M"}
 
 
@@ -91,6 +119,7 @@ class Ctx:
     kit: object | None
     text: str
     colab: set = field(default_factory=set)
+    tr: object = None           # the i18n.Translator of a translated sheet, None for English
     n_fig: int = 0
     errors: list = field(default_factory=list)
 
@@ -185,7 +214,8 @@ def esc(s: str) -> str:
 # ------------------------------------------------------------------ parsing
 H2 = re.compile(r"^## (.+)$", re.MULTILINE)
 PROB = re.compile(r"^\*\*(\d+)\. (.+?)\*\*[ \t]*(.*)$")
-LINKLINE = re.compile(r"^(Check it live:|In code:)")
+def linkline(ln: str) -> bool:
+    return ln.startswith((KW["live"], KW["code"]))
 
 
 @dataclass
@@ -211,18 +241,18 @@ def sections(text: str) -> tuple[str, str, list[tuple[str, str]]]:
 
 def parse_links(line: str) -> list:
     out = []
-    for seg in re.split(r"(?=Check it live:|In code:)", line):
+    for seg in re.split(f"(?={re.escape(KW['live'])}|{re.escape(KW['code'])})", line):
         for label, href in re.findall(r"\[([^\]]+)\]\(([^)]+)\)", seg):
             kind = "live" if "playground" in href or "interactive/" in href else (
-                "code" if "colab" in href or href.endswith(".ipynb") or "notebook" in label.lower() else "link")
+                "code" if "colab" in href or href.endswith(".ipynb") or KW["notebook"] in label.lower() else "link")
             out.append((kind, label, href))
     return out
 
 
 def level_of(group: str) -> str:
     g = group.lower()
-    return ("core" if g.startswith("core") else "stretch" if g.startswith("stretch") else
-            "earlier" if "earlier" in g else "pro" if "professional" in g else "")
+    return ("core" if g.startswith(KW["core"]) else "stretch" if g.startswith(KW["stretch"]) else
+            "earlier" if KW["earlier"] in g else "pro" if KW["pro"] in g else "")
 
 
 def parse_problems(body: str) -> list[tuple[str, list[Problem]]]:
@@ -237,12 +267,12 @@ def parse_problems(body: str) -> list[tuple[str, list[Problem]]]:
             return
         body_l, hint_l, in_hint = [], [], False
         for ln in lines:
-            if ln.startswith("> **Hint.**"):
+            if ln.startswith(KW["hint"]):
                 in_hint = True
-                hint_l.append(ln[len("> **Hint.**"):].strip())
+                hint_l.append(ln[len(KW["hint"]):].strip())
             elif in_hint and ln.startswith(">"):
                 hint_l.append(ln[1:].strip())
-            elif LINKLINE.match(ln):
+            elif linkline(ln):
                 in_hint = False
                 prob.links += parse_links(ln)
             else:
@@ -421,7 +451,10 @@ def figure(ctx: Ctx, place, cls: str = "fig", width_px: float | None = None) -> 
 
 
 def write_figure_file(ctx: Ctx, name: str, fn) -> None:
-    """Keep a standalone copy of every figure next to its generator (reviewable, diffable)."""
+    """Keep a standalone copy of every figure next to its generator (reviewable, diffable). English only: a translated
+    sheet draws the same figures with other words, and the English copies stay the reviewed ones."""
+    if ctx.page.lang != "en":
+        return
     folder = Path(ctx.kit.__file__).parent / "svg"
     folder.mkdir(exist_ok=True)
     svg = fn(name).replace("<svg ", '<svg font-family="Inter, Helvetica, Arial, sans-serif" ', 1)
@@ -433,7 +466,7 @@ def write_figure_file(ctx: Ctx, name: str, fn) -> None:
 # ------------------------------------------------------------------ pieces
 def header_band(ctx: Ctx, badge: str, ep_line: str, title: str, chips: str, meta: str, worksheet: bool) -> str:
     name = (f'<div class="name-line">{L["name"]}<span></span> {L["date"]}<span class="short"></span></div>'
-            if worksheet else f'<div class="course">{esc(build_site.COURSE_FULL)}</div>')
+            if worksheet else f'<div class="course">{esc(L.get("course_full", build_site.COURSE_FULL))}</div>')
     return (f'<header class="band" data-block="band"><div class="band-top"><img class="logo" src="{LOGO_URI}" alt="Kinvecta">'
             f'<span class="badge"><i></i>{esc(badge)}</span>{name}</div>'
             f'<h1>{f"<span class=ep>{esc(ep_line)}</span>" if ep_line else ""}{esc(title)}</h1>'
@@ -542,7 +575,7 @@ def work_area(p: Problem, ctx: Ctx) -> str:
         spec = [spec]
     parts = []
     has_ticks = any(isinstance(s, HT.Ticks) for s in spec)
-    if "predict first" in p.title.lower() and not has_ticks:  # the predict-first problems; "Predict a secant slope" is a calculation
+    if KW["predict"] in p.title.lower() and not has_ticks:  # the predict-first problems; "Predict a secant slope" is a calculation
         parts.append(f'<div class="guess">{icon("predict")}{L["guess"]}<span class="line"></span></div>')
     parts += [work_part(s, ctx) for s in spec]
     if not any("data-grow" in x for x in parts):
@@ -597,15 +630,15 @@ def group_head(group: str, probs: list[Problem]) -> str:
 
 # ------------------------------------------------------------------ documents
 def title_parts(title: str, kind: str, ctx: Ctx) -> tuple[str, str, str]:
-    m = re.match(r"Episode (\d+) (?:practice|on one page): (.+)$", title)
+    m = re.match(KW["title"], title)
     if m:
-        badge = f"Episode {int(m.group(1))} · " + (L["practice"] if kind == "worksheet" else L["one_page"])
+        badge = KW["badge"].format(n=int(m.group(1))) + (L["practice"] if kind == "worksheet" else L["one_page"])
         t = m.group(2)
         # "Gradient Descent, Part 1: The Learning Rate, by Hand" -> two lines when it has a subtitle
         return badge, "", t
-    m = re.match(r"Part (\w+) review: (.+)$", title)
+    m = re.match(KW["title_review"], title)
     if m:
-        return f"Part {m.group(1)} · {L['review']}", "", m.group(2)
+        return KW["part_badge"].format(n=m.group(1)) + L["review"], "", m.group(2)
     return kind.title(), "", title
 
 
@@ -616,7 +649,7 @@ def document(body_blocks: list[str], ctx: Ctx, kind: str, title: str, run_where:
     tpl = (f'<template id="page-tpl"><section class="page"><header class="run"><img class="logo" src="{LOGO_URI}" alt="Kinvecta">'
            f'<span class="where">{run_where}</span></header><div class="content"><div class="col"></div></div>'
            f'<footer class="foot">{foot_l}<span class="pno"></span></footer></section></template>')
-    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title>'
+    return (f'<!DOCTYPE html><html lang="{build_site.LANG_TAG[ctx.page.lang]}"><head><meta charset="utf-8"><title>{esc(title)}</title>'
             f'<style>{css}</style></head><body class="{kind}"><div id="flow">{"".join(body_blocks)}</div>{tpl}'
             f'<script>window.PAGE_LABEL = {L["page"]!r}; window.REF_LABELS = {{ans: {L["ans_ref"]!r}, '
             f'prob: {L["prob_ref"]!r}, notes: {L["notes"]!r}, fig: {L["fig_ref"]!r}, work: {L["work"]!r}}};</script><script>{js}</script></body></html>')
@@ -627,8 +660,8 @@ def build_worksheet(ctx: Ctx) -> tuple[str, str]:
     review = ctx.page.ep is None
     badge, ep_line, t = title_parts(title, "worksheet", ctx)
     paras = [p.strip() for p in re.split(r"\n\s*\n", pre) if p.strip()]
-    need = next((p for p in paras if p.startswith("**You need:**")), "")
-    back = next((p for p in paras if p.startswith("**Back to:**")), "")
+    need = next((p for p in paras if p.startswith(KW["need"])), "")
+    back = next((p for p in paras if p.startswith(KW["back"])), "")
     lead = [p for p in paras if p not in (need, back)]
     for web, printed in L["print_words"]:
         lead = [p.replace(web, printed) for p in lead]
@@ -637,31 +670,31 @@ def build_worksheet(ctx: Ctx) -> tuple[str, str]:
     before = worked = None
     for h, b in secs:
         hl = h.lower()
-        if hl.startswith("before you start"):
+        if hl.startswith(KW["before"]):
             before = b
-        elif hl.startswith("problem 0"):
+        elif hl.startswith(KW["worked"]):
             worked = b
-        elif hl.startswith("problems"):
+        elif hl.startswith(KW["problems"]):
             groups = parse_problems(b)
-        elif hl.startswith("answers"):
+        elif hl.startswith(KW["answers"]):
             answers_intro, answers = parse_answers(b)
     probs = [p for _, ps in groups for p in ps]
     validate_kit(ctx, probs, answers)
     # chips: time per group, problem count, where the answers are
     chips = []
     for g, ps in groups:
-        m = re.search(r"\(about (\d+)(?: more)? minutes\)", g)
+        m = re.search(KW["minutes"], g)
         if m:
             nm = re.match(r"^(\w+)", g).group(1)
             chips.append(chip("clock", f"{esc(nm)} ≈ {m.group(1)} min"))
     if review:
-        m = re.search(r"about (\d+) minutes", pre)
+        m = re.search(KW["review_minutes"], pre)
         if m:
             chips.append(chip("clock", f"≈ {m.group(1)} min"))
     chips.append(chip("list", L["problems_n"].format(n=len(probs))))
     chips.append(chip("check", f'{L["answers_chip"]} <b data-answers-page>?</b>', "dark"))
     # "You need" only; the time is in the chips
-    need_html = f'<div class="need">{mdi(need.split("**Time:**")[0].strip(), ctx)}</div>' if need else ""
+    need_html = f'<div class="need">{mdi(need.split(KW["time"])[0].strip(), ctx)}</div>' if need else ""
     meta = f'<div class="band-meta">{need_html}</div>' if need_html else ""
     blocks = [header_band(ctx, badge, ep_line, t, "".join(chips) + links_row(back, ctx), meta, True)]
     # how to use this sheet
@@ -677,11 +710,11 @@ def build_worksheet(ctx: Ctx) -> tuple[str, str]:
                       f'{"".join(figure(ctx, f, "fig inset") for f in figs)}</section>')
     if worked:
         paras = [p.strip() for p in re.split(r"\n\s*\n", worked) if p.strip()]
-        q = [p for p in paras if not p.startswith("**Step")]
-        steps = [p for p in paras if p.startswith("**Step")]
+        q = [p for p in paras if not p.startswith(KW["step_start"])]
+        steps = [p for p in paras if p.startswith(KW["step_start"])]
         items = []
         for s in steps:
-            m = re.match(r"\*\*Step \d+: (.+?)\*\*\s*(.*)$", s, re.DOTALL)
+            m = re.match(KW["step"], s, re.DOTALL)
             head, rest = (m.group(1).rstrip("."), m.group(2)) if m else ("", s)
             head = head[:1].upper() + head[1:] + ("" if head.endswith(("?", "!")) else ".")
             items.append(f'<li><span class="h">{mdi(head, ctx)}</span> {mdi(rest, ctx)}</li>')
@@ -697,7 +730,7 @@ def build_worksheet(ctx: Ctx) -> tuple[str, str]:
             blocks.append(group_head(g, ps))
         elif review:
             blocks.append(f'<div class="sec-head" data-keep><h2>{L["problems"]}</h2>'
-                          f'<span class="sub">{len(ps)} problems, mixed</span></div>')
+                          f'<span class="sub">{L.get("mixed", "{n} problems, mixed").format(n=len(ps))}</span></div>')
         blocks += [problem_card(p, ctx) for p in ps]
     # answers, from a fresh page
     emap = getattr(ctx.kit, "EPISODE_MAP", None) if ctx.kit else None
@@ -737,15 +770,15 @@ def build_summary(ctx: Ctx) -> tuple[str, str]:
     S = {h.lower(): b for h, b in secs}
     validate_kit(ctx)
     blocks = [header_band(ctx, badge, ep_line, t, "", links_row(pre, ctx), False)]
-    if "the big idea" in S:
-        blocks.append(f'<div class="idea"><div class="lbl">{icon("idea")}{L["idea"]}</div>{md(S["the big idea"], ctx)}</div>')
+    if KW["idea"] in S:
+        blocks.append(f'<div class="idea"><div class="lbl">{icon("idea")}{L["idea"]}</div>{md(S[KW["idea"]], ctx)}</div>')
     proc = getattr(ctx.kit, "PROCEDURE", None) if ctx.kit else None
     if proc:
-        cells = "".join(f'<div><span class="n">STEP {i + 1}</span><span class="t">{mdi(a, ctx)}</span>'
+        cells = "".join(f'<div><span class="n">{L.get("step_chip", "STEP {n}").format(n=i + 1)}</span><span class="t">{mdi(a, ctx)}</span>'
                         f'<span class="d">{mdi(b, ctx)}</span></div>' for i, (a, b) in enumerate(proc))
         blocks.append(f'<div class="proc"><div class="lbl">{icon("loop")}{L["procedure"]}</div><div class="chev">{cells}</div></div>')
-    rules = S.get("the rules", "")
-    ex = S.get("the worked example", "")
+    rules = S.get(KW["rules"], "")
+    ex = S.get(KW["example"], "")
     ex_paras = re.split(r"\n\s*\n", ex.strip())
     setup = [p for p in ex_paras if not re.match(r"^\d+\. ", p) and not p.startswith("**")]
     steps = [p for p in ex_paras if re.match(r"^\d+\. ", p)]
@@ -770,13 +803,13 @@ def build_summary(ctx: Ctx) -> tuple[str, str]:
         notes = []
     if notes:
         blocks.append(f'<div class="note">{"".join(md(p, ctx) for p in notes)}</div>')
-    terms = S.get("key terms", "")
-    tm = re.split(r"\s*Definitions?:\s*", terms, maxsplit=1)
+    terms = S.get(KW["terms"], "")
+    tm = re.split(rf"\s*{KW['definitions']}?:\s*", terms, maxsplit=1)
     chips = "".join(f'<span class="chip">{mdi(x.strip().rstrip("."), ctx)}</span>' for x in tm[0].split(" · ") if x.strip())
-    defs = f'<div class="def">Definitions: {mdi(tm[1], ctx)}</div>' if len(tm) > 1 else ""
-    nxt = S.get("where to go next", "")
+    defs = f'<div class="def">{KW["definitions"]}: {mdi(tm[1], ctx)}</div>' if len(tm) > 1 else ""
+    nxt = S.get(KW["next"], "")
     blocks.append(f'<div class="row3"><section class="mistake"><div class="lbl">{icon("warning")}{L["mistake"]}</div>'
-                  f'{md(S.get("the mistake to avoid", ""), ctx)}'
+                  f'{md(S.get(KW["mistake"], ""), ctx)}'
                   f'{"".join(figure(ctx, f, "fig in-card") for f in kit_places(ctx, "SUMMARY", "mistake"))}</section>'
                   f'<section class="card terms"><div class="lbl">{icon("tag")}{L["terms"]}</div><div class="chips">{chips}</div>{defs}</section>'
                   f'<section class="card next"><div class="lbl"><span class="arrow">{icon("arrow")}</span>{L["next"]}</div>'
@@ -814,13 +847,26 @@ def make_ctx(site: build_site.Site, page: build_site.Page) -> Ctx:
     key = f"ep{page.ep:02d}" if page.ep is not None else Path(page.src).stem
     colab = {unquote(x) for x in re.findall(r"colab\.research\.google\.com/github/" + re.escape(build_site.REPO)
                                              + r"/blob/[^/]+/([^\s)\"'#]+\.ipynb)", text)}
-    return Ctx(site, page, load_kit(key), text, colab)
+    kit = load_kit(key)
+    tr = None
+    if page.lang != "en":       # a translated sheet: the same kit, with its figures' words in the page's language
+        tr = i18n.Translator(key, page.lang)
+        kit = tr.kit(kit)
+    ctx = Ctx(site, page, kit, text, colab)
+    ctx.tr = tr
+    return ctx
 
 
 def render(browser, site: build_site.Site, page: build_site.Page, out: Path, html_out: Path | None = None) -> dict:
     """Build one handout and print it to `out`. Returns {pages, errors, answers_page}."""
-    ctx = make_ctx(site, page)
-    doc, _ = (build_summary if page.sub == "summary" else build_worksheet)(ctx)
+    use_language(page.lang)
+    try:
+        ctx = make_ctx(site, page)
+        doc, _ = (build_summary if page.sub == "summary" else build_worksheet)(ctx)
+        if ctx.tr is not None:
+            ctx.errors += ctx.tr.errors()
+    finally:
+        use_language("en")
     if html_out:
         html_out.write_text(doc, encoding="utf-8")
     tab = browser.new_page(viewport={"width": 816, "height": 1056})

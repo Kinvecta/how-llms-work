@@ -142,5 +142,27 @@ ids = re.findall(r'\bid="([^"]+)"', out)
 ok(len(ids) == len(set(ids)), "ids stay unique across the wide and the phone drawing")
 ok(out.count("aria-label=") == 1 and out.count('aria-hidden="true"') == 1 and " scrolls" not in out, "one accessible name (the wide drawing); the phone copy is hidden from readers and never scrolls")
 
+# ---------------------------------------------------------------- 7. translated editions (tools/i18n)
+import i18n
+
+pl_es = B.mark_plain_words("<blockquote>\n<p><strong>En palabras sencillas.</strong> Es una pendiente.</p>\n</blockquote>")
+ok('class="plain"' in pl_es and 'plain-dot' in pl_es, "plain words: the Spanish label (En palabras sencillas.) gets the same card")
+ok(B.mark_notice("<p><strong>Qué observar:</strong> x</p>").count('class="notice"') == 1, "notice: the Spanish label (Qué observar:) gets class notice")
+dpe = B.mark_deeper('<details class="deeper"><summary>Para profundizar: el tema</summary><p>x</p></details>', "es")
+ok('<span class="deeper-k">Para profundizar</span><span class="deeper-t">el tema</span>' in dpe, "deeper: a Spanish summary's leading 'Para profundizar:' is not repeated")
+tr = i18n.Translator("ep99", "es")
+svg = '<svg aria-label="Line A"><title>Line A</title><text x="1">Line A</text><text x="2">MSE = 1/3</text><text>e<tspan>0.857</tspan></text></svg>'
+out_t = tr.svg(svg)
+ok(tr.missing == ["Line A"] and len(tr.errors()) == 1 and "ep99_es.json" in tr.errors()[0],
+   "translator: a missing string is reported once, by name; MSE and numbers need no entry")
+tr.table["Line A"] = "Recta A"
+ok(tr.svg(svg).count("Recta A") == 3 and "MSE = 1/3" in tr.svg(svg), "translator: aria-label, <title> and <text> are all translated; formulas stay")
+ok(i18n.section("es", "before-you-start") == "antes-de-empezar" and i18n.section("en", "before-you-start") == "before-you-start",
+   "section ids: the Spanish page's heading id, the English one unchanged")
+if i18n.has_episode("ep07", "es"):
+    import subprocess
+    r = subprocess.run([sys.executable, str(REPO / "tools/i18n/extract.py"), "ep07", "es", "--missing"], capture_output=True, text=True, check=False)
+    ok(r.returncode == 0, "ep07 (es): every figure string has a translation (" + r.stderr.strip() + ")")
+
 print("\nunit checks done:", "ALL PASS" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

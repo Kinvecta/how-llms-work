@@ -9,6 +9,12 @@ const PG = (() => {
   const RM = window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   const LOGO = '__LOGO_SVG__';
   const nf = new Intl.NumberFormat('en-US');
+  /* language switch, keyed on <html lang>: a page in another language carries window.PG_I18N = {es: {English: translation}}
+     (tools/sync_playground_kit.py writes it from tools/i18n/<lang>.json). tr('Hint {n} of {m}', {n, m}) fills {placeholders};
+     an English page, or a string with no entry, keeps the English text. */
+  const LANG = (document.documentElement.lang || 'en').slice(0, 2).toLowerCase();
+  const I18N = (window.PG_I18N && window.PG_I18N[LANG]) || {};
+  const tr = (s, o) => { let t = I18N[s] ?? s; if (o) for (const k in o) t = t.split('{' + k + '}').join(o[k]); return t; };
   const DPR = () => Math.min(2, window.devicePixelRatio || 1);
 
   /* ---------- small helpers ---------- */
@@ -363,15 +369,15 @@ const PG = (() => {
   function farOff(g, a, tol) {
     if (!isFinite(g) || !isFinite(a)) return '';
     if (a !== 0 && g !== 0) {
-      if (Math.abs(g + a) <= Math.max(tol, Math.abs(a) * .02)) return 'Right size, but the sign is flipped.';
+      if (Math.abs(g + a) <= Math.max(tol, Math.abs(a) * .02)) return tr('Right size, but the sign is flipped.');
       if (g * a > 0) {
         const r = Math.abs(g / a), nr = x => Math.abs(Math.log(r / x)) < Math.log(1.2);
-        for (const [x, w] of [[10, '10×'], [100, '100×'], [1000, '1000×']]) { if (nr(x)) return `Your number is about ${w} too big.`; if (nr(1 / x)) return `Your number is about ${w} too small.`; }
-        if (nr(2)) return 'Your number is about 2× too big.'; if (nr(.5)) return 'Your number is about 2× too small.';
-        if (Math.abs(g - a) <= Math.max(3 * tol, Math.abs(a) * .12)) return 'Close, but outside the tolerance' + (tol > 0 ? ' (±' + fmt(tol, 2) + ')' : ' (this one needs the exact number)') + '.';
+        for (const [x, w] of [[10, '10×'], [100, '100×'], [1000, '1000×']]) { if (nr(x)) return tr('Your number is about {w} too big.', { w }); if (nr(1 / x)) return tr('Your number is about {w} too small.', { w }); }
+        if (nr(2)) return tr('Your number is about {w} too big.', { w: '2×' }); if (nr(.5)) return tr('Your number is about {w} too small.', { w: '2×' });
+        if (Math.abs(g - a) <= Math.max(3 * tol, Math.abs(a) * .12)) return tr('Close, but outside the tolerance') + (tol > 0 ? ' (±' + fmt(tol, 2) + ')' : tr(' (this one needs the exact number)')) + '.';
       }
     }
-    if (Number.isInteger(a) && Math.abs(Math.abs(g - a) - 1) < 1e-9) return 'Off by exactly one.';
+    if (Number.isInteger(a) && Math.abs(Math.abs(g - a) - 1) < 1e-9) return tr('Off by exactly one.');
     return '';
   }
 
@@ -410,38 +416,38 @@ const PG = (() => {
     down: '<path d="M6 9l6 6 6-6"/>',
     x: '<path d="M6 6l12 12M18 6L6 18"/>'
   };
-  const HOW = [['pencil', 'Predict', 'Read the mission, guess first'], ['knobs', 'Drag or run', 'Move the knobs, press Run'], ['star', 'Lock in', 'Check your answer, earn a star'], ['sigma', 'Read the math', 'Every number, written out live']];
+  const HOW = [['pencil', 'Predict', 'Read the mission, guess first'], ['knobs', 'Drag or run', 'Move the knobs, press Run'], ['star', 'Lock in', 'Check your answer, earn a star'], ['sigma', 'Read the math', 'Every number, written out live']].map(([k, a, b]) => [k, tr(a), tr(b)]);
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
   /* ---------- page chrome ---------- */
   let CFG = null, ROOT = null, scenes = [], active = null, HOWN = null;
-  function splitLead(h) { const m = /[.!?](?=\s+[A-Z<“"'(])/.exec(h || ''); return m ? [h.slice(0, m.index + 1), h.slice(m.index + 1).trim()] : [h || '', '']; }
+  function splitLead(h) { const m = /[.!?](?=\s+[A-ZÁÉÍÓÚÑ¿¡<“"'(])/.exec(h || ''); return m ? [h.slice(0, m.index + 1), h.slice(m.index + 1).trim()] : [h || '', '']; }
   function start(cfg) {
     CFG = cfg; progress.migrate();
     const ft = cfg.heroFig === false ? null : document.getElementById('pg-hero-fig'), figSvg = ft ? ft.innerHTML.trim() : '', figCap = ft ? ft.dataset.caption || '' : '';   /* sync writes it as a <template> after this script */
     document.body.innerHTML = '';
     const pageHref = cfg.page, logo = LOGO;
     ROOT = el('div', { class: 'pg' });
-    const links = el('nav', { class: 'pg-links', 'aria-label': 'Episode links' }, [
-      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: '← Episode ' + cfg.episode + ' page' }),
-      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: '▶ Watch the episode' }),
-      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: '◧ Colab notebook' }),
-      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: 'All playgrounds' })
+    const links = el('nav', { class: 'pg-links', 'aria-label': tr('Episode links') }, [
+      cfg.page && el('a', { class: 'pg-chip', href: cfg.page, html: tr('← Episode {n} page', { n: cfg.episode }) }),
+      cfg.video && el('a', { class: 'pg-chip', href: cfg.video, target: '_blank', rel: 'noopener', html: tr('▶ Watch the episode') }),
+      cfg.notebook && el('a', { class: 'pg-chip', href: cfg.notebook, target: '_blank', rel: 'noopener', html: tr('◧ Colab notebook') }),
+      cfg.hub && el('a', { class: 'pg-chip', href: cfg.hub, html: tr('All playgrounds') })
     ]);
     ROOT.append(el('header', { class: 'pg-top' }, [
-      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
-      el('span', { class: 'pg-crumb', html: `<b>Playground</b> ${cfg.episodeLabel || 'Episode ' + cfg.episode}<span class="pg-ept"> · ${cfg.episodeTitle || ''}</span>` }), links]));
+      el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': tr('How Large Language Models Work, by Kinvecta') }),
+      el('span', { class: 'pg-crumb', html: `<b>${tr('Playground')}</b> ${cfg.episodeLabel || tr('Episode') + ' ' + cfg.episode}<span class="pg-ept"> · ${cfg.episodeTitle || ''}</span>` }), links]));
     const lead = splitLead(cfg.lead), lp = el('p', { class: 'pg-lead', html: lead[1] ? `<span class="pg-l1">${lead[0]}</span><span class="pg-l2"> ${lead[1]}</span>` : lead[0] });
-    const lm = el('button', { class: 'pg-lm', type: 'button', 'aria-expanded': 'false', text: 'More', onclick: () => { const on = ROOT.classList.toggle('more'); lm.textContent = on ? 'Less' : 'More'; lm.setAttribute('aria-expanded', String(on)); } });
+    const lm = el('button', { class: 'pg-lm', type: 'button', 'aria-expanded': 'false', text: tr('More'), onclick: () => { const on = ROOT.classList.toggle('more'); lm.textContent = on ? tr('Less') : tr('More'); lm.setAttribute('aria-expanded', String(on)); } });
     lp.append(lm);
     const heroT = el('div', { class: 'pg-hero-t' }, [el('h1', { html: cfg.title }), lp]), hero = el('div', { class: 'pg-hero' + (figSvg ? ' has-fig' : '') }, [heroT]);
     if (figSvg) hero.append(el('figure', { class: 'pg-hero-fig', style: ft.dataset.h ? `--hf-h:${+ft.dataset.h}px` : null }, [el('div', { class: 'pg-hf-art', html: figSvg }),
-      el('figcaption', { html: `<span>${figCap}</span>${cfg.page ? ` <a href="${cfg.page.replace(/\/?$/, '/')}summary/">In the summary →</a>` : ''}` })]));
+      el('figcaption', { html: `<span>${figCap}</span>${cfg.page ? ` <a href="${cfg.page.replace(/\/?$/, '/')}summary/">${tr('In the summary →')}</a>` : ''}` })]));
     ROOT.append(hero);
     if (cfg.how !== false) {   /* "how this playground works": a slim row of four steps; once dismissed (or a first mission is won) it shrinks to a small chip */
       const seen = !!progress.read().seen.how;
-      const strip = el('div', { class: 'pg-how', role: 'group', 'aria-label': 'How this playground works', hidden: seen }), chip = el('button', { class: 'pg-howchip', type: 'button', 'aria-expanded': String(!seen), hidden: !seen, html: `How it works ${svg('down')}` });
-      const x = el('button', { class: 'pg-hx', type: 'button', 'aria-label': 'Hide this guide', html: svg('x') });
+      const strip = el('div', { class: 'pg-how', role: 'group', 'aria-label': tr('How this playground works'), hidden: seen }), chip = el('button', { class: 'pg-howchip', type: 'button', 'aria-expanded': String(!seen), hidden: !seen, html: `${tr('How it works')} ${svg('down')}` });
+      const x = el('button', { class: 'pg-hx', type: 'button', 'aria-label': tr('Hide this guide'), html: svg('x') });
       strip.append(el('div', { class: 'pg-howl', html: HOW.map(([ic, t, d], i) => `${i ? `<span class="pg-hc" aria-hidden="true">${svg('chev')}</span>` : ''}<span class="pg-hs"><span class="pg-hi">${svg(ic)}</span><span class="pg-ht"><b>${t}</b><small>${d}</small></span></span>`).join('') }), x);
       const setOpen = on => { strip.hidden = !on; chip.hidden = on; chip.setAttribute('aria-expanded', String(on)); };
       x.onclick = () => { progress.write(d => { d.seen.how = 1; }); setOpen(false); (chip.offsetParent ? chip : ROOT.querySelector('.pg-tab') || ROOT).focus(); };
@@ -449,12 +455,12 @@ const PG = (() => {
       HOWN = () => { if (!progress.read().seen.how) progress.write(d => { d.seen.how = 1; }); };
       heroT.append(chip); ROOT.append(strip);
     }
-    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
+    const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': tr('Scenes') });
     if (cfg.scenes.length > 1) ROOT.append(tabs);
     const host = el('div'); ROOT.append(host);
     ROOT.append(el('footer', { class: 'pg-foot' }, [
-      el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
-      pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
+      el('span', { html: tr('Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.') }),
+      pageHref && el('a', { href: pageHref, text: tr('Back to the episode page') })]));
     document.body.append(ROOT);
     const tabEnd = () => tabs.classList.toggle('pg-end', tabs.scrollWidth <= tabs.clientWidth + 2 || tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 2);
     tabs.addEventListener('scroll', tabEnd, { passive: true }); addEventListener('resize', tabEnd);
@@ -487,14 +493,14 @@ const PG = (() => {
     let checkIntro = null, introW = null;
     if (sc.intro) {
       const p = el('p', { class: 'pg-intro', html: sc.intro }), w = el('div', { class: 'pg-introw' }, [p]);
-      const b = el('button', { class: 'pg-more', type: 'button', 'aria-expanded': 'false', hidden: true, text: 'more', onclick: () => { const on = w.classList.toggle('open'); b.textContent = on ? 'less' : 'more'; b.setAttribute('aria-expanded', String(on)); if (!on) checkIntro(); } });
+      const b = el('button', { class: 'pg-more', type: 'button', 'aria-expanded': 'false', hidden: true, text: tr('more'), onclick: () => { const on = w.classList.toggle('open'); b.textContent = on ? tr('less') : tr('more'); b.setAttribute('aria-expanded', String(on)); if (!on) checkIntro(); } });
       w.append(b); main.append(w); introW = w;
       checkIntro = () => { if (!w.classList.contains('open')) b.hidden = !(p.scrollHeight > p.clientHeight + 2); else b.hidden = false; };
       if (window.ResizeObserver) new ResizeObserver(checkIntro).observe(w);
     }
-    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': 'Figure' }); main.append(stageCard);
-    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card pg-ctlcard', 'aria-label': 'Controls' }, [el('h2', { text: 'Controls' })]);
-    const mathCard = el('section', { class: 'pg-card', 'aria-label': 'The math, live' }, [el('h2', { text: 'The math, live' })]);
+    const stageCard = el('section', { class: 'pg-card pg-stage', 'aria-label': tr('Figure') }); main.append(stageCard);
+    const missionSlot = el('div'), ctlCard = el('section', { class: 'pg-card pg-ctlcard', 'aria-label': tr('Controls') }, [el('h2', { text: tr('Controls') })]);
+    const mathCard = el('section', { class: 'pg-card', 'aria-label': tr('The math, live') }, [el('h2', { text: tr('The math, live') })]);
     const mathBox = el('div', { class: 'pg-math', 'aria-live': 'off' }); mathCard.append(mathBox);
     side.append(missionSlot, ctlCard, mathCard);
     let mathFn = null, hudFn = null, drawFns = [], descFn = null, raf = 0, dirty = false, changeFns = [], pauseFns = [], readyFns = [], shareFn = null, stale = false;
@@ -556,7 +562,7 @@ const PG = (() => {
 
     /* stage with a responsive, HiDPI canvas */
     A.stage = (o = {}) => {
-      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' }), kb = el('div', { class: 'pg-kb' });
+      const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || tr('Interactive figure') }), kb = el('div', { class: 'pg-kb' });
       const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' });
       wrap.append(cv, kb);
       if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
@@ -600,7 +606,7 @@ const PG = (() => {
           if (!b) { b = el('button', { class: 'pg-kbh', type: 'button', role: 'slider', 'aria-valuemin': 0, 'aria-valuemax': 100 }); b.addEventListener('keydown', e => keyMove(h, id, e)); b.addEventListener('focus', A.redraw); b.addEventListener('blur', A.redraw); kbs.set(k, b); kb.append(b); }
           const p = h.pos(id); b.hidden = !p; if (!p) return;
           b._p = p; b.style.transform = `translate(${p[0] - 16}px,${p[1] - 16}px)`;
-          const lab = h.label ? h.label(id) : 'handle ' + (n + 1); b.setAttribute('aria-label', lab); b.setAttribute('aria-valuetext', lab + ' at ' + Math.round(p[0]) + ', ' + Math.round(p[1])); b.setAttribute('aria-valuenow', Math.round(clamp(p[0] / (St.w || 1) * 100, 0, 100)));
+          const lab = h.label ? h.label(id) : tr('handle') + ' ' + (n + 1); b.setAttribute('aria-label', lab); b.setAttribute('aria-valuetext', lab + tr(' at ') + Math.round(p[0]) + ', ' + Math.round(p[1])); b.setAttribute('aria-valuenow', Math.round(clamp(p[0] / (St.w || 1) * 100, 0, 100)));
         });
       }
       function overlays() {
@@ -608,7 +614,7 @@ const PG = (() => {
         kbs.forEach(b => { if (document.activeElement === b && !b.hidden) { g.save(); g.strokeStyle = C.gold; g.lineWidth = 2.5; g.shadowColor = C.gold; g.shadowBlur = 8; g.beginPath(); g.arc(b._p[0], b._p[1], 17.5, 0, 7); g.stroke(); g.restore(); } });
         if (seenDrag || !St.handles.length) return;
         const key = St.w + 'x' + St.h; if (cue && cue.key === key && !cueOk(cue)) cue = null; if (!cue || cue.key !== key) cue = findCue(key);
-        if (cue.r) { const r = cue.r; g.save(); roundRect(g, r.x, r.y, r.w, r.h, 11); g.fillStyle = 'rgba(10,26,47,.94)'; g.fill(); g.strokeStyle = 'rgba(255,196,0,.7)'; g.lineWidth = 1; g.stroke(); g.restore(); text(g, 'drag me', r.x + r.w / 2, r.y + r.h / 2 + 4, { size: 11, weight: 700, color: C.gold, align: 'center', halo: false }); }
+        if (cue.r) { const r = cue.r; g.save(); roundRect(g, r.x, r.y, r.w, r.h, 11); g.fillStyle = 'rgba(10,26,47,.94)'; g.fill(); g.strokeStyle = 'rgba(255,196,0,.7)'; g.lineWidth = 1; g.stroke(); g.restore(); text(g, tr('drag me'), r.x + r.w / 2, r.y + r.h / 2 + 4, { size: 11, weight: 700, color: C.gold, align: 'center', halo: false }); }
       }
       /* the cue follows its handle: drop it when the handle moved (slider, preset, mode) or is gone; re-probe an empty result at most once a second */
       function cueOk(c) {
@@ -671,20 +677,20 @@ const PG = (() => {
     };
     /* stage toolbar: copy link, challenge a friend, save image */
     function toolbar(St) {
-      const bar = el('div', { class: 'pg-tools', role: 'group', 'aria-label': 'Share this figure' }), toast = el('span', { class: 'pg-toast', role: 'status' }); let tt = 0;
+      const bar = el('div', { class: 'pg-tools', role: 'group', 'aria-label': tr('Share this figure') }), toast = el('span', { class: 'pg-toast', role: 'status' }); let tt = 0;
       const say = s => { toast.textContent = s; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toast.classList.remove('on'), 1800); };
       const tool = (ic, label, fn) => el('button', { class: 'pg-tool', type: 'button', title: label, 'aria-label': label, html: `<svg viewBox="0 0 24 24" aria-hidden="true">${ic}</svg>`, onclick: fn });
       bar.append(
-        tool(ICON.link, 'Copy link to this view', () => copyText(A.link(true)).then(() => say('Copied'))),
-        tool(ICON.flag, 'Challenge a friend', () => { const mi = A._mission && A._mission.n() ? A._mission.get() + 1 : null; copyText(`Can you beat this? ${CFG.episodeLabel || 'Episode ' + CFG.episode}: ${CFG.episodeTitle || CFG.title.replace(/<[^>]+>/g, '')}\n${A.link(false, mi)}`).then(() => say('Challenge copied')); }),
-        tool(ICON.save, 'Save image', () => { saveImage(St); say('Saved'); }), toast);
+        tool(ICON.link, tr('Copy link to this view'), () => copyText(A.link(true)).then(() => say(tr('Copied')))),
+        tool(ICON.flag, tr('Challenge a friend'), () => { const mi = A._mission && A._mission.n() ? A._mission.get() + 1 : null; copyText(`${tr('Can you beat this?')} ${CFG.episodeLabel || tr('Episode') + ' ' + CFG.episode}: ${CFG.episodeTitle || CFG.title.replace(/<[^>]+>/g, '')}\n${A.link(false, mi)}`).then(() => say(tr('Challenge copied'))); }),
+        tool(ICON.save, tr('Save image'), () => { saveImage(St); say(tr('Saved')); }), toast);
       return bar;
     }
     function saveImage(St) {
       const cv = St.canvas, d = cv.width / (St.w || cv.width), fh = Math.round(30 * d), out = document.createElement('canvas'); out.width = cv.width; out.height = cv.height + fh;
       const g = out.getContext('2d'); g.fillStyle = C.navy; g.fillRect(0, 0, out.width, out.height); g.drawImage(cv, 0, 0);
       g.fillStyle = 'rgba(255,255,255,.12)'; g.fillRect(0, cv.height, out.width, Math.max(1, d)); g.fillStyle = C.steel; g.font = `600 ${Math.round(13 * d)}px Inter,system-ui,sans-serif`; g.textBaseline = 'middle';
-      g.fillText(`Kinvecta · How LLMs Work · ${CFG.episodeLabel || 'Episode ' + CFG.episode}`, 12 * d, cv.height + fh / 2 + d);
+      g.fillText(`Kinvecta · ${tr('How LLMs Work')} · ${CFG.episodeLabel || tr('Episode') + ' ' + CFG.episode}`, 12 * d, cv.height + fh / 2 + d);
       const name = `kinvecta-ep${CFG.episode}-${sc.id}.png`, dl = href => { const a = el('a', { href, download: name }); document.body.append(a); a.click(); a.remove(); };
       if (out.toBlob) out.toBlob(b => { if (!b) return dl(out.toDataURL('image/png')); const u = URL.createObjectURL(b); dl(u); setTimeout(() => URL.revokeObjectURL(u), 4000); }, 'image/png'); else dl(out.toDataURL('image/png'));
     }
@@ -737,13 +743,13 @@ const PG = (() => {
     /* step player under the figure */
     A.player = o => {
       const P = { k: 0, running: false, doneFns: [], acc: 0 };
-      const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
-      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', 'aria-label': 'Reset', html: '↺<span class="pg-btxt"> Reset</span>' });
+      const bStep = el('button', { class: 'pg-btn', type: 'button', html: tr('Step') }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: tr('▶ Run') });
+      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: tr('Skip to end') }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', 'aria-label': tr('Reset'), html: '↺<span class="pg-btxt"> ' + tr('Reset') + '</span>' });
       const lab = el('span', { class: 'pg-step' });
       stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
       const N = () => Math.max(0, o.n());
-      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : `step ${fint(P.k)} / ${fint(n)}`); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
-      P.stop = () => { P.running = false; bRun.innerHTML = '▶ Run'; bRun.setAttribute('aria-pressed', 'false'); };
+      P.set = k => { const n = N(); P.k = clamp(Math.round(k), 0, n); lab.textContent = (o.label ? o.label(P.k, n) : tr('step {k} / {n}', { k: fint(P.k), n: fint(n) })); o.onStep && o.onStep(P.k); A.redraw(); if (P.k >= n && n > 0) { P.stop(); P.doneFns.forEach(f => f()); } };
+      P.stop = () => { P.running = false; bRun.innerHTML = tr('▶ Run'); bRun.setAttribute('aria-pressed', 'false'); };
       let lastT = 0;
       function tick(t) {
         if (!P.running) return;
@@ -753,7 +759,7 @@ const PG = (() => {
         const s = Math.floor(P.acc); if (s > 0) { P.acc -= s; P.set(P.k + s); }
         if (P.running) requestAnimationFrame(tick);
       }
-      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = '❚❚ Pause'; bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
+      P.run = () => { if (P.k >= N()) P.set(0); P.running = true; P.acc = 0.99; lastT = performance.now(); bRun.innerHTML = tr('❚❚ Pause'); bRun.setAttribute('aria-pressed', 'true'); requestAnimationFrame(tick); };
       P.reset = () => { P.stop(); P.set(0); };
       P.onDone = f => P.doneFns.push(f);
       bStep.onclick = () => { P.stop(); P.set(P.k + 1); };
@@ -773,15 +779,15 @@ const PG = (() => {
       progress.migrate('pg:' + (CFG.id || location.pathname) + ':' + sid, ep, sid);
       progress.write(d => { epRec(d, ep).counts[sid] = list.length; });
       const stars = Object.assign({}, progress.ep(ep).stars[sid]), R = list.map(() => ({ seed: 0, hints: 0, hinted: false, seen: false }));
-      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': 'Missions' }); missionSlot.append(card);
+      const card = el('section', { class: 'pg-card pg-mission', 'aria-label': tr('Missions') }); missionSlot.append(card);
       let i = 0, phase = 'ask', guess = null, conf = null, outcome = null;
-      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: 'Missions' })]), starsEl = el('span', { class: 'pg-stars' }); head.append(starsEl);
-      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': 'Choose a mission' });
+      const head = el('div', { class: 'pg-mhead' }, [el('h2', { text: tr('Missions') })]), starsEl = el('span', { class: 'pg-stars' }); head.append(starsEl);
+      const dots = el('div', { class: 'pg-dots', role: 'group', 'aria-label': tr('Choose a mission') });
       const body = el('div', { 'aria-live': 'polite' }); card.append(head, dots, body);
       const T = c => (typeof c === 'string' ? c : c.t), hintsOf = m => (Array.isArray(m.hint) ? m.hint : m.hint ? [m.hint] : []);
       function paintDots() {
         dots.innerHTML = '';
-        list.forEach((m, j) => { const s = stars[j] || 0; dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (s ? 'won' + (s < 1 ? ' half' : '') : ''), 'aria-label': `Mission ${j + 1}${s >= 1 ? ', done' : s ? ', done with a half star' : ''}`, text: s >= 1 ? '★' : s ? '☆' : String(j + 1), onclick: () => go(j) })); });
+        list.forEach((m, j) => { const s = stars[j] || 0; dots.append(el('button', { type: 'button', class: (j === i ? 'on ' : '') + (s ? 'won' + (s < 1 ? ' half' : '') : ''), 'aria-label': tr('Mission {n}', { n: j + 1 }) + (s >= 1 ? tr(', done') : s ? tr(', done with a half star') : ''), text: s >= 1 ? '★' : s ? '☆' : String(j + 1), onclick: () => go(j) })); });
         let f = 0, h = 0; for (const k in stars) { if (stars[k] >= 1) f++; else if (stars[k] > 0) h++; }
         starsEl.textContent = `★ ${f}${h ? ' ☆ ' + h : ''} / ${list.length}`;
       }
@@ -812,7 +818,7 @@ const PG = (() => {
       }
       function go(j) {
         i = clamp(j, 0, list.length); phase = 'ask'; guess = null; conf = null; outcome = null; A._goalBar = null;
-        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: 'Free play' }), el('p', { class: 'pg-mtext', html: o.freeText || 'All missions tried. Change anything you like and watch what happens.' }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: '↺ Start missions again', onclick: () => go(0) })])); paintDots(); return; }
+        if (i >= list.length) { body.innerHTML = ''; body.append(el('p', { class: 'pg-mtitle', text: tr('Free play') }), el('p', { class: 'pg-mtext', html: o.freeText || tr('All missions tried. Change anything you like and watch what happens.') }), el('div', { class: 'pg-mnav' }, [el('button', { class: 'pg-btn sm', type: 'button', text: tr('↺ Start missions again'), onclick: () => go(0) })])); paintDots(); return; }
         R[i].seed = 0; R[i].hints = 0;
         const m = list[i]; if (m.setup) m.setup(A); render(); paintDots(); A.redraw();
       }
@@ -832,33 +838,33 @@ const PG = (() => {
           m.choices.forEach((c, j) => { const b = el('button', { type: 'button', 'aria-pressed': String(guess === j), html: T(c), onclick: () => { if (phase !== 'ask') return; guess = j; render(); } }); if (phase === 'done') { if (j === m.answer) b.classList.add('right'); else if (j === guess) b.classList.add('wrong'); } box.append(b); });
           body.append(box);
         } else if (m.number) {
-          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': 'Your guess', placeholder: m.number.placeholder || 'your guess', value: guess ?? '' });
+          const inp = el('input', { type: 'text', inputmode: 'decimal', 'aria-label': tr('Your guess'), placeholder: m.number.placeholder || tr('your guess'), value: guess ?? '' });
           inp.addEventListener('input', () => { guess = inp.value; }); if (phase !== 'ask') inp.disabled = true;
           inp.addEventListener('keydown', e => { if (e.key === 'Enter') lock(); });
           body.append(el('div', { class: 'pg-answer' }, [inp, m.number.unit ? el('span', { style: 'color:var(--mut)', text: m.number.unit }) : null]));
         }
         if (!m.goal && phase === 'ask') {
-          const row = el('div', { class: 'pg-conf', role: 'group', 'aria-label': 'How sure are you? (optional)' }, [el('span', { text: 'How sure?' })]);
-          [['guess', 'Guess'], ['think', 'Think so'], ['sure', 'Sure']].forEach(([k, t]) => { const b = el('button', { type: 'button', class: 'pg-cf', 'aria-pressed': String(conf === k), text: t, onclick: () => { conf = conf === k ? null : k; row.querySelectorAll('.pg-cf').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === conf))); } }); b.dataset.k = k; row.append(b); });
+          const row = el('div', { class: 'pg-conf', role: 'group', 'aria-label': tr('How sure are you? (optional)') }, [el('span', { text: tr('How sure?') })]);
+          [['guess', tr('Guess')], ['think', tr('Think so')], ['sure', tr('Sure')]].forEach(([k, t]) => { const b = el('button', { type: 'button', class: 'pg-cf', 'aria-pressed': String(conf === k), text: t, onclick: () => { conf = conf === k ? null : k; row.querySelectorAll('.pg-cf').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.k === conf))); } }); b.dataset.k = k; row.append(b); });
           body.append(row);
         }
         const f = el('div', { class: 'pg-feedback' + (fb ? ' show ' + fb.cls : '') }); if (fb) f.innerHTML = `<strong>${fb.title}</strong>${fb.msg || ''}${m.explain ? `<div class="pg-explain">${m.explain}</div>` : ''}`;
         const hbox = el('div', { class: 'pg-hints' }), nav = el('div', { class: 'pg-mnav' });
-        const addHint = () => hbox.append(el('div', { class: 'pg-hint1', html: `<b>${hs.length > 1 ? `Hint ${r.hints} of ${hs.length}` : 'Hint'}</b> ${hs[r.hints - 1]}` }));
+        const addHint = () => hbox.append(el('div', { class: 'pg-hint1', html: `<b>${hs.length > 1 ? tr('Hint {n} of {m}', { n: r.hints, m: hs.length }) : tr('Hint')}</b> ${hs[r.hints - 1]}` }));
         for (let k = 1; k <= r.hints; k++) { const keep = r.hints; r.hints = k; addHint(); r.hints = keep; }
         body.append(f, hbox);
-        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? 'Lock in & run' : 'Lock in my answer', onclick: lock }));
-        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: 'Watch the figure…' }));
-        if (phase === 'done' || (m.goal && (stars[i] || r.seen))) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? 'Next mission →' : 'Finish', onclick: () => go(i + 1) }));
-        if (phase === 'done' && list[i].variant && outcome !== 'ok') nav.append(el('button', { class: 'pg-btn sm', type: 'button', text: 'Try a new one', onclick: tryNew }));
-        if (phase === 'ask' && !(m.goal && stars[i])) nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: 'Show me the answer', onclick: () => reveal(true) }));
-        if (phase === 'ask' && r.hints < hs.length) { const hb = el('button', { class: 'pg-btn ghost sm', type: 'button', text: r.hints ? 'Next hint' : 'Hint' }); hb.onclick = () => { r.hints++; r.hinted = true; addHint(); if (r.hints >= hs.length) hb.remove(); else hb.textContent = 'Next hint'; }; nav.append(hb); }
+        if (!m.goal && phase === 'ask') nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: m.run ? tr('Lock in & run') : tr('Lock in my answer'), onclick: lock }));
+        if (phase === 'running') nav.append(el('span', { style: 'color:var(--mut);align-self:center', text: tr('Watch the figure…') }));
+        if (phase === 'done' || (m.goal && (stars[i] || r.seen))) nav.append(el('button', { class: 'pg-btn pri', type: 'button', text: i + 1 < list.length ? tr('Next mission →') : tr('Finish'), onclick: () => go(i + 1) }));
+        if (phase === 'done' && list[i].variant && outcome !== 'ok') nav.append(el('button', { class: 'pg-btn sm', type: 'button', text: tr('Try a new one'), onclick: tryNew }));
+        if (phase === 'ask' && !(m.goal && stars[i])) nav.append(el('button', { class: 'pg-btn ghost sm', type: 'button', text: tr('Show me the answer'), onclick: () => reveal(true) }));
+        if (phase === 'ask' && r.hints < hs.length) { const hb = el('button', { class: 'pg-btn ghost sm', type: 'button', text: r.hints ? tr('Next hint') : tr('Hint') }); hb.onclick = () => { r.hints++; r.hinted = true; addHint(); if (r.hints >= hs.length) hb.remove(); else hb.textContent = tr('Next hint'); }; nav.append(hb); }
         body.append(nav);
       }
       function lock() {
         const m = eff();
-        if (m.choices && guess === null) { render({ cls: 'info', title: 'Pick one first.' }); return; }
-        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(readNum(guess)))) { render({ cls: 'info', title: 'Type a number first.' }); return; }
+        if (m.choices && guess === null) { render({ cls: 'info', title: tr('Pick one first.') }); return; }
+        if (m.number && (guess === null || String(guess).trim() === '' || isNaN(readNum(guess)))) { render({ cls: 'info', title: tr('Type a number first.') }); return; }
         if (m.run && A.player_) { phase = 'running'; render(); const P = A.player_; const once = () => { P.doneFns = P.doneFns.filter(x => x !== once); reveal(); }; P.onDone(once); P.reset(); P.run(); }
         else reveal();
       }
@@ -867,26 +873,26 @@ const PG = (() => {
         const m = eff(), r = R[i]; let ok, msg = '';
         if (shown) {
           r.seen = true;
-          if (m.goal) { save(m, false); render({ cls: 'info', title: 'One way to do it.', msg: '' }); return; }
+          if (m.goal) { save(m, false); render({ cls: 'info', title: tr('One way to do it.'), msg: '' }); return; }
           phase = 'done'; outcome = 'shown';
-          if (m.choices) msg = `The answer: <b>${T(m.choices[m.answer])}</b>.`;
-          else { const a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer; msg = `The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; }
-          save(m, false); render({ cls: 'info', title: 'Here is the answer.', msg }); return;
+          if (m.choices) msg = `${tr('The answer:')} <b>${T(m.choices[m.answer])}</b>.`;
+          else { const a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer; msg = tr('The answer is {a}.', { a: fmt(a, 6) + (m.number.unit ? ' ' + m.number.unit : '') }); }
+          save(m, false); render({ cls: 'info', title: tr('Here is the answer.'), msg }); return;
         }
         phase = 'done'; let extra = '';
         if (m.choices) { ok = guess === m.answer; msg = m.choiceMsg ? m.choiceMsg(guess) : ''; const c = m.choices[guess]; if (!ok && c && c.why) extra += `<div class="pg-why">${c.why}</div>`; }
-        else { const g = readNum(guess), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = `You said ${fmt(g)}. The answer is ${fmt(a, 6)}${m.number.unit ? ' ' + m.number.unit : ''}.`; if (!ok) { const d = farOff(g, a, tol); if (d) extra += `<div class="pg-diag">${d}</div>`; } }
+        else { const g = readNum(guess), a = typeof m.number.answer === 'function' ? m.number.answer(A) : m.number.answer, tol = m.number.tol ?? Math.max(Math.abs(a) * 0.05, 1e-9); ok = Math.abs(g - a) <= tol; msg = tr('You said {g}.', { g: fmt(g) }) + ' ' + tr('The answer is {a}.', { a: fmt(a, 6) + (m.number.unit ? ' ' + m.number.unit : '') }); if (!ok) { const d = farOff(g, a, tol); if (d) extra += `<div class="pg-diag">${d}</div>`; } }
         outcome = ok ? 'ok' : 'no';
-        if (!ok && conf === 'sure') extra += '<div class="pg-sure">Sure and wrong: this is the one worth remembering.</div>';
-        let title = ok ? (m.okTitle || 'Spot on! ★') : (m.noTitle || 'Not quite.');
-        if (ok) { const val = win(); if (val < 1) { title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; extra += '<div class="pg-diag">Half a star, because a hint or the answer came first. A new try earns the full one.</div>'; } }
+        if (!ok && conf === 'sure') extra += '<div class="pg-sure">' + tr('Sure and wrong: this is the one worth remembering.') + '</div>';
+        let title = ok ? (m.okTitle || tr('Spot on! ★')) : (m.noTitle || tr('Not quite.'));
+        if (ok) { const val = win(); if (val < 1) { title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; extra += '<div class="pg-diag">' + tr('Half a star, because a hint or the answer came first. A new try earns the full one.') + '</div>'; } }
         save(m, ok); render({ cls: ok ? 'ok' : 'no', title, msg: msg + extra });
       }
       A.onChange(() => {
         if (i >= list.length) return; const m = eff(); if (!m || !m.goal) return;
         const r = m.goal(A), p = typeof r === 'object' ? r : { done: !!r, progress: r ? 1 : 0 };
         if (A._goalBar) { A._goalBar.querySelector('i').style.width = Math.round(clamp(p.progress ?? (p.done ? 1 : 0), 0, 1) * 100) + '%'; A._goalBar.querySelector('.gv').textContent = p.label || ''; }
-        if (p.done && phase !== 'done') { phase = 'done'; outcome = 'ok'; const val = win(); save(m, true); let title = m.okTitle || 'You did it! ★'; if (val < 1) title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; render({ cls: 'ok', title, msg: (p.msg || '') + (val < 1 ? '<div class="pg-diag">Half a star, because a hint or the answer came first.</div>' : '') }); A._goalBar = null; }
+        if (p.done && phase !== 'done') { phase = 'done'; outcome = 'ok'; const val = win(); save(m, true); let title = m.okTitle || tr('You did it! ★'); if (val < 1) title = title.includes('★') ? title.replace('★', '☆') : title + ' ☆'; render({ cls: 'ok', title, msg: (p.msg || '') + (val < 1 ? '<div class="pg-diag">' + tr('Half a star, because a hint or the answer came first.') + '</div>' : '') }); A._goalBar = null; }
       });
       readyFns.push(() => go(0));
       A.reveal = () => reveal();
@@ -896,5 +902,5 @@ const PG = (() => {
     return A;
   }
 
-  return { start, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, callout, ramp, rampRGB, heat, surface, ghostStore, tween, confetti, roundRect, store, progress, RM, version: 2 };
+  return { start, tr, lang: LANG, num, C, fmt, fint, clamp, lerp, ease, el, v, view, grid, path, curve, dot, text, arrow, callout, ramp, rampRGB, heat, surface, ghostStore, tween, confetti, roundRect, store, progress, RM, version: 2 };
 })();

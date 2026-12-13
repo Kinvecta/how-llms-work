@@ -10,7 +10,10 @@ only imported, never changed.
         their problem; an "answer:N" figure goes inside answer N and nowhere else
     summary pages:   the SUMMARY Places by slot, and the PROCEDURE as a strip of chevron cards
     overview pages:  one hero figure after the facts row, and the PROCEDURE strip under "How it works"
-    Spanish pages:   none (the figures are English drawings; there are no Spanish worksheets or summaries)
+    translated pages: the same figures, in the same places, with their words swapped for the page's language by
+                     tools/i18n (Translator.svg; the strings are data in tools/i18n/epNN_<lang>.json). Only an episode
+                     that has such a table gets figures; a missing string is a build error. The sections are found by
+                     their translated heading ids (tools/i18n/<lang>.json "site_sections").
     inline figures:  an English page's markdown may place a figure anywhere with a marker comment on its own line:
                          <!--fig ep06:contour-map | Caption.-->            a kit figure (the worksheet variant)
                          <!--fig ep06:eta:answer | Caption.-->             its answer variant (eta -> eta-answer)
@@ -35,6 +38,9 @@ from pathlib import Path
 
 TOOLS = Path(__file__).resolve().parent
 KIT = TOOLS / "handout-kit"
+if str(TOOLS) not in sys.path:
+    sys.path.insert(0, str(TOOLS))
+import i18n  # tools/i18n: the translated editions' strings
 
 PANEL = "#0b1c32"        # the figure card; equals the white of the paper figures
 INK = "#e6edf7"          # the site's text colour
@@ -181,6 +187,11 @@ class Page:
     errors: list = field(default_factory=list)
     n: int = 0
     prefix: str = "f"        # "f" for the figures the kit places, "i" for inline markers: ids never clash on one page
+    lang: str = "en"         # the page's language: its section ids come from tools/i18n
+
+    def sec(self, en_id: str) -> str:
+        """The id of an English section heading ("before-you-start") on this page (its translation, on a translated page)."""
+        return i18n.section(self.lang, en_id)
 
     def uid(self, name: str) -> str:
         self.n += 1
@@ -284,9 +295,9 @@ def h2_span(body: str, prefix: str) -> tuple[int, int] | None:
     return m.start(), len(body) if nxt < 0 else nxt
 
 
-def problem_ends(body: str) -> dict[int, int]:
+def problem_ends(body: str, answers_id: str = "answers") -> dict[int, int]:
     """problem number -> where its statement ends (before its hint, the next problem or the next heading)."""
-    limit = body.find('<h2 id="answers"')
+    limit = body.find(f'<h2 id="{answers_id}"')
     limit = len(body) if limit < 0 else limit
     out = {}
     for m in PROBLEM.finditer(body, 0, limit):
@@ -310,7 +321,7 @@ def place_worksheet(pg: Page, kit) -> str:
     ed = Edits(pg.body)
     places = list(getattr(kit, "WORKSHEET", []) or [])
     wfigs = workspace_figs(kit)
-    ends = problem_ends(pg.body)
+    ends = problem_ends(pg.body, pg.sec("answers"))
     answers = answer_ends(pg.body)
 
     def put(pos: int | None, where: str, name: str, caption: str, variant: str) -> None:
@@ -326,10 +337,10 @@ def place_worksheet(pg: Page, kit) -> str:
         a = p.anchor
         rg = RANGE.match(a)
         if a == "before":
-            span = h2_span(pg.body, "before-you-start")
+            span = h2_span(pg.body, pg.sec("before-you-start"))
             put(span[1] if span else None, a, p.figure, p.caption, "problem")
         elif a == "problem:0":
-            span = h2_span(pg.body, "problem-0")
+            span = h2_span(pg.body, pg.sec("problem-0"))
             put(span[1] if span else None, a, p.figure, p.caption, "problem")
         elif a.startswith("problem:") or rg:
             n = int(rg.group(1)) if rg else int(a[8:])
@@ -357,7 +368,7 @@ def place_summary(pg: Page, kit) -> str:
     slots = {"rules": "the-rules", "example": "the-worked-example", "mistake": "the-mistake-to-avoid"}
     for p in getattr(kit, "SUMMARY", []) or []:
         target = "the-worked-example" if p.anchor == "figure" else slots.get(p.anchor)
-        span = h2_span(pg.body, target) if target else None
+        span = h2_span(pg.body, pg.sec(target)) if target else None
         if span is None:
             pg.errors.append(f"{pg.key}: no section for the summary figure {p.figure!r} (slot {p.anchor!r})")
             continue
@@ -365,7 +376,7 @@ def place_summary(pg: Page, kit) -> str:
         ed.add(span[1], figure(pg, kit, p.figure, p.caption, "summary"))
         pg.stats["summary"] += 1
     steps = getattr(kit, "PROCEDURE", None)
-    span = h2_span(pg.body, "the-big-idea")
+    span = h2_span(pg.body, pg.sec("the-big-idea"))
     if steps and span:
         ed.add(span[1], procedure(pg, steps, pg.labels["procedure"]))
         pg.stats["procedure"] += 1
@@ -386,7 +397,7 @@ def place_overview(pg: Page, kit, inline_names: frozenset = frozenset()) -> str:
     elif hero:
         pg.errors.append(f"{pg.key}: no facts row to put the overview figure after")
     steps = getattr(kit, "PROCEDURE", None)
-    span = next((s for s in (h2_span(pg.body, i) for i in ("worked-by-hand", "key-ideas", "key-terms")) if s), None)
+    span = next((s for s in (h2_span(pg.body, pg.sec(i)) for i in ("worked-by-hand", "key-ideas", "key-terms")) if s), None)
     if steps and span and 'id="how-it-works"' not in pg.body:
         label = pg.labels["how_it_works"]
         ed.add(span[0], f'<h2 id="how-it-works">{html.escape(label)}</h2>\n{procedure(pg, steps)}')
@@ -437,10 +448,12 @@ def resolve_kit_name(figs: dict, name: str, answer: bool) -> str | None:
 
 
 def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], str],
-                   stats: Counter, errors: list) -> tuple[str, frozenset]:
-    """Replace every <!--fig ...--> marker of an English page by its figure. Returns the new body and the names of
+                   stats: Counter, errors: list, tr: i18n.Translator | None = None) -> tuple[str, frozenset]:
+    """Replace every <!--fig ...--> marker of a page by its figure. Returns the new body and the names of
     the page's own kit (key) figures that were placed, so the hero figure is not drawn twice. Any problem (unknown
-    kit or name, no caption, the same figure twice) is appended to errors and the marker is dropped."""
+    kit or name, no caption, the same figure twice) is appended to errors and the marker is dropped.
+    tr: on a translated page, the Translator that puts the figures' words in the page's language (its missing
+    strings are reported by the caller)."""
     if not INLINE_MARK.search(body):
         return body, frozenset()
     pg = Page(key, "inline", body, labels, inline, prefix="i")
@@ -463,11 +476,12 @@ def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], st
                               f"{', '.join(sorted(figs)) or '(nothing yet)'}")
                 return ""
             ident, kit_key, fn, is_answer = ("new", name), None, figs[name], bool(ANSWER_NAME.search(name))
+            fn = tr.fn(fn) if tr else fn
             shown = name
         elif (g := KIT_SPEC.match(spec)):
             kit_key, name, flag = g.group(1), g.group(2), bool(g.group(3))
             if kit_key not in kits:
-                kits[kit_key] = load_kit(kit_key)
+                kits[kit_key] = tr.kit(load_kit(kit_key)) if tr else load_kit(kit_key)
             kit = kits[kit_key]
             if kit is None:
                 errors.append(f"{key}: no figure kit {kit_key!r} in {mark}")
@@ -488,8 +502,9 @@ def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], st
             return ""
         seen.add(ident)
         attrs = f' data-inline="{"answer" if is_answer else ("new" if kit_key is None else "kit")}"'
+        stacked = new_stacked().get(name) if kit_key is None else None
         out = figure(pg, kits.get(kit_key), shown, caption, "inline", fn=fn, attrs=attrs,
-                     stacked=new_stacked().get(name) if kit_key is None else None)
+                     stacked=tr.fn(stacked) if tr and stacked else stacked)
         if out:
             stats["inline"] += 1
             if kit_key == key:
@@ -499,23 +514,28 @@ def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], st
 
 
 def place_figures(key: str, sub: str, body: str, labels: dict, inline: Callable[[str], str],
-                  stats: Counter, errors: list) -> str:
-    """The body of one English page with its figures. key is "ep05" or "review-part-1"; sub is the page's
+                  stats: Counter, errors: list, lang: str = "en") -> str:
+    """The body of one page with its figures. key is "ep05" or "review-part-1"; sub is the page's
     "worksheet", "summary" or "" (overview). Inline markers are placed first (on every page that comes here); then
-    the kit's own places. A page without a kit, or of another kind, comes back with only its inline figures."""
-    body, inline_names = inline_figures(key, body, labels, inline, stats, errors)
+    the kit's own places. A page without a kit, or of another kind, comes back with only its inline figures.
+    lang: a translated page ("es") gets the same figures with translated words (tools/i18n), or a build error naming
+    each string that has no translation."""
+    tr = i18n.Translator(key, lang) if lang != "en" else None
+    body, inline_names = inline_figures(key, body, labels, inline, stats, errors, tr)
     kind = {"worksheet": "worksheet", "summary": "summary", "": "overview"}.get(sub)
     kit = load_kit(key) if kind else None
     if kit is None:
+        errors += tr.errors() if tr else []
         return body
-    pg = Page(key, kind, body, labels, inline)
+    kit = tr.kit(kit) if tr else kit
+    pg = Page(key, kind, body, labels, inline, lang=lang)
     pg.errors += kit_errors(key, kit)
     if kind == "overview":
         out = place_overview(pg, kit, inline_names)
     else:
         out = {"worksheet": place_worksheet, "summary": place_summary}[kind](pg, kit)
     stats.update({f"{kind}:{k}": v for k, v in pg.stats.items()})
-    errors += pg.errors
+    errors += pg.errors + (tr.errors() if tr else [])
     return out
 
 

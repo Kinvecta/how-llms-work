@@ -7,7 +7,8 @@ Checks, with no network needed:
     transcripts, the glossary, ...) exists in docs/sources.md;
   * every entry in docs/sources.md is cited somewhere, and its "Cited in" column names exactly
     the episodes whose research brief mentions it;
-  * every research brief has a Sources table in the one course format
+  * every research brief (and its Spanish edition, es/Episodio NN - .../research-brief.md, whose table sits under
+    "## Fuentes (en inglés)" and stays in English) has a Sources table in the one course format
     (| ID | Citation and link | Used for |), each row's link is the registry link for that ID,
     and every ID the brief mentions in its text is in its own table.
 
@@ -105,7 +106,7 @@ def markdown_files() -> list[Path]:
 
 
 def episode_of(p: Path) -> int | None:
-    m = re.match(r"Episode (\d\d) - ", p.parent.name)
+    m = re.match(r"(?:Episode|Episodio) (\d\d) - ", p.parent.name)
     return int(m.group(1)) if m and p.name == "research-brief.md" else None
 
 
@@ -183,7 +184,7 @@ def main() -> int:
             continue
         # ---- the brief's own Sources table ----
         blines = text.splitlines()
-        th, trows = table_rows(section(blines, "Sources"))
+        th, trows = table_rows(section(blines, "Sources") or section(blines, "Fuentes (en inglés)"))
         if th != BRIEF_HEADER:
             errors.append(f"{rel}: the Sources table header must be {BRIEF_HEADER}, found {th}")
             continue
