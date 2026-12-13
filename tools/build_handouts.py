@@ -80,9 +80,15 @@ def make_reproducible(pdf: Path) -> int:
     return len(re.findall(rb"/Type\s*/Page(?![s\w])", data))
 
 
-def render(browser, port: int, site: build_site.Site, page: build_site.Page) -> tuple[Path, int]:
+def render(browser, port: int, site: build_site.Site, page: build_site.Page,
+           out_dir: Path | None = None) -> tuple[Path, int]:
     """Print one worksheet or summary page of the temporary site to PDF; return (path, pages)."""
-    out = (ROOT / page.src).with_suffix(".pdf")
+    src = ROOT / page.src
+    if out_dir:
+        key = f"ep{page.ep:02d}-" if page.ep is not None else ""
+        out = out_dir / f"{key}{src.stem}.pdf"
+    else:
+        out = src.with_suffix(".pdf")
     tab = browser.new_page()
     tab.goto(f"http://127.0.0.1:{port}/{page.url}", wait_until="networkidle")
     tab.emulate_media(media="print")
@@ -166,6 +172,16 @@ def main(argv: list[str]) -> int:
     if "--classic" not in argv:
         return main_design([a for a in argv if a != "--design"])
     argv = [a for a in argv if a != "--classic"]
+    out_dir = None
+    if "--out" in argv:
+        i = argv.index("--out")
+        if i + 1 >= len(argv):
+            print("--out needs a folder", file=sys.stderr)
+            return 2
+        out_dir = Path(argv[i + 1]).resolve()
+        argv = argv[:i] + argv[i + 2:]
+        out_dir.mkdir(parents=True, exist_ok=True)
+    argv = [a for a in argv if a != "--html"]
     only = {int(a) for a in argv if a.isdigit()}
     try:
         from playwright.sync_api import sync_playwright
@@ -186,11 +202,12 @@ def main(argv: list[str]) -> int:
             with sync_playwright() as pw:
                 browser = pw.chromium.launch(env={**os.environ, "TZ": "UTC"})
                 for page in targets:
-                    out, pages = render(browser, server.server_address[1], site, page)
-                    print(f"  wrote {out.relative_to(ROOT)}  ({pages} page{'s' if pages != 1 else ''}, "
+                    out, pages = render(browser, server.server_address[1], site, page, out_dir)
+                    shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+                    print(f"  wrote {shown}  ({pages} page{'s' if pages != 1 else ''}, "
                           f"{out.stat().st_size // 1024} KB)")
                     if page.sub == "summary" and pages != 1:
-                        problems.append(f"{out.relative_to(ROOT)} has {pages} pages; a summary must fit on one")
+                        problems.append(f"{shown} has {pages} pages; a summary must fit on one")
                 browser.close()
         finally:
             server.shutdown()

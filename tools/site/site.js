@@ -67,6 +67,8 @@
       b.addEventListener("click", function () {
         var open = !items[0].open;
         items.forEach(function (d) { d.open = open; });
+        var outer = list.querySelector("details.answers");
+        if (outer && open) outer.open = true;
         b.textContent = open ? list.dataset.close : list.dataset.open;
       });
       list.prepend(b);

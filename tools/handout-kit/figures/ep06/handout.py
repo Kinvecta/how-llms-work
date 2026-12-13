@@ -114,10 +114,10 @@ def _arc(s, cx, cy, r, a0, a1, stroke):
 
 def contour_map(uid: str) -> str:
     """Beside Problems 3 and 7 at 3.6in (346px) for 350 units (k = 0.99): labels 9.8 units or more print at 7.3pt."""
-    s = Svg(350, 292, uid, "Contour map of the bowl f = z1 squared plus 2 z2 squared with the point (3, 2) marked. The "
-                           "gradient arrow, drawn one fifth size, points up and away from the bottom; minus the gradient "
-                           "points down toward but not at the bottom; three unit directions and the line to the bottom "
-                           "are drawn; the angle between minus the gradient and the bottom is left blank")
+    s = Svg(350, 292, uid, "Contour map of the bowl f = z1 squared plus 2 z2 squared, with the bottom of the bowl and "
+                           "the point (3, 2) marked. From the point: the gradient arrow and the minus-gradient arrow, "
+                           "each drawn one fifth size, three unit directions, and a dotted line to the bottom. The "
+                           "angle between minus the gradient and the bottom is left blank")
     u, cx, cy = 29.0, 175.0, 144.0
 
     def P(z1, z2):

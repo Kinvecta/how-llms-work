@@ -59,11 +59,13 @@ import shutil
 import subprocess
 import sys
 import unicodedata
+from collections import Counter
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
+import site_figures  # tools/site_figures.py: the handout figures on the dark theme
 from markdown_it import MarkdownIt
 from markdown_it.common.utils import escapeHtml
 from markdown_it.token import Token
@@ -126,6 +128,8 @@ LABELS = {
            "Discussions": "Discussions", "answer": "Answer", "hint": "Hint", "open_all": "Open all answers",
            "close_all": "Close all answers", "swipe": "Swipe sideways to see the whole table",
            "play": "Play the video", "play_note": "Loads YouTube only when you press play.",
+           "fig_swipe": "Swipe sideways to see the whole figure", "step": "Step", "procedure": "The procedure",
+           "how_it_works": "How it works", "fig_ref": "Use the figure with Problem {n}, above.",
            "mermaid": "Diagram source (Mermaid). GitHub draws this diagram; this site shows it as text.",
            "desc": f"{COURSE}: a free video course that builds a large language model up from the math, "
                    "one idea at a time."},
@@ -138,6 +142,8 @@ LABELS = {
            "Discussions": "Discusiones", "answer": "Respuesta", "hint": "Pista", "open_all": "Abrir todas las respuestas",
            "close_all": "Cerrar todas las respuestas", "swipe": "Desliza hacia los lados para ver toda la tabla",
            "play": "Reproducir el video", "play_note": "Carga YouTube solo cuando pulsas reproducir.",
+           "fig_swipe": "Desliza hacia los lados para ver toda la figura", "step": "Paso", "procedure": "El procedimiento",
+           "how_it_works": "Cómo funciona", "fig_ref": "Usa la figura del problema {n}, arriba.",
            "mermaid": "Código del diagrama (Mermaid). GitHub dibuja este diagrama; este sitio lo muestra como texto.",
            "desc": "Cómo funcionan los modelos de lenguaje grandes: un curso gratuito en video que construye un "
                    "modelo de lenguaje desde las matemáticas, una idea a la vez."},
@@ -412,6 +418,9 @@ def mark_note_lines(body: str) -> str:
 def mark_chapter_lists(body: str) -> str:
     """A list whose every item starts with a video timestamp link gets class="chapters"."""
     stamp = re.compile(r'<li><a href="https://youtu\.be/[^"]*[?&]t=\d+">\d+:\d\d')
+    # Spanish sources put the timestamp and the title in one link: keep only the timestamp in the link
+    body = re.sub(r'<li><a href="(https://youtu\.be/[^"]*[?&]t=\d+)">(\d+:\d\d) ([^<]+)</a>',
+                  r'<li><a href="\1">\2</a> \3', body)
 
     def repl(m: re.Match) -> str:
         items = re.findall(r"<li>", m.group(1))
@@ -440,6 +449,37 @@ def badges_to_chips(body: str) -> str:
     return re.sub(r"<p((?: [^>]*)?)>((?:(?!</p>).)*)</p>", row, body, flags=re.DOTALL)
 
 
+LINK_SEP = re.compile(r"\s+[·|]\s+")
+
+
+def link_rows(body: str) -> str:
+    """A paragraph that is only links separated by " · " or " | " (the README's link rows) becomes a row of pill
+    chips: <p class="linkrow"><a>..</a><a>..</a></p>. A link that opens the row in bold is the primary one, and
+    a short note after a link ("(12 minutes)") stays beside it. Prose paragraphs are left alone."""
+    def row(m: re.Match) -> str:
+        parts = [x.strip() for x in LINK_SEP.split(re.sub(r"\s+", " ", m.group(2)).strip())]
+        pat = re.compile(r"(<a\b[^>]*>)((?:(?!</a>).)*)</a>(?: (\([^<>()]{1,24}\)))?", re.DOTALL)
+        chips = []
+        for x in parts:
+            g = pat.fullmatch(x)
+            if not g:
+                return m.group(0)
+            head, inner, note = g.groups()
+            cls = ' class="primary"' if inner.startswith("<b>") else ""
+            head = head[:-1] + cls + ">"
+            chips.append(f'{head}{inner}{f" <small>{note}</small>" if note else ""}</a>')
+        return f'<p class="linkrow"{m.group(1)}>{"".join(chips)}</p>' if len(chips) >= 2 else m.group(0)
+    return re.sub(r"<p((?: [^>]*)?)>((?:(?!</p>).)*)</p>", row, body, flags=re.DOTALL)
+
+
+def star_history_link(body: str, lang: str) -> str:
+    """The star-history chart is a remote image that shows its alt text as a chip when it does not load:
+    the site links to the chart instead."""
+    text = "Star history chart on star-history.com" if lang == "en" else "Historial de estrellas en star-history.com"
+    return re.sub(r'<a href="(https://star-history\.com[^"]*)">\s*<picture>.*?</picture>\s*</a>',
+                  lambda m: f'<p><a href="{m.group(1)}">{text}</a></p>', body, flags=re.DOTALL)
+
+
 def wrap_tables(body: str, hint: str = "") -> str:
     """Every table scrolls sideways inside its own box; site.js adds the swipe cue when it overflows."""
     body = re.sub(r"<table\b", f'<div class="table-wrap" data-hint="{html.escape(hint)}"><table', body)
@@ -460,6 +500,94 @@ def add_heading_anchors(body: str, label: str) -> str:
                   body, flags=re.DOTALL)
 
 
+def mark_facts(body: str) -> str:
+    """The "Length / Part / Math / Code" line of an episode page becomes a row of small stat blocks."""
+    def repl(m: re.Match) -> str:
+        line = m.group(1)
+        if not line.startswith(tuple(f"<strong>{k}:</strong>" for k in ("Length", "Duración"))):
+            return m.group(0)
+        out = []
+        for it in re.split(r" · (?=<strong>)", line):
+            mm = re.match(r"<strong>([^<]+?):</strong>\s*(.*)$", it, re.DOTALL)
+            if not mm:
+                return m.group(0)
+            out.append(f'<li><span class="k">{mm.group(1)}</span><span class="v">{mm.group(2).strip()}</span></li>')
+        return f'<ul class="facts">{"".join(out)}</ul>'
+    return re.sub(r"<p>(<strong>[^\n]*?)</p>", repl, body)
+
+
+NUMERIC = re.compile(r"[+\-−]?\d[\d,]*(?:\.\d+)?(?:[eE][+\-−]?\d+)?\s*%?")
+
+
+def mark_numeric_columns(body: str) -> str:
+    """A table column whose body cells are all plain numbers gets class="num" (right-aligned, tabular figures)."""
+    def table(m: re.Match) -> str:
+        t = m.group(0)
+        grid = [re.findall(r"<(t[hd])((?: [^>]*)?)>(.*?)</\1>", r, flags=re.DOTALL)
+                for r in re.findall(r"<tr>(.*?)</tr>", t, flags=re.DOTALL)]
+        body_rows = [r for r in grid if r and all(c[0] == "td" for c in r)]
+        if len(body_rows) < 2 or len({len(r) for r in grid}) != 1 or any(
+                "width=" in c[1] or "valign=" in c[1] for r in grid for c in r):
+            return t
+        ncol = len(grid[0])
+        num = {c for c in range(ncol)
+               if all(NUMERIC.fullmatch(re.sub(r"<[^>]+>|&[a-z]+;", "", r[c][2]).strip()) for r in body_rows)
+               and not any("style=" in r[c][1] for r in grid)}
+        if not num:
+            return t
+        count = itertools.count()
+
+        def cell(mm: re.Match) -> str:
+            return f'<{mm.group(1)} class="num"{mm.group(2)}>' if next(count) % ncol in num else mm.group(0)
+        return re.sub(r"<(t[hd])((?: [^>]*)?)>", cell, t)
+    return re.sub(r"<table\b.*?</table>", table, body, flags=re.DOTALL)
+
+
+def mark_problems(body: str) -> str:
+    """Worksheet problems ("1. Title.") are paragraphs that start with a bold number: give them a class for spacing."""
+    return re.sub(r"<p>(<strong>\d+\. )", r'<p class="problem">\1', body)
+
+
+SECTION_TAGS = re.compile(r"<(/?)(details|div|blockquote|table|ul|ol)\b[^>]*>|<h2\b")
+
+
+def sectionize(body: str) -> str:
+    """Wrap the text under each top-level <h2> in <section class="sec">, so the style sheet can draw it as a card.
+
+    Whatever comes before the first <h2> stays as it is. A page whose tags do not balance is left alone.
+    """
+    depth, cuts = 0, []
+    for m in SECTION_TAGS.finditer(body):
+        if m.group(0).startswith("<h2"):
+            if depth == 0:
+                cuts.append(m.start())
+        elif m.group(1):
+            depth -= 1
+        else:
+            depth += 1
+    if depth != 0 or not cuts:
+        return body
+    bounds = cuts + [len(body)]
+    lead = re.sub(r"<hr\s*/?>\s*$", "", body[:cuts[0]])      # a rule right above the first card is only noise
+    parts = [lead] + [f'<section class="sec">{body[a:b].rstrip()}</section>\n' for a, b in itertools.pairwise(bounds)]
+    return "".join(parts)
+
+
+# ---- figure hook ---------------------------------------------------------------------------------------------
+# A framed figure with a caption (style: .fig in tools/site/style.css). A later step can add figures in two ways:
+#   1. put  <!--figure: path/to/file.svg | Caption text | Alt text-->  on its own line in a markdown source;
+#      the path is relative to that markdown file (like any other link) and the file is copied to the site;
+#   2. override Site.insert_figures(page, body) to place figures by page and episode number.
+FIGURE_MARK = re.compile(r"<!--\s*figure:\s*([^|>]+?)\s*\|\s*([^|>]*?)\s*(?:\|\s*([^>]*?)\s*)?-->")
+
+
+def figure_html(src: str, caption: str, alt: str = "") -> str:
+    """<figure class="fig"> with the image (src is a site URL) and an optional caption."""
+    cap = f"<figcaption>{html.escape(caption)}</figcaption>" if caption else ""
+    return (f'<figure class="fig"><img loading="lazy" decoding="async" src="{html.escape(src)}" '
+            f'alt="{html.escape(alt or caption)}">{cap}</figure>')
+
+
 SKIP_INTRO = ("back to", "volver", "practice", "práctica", "play with it", "juega", "length", "duración", "en español",
               "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches")
 
@@ -468,9 +596,11 @@ def describe(body: str, lang: str) -> str:
     """Meta description: the intro paragraph (or "The idea to keep"), at most 200 characters.
 
     Skips the lines that open an episode page but say nothing about it (Length, Practice and review, Play with
-    it, language links), quoted notes, and paragraphs that are only an image or a badge.
+    it, language links), quoted notes, paragraphs that are only an image or a badge, and the figures and procedure
+    strip that insert_figures adds (their text is drawing labels, not prose).
     """
-    body = re.sub(r"<(blockquote|details|table)\b.*?</\1>", "", body, flags=re.DOTALL)
+    body = re.sub(r"<(blockquote|details|table|figure|svg)\b.*?</\1>", "", body, flags=re.DOTALL)
+    body = re.sub(r'<div class="proc">.*?</ol></div>', "", body, flags=re.DOTALL)   # the procedure strip of a summary page
     texts = []
     for p in re.findall(r"<p[^>]*>(.*?)</p>", body, re.DOTALL):
         t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip().lstrip("▶ ")
@@ -487,7 +617,7 @@ def describe(body: str, lang: str) -> str:
 
 
 GIF_IMG = re.compile(r"<img\b([^>]*?)\bsrc=\"([^\"]+\.mp4)\"([^>]*)>")
-YT_THUMB = re.compile(r'<a href="https://youtu\.be/([\w-]+)"><img ([^>]*)></a>')
+YT_THUMB = re.compile(r'(?:<p>)?<a href="https://youtu\.be/([\w-]+)"><img ([^>]*)></a>(?:</p>)?')
 
 
 def gifs_to_video(body: str) -> str:
@@ -515,6 +645,14 @@ def youtube_facade(body: str, play: str, note: str) -> str:
     return YT_THUMB.sub(repl, body, count=1)
 
 
+PG_SHOT = re.compile(r'(?:<p>)?(<a href="[^"]*/playground\.html"><img [^>]*\bsrc="[^"]*/playground\.jpg"[^>]*></a>)(?:</p>)?')
+
+
+def frame_playground_shot(body: str) -> str:
+    """The playground screenshot on an episode page sits in the same bordered, centred frame as the figures."""
+    return PG_SHOT.sub(lambda m: f'<figure class="fig fig-shot">{m.group(1)}</figure>', body, count=1)
+
+
 # -------------------------------------------------------------------------------- the site
 
 
@@ -536,6 +674,7 @@ class Site:
         self.has_interactive = False
         self.html_assets: list[tuple[str, int | None]] = []   # copied .html files to complete: (path in _site, episode)
         self.converted = {"png": 0, "gif": 0}
+        self.fig_stats: Counter = Counter()      # handout figures placed, by "page kind:variant"
         self.ffmpeg = shutil.which("ffmpeg")
 
     # ---- discovery
@@ -757,19 +896,47 @@ class Site:
         body = re.sub(r"""\b(href|src)=("([^"]*)"|'([^']*)')""",
                       lambda mm: f'{mm.group(1)}="{self.rewrite_link(mm.group(3) if mm.group(3) is not None else mm.group(4), page, colab)}"',
                       body)
-        body = badges_to_chips(body)
+        body = badges_to_chips(star_history_link(body, page.lang))
+        if page.kind == "home" or page.url == "es/":
+            body = link_rows(body)
         body = re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy" decoding="async"', body)
         body = gifs_to_video(body)
         L = LABELS[page.lang]
         body = wrap_tables(body, L["swipe"])
-        for step in (mark_answers, mark_note_lines, mark_chapter_lists):
+        for step in (mark_answers, mark_note_lines, mark_chapter_lists, mark_numeric_columns):
             body = step(body)
+        if page.kind in ("episode", "es") and page.sub == "":
+            body = mark_facts(body)
+        if page.sub == "worksheet":
+            body = mark_problems(body)
         if page.yt:
             body = youtube_facade(body, L["play"], L["play_note"])
+        if page.kind in ("episode", "es") and page.sub == "":
+            body = frame_playground_shot(body)
+        body = self.insert_figures(page, body)
+        if page.kind in ("episode", "es") and page.sub == "" and page.ep is not None:      # "Episode 5" gets the gradient
+            body = re.sub(r"(<h1[^>]*>)((?:Episode|Episodio) \d+)\s(·)", r"\1<em>\2</em>&nbsp;\3", body, count=1)
         page.html = add_heading_anchors(body, LABELS[page.lang]["anchor"])
         if env.get("mermaid"):
             print(f"  note: {page.src}: {env['mermaid']} mermaid block(s) shown as source", file=sys.stderr)
         page.description = describe(body, page.lang)
+
+    def insert_figures(self, page: Page, body: str) -> str:
+        """Hook for figures. Replaces each <!--figure: file.svg | caption | alt--> comment of a markdown source with a
+        <figure class="fig"> (see figure_html). Override or extend this to place figures by page and episode number
+        (for example from tools/handout-kit/figures/epNN/svg/); the .fig style lives in tools/site/style.css."""
+        def repl(m: re.Match) -> str:
+            colab: set[str] = set()
+            url = self.rewrite_link(m.group(1), page, colab)
+            return figure_html(html.unescape(url), m.group(2), m.group(3) or "")
+        body = FIGURE_MARK.sub(repl, body)
+        # The handout figures (tools/site_figures.py): worksheets and review sheets, summaries and episode overviews,
+        # English pages only (the figures are English drawings and there are no Spanish worksheets or summaries).
+        if page.lang == "en" and page.src and (page.kind == "episode" or (page.kind == "doc" and page.sub == "worksheet")):
+            md = make_markdown()
+            body = site_figures.place_figures(site_figures.kit_key(page), page.sub, body, LABELS["en"],
+                                              md.renderInline, self.fig_stats, self.errors)
+        return body
 
     def page_title(self, page: Page) -> str:
         if page.kind == "home" and page.lang == "en":
@@ -796,12 +963,12 @@ class Site:
         L = LABELS[page.lang]
         in_handout = page.sub in HANDOUTS
         if page.lang == "en":
-            items = [(L["Episodes"], "course/#episodes", page.kind in ("episode", "course") and not in_handout)]
+            items = [(L["Episodes"], "course/#episodes", page.kind in ("episode", "course"))]   # an episode's worksheet, summary and brief tabs stay under Episodes
             if self.page_at("start-where-you-are/"):
                 items.append((L["Start"], "start-where-you-are/", page.url == "start-where-you-are/"))
             items.append((L["Glossary"], "glossary/", page.url == "glossary/"))
             if self.has_practice():
-                items.append((L["Practice"], "practice/", page.url == "practice/" or in_handout))
+                items.append((L["Practice"], "practice/", page.url == "practice/" or (in_handout and page.kind != "episode")))   # the review sheets belong to Practice
         else:
             first = self.first_ep_url("es")
             items = [(L["Episodes"], first, page.ep is not None)] if first else []
@@ -867,8 +1034,8 @@ class Site:
         out.append("</ul></nav>")
         pdfs = [(L[k], self.pdf_url(subs[k])) for k in HANDOUTS if k in subs and self.pdf_url(subs[k])]
         if pdfs and page.sub in ("",) + HANDOUTS:
-            links = " &middot; ".join(f'<a href="{self.href(u)}">{html.escape(n)} ({L["pdf"]})</a>' for n, u in pdfs)
-            out.append(f'<p class="handouts">{L["print"]}: {links}</p>')
+            links = " ".join(f'<a href="{self.href(u)}">{html.escape(n)} ({L["pdf"]})</a>' for n, u in pdfs)
+            out.append(f'<p class="handouts"><span class="lbl">{L["print"]}:</span> {links}</p>')
         return "".join(out)
 
     def prevnext_html(self, page: Page) -> str:
@@ -908,7 +1075,7 @@ class Site:
         has_side = (page.ep is not None and page.ep in self.series[page.lang]) or page.kind == "course"
         eplist = self.eplist_html(page) if has_side else ""
         L = LABELS[page.lang]
-        cls = [f"page-{page.kind}"] + (["has-sidebar"] if eplist else []) + ([f"page-{page.sub}"] if page.sub else [])
+        cls = [f"page-{page.kind}"] + (["page-home"] if page.url == "es/" else []) + (["has-sidebar"] if eplist else []) + ([f"page-{page.sub}"] if page.sub else [])
         cls += {"glossary/": ["page-glossary"], "es/glosario/": ["page-glossary"], "practice/": ["page-practice"]}.get(page.url, [])
         canonical = self.site_url + page.url
         is404 = page.kind == "404"
@@ -924,7 +1091,8 @@ class Site:
             "base": self.base, "home_url": self.href(self.home_of(page.lang)), "nav": self.nav_html(page),
             "sidebar": f'<aside class="sidebar" aria-label="{L["Episodes"]}">{eplist}</aside>' if eplist else "",
             "mobile_eps": f'<details class="eps-mobile"><summary>{L["Episodes"]}</summary>{eplist}</details>' if eplist else "",
-            "tabs": self.tabs_html(page), "content": page.html, "prevnext": self.prevnext_html(page),
+            "tabs": self.tabs_html(page),
+            "content": page.html if page.kind in ("home", "404", "generated") or page.url == "es/" else sectionize(page.html), "prevnext": self.prevnext_html(page),
             "edit": self.footer_links(page), "skip": L["skip"], "nav_label": L["nav_label"], "foot": L["foot"], "body_class": " ".join(cls),
         }
         return re.sub(r"\{\{(\w+)\}\}", lambda m: values[m.group(1)], tpl)
@@ -1051,8 +1219,8 @@ class Site:
                     extra = f' <a class="pdf" href="{self.href(pdf)}">PDF</a>' if pdf else ""
                     links.append(f'<span><a href="{self.href(subs[key].url)}">{label}</a>{extra}</span>')
             if links:
-                rows.append(f'<li><strong><a href="{self.href(subs[""].url)}">Episode {n}: '
-                            f'{html.escape(self.ep_title(subs[""]))}</a></strong>{" ".join(links)}</li>')
+                rows.append(f'<li><span class="ep">Episode {n}</span><strong><a href="{self.href(subs[""].url)}">'
+                            f'{html.escape(self.ep_title(subs[""]))}</a></strong><span class="links">{" ".join(links)}</span></li>')
         rows.append("</ul>")
         p = Page(None, "practice/", "generated", title="Practice", html="\n".join(rows))
         p.description = "Worksheets and one-page summaries for every episode, to work on screen or print."
@@ -1063,9 +1231,9 @@ class Site:
               'en español</a>.') if self.page_at("es/") else ""
         play = (f'the <a href="{self.base}interactive/">playgrounds</a>, ' if self.has_interactive else "")
         nf = Page(None, "404.html", "404", title="Page not found", html=(
-            f'<h1>Page not found</h1><p>That page is not here. Try the <a href="{self.base}">home page</a>, '
+            f'<div class="notfound"><p class="eyebrow">404</p><h1>Page not found</h1><p>That page is not here. Try the <a href="{self.base}">home page</a>, '
             f'the <a href="{self.base}course/">syllabus</a>, {play}'
-            f'or the <a href="{self.base}glossary/">glossary</a>.{es}</p>'))
+            f'or the <a href="{self.base}glossary/">glossary</a>.{es}</p></div>'))
         nf.description = "Page not found."
         return nf
 
@@ -1119,6 +1287,8 @@ class Site:
             return parsed[path]
 
         errors = list(self.errors)
+        errors += site_figures.check_answer_figures(
+            {p.url: (self.out / p.url / "index.html").read_text(encoding="utf-8") for p in self.pages})
         for f in [self.out / p.url / "index.html" for p in self.pages] + [self.out / "404.html"]:
             where = f.relative_to(self.out).as_posix()
             for link in load(f).links:
@@ -1189,6 +1359,9 @@ def main() -> int:
         by[p.kind] = by.get(p.kind, 0) + 1
     print(f"Built {len(site.pages) + 1} pages ({', '.join(f'{k} {v}' for k, v in sorted(by.items()))}, plus 404), "
           f"copied {site.copied} files, base {base}")
+    if site.fig_stats:
+        print("Handout figures placed: " + ", ".join(f"{k} {v}" for k, v in sorted(site.fig_stats.items()))
+              + f" (total {sum(site.fig_stats.values())})")
     for e in errors:
         print(f"  ERROR: {e}")
     print(f"Internal link check: {'FAILED, ' + str(len(errors)) + ' problem(s)' if errors else 'ok'}")

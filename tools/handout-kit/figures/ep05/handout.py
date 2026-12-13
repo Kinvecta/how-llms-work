@@ -145,9 +145,9 @@ def secants(uid: str) -> str:
 def _surprisal(uid: str, answer: bool) -> str:
     """Beside Problem 3 at 3.2in; the answer version sits beside answer 8. 320 units: labels 9.8 units or more.
     Kept short (175 units) so Problems 2 and 3 share a page."""
-    s = Svg(320, 175, uid, "The surprisal curve S = minus ln p with its tangent at p = 0.50, which crosses zero at "
-                           "p = 0.8465" + (". At p = 0.90 the tangent says minus 0.107, below zero, where surprisal "
-                                           "cannot go; the true value is 0.105" if answer else ""))
+    s = Svg(320, 175, uid, "The surprisal curve S = minus ln p with its tangent at p = 0.50"
+                           + (", which crosses zero at p = 0.8465. At p = 0.90 the tangent says minus 0.107, below "
+                              "zero, where surprisal cannot go; the true value is 0.105" if answer else ""))
     L, R, T, B = 40, 312, 10, 156
     p_lo, p_hi, s_lo, s_hi = 0.3, 1.0, -0.25, 1.3
 

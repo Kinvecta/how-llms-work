@@ -1,7 +1,7 @@
 /* Kinvecta playground kit v2: shared chrome, controls, missions, math panel and drawing helpers (copied into every playground by tools/sync_playground_kit.py).
    Store (localStorage "kinvecta.pg.v2", use PG.progress): {v:2, eps:{"<ep>":{stars:{scene:{missionIdx:1|0.5}}, counts:{scene:n}, allDone:ms,
      cards:{"scene:idx":{ep,scene,m,q,a,conf:"guess|think|sure|null",ok,revealed,hinted,n,t, box,due (review page owns these two: Leitner box, due ms)}}}},
-   seen:{drag:1}, migrated:{"<old pg:epNN:scene key>":1}}.  Share links: #sceneId&key=value&...&m=<mission, 1-based>; "#sceneId" alone still works. */
+   seen:{drag:1, how:1}, migrated:{"<old pg:epNN:scene key>":1}}.  Share links: #sceneId&key=value&...&m=<mission, 1-based>; "#sceneId" alone still works. */
 'use strict';
 const PG = (() => {
   const C = { navy: '#0A1A2F', gold: '#FFC400', flame: '#FF4D3D', steel: '#8FB4E8', mint: '#43E0A8', violet: '#B69CFF',
@@ -401,14 +401,24 @@ const PG = (() => {
   const ICON = {
     link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
     flag: '<path d="M6 21V4"/><path d="M6 5h12l-2.5 4 2.5 4H6"/>',
-    save: '<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/>'
+    save: '<path d="M12 4v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M5 20h14"/>',
+    pencil: '<path d="M4 20l1-4L16.5 4.5a2 2 0 0 1 3 3L8 19z"/><path d="M14 7l3 3"/>',
+    knobs: '<path d="M4 8h16M4 16h16"/><circle cx="9" cy="8" r="2.2"/><circle cx="15" cy="16" r="2.2"/>',
+    star: '<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.9L12 16.9l-5.2 2.8 1-5.9-4.3-4.1 5.9-.8z"/>',
+    sigma: '<path d="M18 5H7l6 7-6 7h11"/>',
+    chev: '<path d="M9 6l6 6-6 6"/>',
+    down: '<path d="M6 9l6 6 6-6"/>',
+    x: '<path d="M6 6l12 12M18 6L6 18"/>'
   };
+  const HOW = [['pencil', 'Predict', 'Read the mission, guess first'], ['knobs', 'Drag or run', 'Move the knobs, press Run'], ['star', 'Lock in', 'Check your answer, earn a star'], ['sigma', 'Read the math', 'Every number, written out live']];
+  const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
   /* ---------- page chrome ---------- */
-  let CFG = null, ROOT = null, scenes = [], active = null;
+  let CFG = null, ROOT = null, scenes = [], active = null, HOWN = null;
   function splitLead(h) { const m = /[.!?](?=\s+[A-Z<“"'(])/.exec(h || ''); return m ? [h.slice(0, m.index + 1), h.slice(m.index + 1).trim()] : [h || '', '']; }
   function start(cfg) {
     CFG = cfg; progress.migrate();
+    const ft = cfg.heroFig === false ? null : document.getElementById('pg-hero-fig'), figSvg = ft ? ft.innerHTML.trim() : '', figCap = ft ? ft.dataset.caption || '' : '';   /* sync writes it as a <template> after this script */
     document.body.innerHTML = '';
     const pageHref = cfg.page, logo = LOGO;
     ROOT = el('div', { class: 'pg' });
@@ -420,11 +430,25 @@ const PG = (() => {
     ]);
     ROOT.append(el('header', { class: 'pg-top' }, [
       el('a', { class: 'pg-logo', href: cfg.home || 'https://github.com/Kinvecta/how-llms-work', html: logo, 'aria-label': 'How Large Language Models Work, by Kinvecta' }),
-      el('span', { class: 'pg-crumb', html: `<b>Playground</b> ${cfg.episodeLabel || 'Episode ' + cfg.episode} · ${cfg.episodeTitle || ''}` }), links]));
+      el('span', { class: 'pg-crumb', html: `<b>Playground</b> ${cfg.episodeLabel || 'Episode ' + cfg.episode}<span class="pg-ept"> · ${cfg.episodeTitle || ''}</span>` }), links]));
     const lead = splitLead(cfg.lead), lp = el('p', { class: 'pg-lead', html: lead[1] ? `<span class="pg-l1">${lead[0]}</span><span class="pg-l2"> ${lead[1]}</span>` : lead[0] });
     const lm = el('button', { class: 'pg-lm', type: 'button', 'aria-expanded': 'false', text: 'More', onclick: () => { const on = ROOT.classList.toggle('more'); lm.textContent = on ? 'Less' : 'More'; lm.setAttribute('aria-expanded', String(on)); } });
     lp.append(lm);
-    ROOT.append(el('div', { class: 'pg-hero' }, [el('h1', { html: cfg.title }), lp]));
+    const heroT = el('div', { class: 'pg-hero-t' }, [el('h1', { html: cfg.title }), lp]), hero = el('div', { class: 'pg-hero' + (figSvg ? ' has-fig' : '') }, [heroT]);
+    if (figSvg) hero.append(el('figure', { class: 'pg-hero-fig', style: ft.dataset.h ? `--hf-h:${+ft.dataset.h}px` : null }, [el('div', { class: 'pg-hf-art', html: figSvg }),
+      el('figcaption', { html: `<span>${figCap}</span>${cfg.page ? ` <a href="${cfg.page.replace(/\/?$/, '/')}summary/">In the summary →</a>` : ''}` })]));
+    ROOT.append(hero);
+    if (cfg.how !== false) {   /* "how this playground works": a slim row of four steps; once dismissed (or a first mission is won) it shrinks to a small chip */
+      const seen = !!progress.read().seen.how;
+      const strip = el('div', { class: 'pg-how', role: 'group', 'aria-label': 'How this playground works', hidden: seen }), chip = el('button', { class: 'pg-howchip', type: 'button', 'aria-expanded': String(!seen), hidden: !seen, html: `How it works ${svg('down')}` });
+      const x = el('button', { class: 'pg-hx', type: 'button', 'aria-label': 'Hide this guide', html: svg('x') });
+      strip.append(el('div', { class: 'pg-howl', html: HOW.map(([ic, t, d], i) => `${i ? `<span class="pg-hc" aria-hidden="true">${svg('chev')}</span>` : ''}<span class="pg-hs"><span class="pg-hi">${svg(ic)}</span><span class="pg-ht"><b>${t}</b><small>${d}</small></span></span>`).join('') }), x);
+      const setOpen = on => { strip.hidden = !on; chip.hidden = on; chip.setAttribute('aria-expanded', String(on)); };
+      x.onclick = () => { progress.write(d => { d.seen.how = 1; }); setOpen(false); (chip.offsetParent ? chip : ROOT.querySelector('.pg-tab') || ROOT).focus(); };
+      chip.onclick = () => { setOpen(true); x.focus(); };
+      HOWN = () => { if (!progress.read().seen.how) progress.write(d => { d.seen.how = 1; }); };
+      heroT.append(chip); ROOT.append(strip);
+    }
     const tabs = el('div', { class: 'pg-tabs', role: 'tablist', 'aria-label': 'Scenes' });
     if (cfg.scenes.length > 1) ROOT.append(tabs);
     const host = el('div'); ROOT.append(host);
@@ -432,11 +456,14 @@ const PG = (() => {
       el('span', { html: 'Part of <em>How Large Language Models Work: From Math to Transformers</em> by <a href="https://kinvecta.ai">Kinvecta</a>. Everything runs in your browser; nothing is sent anywhere.' }),
       pageHref && el('a', { href: pageHref, text: 'Back to the episode page' })]));
     document.body.append(ROOT);
+    const tabEnd = () => tabs.classList.toggle('pg-end', tabs.scrollWidth <= tabs.clientWidth + 2 || tabs.scrollLeft + tabs.clientWidth >= tabs.scrollWidth - 2);
+    tabs.addEventListener('scroll', tabEnd, { passive: true }); addEventListener('resize', tabEnd);
     scenes = cfg.scenes.map((sc, i) => {
       const t = el('button', { class: 'pg-tab', role: 'tab', type: 'button', id: 'tab-' + sc.id, 'aria-selected': 'false', text: sc.label, onclick: () => show(i, true) });
       tabs.append(t);
       return { cfg: sc, tab: t, node: null, api: null };
     });
+    tabEnd();
     const h0 = parseHash();
     show(Math.max(0, scenes.findIndex(s => s.cfg.id === h0.id)), false, h0.kv);
     window.addEventListener('hashchange', () => {
@@ -457,11 +484,11 @@ const PG = (() => {
   function sceneApi(node, sc) {
     const grid = el('div', { class: 'pg-grid' }), main = el('div'), side = el('div', { class: 'pg-side' });
     grid.append(main, side); node.append(grid);
-    let checkIntro = null;
+    let checkIntro = null, introW = null;
     if (sc.intro) {
       const p = el('p', { class: 'pg-intro', html: sc.intro }), w = el('div', { class: 'pg-introw' }, [p]);
       const b = el('button', { class: 'pg-more', type: 'button', 'aria-expanded': 'false', hidden: true, text: 'more', onclick: () => { const on = w.classList.toggle('open'); b.textContent = on ? 'less' : 'more'; b.setAttribute('aria-expanded', String(on)); if (!on) checkIntro(); } });
-      w.append(b); main.append(w);
+      w.append(b); main.append(w); introW = w;
       checkIntro = () => { if (!w.classList.contains('open')) b.hidden = !(p.scrollHeight > p.clientHeight + 2); else b.hidden = false; };
       if (window.ResizeObserver) new ResizeObserver(checkIntro).observe(w);
     }
@@ -477,7 +504,10 @@ const PG = (() => {
     function drawAll(force) {
       if (force || A._vis !== false) { stale = false; drawFns.forEach(f => f()); } else stale = true;   /* canvas painting pauses while the stage is off screen; the math, HUD and goals keep updating */
       if (mathFn) { const lines = mathFn() || []; mathBox.innerHTML = lines.map(l => typeof l === 'string' ? `<div class="ln">${l}</div>` : `<div class="ln ${l.c || ''}">${l.t}</div>`).join(''); }
-      if (hudFn && A._hud) A._hud.innerHTML = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+      if (hudFn && A._hud) {
+        const html = (hudFn() || []).map(h => typeof h === 'string' ? `<span>${h}</span>` : `<span class="${h.c || ''}">${h.t}</span>`).join('');
+        if (A._hud._html !== html) { A._hud._html = html; A._hud.innerHTML = html; }
+      }
       changeFns.forEach(f => f());
     }
     A._redraw = () => drawAll(true);
@@ -488,12 +518,25 @@ const PG = (() => {
     A.hud = f => { hudFn = f; };
     A.describe = f => { descFn = f; };
     A.side = side; A.main = main;
-    A.note = html => ctlCard.append(el('p', { class: 'pg-ctl', style: 'color:var(--mut);font-size:.85rem', html }));
+    A.note = html => ctlCard.append(el('p', { class: 'pg-note', html }));
+    A.ctlCard = ctlCard;
     A.tween = tween;
-    /* desktop: the Controls card sits in the stage column right under the canvas; elsewhere it stays in the side column */
+    /* The Controls card always sits in the stage column, right under the canvas. The scene intro sits on top of the side column on desktop
+       (so both columns share a top edge) and above the stage on phones: intro, figure, controls, missions, math.
+       Creation order is [missions, controls, math] in the side column; call place() only after the page's build() has run. */
     const mq = window.matchMedia ? matchMedia('(min-width:980px)') : { matches: false };
-    const place = () => { if (mq.matches) main.append(ctlCard); else side.insertBefore(ctlCard, mathCard); };
-    A._layout = () => { place(); if (mq.addEventListener) mq.addEventListener('change', place); if (checkIntro) requestAnimationFrame(checkIntro); };
+    const place = () => {
+      if (introW) { if (mq.matches) side.prepend(introW); else main.prepend(introW); }
+      main.append(ctlCard);
+      if (checkIntro) requestAnimationFrame(checkIntro);
+    };
+    /* the side column sticks only when it fits the viewport; otherwise its bottom (the math) could never be reached */
+    const fit = () => { const h = side.offsetHeight, lim = innerHeight - 24, on = side.classList.contains('pg-fit'); if (h) side.classList.toggle('pg-fit', on ? h <= lim + 24 : h <= lim); };
+    A._layout = () => {
+      place(); if (mq.addEventListener) mq.addEventListener('change', place);
+      ctlCard.classList.toggle('pg-empty', ctlCard.children.length < 2);   /* fallback for browsers without :has() */
+      if (window.ResizeObserver) new ResizeObserver(fit).observe(side); addEventListener('resize', fit); fit();
+    };
 
     /* share state: sliders and toggles are serialised by key; pages add their own with A.share({get: () => ({...}), set: obj => {...}}) */
     A.share = o => { shareFn = o; };
@@ -514,16 +557,27 @@ const PG = (() => {
     /* stage with a responsive, HiDPI canvas */
     A.stage = (o = {}) => {
       const wrap = el('div', { class: 'pg-canvas-wrap' }), cv = el('canvas', { role: 'img', 'aria-label': o.label || 'Interactive figure' }), kb = el('div', { class: 'pg-kb' });
-      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' }); A._hud = A._hud || hud;
+      const hud = el('div', { class: 'pg-hud', 'aria-hidden': 'true' });
       wrap.append(cv, kb);
       if (o.hint) wrap.append(el('div', { class: 'pg-hint', text: o.hint }));
-      const head = el('div', { class: 'pg-stagehead' }, [hud]); stageCard.append(head, wrap);
+      /* hud:false leaves out the readout row of a second stage in the same card (the first stage always has one: it carries the share tools) */
+      const head = o.hud === false && A._stage ? null : el('div', { class: 'pg-stagehead' }, [hud]);
+      if (head) { A._hud = A._hud || hud; stageCard.append(head, wrap); } else stageCard.append(wrap);
       if (o.legend) stageCard.append(el('div', { class: 'pg-legend', html: o.legend.map(l => `<span><i class="${l.square ? 'sq' : ''}" style="background:${l.color}"></i>${l.label}</span>`).join('') }));
       const St = { canvas: cv, wrap, w: 0, h: 0, g: cv.getContext('2d'), handles: [], onOrbit: null };
       const aspect = () => (innerWidth < 600 ? (o.aspectMobile || o.aspect || 1.25) : (o.aspect || 1.6));
       let cue = null, seenDrag = !!progress.read().seen.drag;
       function size() {
-        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), h = Math.round(Math.min(w / aspect(), innerHeight * (innerWidth < 600 ? .62 : .78)));
+        const r = wrap.getBoundingClientRect(), w = Math.max(50, r.width), phone = innerWidth < 600;
+        let cap = innerHeight * (phone ? .62 : .78);   /* phones, and cards with two canvases, keep the old rule */
+        if (!phone && stageCard.querySelectorAll('.pg-canvas-wrap').length === 1 && stageCard.offsetHeight > 0) {
+          if (stageCard.querySelector('.pg-player')) {
+            /* one canvas and a Run row: leave room for everything else in the card (readouts, legend, player) and for the page above it, so Run stays on screen; never below 360 px */
+            const chrome = stageCard.offsetHeight - wrap.offsetHeight, top = stageCard.getBoundingClientRect().top + scrollY;
+            cap = Math.max(360, innerHeight - top - chrome - 16);
+          } else cap = Math.max(360, Math.min(innerHeight * .85, innerHeight - 96));   /* no Run row to keep in view: the figure's own aspect ratio, within one screen */
+        }
+        const h = Math.round(Math.min(w / aspect(), cap));
         wrap.style.height = h + 'px'; const d = DPR();
         if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
         if (St.w !== w || St.h !== h) cue = null;
@@ -661,9 +715,8 @@ const PG = (() => {
     /* A.presets(label, list, onPick, isOn, {link:[slider, p => value]}): a preset may carry set:{sliderKey: value}, which glides the sliders (glide:false to snap) */
     A.presets = (label, list, onPick, isOn, po = {}) => {
       const box = el('div', { class: 'pg-presets', role: 'group', 'aria-label': label });
-      if (label) ctlCard.append(el('div', { style: 'font-size:.85rem;color:var(--mut);margin:-4px 0 6px', text: label }));
       const bs = list.map(p => { const b = el('button', { class: 'pg-btn', type: 'button', 'aria-pressed': 'false', text: p.label, onclick: () => { if (onPick) onPick(p); if (p.set) A.animateSliders(p.set, p.glide === false ? 0 : (p.ms || 450)); A.redraw(); } }); box.append(b); return [b, p]; });
-      ctlCard.append(box);
+      ctlCard.append(el('div', { class: 'pg-pgroup' }, [label ? el('span', { class: 'pg-plabel', text: label }) : null, box]));   /* label and buttons travel together */
       list.forEach(p => { if (p.set) { const ks = Object.keys(p.set); if (ks.length === 1 && ctls[ks[0]] && ctls[ks[0]].S) ctls[ks[0]].S.addTick(p.set[ks[0]]); } });
       if (po.link) list.forEach(p => po.link[0].addTick(po.link[1](p)));
       const on = isOn || (list.some(p => p.set) ? p => p.set && Object.keys(p.set).every(k => ctls[k] && Math.abs(ctls[k].get() - p.set[k]) < 1e-6 * (1 + Math.abs(p.set[k]))) : null);
@@ -679,13 +732,13 @@ const PG = (() => {
       return T;
     };
     A.button = (label, fn, o = {}) => { const b = el('button', { class: 'pg-btn ' + (o.cls || ''), type: 'button', html: label, onclick: () => { fn(); A.redraw(); } }); (o.into || ctlCard).append(b); return b; };
-    A.buttons = list => { const row = el('div', { class: 'pg-player', style: 'margin:0 0 12px' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
+    A.buttons = list => { const row = el('div', { class: 'pg-btnrow' }); list.forEach(([l, f, c]) => row.append(el('button', { class: 'pg-btn sm ' + (c || ''), type: 'button', html: l, onclick: () => { f(); A.redraw(); } }))); ctlCard.append(row); return row; };
 
     /* step player under the figure */
     A.player = o => {
       const P = { k: 0, running: false, doneFns: [], acc: 0 };
       const bStep = el('button', { class: 'pg-btn', type: 'button', html: 'Step' }), bRun = el('button', { class: 'pg-btn pri', type: 'button', html: '▶ Run' });
-      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', html: '↺ Reset' });
+      const bSkip = el('button', { class: 'pg-btn', type: 'button', html: 'Skip to end' }), bReset = el('button', { class: 'pg-btn ghost', type: 'button', 'aria-label': 'Reset', html: '↺<span class="pg-btxt"> Reset</span>' });
       const lab = el('span', { class: 'pg-step' });
       stageCard.append(el('div', { class: 'pg-player' }, [bStep, bRun, bSkip, bReset, lab]));
       const N = () => Math.max(0, o.n());
@@ -749,6 +802,7 @@ const PG = (() => {
           const e = progress.ep(ep);
           if (!e.allDone && CFG.scenes.every(s => e.counts[s.id] && Object.keys(e.stars[s.id] || {}).filter(k => e.stars[s.id][k] > 0).length >= e.counts[s.id])) { progress.write(d => { epRec(d, ep).allDone = Date.now(); }); big = true; }
           if (big) confetti(true); else if (first) confetti();
+          if (HOWN) HOWN();   /* the how-it-works strip shrinks to a chip on the next visit */
         }
         paintDots(); return val;
       }

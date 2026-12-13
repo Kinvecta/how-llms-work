@@ -200,9 +200,9 @@ DF = Frame(0, 5, 0, 9, 34, 164, 238, 18)          # 26 px per unit on both axes:
 
 def dots_models(uid: str) -> str:
     """Worksheet, beside Problem 3 (3.3in = 317px, k = 1). No errors, predictions at u = 4 or MSE values drawn."""
-    s = Svg(DW, DH, uid, "Three training dots (1, 2), (2, 5), (3, 6) and three models: a flat line at height 13/3, the "
-                         "straight line y = 2u + 1/3 and the curve y = minus u squared plus 6u minus 3, which passes "
-                         "through all three dots. A hollow gold dot at (4, 8) is a new dot, never trained on")
+    s = Svg(DW, DH, uid, "Three training dots (1, 2), (2, 5), (3, 6) and three models drawn over them: a dashed flat "
+                         "line, the straight line y = 2u + 1/3 and the dotted curve y = minus u squared plus 6u minus 3. "
+                         "A hollow gold dot at (4, 8) is a new dot, never trained on")
     f = DF
     axes_box(s, f, [1, 2, 3, 4, 5], [1, 2, 3, 4, 5, 6, 7, 8, 9], "input u", "label y", tick=9.8)
     X, Y = f.X, f.Y
