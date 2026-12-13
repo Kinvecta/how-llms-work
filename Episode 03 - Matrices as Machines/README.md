@@ -67,6 +67,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Think of a matrix as a mixing board: numbers go in on the input strips, every output is a weighted mix of them, and the dials are the matrix. Feed it a whole grid of points and it bends the grid in one go. A layer also has a trim knob on each output, the bias, that slides the result over by a fixed amount.
+
+<!--fig new:ep03-column-picture | The three columns of the toy layer's W = [[1, 0, 0], [0, 2, 1]] drawn in the output plane: c₁ = (1, 0), c₂ = (0, 2), c₃ = (0, 1); c₃ lies along c₂, so the two arrows are drawn a hair apart. For cat = (1, 1, 0), W cat is one c₁ plus one c₂ plus none of c₃: (1, 0) + (0, 2) = (1, 2).-->
+
 - A matrix is a rule that moves every vector at once. Its columns are where the basis arrows land, so the columns tell you everything.
 - Matrix × vector is the columns scaled by the vector's coordinates and added; equivalently, each output component is one dot product (row i of W · u).
 - A product exists only when the inner sizes match, and the result takes the outer sizes. Every entry of AB is one dot product: row i of A · column j of B.
@@ -81,6 +85,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 Watch this part: [3:32 By hand: all four entries of AB](https://youtu.be/RwVAxe58lqE?t=212)
 
+> **In plain words.** To fill in one box of the answer, take one row of A and one column of B, multiply them pair by pair and add. The answer has one box for every row of A and column of B, so here 2 × 2 = 4 boxes, and each box is its own small dot product, the same move as Episode 2.
+
 | Entry | Row of A · column of B | Sum |
 |---|---|---|
 | (1, 1) | 1·1 + 0·0 + 1·1 | **2** |
@@ -90,13 +96,25 @@ Watch this part: [3:32 By hand: all four entries of AB](https://youtu.be/RwVAxe5
 
 AB = [[2, 1], [0, 2]]. Four dot products, four entries.
 
+**What to notice:** the zeros in A switch rows of B off. Row 1 of A, (1, 0, 1), skips B's middle row and adds the other two, (1, 0) + (1, 1) = (2, 1). Row 2, (0, 2, 0), uses only the middle row, doubled: 2 × (0, 1) = (0, 2).
+
+<details class="deeper"><summary>Going deeper: one product, three readings</summary>
+
+**One product, three readings.** Entry by entry is the definition, (AB)ᵢⱼ = Σₖ AᵢₖBₖⱼ (Goodfellow, Bengio and Courville, §2.2). It also reads by columns: column j of AB is A applied to column j of B, so column 1 is A(1, 0, 1) = (2, 0) and column 2 is A(0, 1, 1) = (1, 2). And by rows: row i of AB is a mix of the rows of B, as in the note above. Unlike multiplying numbers, it is not commutative: AB and BA can differ, and one may not exist (§2.2). [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) multiplies a matrix by a vector again in its 'exact step limit' box, where a curvature matrix acts on the gradient.
+
+</details>
+
 **The shape rule, three checks.** (2×3)(3×2) gives 2×2. (3×2)(2×3) gives 3×3. (2×3)(2×3) is undefined, because the inner sizes differ.
 
 Watch this part: [5:09 Three shape checks](https://youtu.be/RwVAxe58lqE?t=309)
 
+> **In plain words.** Think of plugs and sockets. In a product, the right-hand matrix acts first and hands out as many numbers as it has rows; the left-hand matrix takes in as many numbers as it has columns. The two machines can only be chained when those counts are equal, and the chained machine takes in what the right one takes in and hands out what the left one hands out.
+
 **The toy layer.** W = [[1, 0, 0], [0, 2, 1]], β = (0, 1), inputs from Episode 2 (hand-built teaching values). Each output is a row of W dotted with the input. For cat: (1·1 + 0·1 + 0·0, 0·1 + 2·1 + 1·0) = (1, 2).
 
 Watch this part: [8:02 Math Lab: apply W, then add the bias](https://youtu.be/RwVAxe58lqE?t=482)
+
+> **In plain words.** This is the mixing board: three input strips and two output buses. Each bus mixes the strips with its own dial settings, which is one row of W, then a trim knob adds the bias. The video labels the strips cat, mat and tired; strictly, each strip carries one of the three numbers of a word's vector, and the words pass through one at a time.
 
 | Word | u | W u | W u + β |
 |---|---|---|---|
@@ -104,13 +122,43 @@ Watch this part: [8:02 Math Lab: apply W, then add the bias](https://youtu.be/Rw
 | mat | (1, 0, 0) | (1, 0) | (1, 1) |
 | tired | (0, 0, 1) | (0, 1) | (0, 2) |
 
+**What to notice:** W decides where the three words land relative to one another, and the bias then lifts all of them by the same (0, 1).
+
+<!--fig new:ep03-toy-shift | Where the toy layer puts the three words. Open circles are W u: cat (1, 2), mat (1, 0), tired (0, 1). Filled dots are W u + β, each lifted by β = (0, 1): cat (1, 3), mat (1, 1), tired (0, 2).-->
+
+<details class="deeper"><summary>Going deeper: linear versus affine</summary>
+
+**Linear versus affine.** A linear map has to send the origin to the origin: this is the "origin stays fixed" test (3Blue1Brown, "Linear transformations and matrices"). The layer sends the zero input to β = (0, 1), so strictly it is affine, the word Goodfellow, Bengio and Courville use (§6.3). A trick folds the shift into one matrix: put β beside W as an extra column and append a 1 to the input, and the product is Wu + β. For cat, [[1, 0, 0, 0], [0, 2, 1, 1]] times (1, 1, 0, 1) is (1, 3), the table's answer. The bigger matrix is still linear: it sends (0, 0, 0, 0) to (0, 0). The shift rides on the extra input, which is always 1.
+
+</details>
+
 **Batched.** U Wᵀ with Wᵀ = [[1, 0], [0, 2], [0, 1]] gives the W u column in one product. Row 1 by hand: cat · column 1 = 1·1 + 1·0 + 0·0 = 1, and cat · column 2 = 1·0 + 1·2 + 0·1 = 2, so row 1 is (1, 2).
 
 Watch this part: [9:53 U Wᵀ, row one by hand](https://youtu.be/RwVAxe58lqE?t=593)
 
+> **In plain words.** Instead of walking the words through the layer one at a time, stack them as the rows of one grid and send the whole grid through at once. One product does every row's dot products together, so row i of the answer is W u for word i, the W u column of the table above; add β to every row for the layer's output.
+
+<!--fig new:ep03-batched-rows | The whole sentence in one product. U bottom left, Wᵀ above, U Wᵀ where U's rows meet Wᵀ's columns. U has one word per row; U Wᵀ has one row of W u per word, (1, 2), (1, 0), (0, 1); adding β = (0, 1) to every row gives (1, 3), (1, 1), (0, 2). Row 1, cat, is highlighted.-->
+
+<details class="deeper"><summary>Going deeper: rows or columns?</summary>
+
+**Rows or columns?** This series writes h = Wu + β with u as a column, so W is d_out × d. Stacking words as rows gives U Wᵀ + β, and row i of U Wᵀ is (W uᵢ)ᵀ by the definition of the transpose (Goodfellow, Bengio and Courville, Eq. 2.3). Other sources differ without disagreeing. Goodfellow et al. write z = Wᵀx + b (§6.3), so their W is this series' W transposed. The MIT 6.390 notes stack tokens as rows (§9.4.1) and use both bookkeepings: a column times their Wᵀ (§9.3), a row times their W (§9.4.2). Their W, like Goodfellow's, is this series' W transposed; both give the same map. Check which convention a paper uses before you compare shapes.
+
+</details>
+
 **Two layers collapse.** Second layer W′ = [1, 1]: W′(W cat) = W′(1, 2) = 3. The single matrix W′W = [1, 2, 1] gives [1, 2, 1] · (1, 1, 0) = 3, the same answer.
 
 Watch this part: [11:15 Two layers, one matrix](https://youtu.be/RwVAxe58lqE?t=675)
+
+> **In plain words.** Two machines bolted together are still one machine: multiply their dials first and one machine makes the whole trip. Check question 6 asks why.
+
+<!--fig new:ep03-collapse-routes | Two routes from cat to 3. Top: W (2 × 3) takes (1, 1, 0) to (1, 2), then W′ = [1, 1] (1 × 2) takes that to 3. Bottom: the single matrix W′W = [1, 2, 1] (1 × 3) goes from cat to 3 in one step.-->
+
+<details class="deeper"><summary>Going deeper: what breaks the collapse</summary>
+
+**What breaks the collapse.** It holds for any number of layers that are only matrices and biases: the stack is always one matrix plus one bias. Put a nonlinearity ψ between two layers, applied entry by entry, and in general no single matrix and bias reproduce the stack: a hidden layer is an affine step followed by ψ (Goodfellow, Bengio and Courville, §6.3). Their argument is that if the layers were linear, "the feedforward network as a whole would remain a linear function of its input" (§6.1). Linear layers still do real work, such as changing dimension. Nor is every step in a transformer a matrix product: attention applies a softmax to each row of its score matrix (MIT 6.390, §9.4.1). Episode 16 develops ψ.
+
+</details>
 
 ## Key terms
 
@@ -140,7 +188,7 @@ The [companion notebook](notebook.ipynb) builds the toy matrices in NumPy and re
 | 4 | The batched form U Wᵀ | rows (1, 2), (1, 0), (0, 1); + β |
 | 5 | The shape rule and one entry by hand | AB is 2×2; (AB)₁₂ = 1 |
 | 6 | Two linear layers collapse | W′(W cat) = 3 = (W′W) · cat |
-| 7 | Check question | W is 2×3; batched output 10×2 |
+| 7 | Check question | your answer, checked |
 
 Or run it locally:
 

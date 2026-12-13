@@ -231,7 +231,7 @@ The [companion notebook](notebook.ipynb) works every calculation the way the vid
 | 4 | Two valleys: the slope piece by piece and its factored form, checked exactly and against a numerical nudge; the three level places; their heights by hand; the walk from each side of the hilltop (plot) | 12z (z − 1)(z + 2) · −2, 0, 1 · 0, 32, 27 · 0.5 → 0.575 · −0.5 → −0.635 · 1 and −2 |
 | 5 | Check 2: the walk from z = 2, and what a bigger step does from the same start | 96 · 1.04 · 27 |
 | 6 | Noise: a start exactly on the ridge with tiny random nudges, 200 seeded runs (plot); the flat stretch with the same kind of noise; and the myth: one bowl against two valleys from 51 starts | a nudge, not a cure |
-| 7 | Try it: a smaller nudge, starts between −3 and 2, and one step from z = −3 by hand, each with a self-check | your numbers · −1.56 |
+| 7 | Try it: a smaller nudge, starts between −3 and 2, and one step from z = −3 by hand, each with a self-check | your numbers |
 | Recap | The sections the get-ahead notebook carried: the learning rate (Episode 9), mean versus sum and mini-batches (Episode 10) | Episodes 9 and 10 |
 
 Or run it locally:

@@ -69,6 +69,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** A hiker in thick fog cannot see the valley, only feel the tilt of the ground under her boots. That tilt is the derivative: like a speedometer, it says how fast the output is changing right where you are. When one quantity feeds the next, the tilts of the links multiply, which tells us which way to nudge a model's score, but only for a short step, because a tilt describes just the ground near her feet.
+
+<!--fig new:ep05-chain-links | The episode in two chains. Each arrow is a link with its slope, and the slopes multiply: 6 × 3 = 18 for the tiny chain g(z) = 3z, f(u) = u² at z = 1, and (−3.33) × 0.21 = −0.70 for mat's score → probability → surprisal.-->
+
 - The derivative f′(z) is the slope of f at z: how fast the output changes, per unit of input, right at one point. For a small nudge Δ, f(z + Δ) ≈ f(z) + Δ · f′(z).
 - The secant slope of z² with step Δ is exactly 2z + Δ. Let the step shrink and 2z is what's left: the power rule, proved.
 - Rules save the slow work: d/dz z² = 2z and d/dz ln z = 1/z. So surprisal S(p) = −ln p has slope −1/p.
@@ -82,6 +86,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 Watch this part: [2:22 By hand: a slope the slow way](https://youtu.be/gYxNFd3bLk8?t=142)
 
+> **In plain words.** A speedometer does not tell you your average speed over the whole trip, only how fast you are going right now. To read a curve the same way, take the change over a step, divide by the step, and shrink the step: 1, then 0.1, then 0.01. The readings settle onto one number.
+
 | Step | New value | Change | Slope | = 2z + step |
 |---|---|---|---|---|
 | 1 | f(4) = 16 | 16 − 9 = 7 | 7 ÷ 1 = **7** | 6 + 1 |
@@ -89,21 +95,53 @@ Watch this part: [2:22 By hand: a slope the slow way](https://youtu.be/gYxNFd3bL
 | 0.01 | 3.01² = 9.0601 | 0.0601 | 0.0601 ÷ 0.01 = **6.01** | 6 + 0.01 |
 | Power rule | d/dz z² = 2z | | 2 × 3 = **6** | step → 0 |
 
-**The power rule, proved.** (z + Δ)² = z² + 2zΔ + Δ². Subtract z²: the change is 2zΔ + Δ². Divide by Δ: **2z + Δ**. As Δ → 0, the slope is 2z; at z = 3, 6.
+**What to notice:** the Change column shrinks toward 0 (7, then 0.61, then 0.0601), yet Change ÷ Step does not shrink with it: it settles. That settling value is the derivative.
+
+<!--fig new:ep05-secants-close-in | Left: z² near z = 3. The step-1 secant, from z = 3 to z = 4, rises 7 over a run of 1 and leans steeper than the tangent; the 0.1 and 0.01 secants lie on the tangent at this scale. Right: the three secant slopes 7, 6.1 and 6.01 close in on 6.-->
+
+<details class="deeper"><summary>Going deeper: when there is no slope</summary>
+
+**When there is no slope.** The derivative is the number the secant slopes settle on as the step Δ shrinks, and it exists only when they settle on the same number from both sides. For z² they do. For f(z) = |z| at z = 0 they do not: every step to the right gives slope +1 and every step to the left gives −1, so that corner has no slope. The small-change rule f(z + Δ) ≈ f(z) + Δ · f′(z) (Goodfellow, Bengio and Courville, §4.3, p. 81) assumes the slope exists. [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) applies the same idea to several inputs, freezing all but one.
+
+</details>
 
 Watch this part: [3:11 Proof in 3 lines: why z² has slope 2z](https://youtu.be/gYxNFd3bLk8?t=191)
 
-Surprisal's slope at p = 0.30 is −1 ÷ 0.30 = −3.33. Nudge p to 0.32: the prediction 1.204 − 0.02 × 3.33 ≈ 1.137; the true −ln 0.32 = 1.139. Off by 0.002.
+> **In plain words.** Instead of trusting the pattern 7, 6.1, 6.01, we can see where it comes from. Multiply out the height after a step Δ, take away the old height, and divide by the step: the only part that depends on the step is a single Δ, so when the step shrinks to "right now", just 2z is left.
+
+**The power rule, proved.** (z + Δ)² = z² + 2zΔ + Δ². Subtract z²: the change is 2zΔ + Δ². Divide by Δ: **2z + Δ**. As Δ → 0, the slope is 2z; at z = 3, 6.
+
+<!--fig new:ep05-square-grows | The same proof as areas. A square of side 3 grows by a step Δ: the new area is the old 9, plus two strips of 3 × Δ, plus a corner of Δ × Δ. For Δ = 1 the change is 3 + 3 + 1 = 7, so the slope is 6 + 1; for Δ = 0.1 it is 0.3 + 0.3 + 0.01 = 0.61, so the slope is 6 + 0.1.-->
 
 Watch this part: [4:22 The slope of surprisal, −ln p](https://youtu.be/gYxNFd3bLk8?t=262) · [4:43 Predict, then measure](https://youtu.be/gYxNFd3bLk8?t=283)
 
-**The calculus chain rule.** Tiny example first: g(z) = 3z, f(u) = u², at z = 1, so g = 3, g′ = 3, f′(3) = 6, and 6 × 3 = **18**. The long way: f(g(z)) = 9z², derivative 18z, at 1: 18.
+> **In plain words.** Surprisal has a slope too. Read it at p = 0.30, use it to guess the surprisal after a small nudge to 0.32, and then check the guess against the true value.
+
+Surprisal's slope at p = 0.30 is −1 ÷ 0.30 = −3.33. Nudge p to 0.32: the prediction 1.204 − 0.02 × 3.33 ≈ 1.137; the true −ln 0.32 = 1.139. Off by 0.002.
 
 Watch this part: [5:13 The calculus chain rule](https://youtu.be/gYxNFd3bLk8?t=313) · [5:53 By hand: a tiny chain](https://youtu.be/gYxNFd3bLk8?t=353)
 
+> **In plain words.** Most real functions are chains: first g acts on z, then f acts on what g gives it. Read it as cause and effect: nudge z and g moves; that move in g then moves f. We find how strongly each link passes a nudge along, on its own, and the rule says how to combine them; a tiny example comes first, because we can check it the long way.
+
+**The calculus chain rule.** Tiny example first: g(z) = 3z, f(u) = u², at z = 1, so g = 3, g′ = 3, f′(3) = 6, and 6 × 3 = **18**. The long way: f(g(z)) = 9z², derivative 18z, at 1: 18.
+
+<details class="deeper"><summary>Going deeper: more than two links</summary>
+
+**More than two links.** For three links, d/dz c(f(g(z))) = c′(f(g(z))) · f′(g(z)) · g′(z): one slope per link, each taken at the value that link receives (OpenStax, Key Equations, gives the two-link rule; apply it twice). Every link must have a slope where it is used. Put c(v) = 5v after the tiny chain: the slopes 3, 6 and 5 multiply to 90, and the long way, 5 × 9z² = 45z², has slope 90z, which is 90 at z = 1. Episode 17 (backpropagation) applies this rule link after link; [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) first lets many scores move at once.
+
+</details>
+
 **Math Lab: through softmax.** z is the score for mat; R = 0.20 + 0.15 + 0.35 = 0.70 is held fixed; g(z) = eᶻ ÷ (eᶻ + R) and f(p) = −ln p. Start at z = ln 0.30, so g = 0.30 (these four probabilities are Model A, Episode 4's toy distribution; Episode 1 measured GPT-2 and found floor 7.6%, "mat" 0.40%).
 
+<details class="deeper"><summary>Going deeper: what "R held fixed" means</summary>
+
+**What "R held fixed" means.** R adds up e raised to each other word's score. Only mat's score z moves, so R really is fixed. R = 0.70 equals the other words' probabilities (0.20 + 0.15 + 0.35) only while the bottom, eᶻ + R, is 1, as at the start; after a +0.1 nudge the bottom is 1.032. Episode 4's shift check says adding the same number to every score changes no probability, so we may start from scores where the bottom is 1.
+
+</details>
+
 Watch this part: [7:07 Math Lab: the outer and inner links](https://youtu.be/gYxNFd3bLk8?t=427) · [7:36 Where p(1 − p) comes from: the quotient rule](https://youtu.be/gYxNFd3bLk8?t=456) · [9:28 Multiply the links: −0.70](https://youtu.be/gYxNFd3bLk8?t=568) · [10:04 Testing the prediction, small and big](https://youtu.be/gYxNFd3bLk8?t=604)
+
+> **In plain words.** The model's knob is a score. Softmax turns that score into mat's probability, and surprisal turns the probability into how surprised the model is, so a nudge to the score passes through two links. We find each link's tilt on its own, multiply them, and then test the answer on a small nudge and a big step.
 
 | Link | Work | Result |
 |---|---|---|
@@ -116,6 +154,16 @@ Watch this part: [7:07 Math Lab: the outer and inner links](https://youtu.be/gYx
 | Shortcut | (1/p) · p(1 − p) = 1 − p, so −(1 − p) | **−0.70** |
 | Nudge z by +0.1 | predicted drop 0.1 × 0.70 = 0.070; p 0.300 → 0.321, S 1.204 → 1.135 | actual drop **0.069** |
 | Step z by +1.0 | predicted drop 0.70; p → 0.538, S → 0.620 | actual drop **0.584** |
+
+**What to notice:** the −0.70 comes out twice, once by multiplying the two links and once by the shortcut −(1 − p). The last two rows then compare the straight-line prediction with the real drop, once for a small nudge and once for a big step.
+
+<!--fig new:ep05-nudge-vs-step | Left: mat's surprisal against its score, with the straight line of slope −0.70 from z = ln 0.30. A nudge of +0.1 lands at 1.135 and a step of +1.0 at 0.620. Right: the predicted drop and the real drop are 0.070 and 0.069 for the nudge, 0.70 and 0.584 for the step.-->
+
+<details class="deeper"><summary>Going deeper: the same slope without the quotient rule</summary>
+
+**Without the quotient rule.** Take the log first: S = −ln p = −z + ln(eᶻ + R). The slope of −z is −1, and the slope of ln(eᶻ + R) is eᶻ ÷ (eᶻ + R), which is p (d/dz ln g = g′ ÷ g, OpenStax, Key Equations). So the slope of S is −1 + p = −(1 − p), the same −0.70 at p = 0.30, for any R. This is the route that scales to many words: [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) takes it for all four scores at once. It needs eᶻ + R > 0, which always holds.
+
+</details>
 
 ## Key terms
 
@@ -140,8 +188,8 @@ The [companion notebook](notebook.ipynb) works every calculation the way the vid
 | 2 | Surprisal's slope and the 0.30 → 0.32 check; −ln p with its tangent (plot) | −3.33 · 1.137 vs 1.139 |
 | 3 | `chain_by_hand` for the tiny example; softmax with R held fixed; the quotient rule worked out and checked against finite differences and p(1 − p); multiply the links | 18 · −3.33 · 0.21 · −0.70 |
 | 4 | `nudge_by_hand` for +0.1 and +1.0; surprisal against the score with the +1.0 gap (plot) | 0.069 · 0.584 |
-| 5 | The check question, by hand and measured on the real chain | −2 · 0.25 · −0.50 |
-| 6 | Try it: z³ at 2 with a hint for proving 3z², your own nudge, the quotient rule at p = 0.50 | 19, 12.61, 12.0601 → 12 · your numbers |
+| 5 | The check question, by hand and measured on the real chain | your answers, checked |
+| 6 | Try it: z³ at 2 with a hint for proving 3z², your own nudge, the quotient rule at p = 0.50 | your answers, checked · your numbers |
 
 Or run it locally:
 

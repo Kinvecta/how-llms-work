@@ -131,6 +131,7 @@ LABELS = {
            "fig_swipe": "Swipe sideways to see the whole figure", "step": "Step", "procedure": "The procedure",
            "how_it_works": "How it works", "fig_ref": "Use the figure with Problem {n}, above.",
            "mermaid": "Diagram source (Mermaid). GitHub draws this diagram; this site shows it as text.",
+           "deeper": "Going deeper", "deeper_tag": "for experienced readers",
            "desc": f"{COURSE}: a free video course that builds a large language model up from the math, "
                    "one idea at a time."},
     "es": {"Episodes": "Episodios", "Glossary": "Glosario", "Practice": "Práctica", "Playgrounds": "Laboratorios",
@@ -145,6 +146,7 @@ LABELS = {
            "fig_swipe": "Desliza hacia los lados para ver toda la figura", "step": "Paso", "procedure": "El procedimiento",
            "how_it_works": "Cómo funciona", "fig_ref": "Usa la figura del problema {n}, arriba.",
            "mermaid": "Código del diagrama (Mermaid). GitHub dibuja este diagrama; este sitio lo muestra como texto.",
+           "deeper": "Para profundizar", "deeper_tag": "para lectores con experiencia",
            "desc": "Cómo funcionan los modelos de lenguaje grandes: un curso gratuito en video que construye un "
                    "modelo de lenguaje desde las matemáticas, una idea a la vez."},
 }
@@ -488,9 +490,93 @@ def wrap_tables(body: str, hint: str = "") -> str:
 
 def mark_answers(body: str) -> str:
     """<details> whose summary mentions answers get class="answers" (printed on a new page)."""
-    return re.sub(r"<details(?![^>]*\bclass=\"(?:answer|hint)\")([^>]*)>(\s*<summary[^>]*>(?:(?!</summary>).)*?(?:[Aa]nswer|[Rr]espuesta)"
+    return re.sub(r"<details(?![^>]*\bclass=\"(?:answer|hint|deeper)\")([^>]*)>(\s*<summary[^>]*>(?:(?!</summary>).)*?(?:[Aa]nswer|[Rr]espuesta)"
                   r"(?:(?!</summary>).)*?</summary>)",
                   lambda m: f'<details class="answers"{m.group(1)}>{m.group(2)}', body, flags=re.DOTALL)
+
+
+PLAIN_ICON = ('<svg class="plain-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" '
+              'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">'
+              '<path d="M12 3a6 6 0 0 0-3.8 10.6c.9.7 1.3 1.5 1.3 2.4h5c0-.9.4-1.7 1.3-2.4A6 6 0 0 0 12 3z"/>'
+              '<path d="M9.5 18.5h5M10.5 21h3"/></svg>')
+
+
+def mark_plain_words(body: str) -> str:
+    """A blockquote whose first paragraph starts <strong>In plain words.</strong> becomes blockquote.plain: a steel
+    card with a lightbulb line icon (inline SVG, so it prints), for the same idea said without jargon. The label's full
+    stop stays in the markdown (GitHub shows it) and in the HTML, in a span the stylesheet hides: an uppercase label
+    reads better without it."""
+    return re.sub(r"<blockquote>(\s*<p><strong>In plain words)\.(</strong>)",
+                  lambda m: f'<blockquote class="plain">{PLAIN_ICON}{m.group(1)}<span class="plain-dot">.</span>{m.group(2)}', body)
+
+
+def mark_notice(body: str) -> str:
+    """<p><strong>What to notice:</strong> ...</p> gets class="notice" (a gold rule on its left)."""
+    return re.sub(r"<p>(<strong>What to notice:</strong>)", r'<p class="notice">\1', body)
+
+
+DEEPER_LEAD = re.compile(r"^\s*going deeper\b\s*[:.\u2013\u2014-]?\s*", re.IGNORECASE)
+
+
+def mark_deeper(body: str, lang: str) -> str:
+    """<details class="deeper"> (a "Going deeper" box for experienced readers) gets a summary of three parts: the label,
+    the topic the author wrote (a leading "Going deeper:" is dropped, the label says it), and a small muted tag. A
+    summary left empty is just the label. Closed on screen; site.js opens every <details> for print."""
+    L = LABELS[lang]
+
+    def repl(m: re.Match) -> str:
+        topic = DEEPER_LEAD.sub("", m.group(3) or "").strip()
+        t = f'<span class="deeper-t">{topic}</span>' if topic else ""
+        return (f'<details class="deeper"{m.group(1)}><summary{m.group(2)}><span class="deeper-k">{L["deeper"]}</span>{t}'
+                f'<span class="deeper-tag">{L["deeper_tag"]}</span></summary>')
+    return re.sub(r'<details class="deeper"([^>]*)>\s*<summary([^>]*)>(.*?)</summary>', repl, body, flags=re.DOTALL)
+
+
+NB_HEADS = {"en": ({"part", "step"}, "what it shows", "matches the video"),
+            "es": ({"parte", "paso"}, "qué muestra", "coincide con el video")}
+NB_TABLE = re.compile(r"<table>\s*<thead>\s*<tr>\s*(?:<th[^>]*>(?:(?!</th>).)*</th>\s*){3}</tr>\s*</thead>\s*<tbody>((?:(?!</tbody>).)*)</tbody>\s*</table>",
+                      re.DOTALL)
+
+
+def _chips(cell: str) -> list[str]:
+    """The "Matches the video" values of a notebook part, split on " · ". A dot product also has " · " in it
+    ("cat · mat = 1", "(W′W) · cat"): when a letter, or a closing bracket followed by a lowercase letter, sits on both
+    sides of the dot, it is not a separator. "(1, 2), (3, 5) · N = 3" stays two chips."""
+    parts = re.split(r" · ", cell.strip())
+    out = [parts[0]]
+    for nxt in parts[1:]:
+        left = re.sub(r"<[^>]+>", "", out[-1]).rstrip()[-1:]
+        right = re.sub(r"<[^>]+>", "", nxt).lstrip()[:1]
+        join = (right.isascii() and right.isalpha()
+                and (left.isalpha() or (left in "\u2032')" and right.islower())))
+        if join:
+            out[-1] += " · " + nxt            # one value: a dot product
+        else:
+            out.append(nxt)
+    return [c for c in out if c.strip()]
+
+
+def notebook_cards(body: str, lang: str) -> str:
+    """The "Run the notebook" table (Part | What it shows | Matches the video, or its Spanish twin) becomes a row of
+    numbered cards: the part number, what it shows, and each value it matches as a small chip. The markdown keeps the
+    table, so GitHub shows it; every word and number is still on the page. Any other table is left alone."""
+    first, what, match = NB_HEADS[lang]
+
+    def repl(m: re.Match) -> str:
+        heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r"<th[^>]*>(.*?)</th>", m.group(0), flags=re.DOTALL)]
+        rows = [re.findall(r"<td[^>]*>(.*?)</td>", r, flags=re.DOTALL) for r in re.findall(r"<tr>(.*?)</tr>", m.group(1), flags=re.DOTALL)]
+        if (len(heads) != 3 or heads[0].lower() not in first or heads[1].lower() != what or heads[2].lower() != match
+                or not rows or any(len(r) != 3 for r in rows)):
+            return m.group(0)
+        cards = []
+        for part, shows, vals in rows:
+            chips = "".join(f"<li>{c}</li>" for c in _chips(vals))
+            cards.append(
+                f'<li class="nb-card"><div class="nb-part"><span class="nb-k">{heads[0]}</span> <span class="nb-n">{part.strip()}</span></div>'
+                f'<div class="nb-what"><span class="nb-k">{heads[1]}</span> <span class="nb-t">{shows.strip()}</span></div>'
+                f'<div class="nb-match"><span class="nb-k">{heads[2]}</span><ul class="nb-chips">{chips}</ul></div></li>')
+        return f'<ol class="nb-cards">{"".join(cards)}</ol>'
+    return NB_TABLE.sub(repl, body)
 
 
 def add_heading_anchors(body: str, label: str) -> str:
@@ -589,7 +675,7 @@ def figure_html(src: str, caption: str, alt: str = "") -> str:
 
 
 SKIP_INTRO = ("back to", "volver", "practice", "práctica", "play with it", "juega", "length", "duración", "en español",
-              "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches")
+              "in english", "you need", "necesitas", "watch", "mira", "how this episode teaches", "what to notice")
 
 
 def describe(body: str, lang: str) -> str:
@@ -902,9 +988,12 @@ class Site:
         body = re.sub(r"<img\b(?![^>]*\bloading=)", '<img loading="lazy" decoding="async"', body)
         body = gifs_to_video(body)
         L = LABELS[page.lang]
+        if page.kind in ("episode", "es") and page.sub == "":
+            body = notebook_cards(body, page.lang)
         body = wrap_tables(body, L["swipe"])
-        for step in (mark_answers, mark_note_lines, mark_chapter_lists, mark_numeric_columns):
+        for step in (mark_answers, mark_note_lines, mark_chapter_lists, mark_numeric_columns, mark_plain_words, mark_notice):
             body = step(body)
+        body = mark_deeper(body, page.lang)
         if page.kind in ("episode", "es") and page.sub == "":
             body = mark_facts(body)
         if page.sub == "worksheet":

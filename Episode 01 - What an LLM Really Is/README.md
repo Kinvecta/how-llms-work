@@ -78,6 +78,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Picture a huge machine covered in dials. You hand it the text so far, and it hands back a very long list: one number beside every piece of text it knows, saying how likely that piece is to come next. Training set the dials; running the model just turns the crank.
+
+<!--fig new:ep01-function-and-dials | The whole model in one picture. The text so far goes in; a probability for every possible next token comes out. Inside are the dials θ: for Llama 2 70B, 70 billion numbers at 2 bytes each (140 GB) run by about 500 lines of C. The 50,257 outputs are GPT-2 small's vocabulary.-->
+
 - An LLM is a function. In goes the text so far; out comes a probability for every possible next token. The parameters θ are the dials inside the function: training set them, and using the model only reads them.
 - Everything the model "knows" is in the numbers, not the code. Llama 2 70B is about 140 GB of parameters and roughly 500 lines of C.
 - The model sees tokens, not words. Our sentence is 11 GPT-2 tokens, the final period included, drawn from a vocabulary of 50,257.
@@ -85,11 +89,19 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 - Prediction is the objective; capability is what the objective rewards. To predict text well you need grammar, facts, the thread of a story, and the shape of questions and answers.
 - The evidence cuts both ways. Othello-GPT built a board it was never shown; the taxi models predicted turns perfectly from a map that doesn't exist. Fluency is not proof of thinking, and it is not proof of nothing either.
 
+<details class="deeper"><summary>Going deeper: scores, softmax and the sum to 1</summary>
+
+**From scores to probabilities.** The model first computes one score hⱼ for every token j in V (the notebook calls them logits), then applies softmax: pⱼ = exp(hⱼ) ÷ Σₖ exp(hₖ). Every pⱼ is positive, and the 50,257 of them add to exactly 1, which the notebook prints as 1.0000. [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) works softmax by hand, and [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) works out the slope of a token's surprisal with respect to each score.
+
+</details>
+
 ## The numbers, measured
 
 Nothing in this episode is worked by hand: every number except the file-size sum was measured on GPT-2 small, and the notebook measures it again.
 
 **After "The cat sat on the"** (notebook, Step 3). One probability for each of the 50,257 tokens; together they add to 1.
+
+> **In plain words.** Ask the machine to finish "The cat sat on the" and you do not get one word back. You get back a list of chances, one for every one of its 50,257 tokens.
 
 | Rank | Next token | Probability |
 |:--:|---|:--:|
@@ -100,7 +112,17 @@ Nothing in this episode is worked by hand: every number except the file-size sum
 | 5 | edge | 4.8% |
 | 31 | **mat** | **0.40%** |
 
+**What to notice:** the list slopes down gently instead of spiking. The favourite, floor, has only 7.6%, and the fifth, edge, still has 4.8%. The word from our sentence, mat, is nowhere near the top: rank 31.
+
+<details class="deeper"><summary>Going deeper: what these numbers depend on</summary>
+
+**What they depend on.** The numbers were measured on GPT-2 small (Radford et al., 2019; 124M parameters as counted in Step 1, listed as 117M in the paper) with its own tokenizer, so another model, tokenizer or prompt gives other numbers. A token carries its leading space: " mat" and "mat" are different entries of V, and the notebook looks up " mat". The rank is 1 plus the number of tokens with a higher probability than mat's, and the probabilities are printed rounded.
+
+</details>
+
 **The prefix grows, and the distribution is computed again** (notebook, Step 4).
+
+> **In plain words.** Every time one more token is added, the machine reads the longer text and fills in a brand-new list of chances. That is why the model can be 22% sure of the next word at one point in the sentence and 45% sure at another.
 
 | Prefix | Next token in our sentence | Probability (rank) |
 |---|---|:--:|
@@ -109,9 +131,25 @@ Nothing in this episode is worked by hand: every number except the file-size sum
 | The cat sat on the mat because | it | 22% (1) |
 | The cat sat on the mat because it | was | 32% (1) |
 
+**What to notice:** our sentence's own word is the model's favourite in every row, yet its share swings from 22% to 45% as the prefix grows. Not every step is like this: after "The cat sat on the", mat is only rank 31 (the table above).
+
+<!--fig new:ep01-prefix-grows | The same four prefixes as the table, each with its top three tokens. Gold marks the word our sentence uses next, which is rank 1 every time; didn is GPT-2's first piece of didn't; every prefix gets its own distribution, with different words and different heights. Whole-number percentages measured on GPT-2 small (notebook, Step 4).-->
+
 **The loop, always taking the top token** (Step 5): "The cat sat on the floor, and the cat was still asleep."
 
+> **In plain words.** Writing is one small game played over and over: read the text so far, get the list of chances, pick one entry, write it down, and go again. A chatbot "typing" its answer is that game running fast.
+
 **The whole sentence, by the chain rule** (Step 7): multiply the probabilities of the ten tokens after "The" and you get about 1.5 × 10⁻¹⁷.
+
+> **In plain words.** To score a whole sentence, check it one token at a time: given everything before this token, how likely was it? Then multiply those ten chances into a single number for the sentence.
+
+<!--fig new:ep01-chain-of-factors | The ten factors behind 1.5 × 10⁻¹⁷. Each row is one next-token prediction: steel cells are the tokens already read (the prefix), the gold cell is the token being predicted. "The" has no factor because the notebook feeds nothing before it, so 11 tokens give 10 factors.-->
+
+<details class="deeper"><summary>Going deeper: the chain rule is exact</summary>
+
+**Exact, and used in training.** For any sequence, p<sub>θ</sub>(x₁, …, x<sub>T</sub>) = p<sub>θ</sub>(x₁) · p<sub>θ</sub>(x₂ | x₁) · … · p<sub>θ</sub>(x<sub>T</sub> | x<sub>&lt;T</sub>), with no independence assumed ([Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) uses this product as the likelihood). Here the notebook feeds no start token, so GPT-2 gives no prediction for the first token, and 1.5 × 10⁻¹⁷ is the probability of the ten tokens after "The", given "The". One pass over the 11 tokens returns all ten factors at once. Software adds logarithms instead of multiplying, to avoid underflow; [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) shows why the product shrinks, and [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) shows it rounding to zero and turns the sum into the training loss.
+
+</details>
 
 **The file size** (Step 1): 70 billion parameters × 2 bytes each = 140 GB.
 
@@ -130,6 +168,14 @@ Nothing in this episode is worked by hand: every number except the file-size sum
 | Pretraining | Learning next-token prediction on a very large corpus; the text supplies its own answers |
 | Post-training | Adapting a pretrained model to follow instructions, for example with human-written and human-ranked answers |
 | Inference | Running the trained model to generate text |
+
+<!--fig new:ep01-stages | How the dials get set. Pretraining, post-training and the newer reasoning stage change θ; inference only reads it. The numbers are from the research brief (InstructGPT and DeepSeek-R1 papers).-->
+
+<details class="deeper"><summary>Going deeper: three stages, one set of dials</summary>
+
+Pretraining predicts the next token at every position of a large corpus; the text supplies its own answers (Episodes 7 to 19, plus 28). In the InstructGPT template (Ouyang et al., 2022), about 40 labelers wrote answers to about 13,000 prompts; they then ranked 4 to 9 of the model's answers per prompt to train a reward model, and the model practised against it on about 31,000 more prompts (Episode 31). The newer reasoning stage rewards answers that can be checked: DeepSeek-R1-Zero's AIME 2024 pass@1 rose from 15.6% to 71.0% with that stage alone (DeepSeek-AI, 2025, arXiv v1; the revised version reports 77.9%), a 2025 result, not a universal recipe. Sampling: Episode 26 ([syllabus](../course/)).
+
+</details>
 
 ## Run the notebook
 

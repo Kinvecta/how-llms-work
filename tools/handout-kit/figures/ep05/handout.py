@@ -255,7 +255,7 @@ def chain_p6(uid: str) -> str:
 def local_guide(uid: str) -> str:
     """Summary 'figure' slot with no note beside it: about 620px for 640 units (k = 0.97)."""
     s = Svg(640, 116, uid, "Surprisal of mat against its score, with R = 0.70. The tangent at z0 = ln 0.30 touches the "
-                           "curve for a nudge of 0.1 (line 1.134, real 1.135) but sits above it for a step of 1.0: "
+                           "curve for a nudge of 0.1 (line 1.134, real 1.135) but sits below it for a step of 1.0 (line 0.504, real 0.620): "
                            "the line says a drop of 0.70, the real drop is 0.584")
     L, R, T, B = 34, 300, 6, 94
     z_lo, z_hi, s_lo, s_hi = -1.5, 0.0, 0.3, 1.45

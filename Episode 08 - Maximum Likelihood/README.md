@@ -162,7 +162,7 @@ The [companion notebook](notebook.ipynb) works every calculation the way the vid
 | 2 | Underflow in float64 (plot); log turns product into sum; the arg max unchanged; divide by N and flip the sign | 9.33 × 10⁻³⁰² · 0 · −1.715 · −1.609 · −0.857 → 0.857 |
 | 3 | The Gaussian density and its negative log likelihood with spread τ, checked numerically; τ = 1 by hand; lines A and B (plot); a grid search over W and β where the lowest MSE and the highest likelihood land on the same line (plot); the two-losses table | 0.919 · 1.419 · 3.257 · 2.840 · W 1.5, β 2/3 |
 | 4 | The four assumptions; the myth; the gradient of the sum versus the mean, factor N | 1.715 vs 0.857: × 2 |
-| 5 | The check question | 0.1 · 0.768 · 2.919 |
+| 5 | The check question | your answers, checked |
 | 6 | Try it: three probabilities two ways, the grid search with your own τ, and line C's Gaussian negative log likelihood, each with a self-check | your numbers |
 
 Or run it locally:

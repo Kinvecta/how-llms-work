@@ -74,6 +74,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Think of the video's weather forecast: one forecaster says 97% rain, another gives four kinds of weather a quarter each. Probability is how a forecaster splits one whole between the outcomes, and surprisal is how startled you are when one happens, bigger the longer the shot. Entropy is the startle a forecaster expects on average; perplexity turns the average startle on what actually happened into "about this many equally likely choices", so a sure forecaster can still score badly.
+
+<!--fig new:ep04-chain-slices | The chain rule drawn to scale. After "The cat sat", the factor 0.22 keeps a slice of 0.22 of all the probability, and the factor 0.45 keeps 0.45 of that slice, 0.099 in all. The other six factors leave about 2 × 10⁻¹⁰ of it, far too thin to draw; all ten factors, "cat" and "sat" included, give the sentence 1.5 × 10⁻¹⁷. Their logs add instead.-->
+
 - A distribution gives every outcome a number from 0 to 1, and the numbers add to 1. A language model's distribution is conditional: the next token, given the prefix.
 - The chain rule: P(x₁, …, xₙ) = Π p(xₜ | x<ₜ). Every factor is below 1, so long texts get tiny probabilities; logs turn the product into a sum.
 - Softmax(h)ᵢ = exp(hᵢ) / Σⱼ exp(hⱼ). Outputs are positive, sum to 1, and keep the order of the scores. Only differences between scores matter, so real code subtracts the largest score first.
@@ -82,11 +86,19 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 - Cross-entropy H(q, p) = H(q) + D_KL(q ‖ p) ≥ H(q). Perplexity is e to the average surprisal of the tokens the model actually saw: one over the geometric mean of their probabilities.
 - Perplexity says how surprised a model is by the text. It does not say whether the model is right, and it compares only across identical vocabularies.
 
+<details class="deeper"><summary>Going deeper: the chain rule needs no independence</summary>
+
+**The chain rule is exact.** For any distribution, P(x₁, …, xₙ) = Π p(xₜ | x<ₜ) (Goodfellow, Bengio and Courville, Eq. 3.6; Jurafsky and Martin, Eq. 3.4). Each token is conditioned on everything before it, so no independence is assumed and the product is exact, not an approximation. The first factor has an empty prefix, and with no start token the model does not score it: our sentence has 11 GPT-2 tokens ([Episode 1](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)) but 10 scored factors, and "The" has none. Episode 14 builds its training examples the same way. The name is shared with the calculus chain rule of [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/), which is a different rule.
+
+</details>
+
 ## Worked by hand
 
 **Softmax of h = (0, 1, 2).**
 
 Watch this part: [4:20 By hand: softmax of (0, 1, 2)](https://youtu.be/WAzPH6pRwUc?t=260) · [5:34 The shift check: add 5 to every score](https://youtu.be/WAzPH6pRwUc?t=334) · [6:10 How real code does it](https://youtu.be/WAzPH6pRwUc?t=370)
+
+> **In plain words.** A model's last layer hands out raw scores, which can be any size and either sign. Softmax turns them into shares of one whole: raising e to each score makes every number positive and keeps the biggest score on top, and dividing by the total makes the shares add to 1.
 
 | Step | Work | Result |
 |---|---|---|
@@ -96,9 +108,21 @@ Watch this part: [4:20 By hand: softmax of (0, 1, 2)](https://youtu.be/WAzPH6pRw
 | Shift by +5 | e⁵ = 148.4 · e⁶ = 403.4 · e⁷ = 1096.6; sum 1648.5 | same three numbers |
 | Stable form, −2 | e⁻² = 0.135 · e⁻¹ = 0.368 · e⁰ = 1; sum 1.503 | same three numbers |
 
+**What to notice:** every probability is its own exponential over the same total, so the three must add to 1 (0.090 + 0.245 + 0.665 = 1.000), and the biggest score keeps the biggest share.
+
+<!--fig ep04:softmax | Softmax of (0, 1, 2), panel by panel: the scores 0, 1, 2; their exponentials 1, 2.718 and 7.389, which add to 11.107; and each one divided by that sum, 0.090, 0.245 and 0.665, which add to 1.-->
+
+<details class="deeper"><summary>Going deeper: softmax in general</summary>
+
+**Softmax in general.** With two or more finite scores h = Wu + β ([Episode 3](../Episode%2003%20-%20Matrices%20as%20Machines/)'s layer output), every output lies strictly between 0 and 1, so softmax never says "impossible" or "certain" (formula: Goodfellow, Bengio and Courville, Eq. 6.29). It is a soft arg max: the biggest score gets the biggest share, not all of it. Feed it ln p (for a p with no zeros) and you get p back exactly, because exp(ln p) = p and the p's add to 1. [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/) pushes the chain rule through this softmax, and [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/) writes the slope for every score: the probability minus its target.
+
+</details>
+
 **Entropy, term by term** (probability × surprisal; Model A is a toy distribution introduced in this episode, not Episode 1's measured GPT-2 numbers, where floor is 7.6% and "mat" is 0.40%, rank 31).
 
 Watch this part: [9:05 By hand: entropy, three models](https://youtu.be/WAzPH6pRwUc?t=545)
+
+> **In plain words.** Surprisal is how startled you are when a word turns up, and the rarer the word, the bigger the startle. Entropy is your average startle, with each word's startle counted as often as that word happens. Each row below adds up those counted startles.
 
 | Model | Terms | H (nats) | H (bits) |
 |---|---|---|---|
@@ -106,9 +130,21 @@ Watch this part: [9:05 By hand: entropy, three models](https://youtu.be/WAzPH6pR
 | Model A: mat 0.30, floor 0.20, sofa 0.15, other 0.35 | 0.361 + 0.322 + 0.285 + 0.367 | **1.335** | 1.93 |
 | Model B: sofa 0.97, the rest 0.01 | 0.030 + 3 × 0.046 | **≈ 0.17** | 0.24 |
 
+**What to notice:** Model A's probabilities are not equal (0.15 to 0.35), so its total sits a little under the four-equal 1.386; the video's words: "because the bars aren't equal". In Model B the sure word adds only 0.030, and the three rare words add 0.138 of its ≈ 0.17.
+
+<!--fig new:ep04-entropy-terms | Left (top on a phone): the surprisal curve −ln p. A rare word sits high (Model B's 0.01 at 4.605), a likely one low (Model B's 0.97 at 0.030). Right (below): each word's term p × (−ln p), laid end to end; the bar's length is the entropy.-->
+
+<details class="deeper"><summary>Going deeper: Shannon's entropy and its units</summary>
+
+**Shannon's entropy and its units.** Shannon (1948) wrote H = −K Σ pᵢ log pᵢ, where the constant K "merely amounts to a choice of a unit of measure": base-2 logs give bits, natural logs give nats. H is never negative, since ln p ≤ 0 for p ≤ 1, and it vanishes only when one outcome is certain. A single term p × (−ln p) is small for a near-certain word and for a very rare one; its largest possible value is 1/e ≈ 0.368, at p = 1/e, and Model A's "other" (0.35, term 0.367) sits almost at that peak.
+
+</details>
+
 **Perplexity.**
 
 Watch this part: [12:48 By hand: perplexity of one token](https://youtu.be/WAzPH6pRwUc?t=768) · [13:50 By hand: GPT-2 on "on the"](https://youtu.be/WAzPH6pRwUc?t=830) · [14:26 The whole sentence: perplexity 48](https://youtu.be/WAzPH6pRwUc?t=866)
+
+> **In plain words.** Perplexity takes the average startle over the words that really came and turns it back into a head-count: 48 means the model was, on average, as surprised as if it were choosing among about 48 equally likely words at every step. Each row below runs that same recipe on different text.
 
 | Text | Average surprisal | Perplexity |
 |---|---|---|
@@ -118,6 +154,16 @@ Watch this part: [12:48 By hand: perplexity of one token](https://youtu.be/WAzPH
 | "mat" under Model B (0.01) | 4.605 nats | **100** |
 
 The GPT-2 small probabilities were measured in the [Episode 1 notebook](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb).
+
+**What to notice:** with a single token the average is just that token's surprisal, so its perplexity is 1 ÷ p. With two tokens, average the surprisals before taking e: e^1.16 ≈ 3.2 is 1 ÷ √0.099, one over the geometric mean of 0.22 and 0.45, not the plain average of 1 ÷ 0.22 and 1 ÷ 0.45 (3.38).
+
+<!--fig new:ep04-perplexity-rows | Perplexity is e to the average surprisal, so it is a curve, PP = eˣ. The four rows of the table sit on it: 1.204 nats gives 3.33, 1.16 gives about 3.2, 3.88 gives about 48, 4.605 gives 100. A small rise in average surprisal multiplies the perplexity: going from 3.88 to 4.605 nats, a rise of 0.73, roughly doubles it.-->
+
+<details class="deeper"><summary>Going deeper: cross-entropy and KL divergence</summary>
+
+**Cross-entropy and KL divergence.** Write q for what actually happens and p for the model. The cross-entropy H(q, p) = −Σ qᵢ ln pᵢ splits into H(q) + D_KL(q ‖ p), and D_KL is never negative and zero only when p = q (Goodfellow, Bengio and Courville, §3.13; MacKay, Eq. 2.46). So a model can tie the target's entropy but not beat it. [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) builds the training loss from this cross-entropy. Perplexity on text is e to this cross-entropy, so in expectation it cannot fall below e^H(q) (Jurafsky and Martin, Eqs. 3.14, 3.42).
+
+</details>
 
 ## Key terms
 

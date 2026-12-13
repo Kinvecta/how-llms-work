@@ -173,7 +173,7 @@ The [companion notebook](notebook.ipynb) works every calculation the way the vid
 | 3 | The bowl z₁² + 2z₂²: two factors, the limit 0.5, Episode 6's one-step numbers, the best repeated step, and the race (plots) | 1.36, 0.669, 0.355 · 2, 2, 2 · 19, 163, 1459 · 2.334, 2.721 · 3/9^k · 5 steps |
 | 4 | A bowl stretched 50 to 1; Episode 7's three dots as a stretched bowl (the half-pipe, plot); mat's surprisal (plot) | 0.961, 116 · about 46 to 1, 0.958, about 107 · 0.315, 0.463, 0.934 |
 | 5 | The myth: step counts, a fixed step budget on the bowl, and a nearly flat valley | 228 vs 7 · 1/3 |
-| 6 | The check question | 1/3 · 0.4, 0.48 · 1/6 |
+| 6 | The check question | your answers, checked |
 | 7 | Try it: your own κ's one-step η, sliding η across 1/κ, and the race between 0.278 and 1/3, each with a self-check | your numbers |
 
 Or run it locally:

@@ -123,8 +123,8 @@ El [notebook complementario](../../Episode%2006%20-%20The%20Gradient%20and%20the
 | 1 | El gradiente del softmax de cuatro palabras, comprobado moviendo cada puntuación; la altura, el gradiente y la longitud del tazón | −0.70, +0.20, +0.15, +0.35 · 3 · (2, 4) · √20 ≈ 4.47 |
 | 2 | Tres direcciones a mano, cada una medida; la más empinada entre 3,600 direcciones unitarias | 2 · 4 · 4.47 |
 | 3 | `gradient_step_by_hand` para η = 0.1 y η = 1; la curva 3 − 20η + 36η² desarrollada línea por línea y comprobada contra el tazón; los límites; f(η) con la zona de bajada (gráfica) | 1.36 · 19 · 0.556 · 0.278 → 0.222 |
-| 4 | El ángulo del mito; las curvas de nivel del tazón con ∇f, −∇f, el camino al fondo y los dos puntos de llegada (gráfica); la pregunta de comprobación | 18.4° · (4, 4) · 5.66 |
-| 5 | Pruébalo tú: η = 0.5 y 0.6, un ciclo de descenso de gradiente con tu propia η (gráfica) y la pendiente a lo largo de (1, 1)/√2 | 2 · 3.96 · 4.24 · tus números |
+| 4 | El ángulo del mito; las curvas de nivel del tazón con ∇f, −∇f, el camino al fondo y los dos puntos de llegada (gráfica); la pregunta de comprobación | 18.4° · la pregunta de comprobación (respuestas ocultas) |
+| 5 | Pruébalo tú: η = 0.5 y 0.6, un ciclo de descenso de gradiente con tu propia η (gráfica) y la pendiente a lo largo de (1, 1)/√2 | tus predicciones y la pendiente, comprobadas |
 
 O córrelo en tu computadora:
 

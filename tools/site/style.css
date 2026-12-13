@@ -410,6 +410,18 @@ details.answer .fig.dark { margin-top: var(--s3); }
   .fig.dark.scrolls .fig-hint { display: block; }
 }
 
+/* a two-panel figure with a phone version: both drawings are in the page; the stacked one (panels one above the other,
+   labels at 10px or more) shows at 640px and below, the wide one everywhere else and in print */
+.fig.dark .fig-stack { display: none; }
+@media (max-width: 640px) {
+  .fig.dark .fig-wide { display: none; }
+  .fig.dark .fig-stack { display: block; }
+}
+@media print {
+  .fig.dark .fig-wide { display: block !important; }
+  .fig.dark .fig-stack { display: none !important; }
+}
+
 /* the procedure: chevron cards in a row (wrapping when the row is full), a vertical list on a phone */
 .proc { margin: var(--s5) 0 var(--s2); }
 .proc-label { margin: 0 0 var(--s3); font-size: .78rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
@@ -590,4 +602,82 @@ body.page-community-threads pre, .page-doc pre { white-space: pre-wrap; overflow
 @media (max-width: 640px) {
   .cards a.pdf { min-width: 40px; justify-content: center; }
   .cards strong a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+}
+
+/* ---------- episode explainers: "In plain words", "Going deeper", "What to notice", notebook cards.
+   Each says what it is in words as well as colour (a label, a tag), and each has its own print rules at the end. */
+
+/* "In plain words": the same idea without jargon. A steel card with a round lightbulb badge on the left and no side bar,
+   so it does not read as a Note (which has a bar and an "i" title line). The bold lead-in is its label. */
+blockquote.plain { position: relative; margin: 0 0 var(--s5); padding: var(--s4) var(--s5) var(--s4) 4.5rem; min-height: 4.5rem;
+  border: 1px solid rgba(143,180,232,.4); border-radius: 18px; font-size: 1.03rem;
+  background: linear-gradient(135deg, rgba(143,180,232,.15), rgba(143,180,232,.05) 70%); }
+.plain-ico { position: absolute; left: var(--s4); top: var(--s4); width: 2.6rem; height: 2.6rem; padding: .5rem; display: block; max-width: none;
+  color: var(--steel); border: 1.5px solid currentColor; border-radius: 50%; background: rgba(143,180,232,.12); }
+blockquote.plain .plain-dot { display: none; }
+blockquote.plain > p:first-of-type > strong:first-child { display: block; margin-bottom: 2px; font-size: .78rem; font-weight: 700;
+  letter-spacing: .09em; text-transform: uppercase; color: var(--steel); }
+@media (max-width: 640px) {
+  blockquote.plain { padding: var(--s4) var(--s4) var(--s4) 3.9rem; font-size: 1rem; }
+  .plain-ico { left: var(--s3); top: var(--s3); width: 2.2rem; height: 2.2rem; padding: .42rem; }
+}
+
+/* "Going deeper": a closed violet card for experienced readers. Summary: label, topic, a muted tag, a chevron. */
+details.deeper { --c: var(--violet); margin: 0 0 var(--s5); padding: 0 var(--s4); border: 1px solid rgba(182,156,255,.4);
+  border-left: 4px solid var(--c); border-radius: var(--r2); background: rgba(182,156,255,.07); }
+details.deeper[open] { padding-bottom: var(--s3); background: rgba(182,156,255,.09); }
+details.deeper > summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s3); list-style: none; padding: var(--s3) 0; min-height: 48px; }
+details.deeper > summary::-webkit-details-marker { display: none; }
+details.deeper > summary::marker { content: ""; }
+details.deeper > summary::after { content: ""; flex: none; order: 9; margin: 0 .2rem 0 auto; width: .6rem; height: .6rem;
+  border-right: 2px solid var(--c); border-bottom: 2px solid var(--c); transform: rotate(45deg) translateY(-2px); transition: transform .15s ease; }
+details.deeper[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
+details.deeper[open] > summary { border-bottom-color: rgba(182,156,255,.3); }
+.deeper-k { font-size: .78rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--c); }
+.deeper-t { font-weight: 700; color: #fff; }
+.deeper-tag { padding: 1px var(--s2); border: 1px solid rgba(182,156,255,.35); border-radius: 999px; font-size: .74rem; font-weight: 400; color: var(--muted); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { details.deeper > summary::after { transition: none; } }
+@media (max-width: 640px) { details.deeper { padding: 0 var(--s3); } details.deeper > summary::after { margin-left: auto; } }
+
+/* "What to notice:": one line that says where to look, with a gold rule on its left */
+p.notice { margin: 0 0 var(--s4); padding: 2px 0 2px var(--s3); border-left: 3px solid rgba(255,196,0,.6); }
+p.notice > strong:first-child { color: var(--gold); }
+
+/* notebook cards: the "Run the notebook" table as a row of numbered cards (build_site.notebook_cards) */
+ol.nb-cards { list-style: none; margin: 0 0 var(--s5); padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s3); }
+@media (min-width: 641px) { ol.nb-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 900px) { ol.nb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.content li.nb-card { display: flex; flex-direction: column; gap: var(--s3); margin: 0; max-width: none; padding: var(--s4); min-width: 0;
+  background: rgba(0,8,20,.3); border: 1px solid var(--line); border-radius: var(--r2); }
+.nb-k { display: block; font-size: .68rem; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+.nb-n { display: block; font-size: 2.6rem; font-weight: 800; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.nb-part { padding-bottom: var(--s3); border-bottom: 1px solid var(--line); }
+.nb-part .nb-k { margin-bottom: var(--s1); }
+.nb-t { display: block; margin-top: 2px; font-size: .94rem; line-height: 1.5; overflow-wrap: anywhere; }
+.nb-what { flex: 1 1 auto; }
+.nb-match .nb-k { margin-bottom: var(--s2); }
+ul.nb-chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s2); }
+.content ul.nb-chips li { margin: 0; max-width: 100%; padding: 2px 10px; border: 1px solid rgba(255,255,255,.18); border-radius: 12px; background: var(--inset);
+  font: .8rem/1.5 var(--mono); color: #f1f5fb; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.content ul.nb-chips li code { font: inherit; padding: 0; background: none; border: 0; }
+
+@media print {
+  blockquote.plain { padding: .35rem .6rem .35rem 3rem; min-height: 0; border: 1px solid #888; border-radius: 6px; background: none; font-size: inherit; break-inside: avoid; }
+  .plain-ico { left: .5rem; top: .4rem; width: 2rem; height: 2rem; padding: .35rem; color: #111; border-color: #555; background: none; }
+  blockquote.plain > p:first-of-type > strong:first-child { color: #111; }
+  details.deeper, details.deeper[open] { border: 0; border-left: 3px solid #888; border-radius: 0; padding: 0 0 0 .6rem; background: none; margin: 0 0 .55rem; }
+  details.deeper > summary { display: block; padding: 0; min-height: 0; }
+  details.deeper > summary::after { display: none; }
+  details.deeper[open] > summary { border: 0; margin: 0 0 .15rem; }
+  .deeper-k, .deeper-t { color: #111; }
+  .deeper-k + .deeper-t::before { content: " · "; font-weight: 400; }   /* the summary is display:block in print, so the flex gap is gone */
+  .deeper-tag { border: 0; padding: 0; margin-left: .4em; color: #444; }
+  .deeper-tag::before { content: "("; } .deeper-tag::after { content: ")"; }
+  p.notice { border-left: 2px solid #888; }
+  p.notice > strong:first-child { color: #111; }
+  ol.nb-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+  .content li.nb-card { background: none; border: 1px solid #bbb; border-radius: 0; padding: .35rem .5rem; gap: .25rem; break-inside: avoid; }
+  .nb-k { color: #444; } .nb-n { color: #111; font-size: 1.6rem; }
+  .nb-part { padding-bottom: .15rem; border-color: #bbb; }
+  .content ul.nb-chips li { background: none; border-color: #888; color: #111; }
 }

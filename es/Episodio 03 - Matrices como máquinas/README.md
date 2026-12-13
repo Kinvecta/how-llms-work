@@ -119,7 +119,7 @@ El [notebook complementario](../../Episode%2003%20-%20Matrices%20as%20Machines/n
 | 4 | La forma en lote U Wᵀ | filas (1, 2), (1, 0), (0, 1); + β |
 | 5 | La regla de las formas y una entrada a mano | AB es de 2×2; (AB)₁₂ = 1 |
 | 6 | Dos capas lineales se colapsan | W′(W cat) = 3 = (W′W) · cat |
-| 7 | Pregunta de comprobación | W es de 2×3; la salida en lote es de 10×2 |
+| 7 | Pregunta de comprobación | tu respuesta, comprobada |
 
 O córrelo en tu computadora:
 

@@ -67,6 +67,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Picture yourself on a foggy hill, trying to get lower, where every knob the model can turn is one direction you can walk. Move along one direction while the others stay put, and you feel one slope; the gradient is the list of all those slopes, and it points the steepest way up. Step the opposite way, but keep the step short: a long stride can carry you over the valley floor and up the far side.
+
+<!--fig new:ep06-freeze-one-knob | Freeze one knob and the bowl becomes an ordinary curve. Through (1, 1), freezing z₂ leaves z₁² + 2, with slope 2; freezing z₁ leaves 1 + 2z₂², with slope 4. Together they make ∇f = (2, 4).-->
+
 - The partial derivative ∂f/∂z₁ measures how f changes when only z₁ moves, with everything else frozen. The gradient ∇f is the vector of all the partials.
 - For mat's surprisal under softmax, the partial with respect to each score is that word's probability minus its target: mat −0.70, floor +0.20, sofa +0.15, other +0.35. They add to zero.
 - The slope in a unit direction a is ∇f · a = ‖∇f‖ cos φ, largest at φ = 0. So ∇f points steepest uphill and −∇f steepest downhill (for a smooth f, a nonzero gradient and ordinary Euclidean distance).
@@ -80,6 +84,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 Watch this part: [1:44 Your first real gradient: softmax scores](https://youtu.be/5emurxC67Mw?t=104)
 
+> **In plain words.** The model does not set probabilities directly. It sets a score for each word, and softmax turns the scores into probabilities that add to 1. So for each score we ask: nudge it up, and does mat's surprisal (how surprised the model is to see mat) go up or down, and how fast?
+
 | Word | Probability | Target | Slope |
 |---|---|---|---|
 | mat | 0.30 | 1 | 0.30 − 1 = **−0.70** |
@@ -88,9 +94,21 @@ Watch this part: [1:44 Your first real gradient: softmax scores](https://youtu.b
 | other | 0.35 | 0 | **+0.35** |
 | Sum | | | **0** |
 
+**What to notice:** the four slopes add to zero, and only mat's is negative. Raising mat's score is the one nudge that lowers its surprisal.
+
+<!--fig new:ep06-softmax-slopes | Each slope is probability minus target. Mat's is 0.30 − 1 = −0.70; the other three add to +0.20 + 0.15 + 0.35 = +0.70, so all four cancel to zero.-->
+
+<details class="deeper"><summary>Going deeper: any vocabulary</summary>
+
+**Any vocabulary.** Write h for the scores, p = softmax(h), and q for the target: 1 for the observed word k and 0 for every other word (Episode 4's target distribution). The surprisal is S = −ln pₖ = −hₖ + ln Σⱼ exp(hⱼ). Its partial with respect to the score hⱼ is pⱼ − qⱼ, so the whole gradient is p − q. Mat's entry is Episode 5's −(1 − p); every other word gets +pⱼ. The slopes always add to Σⱼ pⱼ − Σⱼ qⱼ = 1 − 1 = 0, whether there are 4 words or GPT-2's 50,257. This pattern comes back in Episode 17, as backpropagation.
+
+</details>
+
 **The bowl f(z₁, z₂) = z₁² + 2z₂² at (1, 1).**
 
 Watch this part: [2:39 By hand: the gradient at (1, 1)](https://youtu.be/5emurxC67Mw?t=159) · [3:11 By hand: slopes in three directions](https://youtu.be/5emurxC67Mw?t=191)
+
+> **In plain words.** Now a landscape you can picture: a bowl stretched into an oval, with its bottom at (0, 0). Standing at (1, 1) in the fog, we work out how high we are, how steep the ground is along each knob, and which direction is the steepest of all.
 
 | Step | Work | Result |
 |---|---|---|
@@ -101,9 +119,21 @@ Watch this part: [2:39 By hand: the gradient at (1, 1)](https://youtu.be/5emurxC
 | Direction (0, 1) | 2 × 0 + 4 × 1 | **4** |
 | Direction (2, 4)/√20 | (2 × 2 + 4 × 4) ÷ 4.47 = 20 ÷ 4.47 | **4.47**, steeper than both |
 
+**What to notice:** the slope depends on which way you face. Facing along the gradient gives the biggest, 4.47, the gradient's own length.
+
+<!--fig new:ep06-directional-slopes | Left: from (1, 1), ∇f points square to the contour line. Right: the slope in a unit direction is the shadow of ∇f = (2, 4) on that direction: 2 along (1, 0), 4 along (0, 1), and the full length 4.47 along the gradient itself.-->
+
+<details class="deeper"><summary>Going deeper: why ∇f · a</summary>
+
+**Why ∇f · a.** For a small distance t along a unit vector a, Episode 5's small-change rule (first-order Taylor) gives f(z + ta) ≈ f(z) + t ∇f · a. So the slope that way is D_a f = ∇f · a = ‖∇f‖ cos φ (Goodfellow, Bengio and Courville, Eq. 4.4). It is largest (4.47 here) at φ = 0 and smallest (−4.47) at φ = 180°. Three conditions: f is smooth at the point; ∇f is not zero, because a flat point such as a saddle has no first-order steepest direction ([Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)); and "unit" means ordinary Euclidean length.
+
+</details>
+
 **Two steps, and the curve behind them.**
 
 Watch this part: [4:43 By hand: a small step (η = 0.1)](https://youtu.be/5emurxC67Mw?t=283) · [5:14 By hand: a greedy step (η = 1)](https://youtu.be/5emurxC67Mw?t=314) · [6:11 Deriving 3 − 20η + 36η²](https://youtu.be/5emurxC67Mw?t=371) · [7:03 By hand: the limit 0.556 and the best step 0.278](https://youtu.be/5emurxC67Mw?t=423) · [8:05 Myth check: the gradient points to the bottom?](https://youtu.be/5emurxC67Mw?t=485) · [8:45 Why it misses: stretched contours](https://youtu.be/5emurxC67Mw?t=525)
+
+> **In plain words.** A step means walking against the gradient, and η sets how far. From height 3, a short step (η = 0.1) lands lower, at 1.36, while a long one (η = 1) sails over the valley floor and lands higher on the far slope, at 19. One formula then gives the height for every step size at once, and a last check shows that the steepest way down does not point at the bottom.
 
 | Step | Work | Result |
 |---|---|---|
@@ -117,6 +147,16 @@ Watch this part: [4:43 By hand: a small step (η = 0.1)](https://youtu.be/5emurx
 | Back to 3 | 36η² = 20η, so η = 20/36 | **0.556** |
 | Best step | halfway: 20/72; 3 − 5.56 + 2.78 | η ≈ **0.278** → f ≈ **0.222** |
 | The myth | −∇f = (−2, −4) vs (−1, −1): 6 ÷ (√20 × √2) = 6 ÷ 6.325 = 0.949 | angle ≈ **18.4°** |
+
+**What to notice:** one formula gives both steps, and it can stay below 3 for some step sizes and not for others.
+
+<!--fig ep06:step-downhill | From (1, 1), η = 0.1 lands at height 1.36 and η = 1 at 19. The curve f(η) = 3 − 20η + 36η² is below 3 until η = 0.556 and lowest at 0.278, and the steepest way down misses the bottom by 18.4°.-->
+
+<details class="deeper"><summary>Going deeper: the exact step limit</summary>
+
+**The exact limit.** Write C for the curvature matrix of second partials (the Hessian, usually H, but H is entropy in this series); here it has 2 and 4 on the diagonal. The second-order expansion f(z − η∇f) ≈ f(z) − η ∇f · ∇f + ½η² ∇fᵀC∇f (Goodfellow, Bengio and Courville, Eq. 4.9) is exact for a quadratic like this bowl. So when ∇fᵀC∇f > 0, the step lands lower exactly when 0 < η < 2(∇f · ∇f) ÷ (∇fᵀC∇f). Here ∇fᵀC∇f = 2 × 2² + 4 × 4² = 72: the limit is 40/72 ≈ 0.556, and the best step is half that, 20/72 ≈ 0.278 (Eq. 4.10). Repeated steps have a tighter limit: Try it 2 lets you find it, and [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) works it out.
+
+</details>
 
 ## Key terms
 
@@ -140,8 +180,8 @@ The [companion notebook](notebook.ipynb) works every calculation the way the vid
 | 1 | The four-word softmax gradient, checked by nudging each score; the bowl's height, gradient and length | −0.70, +0.20, +0.15, +0.35 · 3 · (2, 4) · √20 ≈ 4.47 |
 | 2 | Three directions by hand, each measured; the steepest of 3,600 unit directions | 2 · 4 · 4.47 |
 | 3 | `gradient_step_by_hand` for η = 0.1 and η = 1; the curve 3 − 20η + 36η² expanded line by line and checked against the bowl; the limits; f(η) with the decrease zone (plot) | 1.36 · 19 · 0.556 · 0.278 → 0.222 |
-| 4 | The myth's angle; the bowl's contours with ∇f, −∇f, the way to the bottom and both landing points (plot); the check question | 18.4° · (4, 4) · 5.66 |
-| 5 | Try it: η = 0.5 and 0.6, a gradient-descent loop with your own η (plot), and the slope along (1, 1)/√2 | 2 · 3.96 · 4.24 · your numbers |
+| 4 | The myth's angle; the bowl's contours with ∇f, −∇f, the way to the bottom and both landing points (plot); the check question | 18.4° · the check question (answers hidden) |
+| 5 | Try it: η = 0.5 and 0.6, a gradient-descent loop with your own η (plot), and the slope along (1, 1)/√2 | your predictions and slope, checked |
 
 Or run it locally:
 
@@ -189,6 +229,12 @@ Three wrong turns the playground catches most often, each with the right idea.
 1. **"The gradient points along the contour line."** The gradient is at right angles to the contour. Walking along the contour does not change f, so the slope there is 0, and the angle with the gradient is exactly 90°. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=4)
 2. **"Minus the gradient points at the bottom of the bowl."** It points steepest downhill from here. At (1, 1) that is (−2, −4), while the bottom is in direction (−1, −1): about 18.4° off, because the bowl is stretched. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=5)
 3. **"A step against the gradient always lands lower."** Only a small enough step. From height 3, η = 0.1 lands at 1.36; η = 1 lands at 19. [Try it](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#step&m=3)
+
+<details class="deeper"><summary>Going deeper: when −∇f does point at the bottom</summary>
+
+**When does −∇f point at the bottom?** On this bowl, −∇f at (z₁, z₂) is (−2z₁, −4z₂), while the bottom lies in the direction (−z₁, −z₂). They agree only at special points (try [Mission 6, *Aim at the bottom*](https://kinvecta.github.io/how-llms-work/episodes/06/playground.html#gradient&m=6)). On a round bowl, z₁² + z₂², −∇f = (−2z₁, −2z₂) always points at the bottom. So the miss comes from unequal curvature, 2 along z₁ and 4 along z₂: −∇f is square to the contour, and at most places on an oval the contour is not square to the line to its center. [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/) shows what a badly stretched bowl does to repeated steps, and [Episode 12](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) adds momentum to help.
+
+</details>
 
 ## Further reading
 

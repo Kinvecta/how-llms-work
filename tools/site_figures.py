@@ -11,6 +11,13 @@ only imported, never changed.
     summary pages:   the SUMMARY Places by slot, and the PROCEDURE as a strip of chevron cards
     overview pages:  one hero figure after the facts row, and the PROCEDURE strip under "How it works"
     Spanish pages:   none (the figures are English drawings; there are no Spanish worksheets or summaries)
+    inline figures:  an English page's markdown may place a figure anywhere with a marker comment on its own line:
+                         <!--fig ep06:contour-map | Caption.-->            a kit figure (the worksheet variant)
+                         <!--fig ep06:eta:answer | Caption.-->             its answer variant (eta -> eta-answer)
+                         <!--fig new:ep06-NAME | Caption.-->               a site-only figure, tools/site_figures_new.py
+                     An unknown name is a build error. The hero figure of an overview page is skipped when the same
+                     figure is placed inline, and an answer figure may not sit in "Check your understanding" outside
+                     its <details> (check_answer_figures).
 
 build_site.Site.insert_figures calls place_figures(); Site.check calls check_answer_figures().
 """
@@ -69,7 +76,7 @@ HEX_LEFT = re.compile(r"#[0-9a-fA-F]{3,8}\b")
 
 # CSS px a figure gets on a 390px phone (page, card and figure padding taken off): in a section card, inside an
 # answer (its figure bleeds 14px into the answer's padding, see style.css), and on an overview page (no card)
-PHONE_W = {"problem": 306, "workspace": 306, "summary": 306, "answer": 297, "hero": 340}
+PHONE_W = {"problem": 306, "workspace": 306, "summary": 306, "answer": 297, "hero": 340, "inline": 306}
 MIN_TEXT = 8.5           # px: a figure whose smallest label would print smaller than this on a phone scrolls inside
 SCROLL_TEXT = 9.0        # its own frame instead of shrinking, at the width where that label is 9px
 SCALE = 1.35             # desktop size: viewBox units to CSS px (the paper prints about 0.96 px per unit)
@@ -173,15 +180,23 @@ class Page:
     stats: Counter = field(default_factory=Counter)
     errors: list = field(default_factory=list)
     n: int = 0
+    prefix: str = "f"        # "f" for the figures the kit places, "i" for inline markers: ids never clash on one page
 
     def uid(self, name: str) -> str:
         self.n += 1
-        return f"f{self.n}-{re.sub(r'[^a-z0-9]', '', name.lower())}"
+        return f"{self.prefix}{self.n}-{re.sub(r'[^a-z0-9]', '', name.lower())}"
 
 
-def figure(pg: Page, kit, name: str, caption: str, variant: str, extra_cls: str = "") -> str:
-    """One recoloured figure in <figure class="fig dark">: the drawing is inline (its ids carry a per-page uid)."""
-    fn = kit.FIGURES[name]
+PHONE_STACK_TEXT = 10.0   # px: the smallest label of a stacked (phone) version must print at least this big at PHONE_W
+
+
+def figure(pg: Page, kit, name: str, caption: str, variant: str, extra_cls: str = "", fn=None, attrs: str = "",
+           stacked=None) -> str:
+    """One recoloured figure in <figure class="fig dark">: the drawing is inline (its ids carry a per-page uid).
+    fn: the drawing function when it is not kit.FIGURES[name] (a site-only figure); attrs: extra attributes.
+    stacked: a second drawing for phones (the panels one above the other). Both are in the page; CSS shows the wide
+    one on a wide screen and in print, the stacked one at 640px and below, and the stacked one never scrolls."""
+    fn = fn or kit.FIGURES[name]
     where = f"{pg.key}/{name}"
     svg = fn(pg.uid(name))
     try:
@@ -190,6 +205,25 @@ def figure(pg: Page, kit, name: str, caption: str, variant: str, extra_cls: str 
         pg.errors.append(str(e))
         return ""
     width, smallest = svg_facts(svg)
+    phone = ""
+    if stacked is not None:
+        try:
+            svg2 = recolour(stacked(pg.uid(name) + "m"), where + " (phone)")
+        except FigureError as e:
+            pg.errors.append(str(e))
+            return ""
+        w2, s2 = svg_facts(svg2)
+        if w2 and s2 * PHONE_W[variant] / w2 < PHONE_STACK_TEXT:
+            pg.errors.append(f"{where}: the phone version has a {s2}-unit label in a {w2}-unit drawing, which prints at "
+                             f"{s2 * PHONE_W[variant] / w2:.1f}px on a 390px phone (need {PHONE_STACK_TEXT}px)")
+        svg2 = svg2.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+        svg2 = re.sub(r"<title>.*?</title>", "", svg2, count=1, flags=re.DOTALL)
+        svg2 = re.sub(r'\saria-label="[^"]*"', "", svg2, count=1)
+        phone = f'<div class="fig-scroll fig-stack" style="--fw:{w2 * SCALE:.0f}px">{svg2}</div>'
+    if "data-inline" in attrs and not phone and width and smallest * PHONE_W[variant] / width < PHONE_STACK_TEXT:
+        # a figure placed inline in the reading text must be readable on a phone without scrolling: 10px or more
+        pg.errors.append(f"{where}: inline figure has a {smallest}-unit label in a {width}-unit drawing, which prints at "
+                         f"{smallest * PHONE_W[variant] / width:.1f}px on a 390px phone (need {PHONE_STACK_TEXT}px)")
     alt = re.search(r'aria-label="([^"]*)"', svg)
     if (pg.key, name) in ALT_FROM_CAPTION or not alt:
         text = html.escape(caption or name, quote=True)
@@ -200,14 +234,14 @@ def figure(pg: Page, kit, name: str, caption: str, variant: str, extra_cls: str 
     cls = f"fig dark{(' ' + extra_cls) if extra_cls else ''}"
     hint = ""
     phone_w = PHONE_W["hero" if "hero" in extra_cls else variant]
-    if width and smallest * phone_w / width < MIN_TEXT:        # would print under about 9px on a phone: scroll, do not shrink
+    if width and not phone and smallest * phone_w / width < MIN_TEXT:   # would print under about 9px on a phone: scroll, do not shrink
         need = width * SCROLL_TEXT / smallest
         style += f";--fmin:{need:.0f}px"
         cls += " scrolls"
         hint = f'<p class="fig-hint">{html.escape(pg.labels["fig_swipe"])}</p>'
     cap = f"<figcaption>{html.escape(caption)}</figcaption>" if caption else ""
-    return (f'<figure class="{cls}" style="{style}" data-fig="{html.escape(name)}" data-variant="{variant}">'
-            f'<div class="fig-scroll">{svg}</div>{hint}{cap}</figure>')
+    return (f'<figure class="{cls}" style="{style}" data-fig="{html.escape(name)}" data-variant="{variant}"{attrs}>'
+            f'<div class="fig-scroll{" fig-wide" if phone else ""}">{svg}</div>{phone}{hint}{cap}</figure>')
 
 
 def procedure(pg: Page, steps: list, label: str = "") -> str:
@@ -338,9 +372,13 @@ def place_summary(pg: Page, kit) -> str:
     return ed.apply()
 
 
-def place_overview(pg: Page, kit) -> str:
+def place_overview(pg: Page, kit, inline_names: frozenset = frozenset()) -> str:
+    """inline_names: the kit figures the page's markdown already places inline; the hero is skipped when it is one
+    of them (the same figure is never shown twice on a page). The procedure strip stays."""
     ed = Edits(pg.body)
     hero = next(iter(summary_places(kit, "figure")), None) or next(iter(getattr(kit, "SUMMARY", []) or []), None)
+    if hero and hero.figure in inline_names:
+        hero = None
     m = re.search(r'<ul class="facts">.*?</ul>', pg.body, flags=re.DOTALL)
     if hero and m:
         ed.add(m.end(), figure(pg, kit, hero.figure, hero.caption, "summary", "hero"))
@@ -358,17 +396,124 @@ def place_overview(pg: Page, kit) -> str:
     return ed.apply()
 
 
+# ---------------------------------------------------------------------------------------- inline markers
+# <!--fig epNN:NAME[:answer] | Caption.-->   a kit figure (epNN or review-part-N), recoloured for dark
+# <!--fig new:epNN-NAME | Caption.-->        a site-only figure from tools/site_figures_new.NEW_FIGURES
+INLINE_MARK = re.compile(r"(?:<p>\s*)?<!--\s*fig\b((?:(?!-->).)*)-->(?:\s*</p>)?", re.DOTALL)
+KIT_SPEC = re.compile(r"^(ep\d{2}|review-part-\d+):([A-Za-z0-9][A-Za-z0-9_-]*?)(?::(answer))?$")
+NEW_SPEC = re.compile(r"^new:([A-Za-z0-9][A-Za-z0-9_-]*)$")
+WORKSHEET_SUFFIX = ("-blank", "-bare", "-template")
+CHECK_SECTION = "check-your-understanding"
+
+
+def new_figures() -> dict[str, Callable[[str], str]]:
+    """tools/site_figures_new.NEW_FIGURES, imported on first use."""
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    import site_figures_new
+    return site_figures_new.NEW_FIGURES
+
+
+def new_stacked() -> dict[str, Callable[[str], str]]:
+    """tools/site_figures_new.NEW_STACKED: the phone version (panels stacked) of a site figure that has one."""
+    new_figures()
+    import site_figures_new
+    return site_figures_new.NEW_STACKED
+
+
+def resolve_kit_name(figs: dict, name: str, answer: bool) -> str | None:
+    """The FIGURES key a marker means. Without :answer: NAME, or NAME-blank / NAME-bare / NAME-template (the worksheet
+    variant). With :answer: NAME-answer (NAME may also carry a worksheet suffix, "eta-blank:answer" is "eta-answer"),
+    or NAME itself when it is already an answer variant ("stair-ans1"); a worksheet figure is never passed off as one."""
+    base = name
+    for sfx in WORKSHEET_SUFFIX + ("-answer",):
+        if name.endswith(sfx):
+            base = name[: -len(sfx)]
+    if answer:
+        cands = [f"{base}-answer"] + ([name] if ANSWER_NAME.search(name) else [])
+    else:
+        cands = [name] + [name + sfx for sfx in WORKSHEET_SUFFIX]
+    return next((c for c in cands if c in figs), None)
+
+
+def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], str],
+                   stats: Counter, errors: list) -> tuple[str, frozenset]:
+    """Replace every <!--fig ...--> marker of an English page by its figure. Returns the new body and the names of
+    the page's own kit (key) figures that were placed, so the hero figure is not drawn twice. Any problem (unknown
+    kit or name, no caption, the same figure twice) is appended to errors and the marker is dropped."""
+    if not INLINE_MARK.search(body):
+        return body, frozenset()
+    pg = Page(key, "inline", body, labels, inline, prefix="i")
+    kits: dict[str, object] = {}
+    seen: set[tuple[str, str]] = set()
+    placed: set[str] = set()
+
+    def repl(m: re.Match) -> str:
+        head, bar, caption = m.group(1).partition("|")
+        spec, caption = head.strip(), caption.strip()
+        mark = f"<!--fig {spec} | ...-->"
+        if not bar or not caption:
+            errors.append(f"{key}: figure marker {mark} needs a caption: <!--fig SPEC | Caption.-->")
+            return ""
+        if (new := NEW_SPEC.match(spec)):
+            name = new.group(1)
+            figs = new_figures()
+            if name not in figs:
+                errors.append(f"{key}: unknown site figure {name!r} in {mark}; tools/site_figures_new.NEW_FIGURES has: "
+                              f"{', '.join(sorted(figs)) or '(nothing yet)'}")
+                return ""
+            ident, kit_key, fn, is_answer = ("new", name), None, figs[name], bool(ANSWER_NAME.search(name))
+            shown = name
+        elif (g := KIT_SPEC.match(spec)):
+            kit_key, name, flag = g.group(1), g.group(2), bool(g.group(3))
+            if kit_key not in kits:
+                kits[kit_key] = load_kit(kit_key)
+            kit = kits[kit_key]
+            if kit is None:
+                errors.append(f"{key}: no figure kit {kit_key!r} in {mark}")
+                return ""
+            figs = getattr(kit, "FIGURES", {}) or {}
+            shown = resolve_kit_name(figs, name, flag)
+            if shown is None:
+                what = f"answer variant of {name!r}" if flag else f"figure {name!r}"
+                errors.append(f"{key}: unknown {what} in {mark}; {kit_key} has: {', '.join(sorted(figs))}")
+                return ""
+            ident, fn, is_answer = (kit_key, shown), figs[shown], flag or bool(ANSWER_NAME.search(shown))
+        else:
+            errors.append(f"{key}: cannot read the figure marker {mark}; use <!--fig epNN:NAME[:answer] | Caption.--> "
+                          f"or <!--fig new:epNN-NAME | Caption.-->")
+            return ""
+        if ident in seen:
+            errors.append(f"{key}: the figure {ident[1]!r} is placed twice on this page ({mark})")
+            return ""
+        seen.add(ident)
+        attrs = f' data-inline="{"answer" if is_answer else ("new" if kit_key is None else "kit")}"'
+        out = figure(pg, kits.get(kit_key), shown, caption, "inline", fn=fn, attrs=attrs,
+                     stacked=new_stacked().get(name) if kit_key is None else None)
+        if out:
+            stats["inline"] += 1
+            if kit_key == key:
+                placed.add(shown)
+        return "\n" + out + "\n" if out else ""
+    return INLINE_MARK.sub(repl, body), frozenset(placed)
+
+
 def place_figures(key: str, sub: str, body: str, labels: dict, inline: Callable[[str], str],
                   stats: Counter, errors: list) -> str:
     """The body of one English page with its figures. key is "ep05" or "review-part-1"; sub is the page's
-    "worksheet", "summary" or "" (overview). A page without a kit, or of another kind, comes back unchanged."""
+    "worksheet", "summary" or "" (overview). Inline markers are placed first (on every page that comes here); then
+    the kit's own places. A page without a kit, or of another kind, comes back with only its inline figures."""
+    body, inline_names = inline_figures(key, body, labels, inline, stats, errors)
     kind = {"worksheet": "worksheet", "summary": "summary", "": "overview"}.get(sub)
     kit = load_kit(key) if kind else None
     if kit is None:
         return body
     pg = Page(key, kind, body, labels, inline)
     pg.errors += kit_errors(key, kit)
-    out = {"worksheet": place_worksheet, "summary": place_summary, "overview": place_overview}[kind](pg, kit)
+    if kind == "overview":
+        out = place_overview(pg, kit, inline_names)
+    else:
+        out = {"worksheet": place_worksheet, "summary": place_summary}[kind](pg, kit)
     stats.update({f"{kind}:{k}": v for k, v in pg.stats.items()})
     errors += pg.errors
     return out
@@ -376,7 +521,8 @@ def place_figures(key: str, sub: str, body: str, labels: dict, inline: Callable[
 
 # ---------------------------------------------------------------------------------------- the leak check
 class _Answers(HTMLParser):
-    """Walks a page and records where the answer-variant figures are: inside <details class="answer"> or not."""
+    """Walks a page and records where the answer-variant figures are: inside <details class="answer"> or not, and
+    where an inline answer figure (data-inline="answer") sits in "Check your understanding"."""
 
     def __init__(self):
         super().__init__()
@@ -384,35 +530,47 @@ class _Answers(HTMLParser):
         self.stack: list[bool] = []
         self.outside: list[str] = []
         self.inside = 0
+        self.section = ""         # id of the current <h2>
+        self.open_details = 0     # open <details> of any kind
+        self.check_leaks: list[str] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
-        if tag == "details":
+        if tag == "h2":
+            self.section = a.get("id") or ""
+        elif tag == "details":
             is_ans = "answer" in (a.get("class") or "").split()
             self.stack.append(is_ans)
             self.depth += is_ans
+            self.open_details += 1
         elif tag == "figure" and a.get("data-variant") == "answer":
             if self.depth:
                 self.inside += 1
             else:
                 self.outside.append(a.get("data-fig", "?"))
+        elif tag == "figure" and a.get("data-inline") == "answer" and not self.open_details:
+            self.check_leaks.append(a.get("data-fig", "?"))
 
     def handle_endtag(self, tag):
         if tag == "details" and self.stack:
             self.depth -= self.stack.pop()
+            self.open_details -= 1
 
 
 def check_answer_figures(files: dict[str, str]) -> list[str]:
     """files: page path -> page HTML. An answer-variant figure (data-variant="answer") may only sit inside an
     answer (<details class="answer">) of a worksheet or review page; it is an error anywhere else, and so is a
-    non-answer figure whose name or caption looks like an answer variant."""
+    non-answer figure whose name or caption looks like an answer variant. An inline answer figure
+    (<!--fig epNN:NAME:answer | ...-->, data-inline="answer") may not sit outside a <details> anywhere on the page,
+    not only in "Check your understanding": it would give an answer away before the reader has tried it."""
     errs = []
     for where, text in files.items():
-        if "data-variant=" not in text:
+        if "data-variant=" not in text and 'data-inline="answer"' not in text:
             continue
         w = _Answers()
         w.feed(text)
         errs += [f"{where}: answer figure {n!r} is outside the answers" for n in w.outside]
+        errs += [f"{where}: answer figure {n!r} sits outside a <details>; it would give the answer away" for n in w.check_leaks]
         for m in re.finditer(r'<figure class="[^"]*" style="[^"]*" data-fig="([^"]*)" data-variant="(problem|workspace|summary)"', text):
             if ANSWER_NAME.search(m.group(1)):
                 errs.append(f"{where}: figure {m.group(1)!r} is named like an answer but is not in the answers")

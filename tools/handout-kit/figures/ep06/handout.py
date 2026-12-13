@@ -331,8 +331,10 @@ def step_downhill(uid: str) -> str:
     es = [i / 200 for i in range(141)]
     s.path(s.polyline_points([(IX(e), IY(FS(e))) for e in es if FS(e) <= f_hi]), stroke=NAVY, w=1.8)
     s.circle(IX(0.1), IY(FS(0.1)), 3.2, fill=MINT, stroke=MINT_INK, sw=1.3)
+    s.text(IX(0.1) + 3, IY(FS(0.1)) + 13, "0.1", size=9.8, weight=700, fill=MINT_INK, anchor="end")   # the filled dot
     s.circle(IX(BEST_S), IY(FS(BEST_S)), 3.6, fill="#ffffff", stroke=MINT_INK, sw=1.6)
-    s.text(IX(BEST_S), IY(FS(BEST_S)) - 18, f"best {num(BEST_S, 3)}", size=9.8, weight=700, fill=MINT_INK, anchor="middle")
+    s.line(IX(BEST_S), IY(FS(BEST_S)) - 5, IX(BEST_S), IY(FS(BEST_S)) - 13, stroke=MINT_INK, w=0.9)    # leader to the hollow dot
+    s.text(IX(BEST_S), IY(FS(BEST_S)) - 15, f"best {num(BEST_S, 3)}", size=9.8, weight=700, fill=MINT_INK, anchor="middle")
     s.circle(IX(LIM_S), IY(3), 3.6, fill=GOLD, stroke=GOLD_INK, sw=1.4)
     s.text(IX(LIM_S) - 7, IY(3) - 6, f"limit {num(LIM_S, 3)}", size=9.8, weight=700, fill=GOLD_INK, anchor="end")
     x0 = 160

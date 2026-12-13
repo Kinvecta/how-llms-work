@@ -63,6 +63,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Think of each word as an arrow drawn from one fixed starting point. Two arrows that lean the same way are alike, and the dot product is the one calculation that scores how far they lean together. Cosine then ignores how long the arrows are and keeps only which way they point.
+
+<!--fig new:ep02-list-point-arrow | One list, two pictures: the three boxes, and the spot they mark in the plane of axes 1 and 2 with an arrow out to it, √2 ≈ 1.41 long.-->
+
 - A vector is an ordered list of numbers. The same list is a point (where the word lives) and an arrow from the origin (which way it points).
 - The dot product multiplies matching entries and adds. Geometrically it is the shadow one arrow casts on the other, times that arrow's length: positive when they lean the same way, zero when perpendicular, negative when opposed.
 - The norm is a vector's length, and the dot product gives it for free: ‖a‖ = √(a · a).
@@ -70,11 +74,21 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 - Similar contexts tend to produce similar vectors. That is where the analogy result comes from, and it is a pattern, not a law.
 - Cosine is a proxy with known failure modes. In GPT-2's last layer a few rogue dimensions dominate it, and two random words come out nearly identical. Treat a high score as a lead, not a verdict.
 
+<details class="deeper"><summary>Going deeper: where real vectors come from</summary>
+
+**Where real vectors come from.** The toy values here are typed in; real ones are learned from text. The word2vec paper's goal was "continuous vector representations of words from very large data sets", and it tested sizes from 20 to 1,000 dimensions (Mikolov, Chen, Corrado and Dean, 2013); the BERT, RoBERTa, GPT-2 and XLNet models that Timkey and van Schijndel (2021) study use 768. The guiding idea, in Turney and Pantel's wording (§2.2), is that "words that occur in similar contexts tend to have similar meanings", which they credit to Harris (1954). Nobody names the axes in advance, so no model has a column labelled "living". Episode 15 builds the embedding table that holds them.
+
+</details>
+
 ## Worked by hand
 
 **The toy vectors.** cat = (1, 1, 0), mat = (1, 0, 0), tired = (0, 0, 1). Hand-built for the episode (axes named by the narrator: 1 = concrete thing, 2 = living, 3 = feeling or state). They are teaching values, not learned ones.
 
 Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=162) · [4:40 The norm](https://youtu.be/onxRHQlY-TI?t=280) · [5:11 Cosine similarity](https://youtu.be/onxRHQlY-TI?t=311) · [5:58 The scaling test](https://youtu.be/onxRHQlY-TI?t=358)
+
+> **In plain words.** Each word is a short list of numbers: to compare two words, line the lists up, multiply the entries that sit in the same place, and add. Only places where both lists are nonzero add anything, so a pair with no such place scores exactly zero. Then divide by how long each arrow is, and you have the cosine of the angle between them.
+
+<!--fig new:ep02-match-and-add | Multiply matching entries, then add. cat · mat has one nonzero product, so it is 1; cat · tired has none, so it is 0; cat · cat is 2, and its square root, √2 ≈ 1.41, is the norm of cat.-->
 
 | Step | Work | Result |
 |---|---|---|
@@ -85,6 +99,16 @@ Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=
 | Cosine, cat and tired | 0 ÷ (√2 × 1) | **0**, so φ = 90° |
 | Scaling check, cat′ = (3, 3, 0) | cat′ · mat = 3·1 + 3·0 + 0·0 = 3; cos φ = 3 ÷ (3√2 × 1) | dot product **3**, cosine still **≈ 0.71** |
 
+**What to notice:** every row starts with the same move, multiply matching entries and add; the norm rows then take a square root, and the cosine rows divide by the norms. Tired scores 0 with cat because no axis has a nonzero entry in both.
+
+<!--fig new:ep02-shadow-plane | Both ways, in the plane of cat and mat. Sunlight drops straight down from cat's tip (dotted) and lands 1 along mat's line: that stretch from the origin is cat's shadow on mat, so cat · mat = 1 × ‖mat‖ = 1. Now drop mat's tip onto cat's line: mat's shadow on cat is 0.71, and 0.71 × ‖cat‖ (1.41) gives ≈ 1 again (exactly 1 before rounding).-->
+
+<details class="deeper"><summary>Going deeper: the shadow, exactly</summary>
+
+**The shadow, exactly.** The shadow of b on a is (a · b) ÷ ‖a‖, with a plus or minus sign for which way it falls, and the dot product is that shadow times ‖a‖ (3Blue1Brown, "Dot products and duality"; the sun picture is this series' own). It needs a ≠ 0. Cat's shadow on mat is 1 ÷ 1 = 1. Mat's shadow on cat is 1 ÷ 1.41 = 0.71, and 0.71 × ‖cat‖ = 0.71 × 1.41 ≈ 1 again (exactly 1 before rounding): drop either arrow onto the other and the dot product is the same.
+
+</details>
+
 **All of it in one table.**
 
 | Word | Vector | ‖·‖ | · mat | cos with mat |
@@ -93,6 +117,14 @@ Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=
 | mat | (1, 0, 0) | 1 | 1 | 1 |
 | tired | (0, 0, 1) | 1 | 0 | 0 (90°) |
 | cat′ | (3, 3, 0) | 3√2 ≈ 4.24 | 3 | 0.71 (unchanged) |
+
+**What to notice:** cat and cat′ differ only in the two columns that carry length, ‖·‖ and · mat; the cosine column has divided length out, so it reads 0.71 for both.
+
+<details class="deeper"><summary>Going deeper: angles without a picture</summary>
+
+**Angles without a picture.** In three dimensions you can draw φ; in 768 you cannot draw the space, but the formula cos φ = a · b ÷ (‖a‖ ‖b‖) still gives the angle in the plane the two arrows span, and the geometric form a · b = ‖a‖ ‖b‖ cos φ is the same equation rearranged (Wyss-Gallifent, §11.3). The value runs from −1 to 1 and is undefined if either vector is all zeros, since that divides by 0. Cosine is the most popular way to compare two frequency vectors (Turney and Pantel, §4.4), and word2vec finds nearest words by it. [Episode 3](../Episode%2003%20-%20Matrices%20as%20Machines/) reuses the dot product: each entry of a matrix times a vector is one row dotted with that vector.
+
+</details>
 
 ## Key terms
 
@@ -109,6 +141,12 @@ Watch this part: [2:42 The dot product, by hand](https://youtu.be/onxRHQlY-TI?t=
 | Distributional hypothesis | Words that occur in similar contexts tend to have similar meanings (Turney and Pantel's wording of the idea Harris proposed in 1954) |
 | Vector offset | The analogy method: woman − man + king, then the word with the highest cosine |
 | Rogue dimensions | A few coordinates so large that they dominate cosine similarity (Timkey and van Schijndel, 2021) |
+
+<details class="deeper"><summary>Going deeper: the analogy test and its critics</summary>
+
+**The analogy test.** To fill in "man is to woman as king is to ___", compute woman − man + king and return the word whose vector has the highest cosine with the result (Mikolov, Yih and Zweig, 2013). They report that king − man + woman gives "a vector very close to queen", yet even their 2013 RNN-based model answered "almost 40%" of 8,000 syntactic questions correctly. Linzen (2016) argues that the cosine-based test also rewards plain closeness to the target's neighbours, a neighbourhood structure he calls "largely irrelevant" to the analogy. Rogers, Drozd and Li (2017) report that the offset method "suffers from dependence on vector similarity". So read a hit as a pattern, not a law.
+
+</details>
 
 ## Run the notebook
 

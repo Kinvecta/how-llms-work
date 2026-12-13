@@ -119,8 +119,8 @@ El [notebook complementario](../../Episode%2005%20-%20Derivatives%20and%20the%20
 | 2 | La pendiente de la sorpresa y la comprobación de 0.30 → 0.32; −ln p con su tangente (gráfica) | −3.33 · 1.137 contra 1.139 |
 | 3 | `chain_by_hand` para el ejemplo chiquito; softmax con R fija; la regla del cociente resuelta y comprobada con diferencias finitas y con p(1 − p); multiplica los eslabones | 18 · −3.33 · 0.21 · −0.70 |
 | 4 | `nudge_by_hand` para +0.1 y +1.0; la sorpresa contra la puntuación con la diferencia de +1.0 (gráfica) | 0.069 · 0.584 |
-| 5 | La pregunta de comprobación, a mano y medida sobre la cadena real | −2 · 0.25 · −0.50 |
-| 6 | Pruébalo tú: z³ en 2 con una pista para demostrar 3z², tu propio empujoncito, la regla del cociente en p = 0.50 | 19, 12.61, 12.0601 → 12 · tus números |
+| 5 | La pregunta de comprobación, a mano y medida sobre la cadena real | tus respuestas, comprobadas |
+| 6 | Pruébalo tú: z³ en 2 con una pista para demostrar 3z², tu propio empujoncito, la regla del cociente en p = 0.50 | tus respuestas, comprobadas · tus números |
 
 O córrelo en tu computadora:
 
