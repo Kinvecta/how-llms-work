@@ -41,7 +41,7 @@ Reused: θ (Ep 1); ln, surprisal (Ep 4); slopes and the power rule (Ep 5); the g
 
 ## Section 1: Cold open
 
-Three hikers start on one foggy hill and feel the same slope: tiny steps (still near the top at sunset), giant leaps (flung up the far side), steps that are just right (down in five).
+Three hikers start on one foggy hill and feel the same slope: tiny steps (still near the top at sunset), giant leaps (flung up the far side), steps that are just right (soon at the bottom).
 
 **Talking point.** All three walk the same way; only the stride differs, and the stride decides everything. When a language model learns, it walks downhill on its loss, and the stride is the learning rate. Episode 6 took one step on the bowl (3 → 1.36 at η = 0.1; 3 → 19 at η = 1). Training takes thousands.
 

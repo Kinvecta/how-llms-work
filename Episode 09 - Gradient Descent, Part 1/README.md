@@ -6,7 +6,7 @@
 
 **Length:** 16:44 · **Part II:** How Machines Learn · **Math:** θ ← θ − η ∇_θ L(θ), z ← (1 − 2ηκ) z, settles exactly when 0 < η < 1/κ · **Code:** NumPy and matplotlib, runs anywhere
 
-Three hikers stand at the top of the same foggy hill. All three feel the same slope and walk the same way. The first takes tiny steps and is still near the top at sunset. The second takes giant leaps and is flung up the far side. The third takes steps that are just right, and is at the bottom in five. The only difference is the size of the stride, and when a language model learns, that stride has a name: the learning rate. Episode 6 took one step down a bowl (from height 3 to 1.36 with a step of 0.1, up to 19 with a step of 1). Training takes thousands. This episode, part 1 of Gradient Descent, repeats the step by hand: the update rule read piece by piece, a valley with one knob where every step multiplies your distance from the bottom by the same factor, 1 − 2ηκ, six learning rates that slide in, land in one step, hop, bounce and blow up, and the bowl from Episode 6, where the steepest direction sets the speed limit and the best repeated step is 1/3, not Episode 6's 0.278.
+Three hikers stand at the top of the same foggy hill. All three feel the same slope and walk the same way. The first takes tiny steps and is still near the top at sunset. The second takes giant leaps and is flung up the far side. The third takes steps that are just right, and is soon standing at the bottom. The only difference is the size of the stride, and when a language model learns, that stride has a name: the learning rate. Episode 6 took one step down a bowl (from height 3 to 1.36 with a step of 0.1, up to 19 with a step of 1). Training takes thousands. This episode, part 1 of Gradient Descent, repeats the step by hand: the update rule read piece by piece, a valley with one knob where every step multiplies your distance from the bottom by the same factor, 1 − 2ηκ, six learning rates that slide in, land in one step, hop, bounce and blow up, and the bowl from Episode 6, where the steepest direction sets the speed limit and the best repeated step is 1/3, not Episode 6's 0.278.
 
 **Practice and review:** [worksheet](worksheet.md) (pencil and paper, about 20 minutes) · [Episode on one page](summary.md)
 
@@ -75,6 +75,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Think of the foggy hill from Episode 6: you feel the slope, step downhill, and η sets how long your stride is. In a one-knob valley, every stride multiplies your distance from the bottom by the same number, so that one number tells you whether you slide in, hop across, or get flung up the far side. In a bowl with two knobs, the steeper ground decides how long a stride you can risk.
+
 - Gradient descent repeats one rule: θ ← θ − η ∇_θ L(θ). θ is all the knobs, the gradient is the list of slopes, the minus sign turns us downhill, and η is the learning rate, "a positive scalar determining the size of the step" (Goodfellow, Bengio and Courville). Repeat until the gradient is zero or very close.
 - The step is η × slope, so even with a fixed η the steps shrink as the ground flattens near the bottom.
 - In the valley f(z) = κz², the slope is 2κz (Episode 5), and one step gives z − η · 2κz = (1 − 2ηκ) z. After k steps, z = (1 − 2ηκ)^k · z₀. A factor of 0.8 keeps 80% of the distance every step.
@@ -91,6 +93,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [2:31 The update rule, one piece at a time](https://youtu.be/9H0EDfR4wFo?t=151)</sub>
 
+> **In plain words.** One stride of the hike: feel the slope under your feet, turn to face downhill, and walk η times that slope. The rule just says to do it again, and again.
+
 | Piece | Meaning |
 |---|---|
 | θ | All the knobs |
@@ -102,9 +106,15 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [4:23 One step, slowly: the factor 1 − 2ηκ](https://youtu.be/9H0EDfR4wFo?t=263) · [4:53 What the factor means](https://youtu.be/9H0EDfR4wFo?t=293)</sub>
 
+> **In plain words.** In a valley with one knob you can only go left or right, and the ground is steepest far from the bottom. Each stride turns your distance from the bottom into a fixed multiple of itself, the factor: with 0.8 you keep 80% of the way still to go, and a negative factor carries you across the bottom to the other side.
+
+<!--fig ep09:valley | The video's first row: from z = 1 with η = 0.1 and κ = 1, each step keeps 80% of the distance to the bottom, so z goes 0.8, 0.64, 0.512.-->
+
 **Six learning rates** (κ = 1, start at z = 1).
 
 <sub>Watch this part: [5:21 η = 0.1 by hand: slowly](https://youtu.be/9H0EDfR4wFo?t=321) · [5:52 η = 0.25: halving](https://youtu.be/9H0EDfR4wFo?t=352) · [6:16 η = 0.5: one step](https://youtu.be/9H0EDfR4wFo?t=376) · [6:44 η = 0.75: hop and shrink](https://youtu.be/9H0EDfR4wFo?t=404) · [7:13 η = 1: bounce forever](https://youtu.be/9H0EDfR4wFo?t=433) · [7:34 η = 1.25: blow up](https://youtu.be/9H0EDfR4wFo?t=454)</sub>
+
+> **In plain words.** These are the video's rows: the first hiker's tiny steps (η = 0.1), the second hiker's giant leaps (η = 1.25), and four in between. Same hill, same slope; only the stride length differs.
 
 | η | Factor 1 − 2η | z after steps 1, 2, 3 | What happens |
 |:--:|:--:|---|---|
@@ -114,6 +124,10 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 | 0.75 | −0.5 | −0.5, 0.25, −0.125 | hops sides, shrinks |
 | 1 | −1 | −1, 1, −1 | bounces forever |
 | 1.25 | −1.5 | −1.5, 2.25, −3.375 | diverges (the second hiker) |
+
+**What to notice:** every negative factor makes z alternate between the two sides of the bottom.
+
+<!--fig new:ep09-six-walks | The six learning rates as walks, z against the step on one scale. The factors 0.8 and 0.5 slide in; 0 lands in one step; −0.5 hops and shrinks; −1 bounces between 1 and −1; −1.5 grows, to −3.375 by step 3.-->
 
 **Steps to get within 0.01 of the bottom** (κ = 1, from z = 1).
 
@@ -125,9 +139,19 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 For small η, the count is roughly 2.3 / η.
 
+**What to notice:** η grows 25 times from 0.01 to 0.25, and the count falls about 33 times, from 228 to 7: a bit more than the 25 times that 1/η alone would give.
+
+<details class="deeper"><summary>Going deeper: where 2.3/η comes from</summary>
+
+**Counting steps.** For 0 < ηκ < ½ the factor is positive, so after k steps the distance is (1 − 2ηκ)ᵏ times the start, and reaching 0.01 from distance 1 takes the first k with (1 − 2ηκ)ᵏ ≤ 0.01, that is k ≥ ln 100 ÷ ln(1/(1 − 2ηκ)). For small ηκ, ln(1/(1 − 2ηκ)) ≈ 2ηκ, so k ≈ ln 100 ÷ 2ηκ ≈ 2.3 ÷ ηκ, which is 2.3/η when κ = 1. This is derived here, and the notebook checks it within 2% for η ≤ 0.01. At η = 0.01 it gives 230 against the exact 228; at η = 0.25 it gives 9.2 against the true 7, so keep it for small steps.
+
+</details>
+
 **The bowl f = z₁² + 2z₂²**, start (1, 1), height 3. The gradient is (2z₁, 4z₂); the factors are 1 − 2η for z₁ and 1 − 4η for z₂.
 
 <sub>Watch this part: [8:55 The bowl: two knobs, two steepnesses](https://youtu.be/9H0EDfR4wFo?t=535) · [9:23 Each knob, its own factor: 1.36](https://youtu.be/9H0EDfR4wFo?t=563) · [10:02 The steepest direction sets the limit](https://youtu.be/9H0EDfR4wFo?t=602) · [10:36 One good step isn’t enough](https://youtu.be/9H0EDfR4wFo?t=636)</sub>
+
+> **In plain words.** Each knob is its own little valley with its own factor, so the walk is two valley-walks side by side, and a step size has to suit both.
 
 | η | Heights after 0, 1, 2, 3 steps | |
 |:--:|---|---|
@@ -138,17 +162,45 @@ For small η, the count is roughly 2.3 / η.
 | 0.52 | 3, 2.334, 2.721 | down, then back up |
 | 1 | 3, 19, 163, 1459 | blows up |
 
+**What to notice:** each row's first step is Episode 6's single step at that η (1.36 at η = 0.1, 19 at η = 1); repeating it is what splits them: η = 0.5 stalls at 2, η = 0.52 goes down and then back up, and η = 1 explodes.
+
+<details class="deeper"><summary>Going deeper: why the repeated limit is tighter</summary>
+
+**Why the repeated limit is tighter.** Let C be the curvature matrix (the Hessian; not H, which is entropy), diagonal here with 2 and 4. Repeating the rule multiplies each knob by 1 − η × its curvature: 1 − 2η and 1 − 4η. On a quadratic bowl with positive curvatures, repeated steps settle exactly when 0 < η < 2 ÷ (largest curvature) = 0.5. [Episode 6](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/)'s one-step limit, 40/72 ≈ 0.556, is 2 ÷ an average of the curvatures weighted by the gradient's squared pieces, (2 × 2² + 4 × 4²) ÷ 20 = 3.6, so it is never below 0.5. After one step at η = 0.52 the gradient is (−0.08, −4.32), nearly all steep knob, so the one-step limit there is 2 ÷ 3.9993 ≈ 0.5001, below 0.52, and the next step goes up.
+
+</details>
+
 **The best repeated step.** Make both factors the same size: 1 − 2η = −(1 − 4η), so **η = 1/3**.
 
 <sub>Watch this part: [11:09 The best repeated step: η = 1/3](https://youtu.be/9H0EDfR4wFo?t=669)</sub>
+
+<!--fig new:ep09-bowl-factors | The size of each knob's factor on the bowl, for four step sizes. The larger bar, in bold, sets the pace. It is smallest at η = 1/3, where both are 1/3; it reaches 1 at the limit 0.5; at 0.52 the steep knob's is 1.08.-->
+
+<details class="deeper"><summary>Going deeper: any stretch</summary>
+
+**Any stretch.** For f = κ₁z₁² + κ₂z₂² with 0 < κ₁ < κ₂, the factors are 1 − 2ηκ₁ and 1 − 2ηκ₂, and the best repeated η makes them equal in size and opposite in sign. With r = κ₂/κ₁ the best factor is 1/3 for r = 2 and ≈ 0.961 for r = 50. [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/)'s loss for the three dots has r ≈ 46 along its two main directions, hence 0.958. This is exact for quadratics only; a real loss looks like one only near a bottom (Goodfellow, Bengio and Courville, §8.2.1, on ill-conditioning). [Episode 12](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) adds momentum.
+
+</details>
 
 **Mat's surprisal** (Episode 5: slope −0.70, so each step raises mat's score by 0.70 × η). One step from p(mat) = 0.30:
 
 <sub>Watch this part: [12:50 Not every loss is a bowl](https://youtu.be/9H0EDfR4wFo?t=770)</sub>
 
+> **In plain words.** Every valley so far had a floor to fly past. Mat's surprisal does not: raise mat's score and the surprisal only falls, flattening toward zero without ever touching it. So in this one-score toy, a longer stride just goes further down the same slope.
+
 | η | 0.1 | 1 | 5 |
 |---|:--:|:--:|:--:|
 | p(mat) | 0.315 | 0.463 | **0.934** |
+
+**What to notice:** a longer stride goes further down the same slope: p(mat) rises from 0.30 to 0.315, 0.463 and 0.934 as η grows, and none of the three passes a bottom, because there is none.
+
+<!--fig new:ep09-mat-curve | Left: the valley has a floor, and η = 1.25 flies past it from z = 1 to z = −1.5, onto the far wall (height 2.25). Right: mat's surprisal has no bottom, so a longer step, η = 1 or η = 5, only goes further down the same curve, to p = 0.463 and 0.934.-->
+
+<details class="deeper"><summary>Going deeper: no bottom to overshoot</summary>
+
+**No bottom to overshoot.** Write p = e^z ÷ (e^z + R) with R = 0.70, so the surprisal is L = −ln p and its slope is dL/dz = −(1 − p), negative for every z. Each step z ← z + η(1 − p) therefore raises z and lowers L, whatever η > 0 is. That part is derived for one step but only checked numerically after 10 steps (η from 0.01 to 1000), not proved. And this toy has one knob: in a real model z comes from many weights (Episode 17), where bottoms, and overshooting them, can return.
+
+</details>
 
 ## Key terms
 

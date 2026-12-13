@@ -74,20 +74,30 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 - One principle, two losses. Only the assumed distribution changes: Gaussian for a real number, categorical (the softmax output) for a word.
 - Dividing by N doesn't change the winner, but it sets the size of the loss and its gradient, which is why the step size η is set against the mean.
 
+> **In plain words.** Picture the two observed words as the sides of a rectangle: 0.30 wide and 0.60 tall. Its area, 0.18, is how likely the model thought it was that both words would turn up. Training turns the knobs θ to make that area bigger, and the loss is minus the log of that area, divided by the number of words, so a bigger area always means a smaller loss.
+
 ## Worked by hand
 
 **Two roads, one number** (Episode 7's two observed words, probabilities illustrative).
 
 <sub>Watch this part: [1:23 The likelihood: how probable was what happened?](https://youtu.be/u1bSbpKfF6g?t=83) · [1:43 The chain rule does the work: 0.18](https://youtu.be/u1bSbpKfF6g?t=103)</sub>
 
+> **In plain words.** Road 1 multiplies the two probabilities first, the area of the rectangle, and takes one log at the end. Road 2 takes the log of each word first, how surprised the model was, and then averages. Two ways of reading the same rectangle, and they end on one number.
+
 | Road | Work | Result |
 |---|---|---|
 | 1: multiply | 0.30 × 0.60 = 0.18; −ln 0.18 = 1.715; ÷ 2 | **0.857** |
 | 2: average surprisals | (1.204 + 0.511) / 2 | **0.857** |
 
+**What to notice:** the roads differ only in the order of the moves, and they agree to the last digit.
+
+<!--fig ep08:roads-worked | The two roads drawn out with the episode's numbers: 0.30 and 0.60 multiply to 0.18, whose minus log 1.715 halves to 0.857; the surprisals 1.204 and 0.511 average to the same 0.857.-->
+
 **The likelihood, two models.**
 
 <sub>Watch this part: [2:05 A second model: higher likelihood, lower loss](https://youtu.be/u1bSbpKfF6g?t=125)</sub>
+
+> **In plain words.** Same rectangle picture, a second model. A bigger rectangle means the real data were more probable, and the loss runs the other way.
 
 | Model | Probabilities of the two words | Likelihood | Loss (Episode 7) |
 |:--:|:--:|:--:|:--:|
@@ -96,9 +106,23 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 Higher likelihood, lower loss.
 
+**What to notice:** model 2 lowered one probability, 0.60 to 0.50, and still came out ahead. The likelihood is the product, so what counts is the area of the rectangle, not whether each side went up.
+
+<!--fig new:ep08-likelihood-area | The likelihood as an area, to scale (the full square is probability 1 on each side). Model 1: 0.30 × 0.60 = 0.18, loss 0.857. Model 2: 0.40 × 0.50 = 0.20, loss 0.805. The bigger area has the smaller loss.-->
+
+<details class="deeper"><summary>Going deeper: a likelihood is not a probability of θ</summary>
+
+**Of the data, not of θ.** Lik(θ) is the probability of the fixed data, read as a function of θ. Over the data it is a probability. Over θ it need not add up to 1. Take one word with p_θ(mat) = θ: then Lik(θ) = θ, and ∫₀¹ θ dθ = ½. So maximum likelihood picks the θ that makes the data most probable (Goodfellow, Bengio and Courville, §5.5); it does not say how probable that θ is. Finding it is the job of gradient descent, which starts in [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/).
+
+</details>
+
 **From likelihood to loss.**
 
 <sub>Watch this part: [2:30 Products shrink, logs add](https://youtu.be/u1bSbpKfF6g?t=150) · [3:02 The log keeps the winner](https://youtu.be/u1bSbpKfF6g?t=182) · [3:28 Divide by N, flip the sign: 0.857](https://youtu.be/u1bSbpKfF6g?t=208) · [3:56 Negative log-likelihood is cross-entropy](https://youtu.be/u1bSbpKfF6g?t=236)</sub>
+
+> **In plain words.** Keep multiplying numbers below 1 and the rectangle's area shrinks until the computer rounds it to nothing. Logs turn "times" into "plus", so the sum stays easy to hold. The last two moves only rescale and turn things around, so the best θ stays the best θ.
+
+<!--fig new:ep08-underflow | The product 0.5ⁿ is halved with every word. At n = 1000 it is about 10⁻³⁰¹, still held; at n = 1075 a float64 rounds it to 0. Its log is a sum, an ordinary number.-->
 
 | Step | Work | Result |
 |---|---|---|
@@ -108,9 +132,21 @@ Higher likelihood, lower loss.
 | Move 3: divide by N = 2 | −1.715 / 2 | **−0.857** |
 | Move 4: flip the sign | −(−0.857) | **0.857 = the loss** |
 
+**What to notice:** the log and the division by N change the number but never the winner: 0.20 beats 0.18 before the log and after it. Only the sign flip turns the order around, so the largest likelihood becomes the smallest loss.
+
+<!--fig new:ep08-four-moves | The four moves on both models, step by step. Model 2 stays ahead through the likelihood (0.20 against 0.18), the log (−1.609 against −1.715) and the division by N (−0.805 against −0.857); the flip makes it the smaller loss, 0.805 against 0.857.-->
+
+<details class="deeper"><summary>Going deeper: any increasing function keeps the winner</summary>
+
+**Why the arg max survives.** If g is strictly increasing, then g(a) > g(b) exactly when a > b, so arg max g(Lik) = arg max Lik. The log is one such g, and dividing by a fixed N > 0 is another (Goodfellow, Bengio and Courville, §5.5). The sign flip is strictly decreasing, so it turns arg max into arg min. Conditions: N must not depend on θ, and ln needs Lik > 0. The base of the log does not move the winner: log₂ gives bits, the nats divided by ln 2 ([Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/)).
+
+</details>
+
 **The Gaussian case, τ = 1** (Episode 7's dots (1, 2), (2, 4), (3, 5)).
 
 <sub>Watch this part: [4:17 Numbers: the Gaussian noise assumption](https://youtu.be/u1bSbpKfF6g?t=257) · [4:38 Where the square hides in the bell curve](https://youtu.be/u1bSbpKfF6g?t=278) · [5:06 τ = 1 by hand: 0.919 and 1.419](https://youtu.be/u1bSbpKfF6g?t=306) · [5:33 All three points: 3.257 vs 2.840](https://youtu.be/u1bSbpKfF6g?t=333)</sub>
+
+> **In plain words.** For a number instead of a word, the model's guess ŷ sits at the middle of a bell curve, and the true y lands somewhere under it. The farther y lands from the middle, the less likely it was. With τ = 1, the price of that miss is a fixed constant plus half the miss squared, and that is where the square in squared error hides.
 
 | Step | Work | Result |
 |---|---|---|
@@ -123,6 +159,16 @@ Higher likelihood, lower loss.
 
 The constant is the same for both lines; only half the sum of squared errors differs. So with a fixed τ, the line with the highest likelihood is exactly the least-squares line, line B.
 
+**What to notice:** line B's misses cost one sixth of line A's, 1/12 = 0.083 against 0.5 (the squared errors are 1/6 and 1, each halved). That gap is the whole difference between 3.257 and 2.840.
+
+<!--fig new:ep08-bell-cost | The price of a miss at τ = 1 is 0.919 plus half the miss squared: 0.919 for a perfect hit, 1.419 for a miss of 1. Over the three dots, the constant 2.757 is shared; line A adds 0.5 for a total of 3.257, line B adds 0.083 for 2.840.-->
+
+<details class="deeper"><summary>Going deeper: the Gaussian for N dots</summary>
+
+**For N dots.** For one dot, −ln p(y) = ½ ln(2πτ²) + (y − ŷ)²/(2τ²), where ŷ is the model's prediction. If the noise on each dot is independent and has the same τ, the costs add: Σ −ln p = N · ½ ln(2πτ²) + (1/(2τ²)) Σ (y − ŷ)². Divide by N and the second part is the mean squared error of [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/), over 2τ² (Goodfellow, Bengio and Courville, Eqs. 5.63–5.66). With τ = 1 and N = 3, line A: 3 × 0.919 + ½ × 1 = 3.257. Conditions: independent Gaussian noise, with one τ shared by every dot and held fixed. Learn τ as well and the N ln τ term no longer drops out, so the loss is no longer plain squared error.
+
+</details>
+
 **Two losses, one principle.**
 
 <sub>Watch this part: [6:06 One principle, two losses](https://youtu.be/u1bSbpKfF6g?t=366)</sub>
@@ -131,6 +177,12 @@ The constant is the same for both lines; only half the sum of squared errors dif
 |---|---|---|
 | A real number | Gaussian noise, fixed τ | Mean squared error |
 | A word from the vocabulary | Categorical (the softmax output) | Cross-entropy |
+
+<details class="deeper"><summary>Going deeper: likelihood and KL divergence</summary>
+
+**One new point.** Write p for the model's probabilities over the vocabulary and q for the one-hot target of [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/): 1 for the observed word and 0 for every other. The cross-entropy −Σ_w q(w) ln p(w) keeps one term, −ln p(observed word), which is the loss (Goodfellow, Bengio and Courville, §6.2.1.1, Eq. 6.12; Bishop §4.3.4, Eq. 4.108). Maximum likelihood goes one step further: it minimises D_KL(p̂_data ‖ p_model), the gap between the data's own distribution and the model's (Goodfellow, Bengio and Courville §5.5, Eqs. 5.59–5.60).
+
+</details>
 
 **Sum or mean.** The two-word sum, 1.715, has a gradient twice as big as the mean, 0.857 (N = 2). With millions of words, the sum's gradient would be millions of times bigger.
 

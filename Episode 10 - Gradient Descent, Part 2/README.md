@@ -82,6 +82,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** A teacher can plan tomorrow's lesson from the class average of today's quiz or from the total of everyone's missed points. The total says the same thing, only N times louder, so reacting to it as if it were the average overshoots. And a chef tastes one spoonful, not the whole pot, and stirs first so that the spoonful is a fair sample.
+
 - The loss is the average of N penalties, one per dot: its error, squared. Nudge W, and each penalty changes by its own slope, so their average changes by the average of those slopes. The slope of an average is the average of the slopes.
 - Error means the dot's height minus the line's height. For one dot, the slope with respect to W is −2 × input × error, and with respect to β it is −2 × error. A dot the line already hits has error 0, so it does not pull at all.
 - On line A the three gradients are (0, 0), (0, 0) and (6, 2). Their mean is (2, 2/3); their sum is (6, 2). Same direction, exactly 3 times longer: 3, because there are three dots.
@@ -101,11 +103,21 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [3:20 The slope for one dot, piece by piece](https://youtu.be/775cpR2pelw?t=200) · [3:59 Dot 3 by hand: 6 for W, 2 for β](https://youtu.be/775cpR2pelw?t=239)</sub>
 
+> **In plain words.** Think of each dot as tugging the line toward itself. The error says how far the line misses the dot and in which direction, and the tug grows in proportion to it. For the tilt W, the same miss tugs harder at a dot with a bigger input.
+
 | Dot | Line says | Dot is at | Error | W slope: −2 × input × error | β slope: −2 × error |
 |:--:|:--:|:--:|:--:|:--:|:--:|
 | 1 | 2 | 2 | 0 | 0 | 0 |
 | 2 | 4 | 4 | 0 | 0 | 0 |
 | 3 | 6 | 5 | 5 − 6 = −1 | −2 × 3 × (−1) = **6** | −2 × (−1) = **2** |
+
+**What to notice:** in every row the W slope is the β slope times the dot's input (6 = 3 × 2 for dot 3), because both come from the same error.
+
+<details class="deeper"><summary>Going deeper: any number of dots</summary>
+
+**Any number of dots.** With errors eᵢ = yᵢ − (W uᵢ + β) and the loss L = (1/N) Σᵢ eᵢ², the slopes are ∂L/∂W = (1/N) Σᵢ (−2 uᵢ eᵢ) and ∂L/∂β = (1/N) Σᵢ (−2 eᵢ). Each term is a per-dot slope from the table, and the 1/N makes the mean. The same holds for any loss that adds one penalty per example, such as the cross-entropy of [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/). Many texts write the error as ŷ − y; the minus signs then drop out of the slopes and the gradient is the same.
+
+</details>
 
 **Combine them, both ways.**
 
@@ -116,25 +128,45 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 | Mean | (0 + 0 + 6)/3 = **2** | (0 + 0 + 2)/3 = **2/3** |
 | Sum | **6** | **2** |
 
+<!--fig new:ep10-mean-sum-gradient | The two gradients on line A as arrows, drawn to one scale on both axes: they lie on one line through the origin, and the open dots show the sum is exactly three mean-lengths long.-->
+
 **One step, η = 0.1, both ways.** The score is kept as the average of the squared errors both times.
 
 <sub>Watch this part: [5:37 One step with the mean: a calm step](https://youtu.be/775cpR2pelw?t=337) · [6:23 The sum step by hand: we flew over the valley](https://youtu.be/775cpR2pelw?t=383)</sub>
+
+> **In plain words.** Both steps leave line A in the same direction with the same step size; only the length of the step differs. The mean step is short and careful, and the loss comes down. The sum step is three times as long, a leap past the bottom of the valley, and the loss goes up.
 
 | | New W | New β | Errors | Loss |
 |---|---|---|---|---|
 | Mean | 2 − 0.1 × 2 = 1.8 | 0 − 0.1 × 2/3 = −1/15 ≈ −0.07 | 4/15, 7/15, −1/3 | 2/15 ≈ **0.133**, down from 1/3 |
 | Sum | 2 − 0.1 × 6 = 1.4 | 0 − 0.1 × 2 = −0.2 | 0.8, 1.4, 1 (the line is too low everywhere) | 0.64 + 1.96 + 1 = 3.6; ÷ 3 = **1.2** |
 
+**What to notice:** only the gradient fed in differs.
+
 Keep stepping on the sum and the loss goes to 5.95, then 31.7.
+
+<!--fig new:ep10-loss-steps | Three steps of size 0.1 from line A, both scored as the mean squared error and drawn to one scale. The mean's bars stay near the floor; the sum's grow with every step.-->
 
 **Why.**
 
 <sub>Watch this part: [6:59 Why it exploded: a valley N times as steep](https://youtu.be/775cpR2pelw?t=419) · [7:36 The rule: η on the sum = N × η on the mean](https://youtu.be/775cpR2pelw?t=456)</sub>
 
+> **In plain words.** Adding up N slopes makes the hillside N times as steep, and on a steeper hill the same step size overshoots sooner. So the sum's safe step size is N times smaller, and a step size that is calm on the mean can be too big on the sum. It is the teacher's total again: N times louder, so she must react N times more gently.
+
 | | Safe limit for η | η = 0.1 |
 |---|:--:|---|
 | Mean | ≈ 0.18 | settles |
 | Sum | ≈ 0.18 ÷ 3 ≈ 0.06 | explodes: it acts like 0.3 on the mean |
+
+**What to notice:** a safe limit belongs to the loss you wrote down, not to the dots alone. The same three dots give two different limits, one for each way of combining.
+
+<!--fig new:ep10-safe-limits | The step sizes that settle and explode on each loss. The step size 0.1 is under the mean's limit, 0.18, and over the sum's, 0.06; the sum's 0.1 does the work of 0.3 on the mean.-->
+
+<details class="deeper"><summary>Going deeper: where 0.18 and 0.06 come from</summary>
+
+**Where the limits come from.** On these dots the mean loss is exactly a bowl, with curvature matrix C = (2/N) [[Σu², Σu], [Σu, N]] = (2/3) [[14, 6], [6, 3]], built from the inputs u = 1, 2, 3. Along a direction of curvature c (an eigenvector of C), one step multiplies the distance from the bottom by 1 − ηc, so repeated steps settle exactly when 0 < η < 2/c_max. Here c_max ≈ 11.09, which gives 0.1803; the same calculation on the sum gives 0.0601. This is [Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)'s 1/κ with κ = c/2. "Safe" means settles, not fast: at 0.18 the steepest direction still flips sides and keeps 99.7% of its distance each step.
+
+</details>
 
 **Check 1.** The sum of four copies of 3z² is 12z², so κ = 12 and the safe limit is 1/12 ≈ 0.083. At η = 0.1: 2 × 0.1 × 12 = 2.4, and 1 − 2.4 = −1.4. Each step lands on the other side, 1.4 times farther out.
 
@@ -144,6 +176,8 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 
 <sub>Watch this part: [12:42 The cost: variance, by hand](https://youtu.be/775cpR2pelw?t=762)</sub>
 
+> **In plain words.** Variance measures how much a spoonful wobbles around the true answer: take each draw's distance from it and square it, so misses above and below cannot cancel, then average. Its square root, the typical miss, is the size of wobble you can picture.
+
 | Draw | Distance from 2 | Squared |
 |:--:|:--:|:--:|
 | 0 | 2 | 4 |
@@ -151,6 +185,8 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 | 6 | 4 | 16 |
 
 4 + 4 + 16 = 24, and 24 ÷ 3 = **8**.
+
+**What to notice:** the one draw that is far away, 6, supplies 16 of the 24. Squaring makes the big misses count the most.
 
 **Two per batch** (put the dot back: 3 × 3 = 9 equally likely pairs).
 
@@ -162,6 +198,8 @@ Keep stepping on the sum and the loss goes to 5.95, then 31.7.
 
 The mean is still 2. The variance is (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = **4**: twice the dots, half the variance.
 
+**What to notice:** a pair averages 6 only when both picks are dot 3: 1 pair in 9, against 1 draw in 3 for a single dot. The big miss became rarer.
+
 **Batch size against noise.**
 
 <sub>Watch this part: [14:16 The typical miss shrinks slowly](https://youtu.be/775cpR2pelw?t=856) · [14:39 100× the work for 10× the precision](https://youtu.be/775cpR2pelw?t=879)</sub>
@@ -171,6 +209,16 @@ The mean is still 2. The variance is (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = **4*
 | Variance | 8 | 4 | 1 |
 | Typical miss (√variance) | ≈ 2.8 | 2 | 1 |
 
+**What to notice:** eight times the dots cut the variance eightfold, from 8 to 1, but the typical miss less than threefold, from about 2.8 to 1.
+
+<!--fig new:ep10-batch-noise | Every possible batch average of the W slopes 0, 0, 6, with each dot put back after it is drawn. Every row averages to the full gradient, 2 (the dashed line); with more dots per batch the bars bunch closer to it.-->
+
+<details class="deeper"><summary>Going deeper: why 1/batch size, and putting the dot back</summary>
+
+**Why 1/batch size.** If a batch averages m draws that do not influence one another, the batch average's variance is the variance of one draw divided by m, and its typical miss is the one-draw miss divided by √m. One draw has variance 8 here, which gives 8, 4 and 1; Goodfellow, Bengio and Courville state the same rule for the standard error (§8.1.3). It needs independent picks, which putting the dot back provides. Real training usually shuffles and deals the examples out without putting them back; the variance is then multiplied by (N − m)/(N − 1), a standard sampling correction that the notebook's Step 17 checks exactly. That is 1/2 for pairs from three dots, but for N = 3 billion and m = 256 it is 0.9999999, effectively 1.
+
+</details>
+
 **Check 2.** Slopes 0, 3, 9: the average is 4; the distances are 4, 1, 5; the squares 16, 1, 25 add up to 42; 42 ÷ 3 = 14. Two per batch halves the variance, to 7, but the typical miss only drops from about 3.7 to about 2.6.
 
 <sub>Watch this part: [14:59 Check 2: your turn again](https://youtu.be/775cpR2pelw?t=899) · [15:21 Check 2: the answer](https://youtu.be/775cpR2pelw?t=921)</sub>
@@ -178,6 +226,12 @@ The mean is still 2. The variance is (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = **4*
 **Line B** (W = 1.5, β = 2/3). The per-dot W slopes are 1/3, −4/3 and 1. They add up to 0, yet none of them is 0 on its own.
 
 <sub>Watch this part: [15:53 A surprise at the bottom: the jiggle never stops](https://youtu.be/775cpR2pelw?t=953)</sub>
+
+<details class="deeper"><summary>Going deeper: when the jiggle would vanish</summary>
+
+**When the jiggle would vanish.** At a smooth minimum of the mean loss the per-example slopes always add up to 0: that is what "the full gradient is 0" says. Whether each one is 0 depends on the model. If a model fitted every example exactly, every error would be 0, so every per-example slope would be 0 too, and mini-batch steps would stop there as well; [Episode 13](../Episode%2013%20-%20Generalization/) draws a curve through all three dots. Goodfellow, Bengio and Courville (§8.3.1) write that the noise "does not vanish even when we arrive at a minimum", which is what happens at line B.
+
+</details>
 
 ## Key terms
 

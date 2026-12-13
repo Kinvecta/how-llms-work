@@ -82,6 +82,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** Think of a student who memorizes the answers to her homework: her homework score is perfect, and it tells you almost nothing about the exam. The held-out loss is a score on questions kept out of the homework, honest only because the model never saw them while turning its knobs. The rest of the episode is how to get an honest score, and how to make memorizing less tempting.
+
 - A model is a function with knobs (parameter is the formal word for a knob). The loss is the mean of one penalty per example; for a word, the penalty is the surprisal, minus the log of the probability the model gave to the word that came next.
 - The sentences used to turn the knobs are the **training set**. Sentences kept aside are **held out**. The **held-out loss** is the very same loss, worked out on them. No step is ever taken on them; they're only for measuring. Goodfellow, Bengio and Courville: "The ability to perform well on previously unobserved inputs is called generalization."
 - The cold open's ten steps, with learning rate 5, take p(mat) from 0.30 to 0.984. Only mat's score moved, so floor, sofa and other split the leftover 0.016 in their old ratio. Floor goes from 1 chance in 5 to less than 1 in 200.
@@ -97,6 +99,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Worked by hand
 
+> **In plain words.** Probability is a pie that always totals 1. Ten steps on one "mat" sentence hand almost the whole pie to mat, and floor, sofa and other shrink to slivers. The one sentence it practiced looks great; most of the twenty new ones now end in a word with only a sliver.
+
 **The cold open.** Context "The cat sat on the"; one training example, ending in mat. Ten steps of Episode 9's slider with learning rate 5:
 
 | | Before the ten steps | After the ten steps |
@@ -109,9 +113,13 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [0:00 Ten steps on one sentence: guess](https://youtu.be/PQ_nZeg30SM?t=0) · [0:52 The loss on new sentences went up](https://youtu.be/PQ_nZeg30SM?t=52)</sub>
 
+**What to notice:** read each row on its own. Training loss: 1.204 down to 0.016. Held-out loss: 1.335 up to 3.624, and 3.624 ÷ 1.335 ≈ 2.71: that ratio is the "more than two and a half times" above.
+
 **Where the rest went.** Mat has 0.984, which leaves 1 − 0.984 = 0.016 for floor, sofa and other. Only mat's score moved, so the other three split the leftover in their old ratio. Together they had 0.70; floor had 0.20 of it, two sevenths. Two sevenths of 0.016 is about **0.0046**. Sofa gets about **0.0034**. Other had half, so it gets **0.008**. Floor went from 1 chance in 5 to less than 1 in 200.
 
 <sub>Watch this part: [2:41 Where the rest of the probability went](https://youtu.be/PQ_nZeg30SM?t=161)</sub>
+
+> **In plain words.** Pricing twenty sentences does not need twenty separate sums. Sentences that end the same way cost the same, so price each ending once, multiply by how many sentences have it, add the four totals and divide by twenty, like a shopping receipt with quantities.
 
 **Twenty held-out sentences.** The toy language's mix is 0.30, 0.20, 0.15 and 0.35 (Episodes 1 and 4), so 6 sentences end in mat, 4 in floor, 3 in sofa and 7 in something else. Sentences that end the same way cost the same, so the held-out loss is
 
@@ -133,6 +141,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [3:55 The learner, by hand](https://youtu.be/PQ_nZeg30SM?t=235)</sub>
 
+**What to notice:** sofa has the biggest cost per sentence, 1.897, but the smallest total, 5.691. A cost counts as many times as its ending occurs.
+
 **The memorizer, by hand.** The surprisals are rounded to two decimals and the products to one decimal, as in the video.
 
 | Word | Count | p | Surprisal | Count × surprisal |
@@ -147,9 +157,21 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [4:37 The memorizer, by hand](https://youtu.be/PQ_nZeg30SM?t=277) · [5:19 Why training loss fooled us](https://youtu.be/PQ_nZeg30SM?t=319)</sub>
 
+**What to notice:** same four endings and same counts as the learner; only the probabilities changed. Mat's total fell from 7.224 to about 0.1, while floor (6.436 to 21.6), sofa (5.691 to 17.0) and other (7.350 to 33.8) each grew to roughly three to five times what it was.
+
+<!--fig new:ep13-held-out-costs | Each bar is a count times a surprisal, the products of the two tables above. Learner: 7.224, 6.436, 5.691 and 7.350, total 26.701, ÷ 20 = 1.335. Memorizer: about 0.1, 21.6, 17.0 and 33.8, total 72.5, ÷ 20 = 3.625 (3.624 unrounded). Mat got cheaper; the other three got far more expensive.-->
+
+<details class="deeper"><summary>Going deeper: counting by ending</summary>
+
+**Counting by ending.** For N held-out sentences, the held-out loss is (1/N) × the sum of −ln p(the word that came next). Group sentences that end alike and it becomes the sum, over endings, of (count ÷ N) × (−ln p of that ending): each ending's cost, weighted by its share of the set. Call the share q, as [Episode 4](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/) does for what actually happens, and this is the cross-entropy H(q, p); [Episode 7](../Episode%2007%20-%20The%20Loss%2C%20by%20Hand/) reaches the same number with a one-hot target per sentence. The grouping works here because all twenty sentences share one context, "The cat sat on the". In real text each predicted word has its own context and its own p, so the sum runs over the predicted words one at a time.
+
+</details>
+
 **Check 1.** A held-out set of two sentences: one ends in mat, one in floor. Learner: (1.204 + 1.609) ÷ 2 = 2.813 ÷ 2 ≈ **1.41**. Memorizer: (0.016 + 5.388) ÷ 2 = 5.404 ÷ 2 ≈ **2.70**. The learner wins, even on this tiny set.
 
 <sub>Watch this part: [5:40 Check 1](https://youtu.be/PQ_nZeg30SM?t=340) · [6:14 Check 1: the answer](https://youtu.be/PQ_nZeg30SM?t=374)</sub>
+
+> **In plain words.** A ruler held level has one knob, its height; a ruler you can tilt has two; a wire with one bend has three. The video lays all three over Episode 7's three dots, then puts down a fourth dot that none of them was fitted to, and sees who lands closest.
 
 **The flat line.** Episode 7's three dots: input 1, label 2; input 2, label 4; input 3, label 5. On screen, u = input. The flat line's best height is the mean of the labels: (2 + 4 + 5) ÷ 3 = 11/3 ≈ 3.67.
 
@@ -162,6 +184,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 Sum 42/9; divide by 3: **14/9 ≈ 1.56**. It can't tilt, so it misses all three dots.
 
 <sub>Watch this part: [6:42 Part 2: Episode 7's three dots, three models](https://youtu.be/PQ_nZeg30SM?t=402) · [7:12 The flat line, by hand](https://youtu.be/PQ_nZeg30SM?t=432)</sub>
+
+**What to notice:** the errors have both signs, and squaring makes them all positive. The first dot's squared miss alone, 25/9, is more than half of the 42/9 total.
 
 **Line B and the curve.** Line B, from Episode 7: ŷ = 1.5u + 2/3 (W = 1.5, β = 2/3), training loss **1/18 ≈ 0.056**. Its errors on the dots are −1/6, +1/3, −1/6. The curve: ŷ = −½u² + 3½u − 1. Those three numbers are its three knobs; the notebook shows where they come from.
 
@@ -187,6 +211,16 @@ As knobs are added, the training loss only goes down; the new dot's loss goes do
 
 <sub>Watch this part: [9:11 A new dot: guess](https://youtu.be/PQ_nZeg30SM?t=551) · [9:32 Line B wins](https://youtu.be/PQ_nZeg30SM?t=572) · [10:08 Underfitting and overfitting](https://youtu.be/PQ_nZeg30SM?t=608)</sub>
 
+**What to notice:** squaring makes a big miss cost far more than a small one. A miss of 3 costs 9; a miss of 4/3 costs only 16/9.
+
+<!--fig new:ep13-dots-new-dot | Episode 7's three dots with the flat line, line B and the curve, and the new dot (4, 8). At input 4 the flat line predicts 11/3 and misses by 13/3, line B predicts 20/3 and misses by 4/3, and the curve predicts 5 and misses by 3.-->
+
+<details class="deeper"><summary>Going deeper: a floor under the new dot</summary>
+
+**A floor under the new dot.** [Episode 8](../Episode%2008%20-%20Maximum%20Likelihood/) pictures each label as the model's prediction plus noise of spread τ, independent from dot to dot. A new dot then arrives with noise of its own, which no knob can predict. If the noise has mean 0, even a model that knew the exact prediction behind each label (a line's prediction plus noise makes the label) would have an expected squared miss of τ² on it, and any other model's is τ² plus the square of its own gap from that prediction. So, averaged over many new dots, the squared miss cannot fall below τ², however good the knobs; any one dot can still land closer by luck. Nothing here says these three dots came from a line plus noise; the picture shows what to expect, not what happened.
+
+</details>
+
 **Was 8 lucky?** Label 7: line B misses by 1/3, the curve by 2. Label 9: line B by 7/3 (2⅓), the curve by 4. Line B wins either way, as long as the new dot keeps climbing like the first three: it beats the curve for any label above 35/6 ≈ 5.83, halfway between the curve's 5 and line B's 20/3.
 
 <sub>Watch this part: [10:46 Was 8 lucky?](https://youtu.be/PQ_nZeg30SM?t=646) · [11:21 The easy mistake: training loss zero](https://youtu.be/PQ_nZeg30SM?t=681)</sub>
@@ -207,6 +241,12 @@ Keep step 3. Its p(mat), 0.284, is close to mat's share of the validation senten
 
 <sub>Watch this part: [13:21 A new run: when to stop?](https://youtu.be/PQ_nZeg30SM?t=801) · [13:49 Which step would you keep? Guess](https://youtu.be/PQ_nZeg30SM?t=829) · [14:20 Keep step 3](https://youtu.be/PQ_nZeg30SM?t=860) · [15:00 Early stopping](https://youtu.be/PQ_nZeg30SM?t=900)</sub>
 
+**What to notice:** the three rows do not move together. Training loss falls at all eight steps and p(mat) rises at all eight, while the validation loss falls for three steps and rises for five.
+
+<!--fig new:ep13-early-stop | The new run, steps 0 to 8. The training loss falls at every step, from 2.303 to 0.477. The validation loss is lowest at step 3, 1.336, where p(mat) is 0.284, and climbs to 1.546 by step 8.-->
+
+> **In plain words.** A charge on big knobs is like a spring tied to each knob: it tugs the knob back toward zero, and the stiffer the spring (the bigger λ), the closer to zero the knob settles. The data pulls the other way, toward its own bottom, and the knob stops where the two pulls balance.
+
 **A charge on big knobs.** The data alone gives one knob z the loss (z − 2)², with its bottom at 2. Add the charge λz². Episode 5 gives the slopes: 2·z − 4 for the data and 2·λ·z for the charge. With λ = 1 they add up to 4·z − 4, which is zero at z = 1: the charge pulled the bottom halfway to zero. In general the bottom lands at 2 ÷ (1 + λ):
 
 | λ | 0 | ¼ | 1 | 9 |
@@ -217,6 +257,16 @@ Why small knobs help: the curve bends because the knob in front of u² is −½.
 
 <sub>Watch this part: [15:35 A charge on big knobs](https://youtu.be/PQ_nZeg30SM?t=935) · [16:15 Why small knobs help](https://youtu.be/PQ_nZeg30SM?t=975)</sub>
 
+**What to notice:** the bottom moves the fraction λ ÷ (1 + λ) of the way from 2 to 0: a fifth for λ = ¼, a half for λ = 1, nine tenths for λ = 9. It never reaches 0 for any finite λ.
+
+<!--fig new:ep13-charge-bottoms | The loss (z − 2)² + λz² for λ = 0, ¼, 1 and 9, each with its bottom marked. The bottoms land at z = 2, 1.6, 1 and 0.2. The λ = 9 curve climbs off the top of the chart.-->
+
+<details class="deeper"><summary>Going deeper: more than one knob</summary>
+
+**More than one knob.** A real model charges many knobs at once, λ(z₁² + z₂² + …), usually leaving the biases alone. Each knob's charged slope is still [Episode 5](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/)'s 2λz, so each is pulled toward zero. That is why training with the charge is called weight decay: Goodfellow, Bengio and Courville (§7.1.1) describe it as a way "to multiplicatively shrink the weight vector by a constant factor on each step". Early stopping and the charge are both regularization in the sense of §5.2.2: changes to a learning algorithm "intended to reduce its generalization error but not its training error". The bottoms in the table belong to this one-knob toy.
+
+</details>
+
 **Check 2.** True or false, with a reason. (1) "A model with a training loss of zero is the best model." False: the curve had a training loss of 0 and scored 9 on the new dot, against line B's 1.78. (2) "Once you've picked a model with the validation set, its validation loss is a fair final score." False: choosing flatters the winner; the fair final score comes from the test set, read once. (3) "Too big a λ can make a model underfit." True: λ = 9 pulled the bottom from 2 down to 0.2.
 
 <sub>Watch this part: [16:52 Check 2: true or false?](https://youtu.be/PQ_nZeg30SM?t=1012) · [17:19 Check 2: the answers](https://youtu.be/PQ_nZeg30SM?t=1039)</sub>
@@ -224,6 +274,12 @@ Why small knobs help: the curve bends because the knob in front of u² is −½.
 **Myth check.** Carlini and colleagues had GPT-2 write a lot of text, picked the 1,800 pieces most likely to be memorized, and checked them: 604 were training text, word for word. And yet its training loss was only roughly 10% smaller than its test loss.
 
 <sub>Watch this part: [17:50 Myth check](https://youtu.be/PQ_nZeg30SM?t=1070) · [18:28 What today does not prove](https://youtu.be/PQ_nZeg30SM?t=1108)</sub>
+
+<details class="deeper"><summary>Going deeper: what 604 of 1,800 does and doesn't say</summary>
+
+**What 604 of 1,800 says.** Carlini and colleagues generated 600,000 samples from GPT-2, kept the 1,800 judged most likely to be memorized (the top 100 from each of 3 × 6 ways of generating and ranking), and checked them against the training text (§§6.1–6.2). So 604 of 1,800 is not a rate over all text: it counts how many of the likeliest suspects were copies. The roughly 10% gap (§2.1) is another kind of number, an average loss over the whole training and test sets. Both describe GPT-2, whose largest version has 1.5 billion knobs, and neither tells you about another model.
+
+</details>
 
 ## Key terms
 

@@ -81,6 +81,8 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 ## Key ideas
 
+> **In plain words.** The walker feels the slope, steps, and forgets. The ball does the same, but it keeps some of the speed it already has, like a ball rolling down a hill that cannot stop on the spot. On a long, gentle slope that memory builds up speed; at the bottom of a valley it carries the ball past.
+
 - Two names. Plain gradient descent is **the walker**: stop, feel the slope, step, forget. Momentum is **the ball**: it carries its speed from one step into the next. The ball picture is Ruder's.
 - The ball carries one more number, **v**, for velocity: speed with a direction. Think of v as the step we actually take. And there is one new setting, **γ** (gamma): a number between zero and one that says how much speed we keep.
 - η × slope is the walker's whole step. Call it **the push**. The whole rule is two lines: **v ← γ·v + η × slope**, then **z ← z − v**. In words: keep part of the last step, add the push, then move by v. v starts at 0. With γ = 0, v is just the push, and the rule is Episode 6's (new z = old z − η × slope): the walker is a ball with γ = 0.
@@ -108,11 +110,15 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [3:18 The flat stretch, by hand](https://youtu.be/NdmZ15SWEsU?t=198)</sub>
 
+> **In plain words.** Picture the same long, nearly flat ground. The walker takes the same tiny step every time, while the ball keeps most of its last step and adds a new tiny push, so each step is a little bigger than the one before. It speeds up, but not without limit: every step also lets go of a tenth.
+
 | Step | Nine tenths of the old v | Add the push | v | As a decimal |
 |:--:|:--:|:--:|:--:|:--:|
 | 1 | 0.9 × 0 = 0 | 0 + 1 | **1** | 0.0001 |
 | 2 | 0.9 × 1 = 0.9 | 0.9 + 1 | **1.9** | 0.00019 |
 | 3 | 0.9 × 1.9 = 1.71 | 1.71 + 1 | **2.71** | 0.000271 |
+
+**What to notice:** each step adds less than the one before: +0.9, then +0.81.
 
 **Where it levels off.** Each step throws away one tenth of v and adds 1. They balance when v ÷ 10 = 1, so v = 10. Check: 0.9 × 10 + 1 = 10. In decimals: v = 0.9v + 0.0001, so 0.1v = 0.0001, so v = 0.001, ten times the walker's step.
 
@@ -122,9 +128,19 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 
 <sub>Watch this part: [5:07 Top speed = push ÷ (1 − gamma)](https://youtu.be/NdmZ15SWEsU?t=307)</sub>
 
+<!--fig new:ep12-v-levels-off | On the flat stretch (push = 1 ten-thousandth) the ball's v climbs 1, 1.9, 2.71, … toward the dashed top speed 1 ÷ (1 − 0.9) = 10, ten times the walker's constant 1. With γ = 0.5 it levels off at 2. A distance of 1 takes the walker 10,000 steps and the ball 1,009.-->
+
+<details class="deeper"><summary>Going deeper: the top speed, exactly</summary>
+
+**The top speed, exactly.** Under a steady push p, unrolling the rule gives vₙ = p(1 − γⁿ) ÷ (1 − γ), a geometric series, so v climbs toward p ÷ (1 − γ) for any γ from 0 up to (but not including) 1. Adding the speeds, a distance D takes about D ÷ (top speed) + γ ÷ (1 − γ) steps once the run-up is over (γⁿ near 0): here 1,000 + 9 = 1,009. All of this needs a steady push, as on the flat stretch of [Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/); where the slope changes from step to step, the top speed is a guide, not a promise. The update itself is Ruder's equation 4 (§4.1).
+
+</details>
+
 **The valley.** Loss z², slope 2z, η = 0.25, γ = 0.5, start z = 1. The push is ¼ × 2z = ½ z.
 
 <sub>Watch this part: [6:06 It coasts past, step by step](https://youtu.be/NdmZ15SWEsU?t=366) · [6:47 Arrives first, settles last](https://youtu.be/NdmZ15SWEsU?t=407)</sub>
+
+> **In plain words.** Now a valley whose bottom is at z = 0. The walker slows as the ground flattens and never gets there. The ball is already rolling when it reaches the bottom, and flat ground does not stop it: it coasts up the other side, comes back, and coasts past again, a little less each time.
 
 | Step | Keep half of v | Push = ½ z | v | z |
 |:--:|:--:|:--:|:--:|:--:|
@@ -136,11 +152,21 @@ Chapters with a **Try it** link match a mission in the [playground](https://kinv
 | 6 | | | −1/8 | **0** |
 | 7 | | | | **+1/16** |
 
+**What to notice:** compare z with the walker's 1/2, 1/4, 1/8: the ball and the walker agree after step 1 (1/2) and part from step 2 (0 against 1/4); only the ball's z changes sign.
+
 The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past the bottom. The ball's swing sizes: 1, 1/4, 1/16, then 1/64. To stay within 0.01 of the bottom, the walker needs **7** steps and the ball needs **13**.
 
 **The same valley with γ = 0.9.** z = 0.5, −0.2, −0.73, −0.842.
 
 <sub>Watch this part: [7:27 The easy mistake: more momentum](https://youtu.be/NdmZ15SWEsU?t=447)</sub>
+
+<!--fig new:ep12-valley-paths | The valley z² from z = 1. Left, γ = 0.5: the walker (circles) slides 1/2, 1/4, 1/8 and never crosses the bottom; the ball is at 0 after step 2, at −1/4 after step 3, and comes back to +1/16 after step 7. Right, γ = 0.9: the ball is at −0.842 after step 4, nearly as far out as it started.-->
+
+<details class="deeper"><summary>Going deeper: one line for z</summary>
+
+**One line for z.** In a valley κz² (slope 2κz; this one has κ = 1), the two lines of the rule combine, from step 2 on, into z[t+1] = (1 + γ − 2ηκ)·z[t] − γ·z[t−1] (derived from Ruder's equation 4, §4.1), where z[t] is z after step t. Here 2ηκ = ½: with γ = 0.5, z[2] = 1 × ½ − ½ × 1 = 0 and z[3] = 0 − ½ × ½ = −¼, the table. z keeps crossing the bottom exactly when 2ηκ > (1 − √γ)²: here ½ > 0.09. For the walker (γ = 0) that needs 2ηκ > 1, a negative factor: never in this valley (factor ½), but yes on the stretched bowl's steep knob. All of this needs one constant κ.
+
+</details>
 
 **Check 1.** Constant slope 0.002, η = 0.1, γ = 0.5. The push is 0.1 × 0.002 = 0.0002, which is 2 ten-thousandths. Step 1: nothing to keep, so v = 2. Step 2: ½ × 2 + 2 = 3. Step 3: ½ × 3 + 2 = 3.5. As decimals: 0.0002, 0.0003, 0.00035. The top speed: half of v must equal the push, v ÷ 2 = 2, so v = 4 (0.0004, twice the walker's step).
 
@@ -150,6 +176,8 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 
 <sub>Watch this part: [9:34 The steep knob, by hand](https://youtu.be/NdmZ15SWEsU?t=574) · [10:13 Your turn: step three](https://youtu.be/NdmZ15SWEsU?t=613) · [10:32 Step three: the swings shrink](https://youtu.be/NdmZ15SWEsU?t=632)</sub>
 
+> **In plain words.** Episode 9's stretched bowl is like a long, narrow trough: steep across, gentle along. Each knob keeps its own speed, so the same rule can behave very differently on the two. Watch what the push does from one step to the next on each knob.
+
 | Step | Keep half of v | Push = 2 z₂ | v | z₂ |
 |:--:|:--:|:--:|:--:|:--:|
 | 1 | 0 | 2 | 2 | 1 − 2 = **−1** |
@@ -158,6 +186,8 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 | 4 | | | 0.75 | **−0.25** |
 | 5 | | | −0.125 | **−0.125** |
 | 6 | | | −0.3125 | **0.1875** |
+
+**What to notice:** z₂'s turning points, −1, 0.5, −0.25, 0.1875, switch sides of 0 each time and come closer to 0 each time.
 
 **The stretched bowl, gentle knob.** The slope for z₁ is 2 z₁, so the push is 0.02 × 2 z₁ = 0.04 z₁.
 
@@ -170,13 +200,25 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 | 3 | 0.0653 | 0.8363 |
 | 4 | 0.0661 | 0.7703 |
 
+**What to notice:** in these four steps v grows, but by less each time: about +0.018, +0.007, then +0.001. It peaks at step 4: as z₁ shrinks, so does the push.
+
+<!--fig new:ep12-two-knobs | The stretched bowl, γ = 0.5, η = 0.02. Left, the steep knob z₂: the walker at the same η bounces +1, −1 forever, while the ball goes 1, −1, 0, 0.5, −0.25, −0.125, 0.1875. Right, the gentle knob z₁: the ball's speed builds, 0.04, 0.0584, 0.0653, 0.0661.-->
+
 **The count.** The ball: **51** steps. The walker's best case (η = 1/51, factor 49/51 ≈ 0.961): **116**. With γ = 0.9 at η = 0.02: about 90 (88 to settle).
 
 <sub>Watch this part: [11:49 Guess: how many steps for the ball?](https://youtu.be/NdmZ15SWEsU?t=709) · [12:09 51 steps, and two honest notes](https://youtu.be/NdmZ15SWEsU?t=729)</sub>
 
+<details class="deeper"><summary>Going deeper: what sets the 51</summary>
+
+**What sets the 51.** Each knob is its own small bowl, with its own copy of the one-line recurrence from the valley box, where 2ηκ is 2 on the steep knob (κ = 50) and 0.04 on the gentle one (κ = 1). Steep knob: the roots are complex, and the swings shrink by √γ ≈ 0.71 a step. Gentle knob: the larger root is about 0.911, against the walker's 0.96 at the same η. So the gentle knob is the slow one, and 0.911ⁿ ≈ 0.01 gives n ≈ 50, close to the counted 51. This splitting into knobs works because this bowl's steep and gentle directions line up with z₂ and z₁ ([Episode 9](../Episode%2009%20-%20Gradient%20Descent%2C%20Part%201/)).
+
+</details>
+
 **The saddle.** Loss z₁² − z₂², η = 0.25, γ = 0.9, start (1, 0.001). Count z₂ in thousandths, so it starts at 1. The slope is −2z₂, so the push is ¼ × (−2z₂) = −½ z₂.
 
 <sub>Watch this part: [12:52 Part 3: the saddle again. Guess](https://youtu.be/NdmZ15SWEsU?t=772) · [13:25 11 steps instead of 18](https://youtu.be/NdmZ15SWEsU?t=805) · [13:55 Step two: the ball pulls ahead](https://youtu.be/NdmZ15SWEsU?t=835)</sub>
+
+> **In plain words.** The saddle is a hill in one direction and a valley in the other, and we start a hair off the ridge, so z₂ is a tiny nudge. On a hill, a nudge grows a little more each step. The ball keeps most of each push, so its nudge grows faster than the walker's.
 
 | Step | Keep nine tenths of v | Push = −½ z₂ | v | z₂ | As a decimal |
 |:--:|:--:|:--:|:--:|:--:|:--:|
@@ -184,11 +226,21 @@ The walker, for comparison: 1/2, 1/4, 1/8, and 1/64 after six steps, never past 
 | 2 | 0.9 × (−0.5) = −0.45 | −0.75 | −1.2 | **2.7** | 0.0027 |
 | 3 | | | −2.43 | **5.13** | 0.00513 |
 
+**What to notice:** step 1 is exactly the walker's step (1.5); from step 2 on, the kept 0.9 of v adds to a push that grows with z₂, so v grows in size every step: −0.5, −1.2, −2.43.
+
 After two steps the walker has 2.25. z₂ passes 1 at step **11** for the ball and step **18** for the walker.
+
+<details class="deeper"><summary>Going deeper: growth per step on the hill</summary>
+
+**Growth per step on the hill.** The same recurrence, now with κ = −1 for z₂ (a hill), so 2ηκ = −½ and γ = 0.9: z₂[t+1] = 2.4·z₂[t] − 0.9·z₂[t−1]. Its larger root is about 1.93, so z₂ ends up growing about 1.93 times per step, against the walker's 1.5 ([Episode 11](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/)). The table's ratios, 1.8 then 1.9, are creeping up toward it. On the exact ridge z₂ = 0, every term of the recurrence is 0 and stays 0. The two knobs don't interact on this loss, so this is exact here; on a real loss the curvature changes as you move, and 1.93 is only a local rate.
+
+</details>
 
 **The two valleys, from z = 2.** Loss 3z⁴ + 4z³ − 12z² + 32, slope 12z (z − 1)(z + 2), η = 0.01, γ = 0.8.
 
 <sub>Watch this part: [14:53 The two valleys: stay or cross?](https://youtu.be/NdmZ15SWEsU?t=893) · [15:30 The ball crosses the hilltop](https://youtu.be/NdmZ15SWEsU?t=930)</sub>
+
+> **In plain words.** Two valleys with a hill between them: a deep one at z = −2 and a shallow one at z = 1. The ball is carried by its speed, and speed can carry it over the hill. Which valley it ends in depends on where it started.
 
 | Step | Keep 0.8 × v | Push | v | z |
 |:--:|:--:|:--:|:--:|:--:|
@@ -196,11 +248,15 @@ After two steps the walker has 2.25. z₂ passes 1 at step **11** for the ball a
 | 2 | 0.8 × 0.96 = 0.768 | slope ≈ 1.52, push ≈ 0.0152 | 0.7832 | **0.2568** |
 | 3 | | | | **−0.318** |
 
+**What to notice:** z = 1 is the shallow valley's floor, and the ball rolls straight through it between steps 1 and 2, where the walker stopped.
+
 At step 2 almost all of v is memory. The ball is over the hilltop at step 3 and settles at z = −2, loss 0. The walker from the same start settles at z = 1, loss 27.
 
 **The two valleys, from z = −3.** The first step: v = −1.44, and it lands at −1.56, already past the valley floor at −2. Then −0.619, −0.032, +0.43: over the hilltop at step 4. It settles at z = 1, loss 27. The walker from −3 ends at −2, loss 0.
 
 <sub>Watch this part: [16:08 Let's test that fix](https://youtu.be/NdmZ15SWEsU?t=968) · [16:30 Out of the deep valley, into the shallow one](https://youtu.be/NdmZ15SWEsU?t=990)</sub>
+
+<!--fig new:ep12-two-valleys | The loss 3z⁴ + 4z³ − 12z² + 32: deep valley at z = −2 (loss 0), hilltop at z = 0 (loss 32), shallow valley at z = 1 (loss 27). From z = 2 the ball (γ = 0.8) is over the hilltop at step 3 and settles in the deep valley; from z = −3 it is over at step 4 and settles in the shallow one. The walker ends in the other valley each time.-->
 
 **Check 2.** True or false, with a reason. (1) "Momentum always finds the deeper valley." False: from −3 the ball rolled out of the deep valley and ended at 27. (2) "Momentum gets a point off an exact ridge." False: the slope is 0 and v is 0, so z₂ never moves. (3) "A bigger γ is always faster." False: on the stretched bowl γ = 0.5 took 51 steps, and γ = 0.9 about 90.
 
