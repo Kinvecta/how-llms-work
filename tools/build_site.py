@@ -180,6 +180,7 @@ def github_slug(text: str) -> str:
 # ---------------------------------------------------------------------------------- markdown
 
 
+MERMAID_ARROW = "-->"  # a Mermaid edge
 MERMAID_NODE = re.compile(r'^\s*(\w+)\["(.*)"\]\s*$')
 MERMAID_STYLE = re.compile(r"^\s*style\s+(\w+)\s+(.*)$")
 FLOW_TAGS = re.compile(r"<(/?)(b|i|br)\s*/?>", re.IGNORECASE)
@@ -201,8 +202,9 @@ def mermaid_flow(code: str, label: str) -> str | None:
         if st:
             styles[st.group(1)] = dict(kv.split(":", 1) for kv in st.group(2).split(",") if ":" in kv)
             continue
-        # one or more nodes joined by -->; each may carry a label
-        for part in re.split(r"\s*-->\s*", ln.strip()):
+        # one or more nodes joined by Mermaid arrows; each may carry a label
+        # (plain str.split: this is Mermaid syntax, not HTML, so no regex is needed)
+        for part in (p.strip() for p in ln.strip().split(MERMAID_ARROW)):
             m = MERMAID_NODE.match(part)
             ident = m.group(1) if m else part.strip()
             if not re.fullmatch(r"\w+", ident):
