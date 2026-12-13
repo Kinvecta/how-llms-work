@@ -33,7 +33,8 @@ img, svg, video { max-width: 100%; height: auto; }
 .topbar { background: var(--navy); color: #fff; border-bottom: 3px solid var(--gold); }
 .topbar-in { max-width: 1180px; margin: 0 auto; padding: .5rem 1rem; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1.25rem; }
 .brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; }
-.brand-mark { background: var(--gold); color: var(--navy); border-radius: 6px; padding: .05rem .45rem; font-size: .85rem; letter-spacing: .03em; }
+.brand-logo { height: 26px; width: auto; flex: none; display: block; }
+.brand-sep { width: 1px; height: 22px; background: rgba(255,255,255,.28); flex: none; }
 .brand-name { font-size: 1rem; line-height: 1.2; }
 .topnav { display: flex; gap: .15rem; margin-left: auto; }
 .topnav a { color: var(--steel); text-decoration: none; padding: .3rem .6rem; border-radius: 6px; font-size: .95rem; white-space: nowrap; }
@@ -44,6 +45,8 @@ img, svg, video { max-width: 100%; height: auto; }
   .topbar-in { padding: .5rem 0 .35rem; gap: .3rem; }
   .brand { padding: 0 1rem; }
   .brand-name { font-size: .95rem; }
+  .brand-logo { height: 22px; }
+  .brand-sep { height: 18px; }
   .topnav { margin: 0; width: 100%; overflow-x: auto; scrollbar-width: none; padding: 0 1.5rem .15rem .6rem; -webkit-overflow-scrolling: touch;
     mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent); }
   .topnav::-webkit-scrollbar { display: none; }
