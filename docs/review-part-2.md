@@ -38,7 +38,11 @@ If you have not done Part I yet, start with the [Part I review](review-part-1.md
 
 > **Hint.** Add the two slopes, set the sum to zero, and solve for z.
 
-**9. Spot the mistake.** Sam works on the bowl f = z₁² + 4z₂², starting at (1, 0.1), with η = 0.3. After step 1 the height falls from 1.04 to 0.2384, and Sam says η = 0.3 is a good learning rate. Check the factors, then take steps 2 and 3. What went wrong?
+**9. Spot the mistake.** Sam works on the bowl f = z₁² + 4z₂², starting at (1, 0.1), with η = 0.3. After step 1 the height falls from 1.04 to 0.2384, and Sam says:
+
+> η = 0.3 is a good learning rate.
+
+Check the factors, then take steps 2 and 3. What went wrong?
 
 > **Hint.** The factors are 1 − 2η for z₁ and 1 − 8η for z₂. Check each one's size.
 

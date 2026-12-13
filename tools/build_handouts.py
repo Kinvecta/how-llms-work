@@ -1,7 +1,13 @@
 """Render each episode's worksheet.md and summary.md to a printable PDF, next to the source file.
 
-    python3 tools/build_handouts.py            # every worksheet and summary found
-    python3 tools/build_handouts.py 3 5        # only Episodes 3 and 5
+The designed layout (header band, problem cards, writing space, figures; see tools/handout_render.py
+and tools/handout-kit/, one figures/epNN/handout.py per episode) is the default:
+    python3 tools/build_handouts.py                          # every worksheet, summary and review sheet
+    python3 tools/build_handouts.py 3 5                      # only Episodes 3 and 5
+    python3 tools/build_handouts.py review                   # only the two review sheets
+    python3 tools/build_handouts.py --out /tmp/proto 9       # Episode 9, into another folder
+    python3 tools/build_handouts.py --classic 3              # the old layout (the site's print CSS)
+    python3 tools/build_handouts.py --help                   # this text; builds nothing
 
 Output: worksheet.pdf and summary.pdf in the same folder as worksheet.md and summary.md
 (English episode folders and, when present, the Spanish ones under es/). Run tools/build_site.py
@@ -96,7 +102,70 @@ def render(browser, port: int, site: build_site.Site, page: build_site.Page) -> 
     return out, make_reproducible(out)
 
 
+def main_design(argv: list[str]) -> int:
+    """Designed handouts (tools/handout_render.py). Same targets and checks as the classic build."""
+    import handout_render
+    out_dir = None
+    if "--out" in argv:
+        i = argv.index("--out")
+        out_dir = Path(argv[i + 1]).resolve()
+        argv = argv[:i] + argv[i + 2:]
+        out_dir.mkdir(parents=True, exist_ok=True)
+    keep_html = "--html" in argv
+    only = {int(a) for a in argv if a.isdigit()}
+    reviews = "review" in argv
+    from playwright.sync_api import sync_playwright
+    with tempfile.TemporaryDirectory(prefix="handouts-") as tmp:
+        site = build_site.Site(build_site.SITE_URL, build_site.SITE_URL, Path(tmp))
+        site.discover()
+        targets = [p for p in site.pages if p.sub in build_site.HANDOUTS and p.src and p.lang == "en"
+                   and ((p.ep is not None and (not only or p.ep in only) and (only or not reviews))
+                        or (p.ep is None and (reviews or not only)))]
+        problems = []
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch(env={**os.environ, "TZ": "UTC", **handout_render.font_env()})
+            for page in targets:
+                src = ROOT / page.src
+                if out_dir:
+                    key = f"ep{page.ep:02d}-" if page.ep is not None else ""
+                    out = out_dir / f"{key}{src.stem}.pdf"
+                else:
+                    out = src.with_suffix(".pdf")
+                res = handout_render.render(browser, site, page, out, out.with_suffix(".html") if keep_html else None)
+                pages = make_reproducible(out)
+                shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
+                print(f"  wrote {shown}  ({pages} page{'s' if pages != 1 else ''}, {out.stat().st_size // 1024} KB)")
+                problems += [f"{shown}: {e}" for e in res["errors"]]
+                if page.sub == "summary" and pages != 1:
+                    problems.append(f"{shown} has {pages} pages; a summary must fit on one")
+            browser.close()
+    for p in problems:
+        print(f"  ERROR: {p}")
+    print(f"Handouts (designed): {len(targets)} PDF(s) written" + (f", {len(problems)} problem(s)" if problems else ""))
+    return 1 if problems else 0
+
+
+KNOWN_OPTIONS = {"--design", "--classic", "--out", "--html", "-h", "--help"}
+
+
+def usage() -> str:
+    """The usage lines at the top of this file's docstring."""
+    doc = __doc__.split("\n\nOutput:")[0]
+    return doc + "\n\nOptions: --classic (the old layout), --out DIR (write the PDFs there), " \
+                 "--html (keep the laid-out HTML), -h/--help (this text; builds nothing). --design is the default."
+
+
 def main(argv: list[str]) -> int:
+    if "-h" in argv or "--help" in argv:
+        print(usage())
+        return 0
+    unknown = [a for a in argv if a.startswith("-") and a not in KNOWN_OPTIONS]
+    if unknown:
+        print(f"Unknown option(s): {' '.join(unknown)}\n\n{usage()}", file=sys.stderr)
+        return 2
+    if "--classic" not in argv:
+        return main_design([a for a in argv if a != "--design"])
+    argv = [a for a in argv if a != "--classic"]
     only = {int(a) for a in argv if a.isdigit()}
     try:
         from playwright.sync_api import sync_playwright

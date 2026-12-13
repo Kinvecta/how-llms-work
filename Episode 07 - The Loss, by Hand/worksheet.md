@@ -87,7 +87,11 @@ Check it live: [Mission 2, "One term is not the loss"](https://kinvecta.github.i
 
 Check it live: [Mission 4, "Push one term up"](https://kinvecta.github.io/how-llms-work/episodes/07/playground.html#words&m=4). In code: [notebook Step 7](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2007%20-%20The%20Loss%2C%20by%20Hand/notebook.ipynb).
 
-**8. Spot the mistake.** A learner says: "The model's top choice was floor at 0.60, and floor was the observed word. The model was right, so there is nothing to penalize. The loss for this word is 0." What is wrong? Find the real value. (You can get −ln 0.60 from the table: it is ln 10 − ln 6, and ln 6 = ln 2 + ln 3.)
+**8. Spot the mistake.** A learner says:
+
+> The model's top choice was floor at 0.60, and floor was the observed word. The model was right, so there is nothing to penalize. The loss for this word is 0.
+
+What is wrong? Find the real value. (You can get −ln 0.60 from the table: it is ln 10 − ln 6, and ln 6 = ln 2 + ln 3.)
 
 > **Hint.** The loss on one word is its surprisal, −ln p. Ask which probability makes −ln p exactly zero, and whether 0.60 is it.
 
