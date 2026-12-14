@@ -299,7 +299,7 @@ Todas las fuentes de este episodio están en el [informe de investigación](rese
 
 ## Correcciones
 
-- Numeración: el video (en inglés) llama a la generalización "episode ten", el episodio diez. Ahora es el [episodio 13](../../Episode%2013%20-%20Generalization/) (en inglés): el descenso de gradiente creció a tres episodios, del 9 al 11, y el momentum pasó a ser el episodio 12. La [transcripción traducida](transcripcion/Episodio%2008%20-%20transcripcion.txt) lleva una nota.
+- Numeración: el video (en inglés) llama a la generalización "episode ten", el episodio diez. Ahora es el [episodio 13](../Episodio%2013%20-%20Generalizaci%C3%B3n/): el descenso de gradiente creció a tres episodios, del 9 al 11, y el momentum pasó a ser el episodio 12. La [transcripción traducida](transcripcion/Episodio%2008%20-%20transcripcion.txt) lleva una nota.
 
 ¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
 
@@ -329,6 +329,6 @@ Todas las fuentes de este episodio están en el [informe de investigación](rese
 
 **Siguiente:** [Episodio 9, Descenso de gradiente, 1 de 2: la tasa de aprendizaje, a mano](https://youtu.be/9H0EDfR4wFo) (video en inglés) · [página del episodio](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/). Ya tenemos una pérdida y un gradiente. Ahora el modelo da miles de pasos, y conocemos la tasa de aprendizaje, la única perilla que decide si se asienta o se dispara.
 
-**Nota:** la generalización, que este video llama "episodio diez", ahora es el [episodio 13](../../Episode%2013%20-%20Generalization/) (en inglés): el descenso de gradiente pasó a ser tres episodios, 9, 10 y 11, y el momentum tiene un episodio propio, el 12.
+**Nota:** la generalización, que este video llama "episodio diez", ahora es el [episodio 13](../Episodio%2013%20-%20Generalizaci%C3%B3n/): el descenso de gradiente pasó a ser tres episodios, 9, 10 y 11, y el momentum tiene un episodio propio, el 12.
 
 [← Volver al inicio en español](../README.md) · [Back to the course (English)](../../README.md) · [Glosario](../glosario.md)

@@ -231,7 +231,7 @@ La media sigue siendo 2. La varianza es (4 × 4 + 4 × 1 + 1 × 16)/9 = 36/9 = *
 
 <details class="deeper"><summary>Para profundizar: cuándo desaparecería el temblor</summary>
 
-**Cuándo desaparecería el temblor.** En un mínimo suave de la pérdida media, las pendientes por ejemplo siempre suman 0: eso es lo que quiere decir "el gradiente completo es 0". Que cada una sea 0 depende del modelo. Si un modelo se ajustara exactamente a cada ejemplo, todos los errores serían 0, así que todas las pendientes por ejemplo serían 0 también, y los pasos con minilotes también se detendrían ahí; el [episodio 13](../../Episode%2013%20-%20Generalization/) (en inglés) dibuja una curva que pasa por los tres puntos. Goodfellow, Bengio y Courville (§8.3.1) escriben que el ruido "does not vanish even when we arrive at a minimum" (es decir, no desaparece ni siquiera cuando llegamos a un mínimo), que es lo que pasa en la recta B.
+**Cuándo desaparecería el temblor.** En un mínimo suave de la pérdida media, las pendientes por ejemplo siempre suman 0: eso es lo que quiere decir "el gradiente completo es 0". Que cada una sea 0 depende del modelo. Si un modelo se ajustara exactamente a cada ejemplo, todos los errores serían 0, así que todas las pendientes por ejemplo serían 0 también, y los pasos con minilotes también se detendrían ahí; el [episodio 13](../Episodio%2013%20-%20Generalizaci%C3%B3n/) dibuja una curva que pasa por los tres puntos. Goodfellow, Bengio y Courville (§8.3.1) escriben que el ruido "does not vanish even when we arrive at a minimum" (es decir, no desaparece ni siquiera cuando llegamos a un mínimo), que es lo que pasa en la recta B.
 
 </details>
 
@@ -343,7 +343,7 @@ Todas las fuentes de este episodio están en el [informe de investigación](rese
 
 ## Correcciones
 
-- Numeración: el video (en inglés) dice que el momentum llegará en el episodio 11. Ahora tiene su propio episodio, el [episodio 12](../../Episode%2012%20-%20Momentum%2C%20by%20Hand/) (en inglés); el episodio 11 es donde se atora el descenso de gradiente. La [transcripción traducida](transcripcion/Episodio%2010%20-%20transcripcion.txt) lleva una nota.
+- Numeración: el video (en inglés) dice que el momentum llegará en el episodio 11. Ahora tiene su propio episodio, el [episodio 12](../Episodio%2012%20-%20El%20momentum%2C%20a%20mano/); el episodio 11 es donde se atora el descenso de gradiente. La [transcripción traducida](transcripcion/Episodio%2010%20-%20transcripcion.txt) lleva una nota.
 
 ¿Encontraste un error? [Repórtalo](https://github.com/Kinvecta/how-llms-work/issues/new?template=content-error.yml).
 
@@ -371,6 +371,6 @@ Todas las fuentes de este episodio están en el [informe de investigación](rese
 
 **Anterior:** [Episodio 9, Descenso de gradiente, 1 de 2: la tasa de aprendizaje, a mano](https://youtu.be/9H0EDfR4wFo) (video en inglés) · [página del episodio](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/)
 
-**Siguiente:** [Episodio 11, Dónde se atora el descenso de gradiente](https://youtu.be/eEh0VeqEbX4) (por ahora solo en inglés) · [página del episodio, en inglés](../../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/). Los puntos silla, con forma de papa frita, un tramo plano donde cada paso es diminuto y valles que no son el más profundo. El momentum, la pelota rodando que este video promete para el episodio 11, tiene su propio episodio: [Episodio 12, El momentum, a mano](../../Episode%2012%20-%20Momentum%2C%20by%20Hand/) (por ahora solo en inglés).
+**Siguiente:** [Episodio 11, Dónde se atora el descenso de gradiente](https://youtu.be/eEh0VeqEbX4) (video en inglés) · [página del episodio](../Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/). Los puntos silla, con forma de papa frita, un tramo plano donde cada paso es diminuto y valles que no son el más profundo. El momentum, la pelota rodando que este video promete para el episodio 11, tiene su propio episodio: [Episodio 12, El momentum, a mano](../Episodio%2012%20-%20El%20momentum%2C%20a%20mano/).
 
 [← Volver al inicio en español](../README.md) · [Back to the course (English)](../../README.md) · [Glosario](../glosario.md)

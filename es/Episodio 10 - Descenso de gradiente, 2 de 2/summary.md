@@ -33,4 +33,4 @@ Minilote · insesgado · varianza. Definiciones: [glosario, episodio 10 (en ingl
 
 ## A dónde ir después
 
-[Episodio 11 (en inglés)](../../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/): donde la pendiente es cero pero la caminata no ha terminado.
+[Episodio 11](../Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/): donde la pendiente es cero pero la caminata no ha terminado.

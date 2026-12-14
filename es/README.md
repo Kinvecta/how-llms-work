@@ -3,7 +3,7 @@
 **Edición en español (México)** · un curso gratuito en video de Kinvecta · [English README](../README.md)
 
 > [!NOTE]
-> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 10 ya tienen su edición en español (página, notebook, hoja de ejercicios, resumen, informe de investigación y playground); sus videos en español llegan pronto, y mientras tanto la tabla enlaza los videos en inglés. Los episodios 11 al 13 existen por ahora solo en inglés: abajo tienes sus enlaces. Los notebooks y los informes de investigación de los episodios 1 al 6, y las diapositivas de todos los episodios, están en inglés; las páginas y las transcripciones de los episodios 1 al 10 y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 13 ya tienen su edición en español (página, notebook, hoja de ejercicios, resumen, informe de investigación y playground); sus videos en español llegan pronto, y mientras tanto la tabla enlaza los videos en inglés. Los notebooks y los informes de investigación de los episodios 1 al 6, y las diapositivas de todos los episodios, están en inglés; las páginas y las transcripciones de los episodios 1 al 13 y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 ## ¿Qué es este curso?
 
@@ -39,18 +39,11 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 | 8 | Máxima verosimilitud | 10:36 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/u1bSbpKfF6g) | [Página](Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/notebook.ipynb) |
 | 9 | Descenso de gradiente, 1 de 2 | 16:44 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/9H0EDfR4wFo) | [Página](Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/notebook.ipynb) |
 | 10 | Descenso de gradiente, 2 de 2 | 17:47 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/775cpR2pelw) | [Página](Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/notebook.ipynb) |
+| 11 | Dónde se atora el descenso de gradiente | 21:52 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/eEh0VeqEbX4) | [Página](Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/notebook.ipynb) |
+| 12 | El momentum, a mano | 20:04 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/NdmZ15SWEsU) | [Página](Episodio%2012%20-%20El%20momentum%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2012%20-%20El%20momentum%2C%20a%20mano/notebook.ipynb) |
+| 13 | Generalización | 20:33 (video en inglés) | [Ver en YouTube (en inglés)](https://youtu.be/PQ_nZeg30SM) | [Página](Episodio%2013%20-%20Generalizaci%C3%B3n/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2013%20-%20Generalizaci%C3%B3n/notebook.ipynb) |
 
 Todos están en el mismo canal de Kinvecta, en la [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug). Cada página de episodio trae también la transcripción en español y enlaces a las diapositivas y al informe de investigación, que están en inglés.
-
-## Los episodios 11 al 13: por ahora solo en inglés
-
-Estos episodios ya están publicados, pero todavía no tienen versión en español: los videos, las páginas y los notebooks están en inglés. (Los episodios 7 al 10 ya están arriba, en su edición en español.) Debajo de cada título en inglés va su traducción, solo como referencia. Cuando salga la versión en español de un episodio, esta tabla se actualiza.
-
-| # | Episodio (en inglés) | Duración | Video (inglés) | Página (inglés) | Notebook (inglés) |
-|:--:|---|:--:|---|---|---|
-| 11 | Where Gradient Descent Gets Stuck<br><sub>Dónde se atora el descenso de gradiente</sub> | 21:52 | [Watch](https://youtu.be/eEh0VeqEbX4) | [Page](../Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2011%20-%20Where%20Gradient%20Descent%20Gets%20Stuck/notebook.ipynb) |
-| 12 | Momentum, by Hand<br><sub>Momentum, a mano</sub> | 20:04 | [Watch](https://youtu.be/NdmZ15SWEsU) | [Page](../Episode%2012%20-%20Momentum%2C%20by%20Hand/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2012%20-%20Momentum%2C%20by%20Hand/notebook.ipynb) |
-| 13 | Generalization: Overfitting, Validation, Regularization<br><sub>Generalización: sobreajuste, validación y regularización</sub> | 20:33 | [Watch](https://youtu.be/PQ_nZeg30SM) | [Page](../Episode%2013%20-%20Generalization/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2013%20-%20Generalization/notebook.ipynb) |
 
 Del episodio 14 en adelante todavía no hay videos. Los notebooks de los episodios 14 al 20 ya están en la carpeta [notebooks](../notebooks/), en inglés. El plan completo del curso está en el [programa (en inglés)](../course/).
 
@@ -76,7 +69,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 
 `check_notebooks.py` corre cada notebook de arriba abajo. Cada número que aparece en un episodio se comprueba con un `assert`, así que un PASS significa que el código sigue reproduciendo el video.
 
-**Los notebooks están en inglés.** Los comentarios y los textos están en inglés, y usan las palabras de juguete originales, pero los números son exactamente los mismos que en los videos en español. Esta es la equivalencia:
+**Los notebooks de los episodios 1 al 6 siguen en inglés** (los del 7 al 13 ya están en español). Sus comentarios y textos usan las palabras de juguete originales, pero los números son exactamente los mismos que en los videos en español. Esta es la equivalencia:
 
 | En el video | En el notebook |
 |---|---|
@@ -87,7 +80,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 | sofá | sofa |
 | otro | other |
 
-Los notebooks, las hojas de ejercicios, los resúmenes y los informes de investigación de los episodios 7 al 10 ya están en español; los de los episodios 1 al 6 vienen en camino. Las diapositivas siguen en inglés.
+Los notebooks, las hojas de ejercicios, los resúmenes y los informes de investigación de los episodios 7 al 13 ya están en español; los de los episodios 1 al 6 vienen en camino. Las diapositivas siguen en inglés.
 
 ## Glosario
 

@@ -1,0 +1,119 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 12: El momentum, a mano
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/NdmZ15SWEsU
+Nota de la transcripción: los tiempos son los del video en inglés. Las citas de Ruder se dicen en inglés en el video; aquí van entre comillas con su traducción.
+
+[0:00] La misma pendiente, una línea más: ¿cuántos pasos?
+La vez pasada dejamos a un caminante en un tramo largo y casi plano. La pendiente era una milésima, en todos lados. Eta, la tasa de aprendizaje, era 0.1. Cada paso avanzaba una diezmilésima, así que una distancia de uno tomaba diez mil pasos. Hoy cambiamos una sola cosa. La misma pendiente. La misma tasa de aprendizaje. Una línea más en la regla. ¿Cuántos pasos ahora? ¿Unos cinco mil? ¿Unos mil? ¿Unos cien? Adivina.
+
+[0:42] Unos mil: la línea extra es memoria
+Toma unos mil pasos, una décima parte del arrastre. La cuenta exacta es mil nueve. Nada del terreno cambió. La línea extra es memoria. Cada paso recuerda el paso anterior y conserva casi todo. Hoy vamos a construir esa línea a mano, a descubrir de dónde sale ese diez y a ver dónde nos falla.
+
+[1:05] Episodio 12: el momentum, a mano
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 12: el momentum, a mano. Hoy son tres partes. La primera parte es la regla misma, probada en el tramo plano y en un valle sencillo. La segunda parte la lleva al tazón alargado del episodio 9. La tercera parte la regresa al punto silla y a los dos valles del episodio pasado, y es honesta sobre lo que el momentum no puede hacer. Ten un lápiz a la mano. Todos los números están en el notebook complementario, con el enlace en la descripción.
+
+[1:34] Las palabras: pérdida, pendiente, eta, z
+Un repaso rápido de las palabras. La pérdida es qué tan mal está el modelo. Imagínala como tu altura en un paisaje. La pendiente es hacia dónde es cuesta arriba, y qué tan empinada. Eta, la tasa de aprendizaje, es qué tan grande es el paso que damos. Y z es la posición: la perilla que estamos girando. La regla del episodio 6: la posición nueva es la posición vieja menos eta por la pendiente. Esa regla, repetida, es el descenso de gradiente. La vez pasada lo llamamos el caminante. El caminante se detiene, siente la pendiente, da un paso y se olvida.
+
+[2:06] Primera parte: imagina una pelota que rueda
+La primera parte trata de la regla. Imagina una pelota que rueda por el mismo terreno. Esa es la imagen que usa Sebastian Ruder en su artículo de revisión de estos métodos. Una pelota lleva su velocidad de un momento al siguiente. Así que a nuestro caminante le damos un número más para cargar. Lo llamamos v, de velocidad. La velocidad es rapidez con dirección. Piensa en v como el paso que de verdad damos. Y hay un ajuste nuevo: gamma, otra letra griega. Es un número entre cero y uno que dice cuánta velocidad conservamos. Con gamma en 0.9, conservamos nueve décimos.
+
+[2:39] La regla completa, en dos líneas
+Aquí está la regla completa, en dos líneas. Primero, un nombre. Eta por la pendiente es el paso completo del caminante. Lo voy a llamar el empujón. Línea uno: la v nueva es gamma por la v vieja, más el empujón. En palabras: conserva parte del último paso y luego suma el empujón. Línea dos: la posición nueva es la posición vieja menos v. v empieza en cero: antes del primer paso no hay nada que conservar. Y si gamma es cero, v es solo el empujón, y volvemos a la regla del episodio 6. Así que el caminante es una pelota con gamma cero. Y la regla de la pelota tiene nombre: momentum, o impulso.
+
+[3:18] El tramo plano, a mano
+Probémosla en el tramo plano. Pendiente una milésima, eta 0.1, gamma 0.9. El empujón es eta por la pendiente: una diezmilésima. Voy a contar en diezmilésimas, como cuando cuentas centavos en lugar de pesos. Así que el empujón es uno. Paso uno. La v vieja es cero, y nueve décimos de cero es cero. Suma el empujón: v es uno. Paso dos. Nueve décimos de uno es 0.9. Suma el empujón: v es 1.9. Paso tres. Nueve décimos de 1.9 es 1.71. Suma el empujón: v es 2.71. Casi tres veces el paso del caminante.
+
+[4:02] ¿v se estabiliza? Adivina
+Los pasos fueron uno, luego 1.9, luego 2.71. Primero v ganó 0.9. Luego ganó 0.81. Los pasos crecen, pero las ganancias se achican. ¿v sigue creciendo para siempre, o se estabiliza? Y si se estabiliza, ¿dónde? ¿En el doble del paso del caminante? ¿Diez veces? ¿Cien veces? Adivina.
+[En pantalla: tarjeta de adivinanza: ¿2×, 10× o 100×?]
+
+[4:29] Se estabiliza en diez veces
+Se estabiliza en diez veces el paso del caminante. En cada paso le pasan dos cosas a v. Pierde una décima parte, porque solo conservamos nueve décimos. Y suma el empujón, que es uno. Mientras v es chica, una décima de ella es menos que uno, así que v gana más de lo que pierde. Deja de crecer cuando las dos cosas se equilibran: cuando una décima de v es igual al empujón. Una décima de v es uno, así que v es diez. Comprobación: nueve décimos de diez es nueve, más uno es diez. Se arrastra hacia diez y nunca lo pasa. Y diez diezmilésimas es una milésima.
+
+[5:07] Velocidad máxima = empujón ÷ (1 − gamma)
+Así que la velocidad máxima es el empujón dividido entre uno menos gamma. Uno menos 0.9 es una décima, y dividir entre una décima es multiplicar por diez. Esa es la apertura. A una milésima por paso, una distancia de uno toma mil pasos, más nueve para compensar el arranque lento. Con gamma 0.5 tiramos la mitad en cada paso, así que la velocidad máxima es solo el doble del paso del caminante. El artículo de Ruder dice que gamma "is usually set to 0.9 or a similar value" (es decir, "suele fijarse en 0.9 o un valor parecido").
+
+[5:37] Un valle: ¿la pelota cruzará el fondo?
+Ahora un valle en lugar de un tramo plano. La pérdida es z al cuadrado, así que la pendiente es dos z, y el fondo está en cero. Eta es un cuarto. Empezamos en z igual a uno. El caminante reduce a la mitad su distancia en cada paso: un medio, un cuarto, un octavo. Nunca cruza el fondo. Ahora rueda la pelota, con gamma un medio. ¿La pelota cruzará el fondo? Y si lo cruza, ¿qué tanto se pasa? Adivina.
+
+[6:06] Pasa de largo, paso a paso
+Sí, la pelota cruza el fondo, y llega rodando hasta menos un cuarto. Aquí el empujón es un cuarto de dos z: la mitad de z. Paso uno. Nada que conservar. El empujón es la mitad de uno: un medio. v es un medio, y z baja a un medio. Paso dos. Conserva la mitad de v: un cuarto. El empujón es la mitad de un medio: un cuarto. v vuelve a ser un medio, y z cae en cero. Paso tres. Conserva la mitad de v: un cuarto. En el fondo la pendiente es cero, así que el empujón es cero. v es un cuarto, y z se va a menos un cuarto.
+
+[6:47] Llega primero, se asienta al final
+En el fondo, el caminante se habría detenido. La pelota todavía llevaba velocidad, así que subió por el otro lado. Paso cuatro. Conserva un octavo. El empujón es la mitad de menos un cuarto: menos un octavo. Se cancelan. v es cero, y la pelota se queda colgada en menos un cuarto. Luego regresa rodando: z va a menos un octavo, otra vez a cero, y sale hasta más un dieciseisavo. Los vaivenes van uno, un cuarto, un dieciseisavo. Pero fíjate en el trueque. Para quedar a menos de una centésima del fondo, el caminante necesita siete pasos. La pelota necesita trece. En este valle, la pelota llega primero y se asienta al final.
+
+[7:27] El error fácil: más momentum
+Lo que nos lleva a un error fácil: pensar que más momentum siempre es mejor. Prueba gamma 0.9 en este mismo valle. z va a un medio, luego menos 0.2, luego menos 0.73, luego menos 0.84. Empezó en uno, y cuatro pasos después está casi igual de lejos, del otro lado. El tramo plano pedía mucha memoria. Este valle pedía muy poca. La gamma correcta depende del terreno.
+
+[7:56] Pon a prueba lo aprendido 1
+Una comprobación rápida de la primera parte. Un tramo plano nuevo. La pendiente es dos milésimas, en todos lados. Eta es 0.1, y gamma es un medio. Uno: ¿cuál es el paso del caminante, el empujón? Dos: ¿cuáles son las primeras tres velocidades de la pelota? Tres: ¿dónde se estabiliza la velocidad? Las preguntas están en pantalla. Pausa el video aquí e inténtalo.
+
+[8:22] Pon a prueba lo aprendido 1: la respuesta
+El empujón es dos diezmilésimas, y la velocidad se estabiliza en el doble de eso. Vuelve a contar en diezmilésimas. 0.1 por dos milésimas es dos diezmilésimas, así que el empujón es dos. Paso uno: nada que conservar, así que v es dos. Paso dos: la mitad de dos es uno, más dos es tres. Paso tres: la mitad de tres es uno y medio, más dos es tres y medio. La velocidad máxima: la mitad de v debe ser igual al empujón. La mitad de v es dos, así que v es cuatro. Si con esto ya te cayó el veinte, es un buen momento para suscribirte o seguirme, donde sea que estés viendo esto.
+
+[8:57] Segunda parte: el tazón alargado del episodio 9
+La segunda parte trata del tazón alargado del episodio 9. Dos perillas, z uno y z dos. La pérdida es z uno al cuadrado, más cincuenta z dos al cuadrado. Suave en la dirección de z uno, empinada en la dirección de z dos, cincuenta a uno. El problema del caminante era que una sola eta tiene que servir para las dos direcciones. Lo bastante chica para la empinada significa arrastrarse en la suave. ¿Te acuerdas del factor, el número por el que cada paso multiplica tu distancia al fondo? El mejor factor del caminante era 0.961. Eso significaba ciento dieciséis pasos para dejar las dos perillas a menos de una centésima del fondo.
+
+[9:34] La perilla empinada, a mano
+Ahora rueda la pelota, con gamma un medio y eta 0.02. Las dos perillas empiezan en uno, cada una con su propia v. Primero la perilla empinada. La pendiente de cincuenta z dos al cuadrado es cien z dos, y eta por eso es dos veces z dos. Ese es el empujón. Paso uno. Nada que conservar. El empujón es dos por uno, así que v es dos. Uno menos dos: z dos cae en menos uno. Paso dos. Conserva la mitad de dos: uno. El empujón es dos por menos uno: menos dos. Juntos, v es menos uno. Resta v, y restar un negativo suma: menos uno, más uno es cero.
+
+[10:13] Tu turno: el paso tres
+El paso tres es tuyo. v es menos uno. z dos es cero. La regla: conserva la mitad de v y luego suma el empujón, y el empujón es dos veces z dos. Luego réstale la v nueva a z dos. ¿Cuánto vale la v nueva, y dónde cae z dos? Inténtalo.
+
+[10:32] El paso tres: los vaivenes se achican
+La v nueva es menos un medio, y z dos cae en más un medio. La mitad de menos uno es menos un medio. El empujón es dos por cero: nada. Restar menos un medio de cero da más un medio. Luego z dos va a menos un cuarto, menos un octavo, y después a más o menos 0.19. Los vaivenes se achican. Cada vez que el empujón cambia de dirección, la mitad conservada trabaja en su contra. Compara con el caminante con esta misma eta. Su paso completo es el empujón: dos veces z dos. z dos menos dos veces z dos es menos z dos. Uno, menos uno, uno, menos uno. Ese es el rebote del episodio 9, para siempre.
+
+[11:12] La perilla suave: la velocidad crece
+Ahora la perilla suave recibe el mismo tratamiento. La pendiente de z uno al cuadrado es dos z uno. Eta por eso son cuatro centésimas de z uno. Ese es el empujón, y voy a contar v en centésimas. Paso uno. Nada que conservar. El empujón es cuatro, así que v es cuatro, y z uno baja a 0.96. Paso dos. Conserva la mitad de cuatro: dos. El empujón es cuatro por 0.96: 3.84. Juntos, 5.84. El paso tres da más o menos seis y medio. Aquí el empujón sigue apuntando hacia el mismo lado, así que la velocidad crece, como en el tramo plano.
+
+[11:49] Adivina: ¿cuántos pasos necesita la pelota?
+Entonces, en la dirección empinada, el vaivén se apaga. En la dirección suave, la velocidad se acumula. El mejor caso del caminante eran ciento dieciséis pasos para dejar las dos perillas a menos de una centésima. ¿Cuántos necesita esta pelota? ¿Unos cien? ¿Unos cincuenta? ¿Unos diez? Adivina.
+[En pantalla: tarjeta de adivinanza: ¿unos 100, unos 50 o unos 10 pasos?]
+
+[12:09] 51 pasos, y dos notas honestas
+La pelota necesita cincuenta y un pasos, menos de la mitad del mejor caso del caminante. Esa cuenta es la del notebook. El artículo de Ruder pone las dos perillas en una sola oración. Usa el nombre corto SGD, de descenso de gradiente estocástico, el descenso con minilotes (en inglés, mini-batch) del episodio 10. El momentum, escribe, "helps accelerate SGD in the relevant direction and dampens oscillations" (es decir, "ayuda a acelerar el SGD en la dirección relevante y amortigua las oscilaciones"). Amortiguar las oscilaciones quiere decir calmar el vaivén. Dos notas honestas. Comparé con el mejor caso del caminante, porque con nuestra eta el caminante nunca se asienta. Y gamma 0.9, la elección común, le va peor que un medio en este tazón: unos noventa pasos para asentarse. Vamos a comprobar las partes dos y tres juntas, después de los dos valles.
+
+[12:52] Tercera parte: otra vez el punto silla. Adivina
+La tercera parte regresa a los dos acertijos del episodio pasado. Primero, el punto silla. La pérdida es z uno al cuadrado menos z dos al cuadrado: un valle en una dirección, una cuesta en la otra. Eta es un cuarto. Empezamos con z dos en una milésima, casi sobre la cresta. El caminante multiplicaba z dos por uno y medio en cada paso. Tardó dieciocho pasos en que z dos pasara de uno. Ahora la pelota, con gamma 0.9. ¿Cuántos pasos esta vez? ¿Unos quince? ¿Unos diez? ¿Unos dos? Adivina.
+[En pantalla: tarjeta de adivinanza: ¿unos 15, unos 10 o unos 2 pasos?]
+
+[13:25] 11 pasos en lugar de 18
+La pelota necesita once pasos, donde el caminante necesitó dieciocho. Cuenta z dos en milésimas, así que empieza en uno. La pendiente es menos dos z dos, y un cuarto de eso es menos la mitad de z dos. Ese es el empujón. Paso uno. Nada que conservar, así que v es el empujón: menos un medio. La línea dos dice resta v. Restar un negativo suma, así que z dos va de uno a uno y medio. Hasta aquí, es exactamente el paso del caminante.
+
+[13:55] El paso dos: la pelota se adelanta
+En el paso dos es donde la pelota se adelanta al caminante. Conserva nueve décimos de menos un medio: menos 0.45. El empujón es menos la mitad de uno y medio: menos 0.75. Juntos, v es menos 1.2. Réstalo, y z dos va de uno y medio a 2.7. El caminante llevaba dos y cuarto. En una cuesta el empujón crece en cada paso, y la pelota conserva casi todo de cada uno. Una advertencia justa: gamma 0.9 hace que la dirección del valle oscile de un lado a otro, como acabamos de ver. Aquí solo estamos mirando z dos.
+
+[14:28] Justo en la cresta: no hay nada que conservar
+Pero empieza justo en la cresta, con z dos en cero. La pendiente es cero, así que el empujón es cero. v empieza en cero, y nueve décimos de cero es cero. Pendiente cero, velocidad cero, nada que conservar. z dos se queda en cero para siempre. El momentum hace crecer más rápido un empujoncito chico. No puede hacer un empujoncito de la nada. Para eso todavía hace falta el ruido del episodio 10.
+
+[14:53] Los dos valles: ¿se queda o cruza?
+Ahora los dos valles. La pendiente es doce z, por z menos uno, por z más dos. Un valle profundo está en menos dos, con pérdida cero. Un valle poco profundo está en uno, con pérdida veintisiete. Entre los dos hay una cima en cero, con pérdida treinta y dos. Eta es una centésima. Desde z igual a dos, el caminante dio un solo paso grande hasta 1.04 y se asentó en el valle poco profundo. Ahora rueda la pelota desde el mismo lugar, con gamma 0.8. ¿Se queda en el valle poco profundo, o cruza la cima?
+
+[15:30] La pelota cruza la cima
+La pelota cruza la cima y termina en el valle profundo. El paso uno es el paso del caminante: v es 0.96, y z cae en 1.04. En el paso dos es donde se separan. Conserva ocho décimos de 0.96: más o menos 0.77. La pendiente aquí es de más o menos uno y medio, así que el empujón es de más o menos 0.015. Juntos, más o menos 0.78. Casi todo eso es memoria. z va a 0.26, luego a menos 0.32: sobre la cima. Se asienta en menos dos. Pérdida cero.
+
+[16:08] Probemos esa solución
+Parece una solución. Probémosla. La misma curva, la misma pelota, gamma 0.8. Esta vez empieza en z igual a menos tres, del lado del valle profundo. Desde ahí el caminante termina en el valle profundo, con pérdida cero. Entonces, ¿dónde termina la pelota? Adivina.
+
+[16:30] Sale del valle profundo y cae en el poco profundo
+La pelota sale rodando del valle profundo y termina en el poco profundo. El paso uno es el paso del caminante, y la tarea del episodio pasado: cae en menos 1.56, más allá del fondo del valle. El caminante da la vuelta. La pelota conserva ocho décimos de un paso de 1.44, y el empujón de regreso es de más o menos 0.2. Adelante: menos 0.62, menos 0.03, y luego sobre la cima hasta más 0.43. Se asienta en uno. Pérdida veintisiete. Desde el lado bueno, el momentum empeoró las cosas. ¿Que te lleven por encima de una cima te deja en el valle correcto? A veces.
+
+[17:09] Pon a prueba lo aprendido 2: ¿verdadero o falso?
+Una comprobación de las partes dos y tres. Tres afirmaciones. Para cada una, decide si es verdadera o falsa, y da una razón. Uno: el momentum siempre encuentra el valle más profundo. Dos: el momentum saca un punto de una cresta exacta. Tres: una gamma más grande siempre es más rápida. Están en pantalla. Pausa el video aquí y decide.
+
+[17:33] Pon a prueba lo aprendido 2: las tres son falsas
+Las tres afirmaciones son falsas. Uno: desde menos tres, la pelota salió rodando del valle profundo y terminó en veintisiete. Dos: en la cresta exacta la pendiente es cero y v es cero, así que z dos nunca se mueve. Tres: en el tazón alargado, gamma un medio tomó cincuenta y un pasos, y gamma 0.9 tomó unos noventa para asentarse.
+
+[17:56] Lo que el momentum no puede hacer
+Esta es la lista clara de lo que el momentum no puede hacer. No puede dejar una cresta exacta, porque no tiene nada que conservar. No puede elegir el mejor valle. A veces te lleva más allá de un lugar plano, y dónde caes es suerte. Y demasiada gamma rebota: más memoria, más te pasas del fondo. Y la gamma correcta depende de un terreno que no vemos. Acuérdate de los excursionistas en la niebla. Lo que sí hace es real. Acelera las pendientes largas y suaves, y calma un vaivén empinado.
+
+[18:26] Resumen
+Juntemos todo. La pelota guarda una velocidad, v. En cada paso: conserva gamma por la v vieja, suma eta por la pendiente y luego muévete v. Con gamma cero, es el caminante. En el tramo plano, la velocidad se acumula hasta diez veces el paso del caminante: mil nueve pasos, no diez mil. En el tazón alargado, cincuenta y uno contra ciento dieciséis. En el punto silla, once contra dieciocho. Y corta para los dos lados. Rodó hasta el valle profundo, y desde el otro lado, directo hacia afuera.
+
+[18:57] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: en el notebook, corre el tramo plano con gamma 0.5, luego 0.9 y luego 0.99, y predice primero cada velocidad máxima. Dos: en el tazón alargado, prueba gamma 0.7 y cuenta los pasos. Tres: a mano, da los primeros tres pasos de la pelota en el valle z al cuadrado con gamma 0.9, y compáralos con los de hoy. El error que debes evitar: subir gamma porque más suena a más rápido.
+
+[19:24] Siguiente: generalización
+Una pista antes de irnos, hacia un método llamado Adam. El artículo de Ruder dice que Adam "computes adaptive learning rates for each parameter" (es decir, "calcula tasas de aprendizaje adaptativas para cada parámetro"). Parámetro es la palabra formal para una perilla. En palabras sencillas: cada perilla tiene su propio tamaño de paso, y se ajusta a medida que avanza el entrenamiento. Adam también guarda una memoria corrida de las pendientes pasadas, muy parecida a la v de hoy. Eso viene más adelante en la serie. La próxima vez, episodio 13: generalización. Por qué una pérdida de entrenamiento baja, por sí sola, prueba muy poco. Así que cuéntame en los comentarios: en la apertura, ¿cuál fue tu adivinanza? ¿Cinco mil, mil o cien? El notebook y las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 13, y nos vemos ahí.

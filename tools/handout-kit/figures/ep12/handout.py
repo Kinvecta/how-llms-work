@@ -30,6 +30,11 @@ from svgkit import (
     num,
 )
 
+try:  # a translated edition spaces legend items by the longer of the English and translated label
+    from i18n import label_len
+except ImportError:  # drawn on its own, outside the build: English
+    label_len = len
+
 WHITE = "#ffffff"
 
 
@@ -247,7 +252,7 @@ def _valley_answer(uid, W, H, with_7: bool) -> str:
         s.line(x, y - 3.5, x + 24, y - 3.5, stroke=col, w=1.6, dash=dash)
         marker(s, x + 12, y - 3.5, kind, col, r=3)
         s.text(x + 29, y, name, size=9.8, weight=650, fill=col)
-        x += 29 + 5.4 * len(name) + 10
+        x += 29 + 5.4 * label_len(name) + 10
     if with_7:
         assert B7[1][1] > 0 > B7[2][1] and B4[2][1] > 0 > B4[3][1]
         halo(s, f.px1, f.Y(0.5), "γ = 3/4 crosses at step 2", size=9.8, fill=FLAME_INK, anchor="end")
@@ -289,7 +294,7 @@ def steep_answer(uid: str) -> str:
         s.line(x, 230 - 3.5, x + 24, 230 - 3.5, stroke=col, w=1.6, dash=dash)
         marker(s, x + 12, 230 - 3.5, kind, col, r=3)
         s.text(x + 29, 230, name, size=9.8, weight=650, fill=col)
-        x += 29 + 5.4 * len(name) + 10
+        x += 29 + 5.4 * label_len(name) + 10
     return s.render()
 
 

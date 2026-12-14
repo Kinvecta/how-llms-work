@@ -180,7 +180,7 @@ Para η chica, la cuenta es más o menos 2.3 / η.
 
 <details class="deeper"><summary>Para profundizar: cualquier alargamiento</summary>
 
-**Cualquier alargamiento.** Para f = κ₁z₁² + κ₂z₂² con 0 < κ₁ < κ₂, los factores son 1 − 2ηκ₁ y 1 − 2ηκ₂, y la mejor η repetida los hace iguales en tamaño y de signo contrario. Con r = κ₂/κ₁, el mejor factor es 1/3 para r = 2 y ≈ 0.961 para r = 50. La pérdida del [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) para los tres puntos tiene r ≈ 46 a lo largo de sus dos direcciones principales, de ahí el 0.958. Esto es exacto solo para cuadráticas; una pérdida real se parece a una solo cerca de un fondo (Goodfellow, Bengio y Courville, §8.2.1, sobre el mal condicionamiento). El [episodio 12](../../Episode%2012%20-%20Momentum%2C%20by%20Hand/) (en inglés) agrega el momentum, o impulso.
+**Cualquier alargamiento.** Para f = κ₁z₁² + κ₂z₂² con 0 < κ₁ < κ₂, los factores son 1 − 2ηκ₁ y 1 − 2ηκ₂, y la mejor η repetida los hace iguales en tamaño y de signo contrario. Con r = κ₂/κ₁, el mejor factor es 1/3 para r = 2 y ≈ 0.961 para r = 50. La pérdida del [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) para los tres puntos tiene r ≈ 46 a lo largo de sus dos direcciones principales, de ahí el 0.958. Esto es exacto solo para cuadráticas; una pérdida real se parece a una solo cerca de un fondo (Goodfellow, Bengio y Courville, §8.2.1, sobre el mal condicionamiento). El [episodio 12](../Episodio%2012%20-%20El%20momentum%2C%20a%20mano/) agrega el momentum, o impulso.
 
 </details>
 

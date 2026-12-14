@@ -16,7 +16,7 @@
     "(c) Do the roads agree? Which model has the higher likelihood, and which the lower loss?": "(c) ¿Coinciden los caminos? ¿Qué modelo tiene la mayor verosimilitud y cuál la menor pérdida?",
     "(a) likelihood = 0.50 × 0.25 × 0.50 = __": "(a) verosimilitud = 0.50 × 0.25 × 0.50 = __",
     "(c) loss = −(__) ÷ 3 = __ nats": "(c) pérdida = −(__) ÷ 3 = __ nats",
-    "work": "cuentas",
+    "work": "cálculos",
     "My prediction: the lower loss is": "Mi predicción: la pérdida más baja es",
     "model P": "modelo P",
     "model Q": "modelo Q",

@@ -1,0 +1,123 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 13: Generalización
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/PQ_nZeg30SM
+Los tiempos son los del video en inglés. Los ejemplos con palabras de juguete se tradujeron (mat = tapete, floor = piso, sofa = sofá, other = otro); en el video se dicen en inglés.
+
+[0:00] Diez pasos con una sola oración: haz tu apuesta
+La vez pasada te prometí algo: una pérdida de entrenamiento baja, por sí sola, prueba muy poco. El episodio 9 dio un paso grande sobre una perilla: la puntuación de tapete, después de las palabras "El gato se sentó en el". El único ejemplo de entrenamiento terminaba en tapete. Con una tasa de aprendizaje de cinco, diez pasos llevan la probabilidad de tapete de 0.3 a 0.984. La pérdida de entrenamiento baja de 1.204 a 0.016. Ahora toma veinte oraciones nuevas que empiezan igual. Antes de los diez pasos, la pérdida del modelo con ellas era 1.335. Después de los diez pasos: ¿más baja, más o menos igual o más alta? Haz tu apuesta.
+[En pantalla: tarjeta de apuesta: ¿más baja, más o menos igual o más alta?]
+
+[0:52] La pérdida con oraciones nuevas subió
+La pérdida con las oraciones nuevas subió, a 3.624. Eso es más de dos veces y media donde empezó. El modelo no aprendió más sobre cómo terminan las oraciones. Se aprendió una oración de memoria. Una pérdida de entrenamiento baja, por sí sola, prueba muy poco. Hoy vamos a averiguar qué sí cuenta.
+
+[1:12] Episodio 13: generalización
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 13: generalización. Hoy son tres partes. La primera parte mide el modelo con oraciones que nunca ha visto. La segunda parte regresa a los tres puntos del episodio 7, donde una puntuación perfecta igual pierde. La tercera parte divide los datos en tres, decide cuándo parar el entrenamiento y le cobra al modelo por las perillas grandes. Ten un lápiz cerca. Todos los números están en el notebook complementario, con el enlace en la descripción.
+
+[1:42] Las palabras hasta ahora
+Un recordatorio rápido de las palabras. Un modelo es una función con perillas, y parámetro es la palabra formal para una perilla. La pérdida dice qué tan equivocado está el modelo: la media de una penalización por ejemplo. Para una palabra, esa penalización es la sorpresa: menos el logaritmo de la probabilidad que el modelo le dio a la palabra que sí vino después. Entrenar es girar las perillas para que la pérdida sea chica. Y el episodio 8 nos dejó una advertencia: una pérdida de entrenamiento baja solo dice que el modelo se ajusta a lo que ya ha visto.
+
+[2:10] Primera parte: conjunto de entrenamiento y conjunto reservado
+La primera parte trata de medir con datos que el modelo nunca ha visto. Las oraciones que se usan para girar las perillas son el conjunto de entrenamiento, y la pérdida con ellas es la pérdida de entrenamiento. Las oraciones que se apartan están reservadas. La pérdida reservada es exactamente la misma pérdida, calculada con las oraciones reservadas. Nunca se da un paso con ellas. Solo sirven para medir. El libro de texto Deep Learning, de Goodfellow, Bengio y Courville, le pone nombre a lo que buscamos: "The ability to perform well on previously unobserved inputs is called generalization." (es decir, la capacidad de rendir bien con entradas que no se habían observado antes se llama generalización).
+
+[2:41] A dónde se fue el resto de la probabilidad
+Primero, ¿qué les hicieron los diez pasos a las otras palabras? Tapete tiene 0.984, lo que deja 0.016 para piso, sofá y otro. Solo se movió la puntuación de tapete, así que las otras tres se reparten lo que sobra en su proporción de antes. Juntas tenían 0.7; piso tenía 0.2 de eso, dos séptimos. Dos séptimos de 0.016 son más o menos 0.0046. Sofá se queda con unos 0.0034. Otro tenía la mitad, así que se queda con 0.008. Piso pasó de una posibilidad en cinco a menos de una en doscientas.
+
+[3:18] Veinte oraciones reservadas
+Ahora armemos las veinte oraciones reservadas. En nuestro lenguaje de juguete, tapete viene después tres veces de cada diez, piso dos de cada diez, sofá tres de cada veinte, y otra cosa el resto. Así que seis oraciones terminan en tapete, cuatro en piso, tres en sofá y siete en otra cosa. Las oraciones que terminan igual cuestan lo mismo, así que multiplicamos cada costo por su cuenta, sumamos y dividimos entre veinte. El modelo de antes de los diez pasos da exactamente los números del lenguaje. Es a propósito: nunca se entrenó, y ningún modelo puede ganarle aquí, así que es nuestra vara de medir. Lo voy a llamar el aprendiz. El modelo de después de los diez pasos es el memorizador.
+
+[3:55] El aprendiz, a mano
+Primero calculamos la pérdida reservada del aprendiz. La sorpresa de tapete es el 1.204 del episodio 7. Una calculadora da el resto: piso, 1.609. Sofá, 1.897. Otro, 1.05. Seis por 1.204 es 7.224. Cuatro por 1.609 es 6.436. Tres por 1.897 es 5.691. Siete por 1.05 es 7.35. Suman 26.701. Divide entre veinte: más o menos 1.335.
+
+[4:37] El memorizador, a mano
+Ahora hagamos lo mismo con el memorizador. Tapete casi no cuesta nada: 0.016. Pero piso ahora cuesta 5.39, sofá 5.68 y otro 4.83. Así que las seis oraciones de tapete cuestan en total unos 0.1. Las cuatro que terminan en piso, unos 21.6. Las tres que terminan en sofá, unos diecisiete. Las siete que terminan en otra cosa, unos 33.8. El total es 72.5. Divide entre veinte: 3.625. Sin redondear, es el 3.624 de la apertura. Seis oraciones salieron más baratas. Catorce salieron mucho más caras.
+
+[5:19] Por qué la pérdida de entrenamiento nos engañó
+Por eso la pérdida de entrenamiento nos engañó: se midió con la única oración con la que entrenó el modelo. El memorizador apostó casi todo a tapete, así que cada vez que la siguiente palabra era otra, pagaba unos cinco. Y el 1.335 del aprendiz es la entropía de esta mezcla del episodio 4. Ningún modelo puede sacar menos con estas oraciones.
+
+[5:40] Pon a prueba lo aprendido 1
+Es hora de una comprobación rápida de la primera parte. Un conjunto reservado de solo dos oraciones: una termina en tapete y otra en piso. Uno: ¿cuál es la pérdida reservada del aprendiz? Sus sorpresas son 1.204 y 1.609. Dos: ¿cuál es la del memorizador? Sus sorpresas son 0.016 y 5.388. Tres: ¿qué modelo preferirías usar con texto nuevo? Las preguntas están en pantalla. Ponle pausa aquí y resuélvelas.
+
+[6:14] Pon a prueba lo aprendido 1: la respuesta
+El aprendiz saca más o menos 1.41, y el memorizador, más o menos 2.7. Aprendiz: 1.204 más 1.609 es 2.813, y la mitad es más o menos 1.41. Memorizador: 0.016 más 5.388 es 5.404. La mitad es más o menos 2.7. Así que gana el aprendiz, incluso con este conjunto diminuto.
+
+[6:42] Segunda parte: los tres puntos del episodio 7, tres modelos
+La segunda parte trata de una curva que saca una puntuación perfecta y aun así pierde. Regresamos a los tres puntos del episodio 7: entrada uno, etiqueta dos. Entrada dos, etiqueta cuatro. Entrada tres, etiqueta cinco. Vamos a ajustar tres modelos, cada uno con una perilla más que el anterior. Una recta plana, con una perilla: su altura. La recta B del episodio 7, con dos perillas, W y beta. Y una curva que se dobla, llamada parábola, con tres perillas.
+
+[7:12] La recta plana, a mano
+La recta plana va primero, con su única perilla. Su mejor altura es la media de las etiquetas: dos más cuatro más cinco son once, así que once tercios, más o menos 3.67. Los errores, etiqueta menos predicción: menos cinco tercios, un tercio y cuatro tercios. Elévalos al cuadrado: veinticinco novenos, un noveno, dieciséis novenos. Suman cuarenta y dos novenos. Divide entre tres: catorce novenos, más o menos 1.56. Esa es la pérdida de entrenamiento de la recta plana. No puede inclinarse, así que falla los tres puntos.
+
+[7:45] La recta B y la curva
+La recta B, del episodio 7, tiene W uno y medio, beta dos tercios, pérdida de entrenamiento un dieciochoavo, más o menos 0.056. Ahora la curva. Su regla: menos un medio por la entrada al cuadrado, más tres y medio por la entrada, menos uno. Esos tres números son sus tres perillas; el notebook muestra de dónde salen. En la entrada uno: menos un medio, más tres y medio, menos uno. Eso es dos, justo en el primer punto. En la entrada dos, la entrada al cuadrado es cuatro. Menos dos, más siete, menos uno: cuatro, justo en el segundo punto.
+
+[8:21] Tu turno: el tercer punto
+El tercer punto te toca a ti resolverlo. En la entrada tres, la etiqueta es cinco. Usa la misma regla de antes. ¿Qué da la curva en la entrada tres, y toca el punto? Inténtalo.
+
+[8:36] Pérdida de entrenamiento cero
+La curva da exactamente cinco en la entrada tres, justo en el punto. Tres al cuadrado es nueve, y la mitad de nueve es cuatro y medio. Tres y medio por tres es diez y medio. Menos cuatro y medio, más diez y medio, menos uno: cinco. Todos los errores son cero, así que la pérdida de entrenamiento de la curva es cero. No es casualidad: una curva que se dobla con tres perillas siempre puede pasar por tres puntos, mientras sus entradas sean distintas. Solo por la pérdida de entrenamiento, el orden es catorce novenos, un dieciochoavo, cero. Gana la curva.
+
+[9:11] Un punto nuevo: haz tu apuesta
+Ahora llega un cuarto punto, uno con el que ninguno de los modelos entrenó. En la entrada cuatro, la etiqueta es ocho. La recta plana predice once tercios, como lo hace en todos lados. ¿Qué modelo falla por menos en el punto nuevo? ¿La recta plana, la recta B o la curva perfecta? Haz tu apuesta.
+[En pantalla: tarjeta de apuesta: ¿la recta plana, la recta B o la curva perfecta?]
+
+[9:32] Gana la recta B
+La recta B falla por menos en el punto nuevo, solo uno y un tercio. Uno y medio por cuatro es seis, más dos tercios: seis y dos tercios. Ocho menos eso es uno y un tercio. Al cuadrado, más o menos 1.78. La curva: menos un medio por dieciséis es menos ocho, y tres y medio por cuatro es catorce. Menos ocho, más catorce, menos uno: cinco. Falla por tres. Al cuadrado, nueve: unas cinco veces lo de la recta B. La recta plana falla por cuatro y un tercio. Al cuadrado, más o menos 18.8.
+
+[10:08] Subajuste y sobreajuste
+Estas dos clases de fallo tienen nombre. Goodfellow y sus coautores escriben: "Underfitting occurs when the model is not able to obtain a sufficiently low error value on the training set." (es decir, hay subajuste cuando el modelo no logra un valor de error suficientemente bajo en el conjunto de entrenamiento). Ni siquiera puede ajustarse a lo que entrena. Esa es la recta plana. Y: "Overfitting occurs when the gap between the training error and test error is too large." (es decir, hay sobreajuste cuando la brecha entre el error de entrenamiento y el error de prueba es demasiado grande). Error de prueba quiere decir el error con datos nuevos. Esa es la curva: cero en los puntos que vio, nueve en el nuevo. Al agregar perillas, la pérdida de entrenamiento solo bajó. La pérdida en el punto nuevo bajó, y luego subió. Si con esto ya te cayó el veinte, es buen momento para suscribirte o seguirme, donde sea que estés viendo esto.
+
+[10:46] ¿Tuvo suerte el 8?
+Quizá el ocho fue una etiqueta con suerte para la recta B. Prueba con siete: la recta B falla por un tercio, la curva por dos. Prueba con nueve: la recta B por dos y un tercio, la curva por cuatro. La recta B gana en los dos casos, mientras el punto nuevo siga subiendo como los primeros tres. El episodio 8 imaginaba cada etiqueta como una recta más un poco de ruido al azar. Los errores de la recta B en los tres puntos, menos un sexto, más un tercio, menos un sexto, se parecen justo a ese ruido. La curva gastó su tercera perilla en doblarse exactamente por esos errores. Se ajustó al ruido, y el ruido no se repite con datos nuevos.
+
+[11:21] El error fácil: pérdida de entrenamiento cero
+Lo que nos lleva a un error fácil: leer una pérdida de entrenamiento de cero como un modelo perfecto. El cero solo dice que el modelo se ajusta a los ejemplos que vio. Con tantas perillas como ejemplos, el cero puede salir gratis. El episodio 7 dijo que un modelo de lenguaje tiene millones de perillas; el GPT-2 más grande tiene mil quinientos millones. Tantas perillas pueden guardar mucho texto. Por eso juzgamos a un modelo con datos que nunca ha visto, y la tercera parte trata de hacerlo con cuidado.
+
+[11:49] Tercera parte: tres conjuntos
+La tercera parte trata de dividir los datos en tres, y por qué. Piensa en una estudiante: tarea para practicar, exámenes de práctica para ver si ya está lista y un examen final. El conjunto de entrenamiento es la tarea: gira las perillas. El conjunto de validación es el examen de práctica. Está reservado, y lo usamos para tomar decisiones: qué modelo, qué tasa de aprendizaje, cuándo parar. Los ajustes como esos, que el entrenamiento mismo no aprende, se llaman hiperparámetros. El conjunto de prueba es el examen final. También está reservado, y se lee una sola vez, hasta el final.
+[En pantalla: una tarjeta con el rótulo "Con el conjunto de prueba aparte, el resto se divide:", que cita a Goodfellow, Bengio y Courville, Deep Learning, §5.3: "Typically, one uses about 80 percent of the training data for training and 20 percent for validation." (es decir, por lo general se usa más o menos 80 por ciento de los datos de entrenamiento para entrenar y 20 por ciento para validar).]
+
+[12:20] Elegir lo desgasta
+Necesitamos un tercer conjunto porque elegir con un conjunto lo desgasta un poco. Imagina tres modelos igual de buenos. Con todo el texto del mundo, cada uno sacaría exactamente dos. Nuestro conjunto de validación es chico, así que la suerte mueve sus puntuaciones: 1.9, 2.1, 2.0. Estos números son inventados, para mostrar la idea. Nos quedamos con el 1.9, pero no es mejor. Lo elegimos en parte porque tuvo suerte, así que su puntuación lo favorece. El libro de texto coincide: "the validation set error will underestimate the generalization error." (es decir, el error en el conjunto de validación subestimará el error de generalización). Ese es el error con datos nuevos.
+
+[12:53] Sin espiar el conjunto de prueba
+Por eso el mismo libro traza una línea firme: "It is important that the test examples are not used in any way to make choices about the model, including its hyperparameters." (es decir, es importante que los ejemplos de prueba no se usen de ninguna manera para tomar decisiones sobre el modelo, incluidos sus hiperparámetros). Eso quiere decir que no se espía: es como ver el examen final antes de tiempo. Miras la puntuación de prueba, cambias algo, vuelves a mirar, y el conjunto de prueba se ha convertido sin avisar en un segundo conjunto de validación. La validación elige. La prueba reporta, una sola vez.
+
+[13:21] Una corrida nueva: ¿cuándo parar?
+Ahora usemos un conjunto de validación para tomar una decisión de verdad: cuándo parar. En una corrida nueva del mismo modelo, tapete empieza en 0.1, y las otras palabras conservan la proporción del lenguaje. Esta vez el modelo empieza mal, así que el entrenamiento tiene algo real que corregir. Entrenamos con la misma oración, con una tasa de aprendizaje más chica: un medio. Las veinte oraciones ahora son el conjunto de validación. Después de cada paso, anotamos la pérdida de entrenamiento y la pérdida de validación.
+
+[13:49] ¿Con qué paso te quedarías? Haz tu apuesta
+Aquí está el registro, pasos cero a ocho. La pérdida de entrenamiento baja en cada uno de los pasos, de 2.303 hasta 0.477. La pérdida de validación empieza en 1.489. Después del paso uno, es 1.409. Después del paso dos, 1.357. ¿La pérdida de validación sigue bajando hasta el paso ocho? Si pudieras quedarte con las perillas de un solo paso, ¿con cuál te quedarías? Haz tu apuesta.
+
+[14:20] Quédate con el paso 3
+Quédate con el paso tres, donde la pérdida de validación es la más baja, 1.336. Después de eso sube: 1.344 en el paso cuatro, hasta 1.546 en el paso ocho. En el paso tres, la probabilidad de tapete es 0.284, cerca de su parte de las oraciones de validación, tres de cada diez. Cada paso subió tapete, hacia la única oración de entrenamiento. Hasta el paso tres, eso también acercó al modelo al lenguaje. Después, lo alejó. Del paso cuatro en adelante, el modelo estaba memorizando. Y por nuestra propia regla, la puntuación del paso tres ahora lo favorece un poco. Una puntuación final justa necesita un conjunto de prueba.
+
+[15:00] Parada temprana
+Esa regla tiene nombre: parada temprana. Cada cierto tiempo, revisa la pérdida de validación. Cada vez que llegue a un nuevo mínimo, guarda una copia de las perillas. Al final, entrega la mejor copia, no la última. Goodfellow y sus coautores la llaman "probably the most commonly used form of regularization in deep learning." (es decir, probablemente la forma de regularización más usada en el aprendizaje profundo). La regularización, en sus palabras, es "any modification we make to a learning algorithm that is intended to reduce its generalization error but not its training error." (es decir, cualquier modificación que le hagamos a un algoritmo de aprendizaje con la intención de reducir su error de generalización pero no su error de entrenamiento). La parada temprana deja la pérdida de entrenamiento más alta a propósito, para mantener baja la pérdida con datos nuevos.
+
+[15:35] Un cargo sobre las perillas grandes
+Aquí hay otra forma más de regularizar: cobrarle al modelo por las perillas grandes. Digamos que los datos solos le dan a una perilla, z, la pérdida z menos dos, al cuadrado, con su fondo en dos. Ahora suma un cargo extra: lambda por z al cuadrado. A menudo se le llama penalización, pero nunca mira un ejemplo, solo la perilla. Lambda, otra letra griega, fija qué tan fuerte cobramos. El episodio 5 da las pendientes: dos por z, menos cuatro, para los datos, y dos por lambda por z para el cargo. Con lambda uno, las dos pendientes suman cuatro por z, menos cuatro, que es cero cuando z es uno. El cargo jaló el fondo hasta la mitad del camino hacia cero.
+
+[16:15] Por qué ayudan las perillas chicas
+En general, el fondo cae en dos dividido entre uno más lambda. Lambda un cuarto da 1.6. Lambda nueve da 0.2: el cargo ahoga a los datos, y el modelo se subajusta. Así que lambda es un hiperparámetro, que se elige con el conjunto de validación. ¿Por qué ayudan las perillas chicas? La curva de la segunda parte se dobla porque la perilla que va delante de la entrada al cuadrado es menos un medio. La recta B es la misma regla con esa perilla en cero. Ponle cargo a esa perilla, y la curva se dobla solo hasta donde los datos lo paguen. En el entrenamiento, el cargo encoge un poco las perillas antes de cada paso de siempre. Eso se llama decaimiento de pesos.
+[En pantalla: una nota al pie que cita a Goodfellow, Bengio y Courville, Deep Learning, §7.1.1, sobre el decaimiento de pesos: "to multiplicatively shrink the weight vector by a constant factor on each step" (es decir, encoger el vector de pesos multiplicándolo por un factor constante en cada paso). No se dice en voz alta: con η = 0.1 y λ = 1, cada perilla conserva 0.8 de sí misma antes del paso de siempre.]
+
+[16:52] Pon a prueba lo aprendido 2: ¿verdadero o falso?
+Comprobación de las partes dos y tres. Tres afirmaciones. Para cada una, decide si es verdadera o falsa, y da una razón. Uno: un modelo con pérdida de entrenamiento de cero es el mejor modelo. Dos: una vez que elegiste un modelo con el conjunto de validación, su pérdida de validación es una puntuación final justa. Tres: una lambda demasiado grande puede hacer que un modelo se subajuste. Están en pantalla. Ponle pausa aquí y decide.
+
+[17:19] Pon a prueba lo aprendido 2: las respuestas
+Las afirmaciones uno y dos son falsas, y la afirmación tres es verdadera. Uno: la curva tuvo una pérdida de entrenamiento de cero, y en el punto nuevo sacó nueve, contra 1.78 de la recta B. Dos: elegir con el conjunto de validación hace que su puntuación favorezca al ganador. La puntuación final justa viene del conjunto de prueba, leído una sola vez. Tres: lambda nueve jaló el fondo de dos hasta 0.2. Demasiado cargo subajusta.
+
+[17:50] Mito
+Ahora toca revisar un mito. El mito: si la pérdida de entrenamiento y la pérdida reservada están cerca, el modelo no memorizó nada. Algo de razón tiene: una brecha pequeña quiere decir que el texto nuevo le va más o menos igual que el viejo, en promedio. Pero Nicholas Carlini y colegas escriben: "GPT-2 does not overfit: the training loss is only roughly 10% smaller than the test loss across all model sizes." (es decir, GPT-2 no se sobreajusta: la pérdida de entrenamiento es solo más o menos 10% menor que la pérdida de prueba en todos los tamaños de modelo). Hicieron que escribiera mucho texto, escogieron las mil ochocientas piezas con más probabilidad de estar memorizadas y las revisaron. Seiscientas cuatro eran texto de entrenamiento, palabra por palabra. Un promedio puede esconder unos cuantos textos aprendidos de memoria.
+
+[18:28] Lo que hoy no demuestra
+Esto es lo que hoy no demuestra. Nuestros ejemplos fueron de juguete: una perilla, una oración de entrenamiento, tres puntos. Incluso el primer modelo de la primera parte empezó en el mejor punto posible, así que entrenar con una sola oración solo podía perjudicarlo. Un punto nuevo es una prueba diminuta. Y la forma de bajar y luego subir no es toda la historia. Belkin y colegas reportaron en dos mil diecinueve que, para algunos modelos, el error reservado puede volver a bajar cuando se siguen agregando perillas más allá del punto en que se ajusta exactamente a los datos de entrenamiento. Si eso vale para los modelos de lenguaje, no está resuelto. El notebook también resuelve dos ideas que nos saltamos: el sesgo y la varianza, y el dropout.
+
+[19:07] Resumen
+Juntemos las tres partes de hoy. Por sí sola, la pérdida de entrenamiento prueba muy poco: se mide con datos que el modelo ya ha visto. La pérdida de entrenamiento del memorizador bajó a 0.016 mientras su pérdida reservada subió a 3.624. La curva tocó los tres puntos y falló el nuevo por tres. El entrenamiento gira las perillas, la validación toma las decisiones y la prueba se lee una sola vez. La parada temprana se queda con las perillas de menor pérdida de validación. Un cargo sobre las perillas grandes las jala hacia cero.
+
+[19:38] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: a mano, ponle al punto nuevo la etiqueta seis en lugar de ocho, y encuentra qué modelo falla menos. Dos: en el notebook, copia el ciclo del memorizador, corre tres pasos en lugar de diez y calcula las dos pérdidas. Tres: a mano, encuentra el fondo de z menos dos, al cuadrado, más lambda por z al cuadrado, con lambda un tercio. El error que debes evitar: tomar cualquier decisión con el conjunto de prueba.
+
+[20:05] Siguiente: convertir texto en ejemplos de entrenamiento
+La próxima vez, en el episodio 14, convertimos texto en ejemplos de entrenamiento. Nuestra oración de siempre, "El gato se sentó en el tapete porque estaba cansado", se convertirá en muchas preguntas de la siguiente palabra. Con más ejemplos, y más variados, memorizar se vuelve mucho más difícil. Así que cuéntame en los comentarios: en la apertura, ¿cuál fue tu apuesta? ¿Más baja, más o menos igual o más alta? El notebook y las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 14, y nos vemos ahí.

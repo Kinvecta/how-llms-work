@@ -1,0 +1,134 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 11: Dónde se atora el descenso de gradiente
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/eEh0VeqEbX4
+Los tiempos son los del video en inglés.
+
+[0:00] ¿Ya terminó este entrenamiento?
+Esta es una curva de pérdida de un problema de juguete que vamos a armar en un minuto. La pérdida es el número que dice qué tan mal está un modelo, así que mientras más baja, mejor. Empieza en más o menos uno. Baja rápido. Para el paso cuatro ya está a menos de una centésima de cero. Y luego se queda ahí, plana, paso tras paso, hasta el paso once. Nada se mueve. Así que aquí va mi pregunta. ¿Ya terminó el entrenamiento? ¿Estamos en el fondo? Adivina.
+
+[0:38] Estaba en equilibrio sobre una cresta
+No. Mira el resto de la curva. Unos pasos después empieza a doblarse. Y para el paso dieciocho, ya cayó atravesando el piso. Nunca estuvo en el fondo. Estaba en equilibrio casi exacto sobre una cresta, con una caída a cada lado, y durante ocho pasos completos la curva de pérdida no pudo notar la diferencia. Si adivinaste que ya había terminado, estás en buena compañía. La curva no te dio ninguna razón para pensar otra cosa.
+
+[1:03] Un segundo acertijo: dos excursionistas
+Y aquí va un segundo acertijo. Dos excursionistas salen de lugares cercanos, uno de cada lado de una pequeña cima. La misma regla. El mismo tamaño de paso. Cada uno camina cuesta abajo hasta que el suelo queda plano. Uno termina con una pérdida de cero. El otro termina con una pérdida de veintisiete, y se queda ahí para siempre. Ninguno cometió un error. Entonces, ¿qué pasó? Hoy vamos a resolver los dos acertijos a mano.
+
+[1:26] Episodio 11: dónde se atora el descenso de gradiente
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 11: dónde se atora el descenso de gradiente. Hoy son tres partes. Primera parte: el punto silla y el tramo plano, dos lugares que parecen terminados y no lo están. Segunda parte: dos valles, y por qué tu punto de partida decide dónde acabas. Tercera parte: qué hace el ruido al respecto, y un mito. Una nota honesta. La vez pasada prometí el momentum también para hoy. Cuando lo resolví a mano, necesitaba espacio, así que el momentum tiene el siguiente episodio para él solo. Ten un lápiz a la mano. Cada número está en el notebook complementario, enlazado en la descripción.
+
+[2:04] Tres palabras: pérdida, pendiente, eta
+Tres palabras en las que nos vamos a apoyar hoy. Pérdida: qué tan mal está el modelo. Imagínala como tu altura en un terreno. Pendiente, del episodio 5: mueves una perilla un poquito, y ¿qué tan rápido cambia la pérdida? Una pendiente positiva quiere decir cuesta arriba en esa dirección. Y eta, la tasa de aprendizaje, también llamada tamaño de paso: qué tan grande es el paso que damos. El episodio 6 las juntó. La posición nueva es la posición vieja, menos eta por la pendiente. Da un paso cuesta abajo, y repite. Esa regla, repetida, es el descenso de gradiente. Y el episodio 9 encontró algo útil. En un valle sencillo, cada paso multiplica tu distancia al fondo por el mismo número. Lo llamamos el factor. Fíjate en él hoy.
+
+[2:46] Primera parte: el punto silla
+Primera parte: el punto silla. Aquí hay un terreno con dos perillas, z uno y z dos. La pérdida es z uno al cuadrado, menos z dos al cuadrado. Z uno al cuadrado es un valle, como el del episodio 9. Menos z dos al cuadrado es ese mismo valle puesto de cabeza. Una colina. Así que este suelo se curva hacia arriba en una dirección y hacia abajo en la otra. Tiene la forma de una papa frita, o de una silla de montar, y de ahí viene el nombre: un punto silla. Justo en el centro, donde se sienta el jinete, el suelo es plano en todas las direcciones. Y la línea donde z dos es cero corre a lo largo de lo alto de la colina. Esa es la cresta.
+
+[3:24] Las pendientes, una por perilla
+Ahora las pendientes, una para cada perilla. Del episodio 5, la pendiente de z al cuadrado es dos z. Así que para z uno, la pendiente es dos por z uno. Para z dos, el signo menos viene de acompañante: menos dos por z dos. Eta, la tasa de aprendizaje, es 0.25. Un cuarto. Así que en cada paso, z uno se vuelve z uno, menos un cuarto de dos z uno. Eso le quita la mitad. A z uno se le saca la mitad. Para z dos, restamos un cuarto de menos dos z dos. Restar un negativo suma, así que le sumamos la mitad. Z dos se multiplica por uno y medio.
+
+[4:05] Una se encoge, otra crece
+Una perilla se encoge. Una perilla crece. Dos factores: un medio, y uno y medio. Pero fíjate en la diferencia con el episodio 9. Allá, un factor mayor que uno quería decir que el paso era demasiado grande, y una eta más chica lo arreglaba. Aquí no. Este factor es uno, más dos eta. Para cualquier eta por encima de cero, eso es mayor que uno. En una colina, ningún tamaño de paso es lo bastante chico. Una eta más chica solo hace más lento el escape.
+
+[4:32] Un paso, a mano
+Demos un paso a mano. Empezamos con z uno en uno, y z dos en una milésima. Casi exactamente sobre la cresta, pero no del todo. La pérdida ahí es más o menos uno. Primero z uno. Su pendiente es dos por uno: dos. Un cuarto de dos es un medio. Uno, menos un medio, es un medio. Ahora z dos. Su pendiente es menos dos, por una milésima: menos dos milésimas. Un cuarto de eso es menos media milésima. Réstalo, y una milésima se vuelve una milésima y media. La pérdida nueva: un medio al cuadrado es 0.25, y z dos es demasiado chica para importar. De uno, baja a un cuarto.
+
+[5:16] Tu turno: el paso dos
+El paso dos es tuyo. Z uno está en un medio. Z dos está en una milésima y media. Recuerda el patrón: z uno se reduce a la mitad, y z dos se multiplica por uno y medio. ¿Dónde caemos? Inténtalo.
+
+[5:34] Paso dos: dónde caemos
+La mitad de un medio es un cuarto. Y una milésima y media, por uno y medio, es dos milésimas y un cuarto. La pérdida: un cuarto al cuadrado es un dieciseisavo, más o menos 0.06. Sigue bajando muy bien. Pero mira z dos. Pasó de una milésima, a una y media, a dos y cuarto. Es diminuta. Y también crece, en cada paso.
+
+[5:57] Adivina: ¿cuántos pasos?
+Así que aquí va una predicción para ti. Z dos empieza en una milésima, y cada paso la multiplica por uno y medio. ¿Va a importar alguna vez? Y si va a importar, ¿más o menos cuántos pasos hasta que z dos pase de uno? ¿Unos diez? ¿Unos veinte? ¿Unos doscientos? Adivina.
+
+[6:19] Por qué son 18 pasos
+Dieciocho. Así que, unos veinte. Aquí está el porqué. Uno y medio, multiplicado seis veces, es más o menos once. Digamos diez. Así que cada seis pasos, z dos gana un cero. Una milésima necesita tres ceros para llegar a uno. Tres veces seis: dieciocho. Y en el paso dieciocho, z dos es más o menos 1.48.
+
+[6:41] La columna de la pérdida, y una advertencia
+Ahora mira la columna de la pérdida. Del paso cuatro al paso once, se queda a menos de una centésima de cero. Esa es la parte plana de la curva de la apertura. Luego z dos toma el control, y para el paso dieciocho el número es más o menos menos 2.2. Una advertencia. Ese número bajó de cero. Una pérdida de verdad no puede hacer eso. Los errores al cuadrado y la sorpresa nunca son negativos. Este juguete es un terreno inventado sin piso, así que léelo como una altura, y detén aquí la tabla. En una pérdida de verdad, hay un valle más abajo.
+
+[7:13] Empezar justo sobre la cresta
+Ahora cambia una sola cosa. Empieza justo sobre la cresta. Z uno sigue en uno, pero z dos es exactamente cero. Sin milésima. ¿Qué pasa esta vez? ¿Escapa más tarde, o nunca?
+
+[7:29] Nunca: pendiente cero no es un valle
+Nunca. Uno y medio por cero es cero. Paso tras paso, z dos se queda en cero, mientras z uno sigue reduciéndose a la mitad hacia el centro del punto silla. En el centro, las dos pendientes son cero, así que mientras más se acerca, más chico es el paso. La pendiente es cero, pero esto no es un valle. Y un empujoncito más chico solo retrasa las cosas. Empieza en una millonésima. Eso necesita seis ceros, más o menos seis veces seis, y la cuenta exacta es treinta y cinco pasos. Así que cualquier empujoncito te saca de esta cresta. Solo un equilibrio perfecto se queda.
+
+[8:03] El error fácil: plano no es terminado
+¿Te acuerdas de los excursionistas en la niebla del episodio 9? Solo sienten el suelo bajo sus botas. En el centro de un punto silla, el suelo se siente plano. En el fondo de un valle, también se siente plano. A través de la niebla, no hay forma de distinguirlos. Así que aquí hay un error fácil: ver que una curva de pérdida se pone plana y decidir que el entrenamiento terminó. Una curva plana te dice que los pasos dejaron de ayudar. No te dice por qué. Mira otra vez nuestra tabla. Mientras la pérdida estaba plana, z dos nunca dejó de crecer. Así que antes de decir que terminó, revisa si las perillas todavía se mueven.
+
+[8:34] El tramo plano: tu turno
+Hay una segunda forma de parecer terminado, y es todavía más sencilla. Un tramo largo de suelo casi plano. Digamos que la pendiente es una milésima, en todas partes. Eta es 0.1. ¿Qué tan lejos llega un paso? ¿Y cuántos pasos hacen falta para recorrer una distancia de uno? Calcúlalo.
+
+[8:54] 10,000 pasos
+Un paso es eta por la pendiente. 0.1, por una milésima, es una diezmilésima. Así que una distancia de uno toma diez mil pasos. Y fíjate en la diferencia con el punto silla. Allá, z dos crecía por un factor en cada paso, así que dieciocho pasos fueron suficientes. Aquí nada crece. Cada paso es igual de diminuto. Acuérdate del mito del episodio 9: una tasa de aprendizaje más chica siempre es más segura. Aquí está otra vez, con un número. Reduce eta a la mitad, y diez mil pasos se vuelven veinte mil.
+
+[9:28] Pon a prueba lo aprendido 1
+Una comprobación rápida de la primera parte. El mismo punto silla: z uno al cuadrado, menos z dos al cuadrado. Pero ahora eta es 0.5, y empezamos con z uno en uno, y z dos en una centésima. Uno: ¿por cuánto multiplica cada paso a z uno, y a z dos? Dos: ¿dónde está z uno después de un paso? Tres: ¿cuánto vale z dos después de tres pasos? Las preguntas están en pantalla. Pausa aquí e inténtalo.
+
+[9:58] Pon a prueba lo aprendido 1: la respuesta
+Aquí está la respuesta. Para z uno, quitamos eta por dos z uno. 0.5 por dos es uno, así que le quitamos todo. El factor es cero. Para z dos, le sumamos todo, así que el factor es dos. Entonces z uno cae en cero en un solo paso. Y z dos se duplica: una centésima, dos centésimas, cuatro centésimas, ocho centésimas. 0.08, después de tres pasos. Con eta en un cuarto, esos tres pasos llegarían solo a más o menos 0.03. Así que aquí, el paso más grande salió del punto silla más rápido. Pero no te pases: con eta igual a uno, el valle del episodio 9 rebota para siempre. Si eso te sorprendió, es un buen momento para suscribirte o seguirme donde sea que estés viendo esto.
+
+[10:42] Segunda parte: dos valles
+Segunda parte: dos valles. Esta vez, una sola perilla, z. La pérdida está en pantalla: tres z a la cuarta, más cuatro z al cubo, menos doce z al cuadrado, más treinta y dos. Se ve peor de lo que es. Necesitamos su pendiente. El episodio 5 demostró que la pendiente de z al cuadrado es dos z. La misma demostración da un patrón: baja la potencia al frente, y réstale uno a la potencia. Así que z al cubo tiene pendiente tres z al cuadrado. Esa fue tu tarea en el episodio 5. Y z a la cuarta tiene pendiente cuatro z al cubo.
+
+[11:16] La pendiente, pieza por pieza
+Ahora pieza por pieza. Un número de enfrente viene de acompañante. Tres, por cuatro z al cubo: doce z al cubo. Cuatro, por tres z al cuadrado: doce z al cuadrado. Menos doce, por dos z: menos veinticuatro z. Y el treinta y dos nunca cambia, así que su pendiente es cero. Cada pieza tiene un doce y una z, así que saca doce z al frente. Lo que queda es z al cuadrado, más z, menos dos. Y eso es z menos uno, por z más dos. Multiplícalo en papel y compruébalo. Así que la pendiente es doce z, por z menos uno, por z más dos. Tres piezas, multiplicadas.
+
+[11:58] ¿Dónde es cero la pendiente?
+Primera pregunta. El descenso de gradiente deja de moverse donde la pendiente es cero. Y nuestra pendiente es doce z, por z menos uno, por z más dos. Entonces, ¿dónde es cero la pendiente? ¿Y todos esos lugares son valles? Tómate un momento.
+
+[12:18] Tres lugares planos
+Cuando varias cosas se multiplican, la respuesta es cero en cuanto cualquiera de las piezas es cero, y solo entonces. Doce z es cero cuando z es cero. Z menos uno es cero cuando z es uno. Z más dos es cero cuando z es menos dos. Así que hay tres lugares planos: menos dos, cero y uno. ¿Todos son valles? La pendiente en esos puntos exactos no nos lo puede decir. Es cero en los tres. Así que busquemos sus alturas.
+
+[12:47] Sus alturas, a mano
+Pon z igual a uno en la pérdida. Uno a cualquier potencia es uno, así que nos queda tres, más cuatro, menos doce, más treinta y dos. Tres más cuatro es siete. Menos doce es menos cinco. Más treinta y dos: veintisiete. En z igual a cero, todos los términos con z desaparecen, y nos queda treinta y dos. Ahora z igual a menos dos. Menos dos, a la cuarta, es dieciséis, y tres dieciseises son cuarenta y ocho. Menos dos, al cubo, es menos ocho, y cuatro de esos son menos treinta y dos. Menos dos, al cuadrado, es cuatro, y doce cuatros son cuarenta y ocho, que restamos. Cuarenta y ocho, menos treinta y dos, es dieciséis. Menos cuarenta y ocho es menos treinta y dos. Más treinta y dos. Cero.
+
+[13:32] Valle profundo, cima, valle poco profundo
+Entonces, de izquierda a derecha. Un valle profundo en menos dos, con pérdida cero. Una cima en cero, con pérdida treinta y dos. Y un valle poco profundo en uno, con pérdida veintisiete. Dos valles. Uno es tan bueno como se puede. El otro se queda atorado en veintisiete.
+
+[13:50] Predice: ¿qué valle?
+Ahora caminemos. Eta es 0.01, una centésima. Empezamos en z igual a 0.5, justo a la derecha de la cima. Predice antes de calcular. ¿En qué valle terminamos? ¿Y es el mejor?
+
+[14:08] La caminata desde 0.5
+El poco profundo, el de la derecha. Y no, no es el mejor. Aquí está el primer paso. Doce por 0.5 es seis. La siguiente pieza es 0.5 menos uno: menos 0.5. Seis por eso es menos tres. La última pieza es 0.5 más dos: 2.5. Menos tres, por 2.5, es menos 7.5. Una pendiente negativa quiere decir que cuesta abajo es hacia la derecha. El paso es una centésima de la pendiente, así que nos movemos a la derecha 0.075, hasta 0.575. Ese es el único paso que haremos a mano. La animación corre el resto. Se asienta en z igual a uno. Pérdida veintisiete.
+
+[14:51] Tu turno: el otro lado
+Ahora haz tú el otro lado. Empieza en z igual a menos 0.5. La misma pendiente: doce z, por z menos uno, por z más dos. La misma eta, una centésima. ¿Cuál es la pendiente? ¿Hacia dónde es cuesta abajo? ¿Y dónde cae un paso? Inténtalo.
+
+[15:11] La caminata desde -0.5
+Doce por menos 0.5 es menos seis. Z menos uno es menos 1.5, y menos seis por eso es más nueve. Z más dos es 1.5. Nueve por 1.5 es 13.5. Una pendiente positiva, así que cuesta abajo es hacia la izquierda. Una centésima de eso es 0.135. Caemos en menos 0.635. Y la animación lo lleva todo el camino hasta menos dos. Pérdida cero. El valle profundo. Fíjate en que cuesta abajo apuntaba lejos de cero de los dos lados. Eso es lo que hace de cero una cima.
+
+[15:47] Mínimo global y mínimo local
+Ahí están nuestros dos excursionistas. Sus puntos de partida estaban a una distancia de uno. Uno terminó con pérdida veintisiete. El otro terminó con pérdida cero. Nada en la regla sabe que el otro valle existe. Cada paso solo pregunta hacia dónde es cuesta abajo, justo aquí. Estos lugares tienen nombres. El punto más bajo de todos es el mínimo global. Un valle que solo es el más bajo de su propio vecindario es un mínimo local. Como lo dice 3Blue1Brown, "no guarantee that the local minimum you land in will be the smallest possible" (es decir, no hay garantía de que el mínimo local en el que caes sea el más pequeño posible).
+
+[16:19] Pon a prueba lo aprendido 2
+Una comprobación de la segunda parte. La misma curva, la misma eta, una centésima. Esta vez empieza en z igual a dos, en lo alto de la pared de la derecha. Uno: ¿cuál es la pendiente, y dónde cae un paso? Dos: ¿hacia qué valle va eso, y cuál es la pérdida ahí? Tres: ¿qué tendría que cambiar para llegar a pérdida cero? Pausa aquí e inténtalo.
+
+[16:46] Pon a prueba lo aprendido 2: la respuesta
+Aquí está la respuesta. Doce por dos es veinticuatro. Z menos uno es uno. Z más dos es cuatro. Veinticuatro por cuatro es noventa y seis. Una centésima de noventa y seis es 0.96, así que caemos en 1.04. Eso queda justo al lado del valle poco profundo, y ahí es donde se asienta. Pérdida veintisiete. ¿Qué tendría que cambiar? Un punto de partida distinto. Un paso más grande también podría saltar la cima, pero eso es suerte, no un plan. O algo que nos lleve por encima de la cima en lugar de detenernos en el primer lugar plano. Si nos lleva al valle correcto es otra pregunta. Guarda ese pensamiento.
+
+[17:25] Tercera parte: lo que hace el ruido
+Tercera parte: lo que hace el ruido. Regresa a la cresta, donde un equilibrio perfecto se quedaba atorado para siempre, y cualquier empujoncito nos sacaba. ¿De dónde vendría un empujoncito? Del episodio 10. Un minilote (en inglés, mini-batch) es un puñado pequeño y al azar de los datos, y su pendiente casi siempre se desvía un poco, en una dirección al azar. Incluso en el fondo mismo, las cosas temblaban. En nuestra cresta de juguete, ese temblor es el empujoncito. Un equilibrio perfecto no dura. Es un empujoncito, no una cura. Salir de un punto silla de verdad todavía puede ser lento.
+
+[17:58] El ruido: los dos lados
+La revisión de Ruder da los dos lados de ese ruido. El lado bueno: el ruido, escribe, "enables it to jump to new and potentially better local minima" (es decir, le permite saltar a mínimos locales nuevos y quizá mejores). Un temblor cerca de una cima te puede hacer caer en el otro valle. El mejor, si tienes suerte. El costo: el mismo ruido "complicates convergence to the exact minimum" (es decir, complica la convergencia al mínimo exacto). Ese es el temblor en el fondo del episodio 10. El mismo ruido, dos efectos. Te puede sacudir de una cresta, y con un tamaño de paso fijo, te impide asentarte perfectamente. No hace nada por el tramo plano, y no promete el valle profundo.
+
+[18:32] ¿Verdadero o falso?
+Una última pregunta, de verdadero o falso. "El descenso de gradiente siempre llega a la mejor respuesta." ¿Verdadero o falso? Adivina.
+
+[18:46] El mito: el argumento a favor
+Falso. Pero hay un argumento real a favor. En un solo tazón, con un paso lo bastante chico, sí lo hace. Ruder escribe que el descenso con el lote completo, es decir, todos los datos en cada paso, está "guaranteed to converge to the global minimum for convex error surfaces" (es decir, garantizado a converger al mínimo global en superficies de error convexas). Converger quiere decir asentarse. Convexa es la palabra matemática para un solo tazón, sin otras hondonadas. Cada valle y cada tazón que vimos antes de hoy era así. Así que hasta hoy, el mito parecía cierto.
+
+[19:16] El mito: el argumento en contra
+El argumento en contra es este episodio. Una cresta y un valle poco profundo, donde se queda corto. Un tramo plano, donde avanza a paso de tortuga. Entonces, ¿qué tan grave es para los modelos reales? La revisión de Ruder reporta que Dauphin y colegas sostienen que la dificultad viene "not from local minima but from saddle points" (es decir, no de los mínimos locales sino de los puntos silla). Y Goodfellow y colegas, en su libro de dos mil dieciséis, parten de la preocupación: los mínimos locales "can be problematic if they have high cost in comparison to the global minimum" (es decir, pueden ser un problema si tienen un costo alto en comparación con el mínimo global). Como nuestro veintisiete contra cero. Costo es su palabra para pérdida. Luego ofrecen algo de consuelo. Los expertos, escribieron, "now suspect" (es decir, ahora sospechan) que en redes lo bastante grandes "most local minima have a low cost function value" (es decir, la mayoría de los mínimos locales tienen un valor bajo de la función de costo). Fíjate en la palabra sospechar. Eso no es una demostración.
+
+[20:01] Sin memoria contra una pelota que rueda
+Una última imagen. Cada paso de hoy no tuvo memoria. El caminante se detiene, siente la pendiente, da el paso y se olvida. Por eso un lugar plano lo frena en seco. Ahora imagina una pelota rodando por el mismo terreno. Una pelota no se olvida. Lleva su velocidad de un momento al siguiente. ¿Qué hace eso en un tramo plano? ¿En un punto silla? ¿En una pequeña cima? Esa idea se llama momentum. Tiene el siguiente episodio para ella sola, y lo vamos a resolver a mano.
+
+[20:31] Resumen
+Juntemos todo. El descenso de gradiente se detiene donde la pendiente es cero, y ese no siempre es el fondo. En un punto silla, una dirección se encoge mientras otra crece, así que la pérdida parece terminada y luego cae. En un tramo plano, cada paso es diminuto, así que el progreso avanza a paso de tortuga. Con dos valles, el inicio decide el final: veintisiete o cero. Y el ruido ayuda y daña. Te puede sacar de una cresta, y te impide asentarte exactamente.
+
+[21:00] Inténtalo esta semana
+Esto es lo que puedes probar esta semana. Uno: en el notebook, corre el punto silla, luego haz más chico el empujoncito inicial y mira cómo el escape llega más tarde. Dos: empieza la curva de dos valles desde algunos lugares entre menos tres y dos, y adivina el final antes de correrla. Tres: a mano, da un paso desde z igual a menos tres, con eta una centésima, y fíjate dónde cae. La respuesta está en el notebook. El error que debes evitar: leer una curva de pérdida plana como terminada.
+
+[21:29] Siguiente: el momentum, a mano
+La próxima vez, episodio 12: el momentum, a mano. La pelota rodando se encuentra con el tramo plano de hoy, el punto silla de hoy y los dos valles de hoy. Así que cuéntame en los comentarios: en la apertura, ¿pensaste que esa curva plana ya había terminado? Con toda honestidad. El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 12, y nos vemos ahí.

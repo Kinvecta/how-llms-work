@@ -18,6 +18,7 @@ See tools/i18n/README.md for how to add an episode.
 """
 from __future__ import annotations
 
+import contextvars
 import copy
 import dataclasses
 import functools
@@ -53,6 +54,20 @@ def has_episode(key: str, lang: str) -> bool:
 def section(lang: str, en_id: str) -> str:
     """The heading id a translated page uses for one of the English sections the figure placement looks for."""
     return shared(lang).get("site_sections", {}).get(en_id, en_id) if lang != "en" else en_id
+
+
+# The Translator whose figure is being drawn right now (None for English). Figure code that spaces things by the length
+# of a label can ask label_len() so a longer translation gets room; with no Translator the answer is len(), so the
+# English drawing is the same as before.
+_DRAWING: contextvars.ContextVar = contextvars.ContextVar("i18n_drawing", default=None)
+
+
+def label_len(name: str) -> int:
+    """len(name) in English; in a translated figure, the longer of the English label and its translation."""
+    tr = _DRAWING.get()
+    if tr is None:
+        return len(name)
+    return max(len(name), len(tr.table.get(name, name)))
 
 
 class Translator:
@@ -96,7 +111,14 @@ class Translator:
 
     def fn(self, fn):
         """A figure function (uid -> svg, or (uid, stack) -> svg) whose drawing comes out translated."""
-        return lambda *a, **k: self.svg(fn(*a, **k))
+        def drawn(*a, **k):
+            token = _DRAWING.set(self)
+            try:
+                svg = fn(*a, **k)
+            finally:
+                _DRAWING.reset(token)
+            return self.svg(svg)
+        return drawn
 
     # ---- a handout kit (tools/handout-kit/figures/epNN/handout.py)
     def value(self, v):
