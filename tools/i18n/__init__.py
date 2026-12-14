@@ -5,7 +5,9 @@
                                   and the words a figure may keep as they are ("ln", "MSE", "nats")
     tools/i18n/epNN_<lang>.json   one episode: every English string that episode's figures print (the handout kit's
                                   figures, captions, procedure and work areas, and the site-only figures), with its
-                                  translation
+                                  translation; optionally a "figures" block of per-figure overrides
+                                  ({"<figure name>": {"<English>": "<translation>"}}), looked up first while that
+                                  figure is drawn, for a string that needs another translation in one figure
 
 The figure code is not touched: a figure is drawn in English and its text is swapped afterwards, string by string
 (Translator.svg), so the geometry and every number stay exactly the English ones. A string that needs a translation
@@ -18,6 +20,7 @@ See tools/i18n/README.md for how to add an episode.
 """
 from __future__ import annotations
 
+import contextlib
 import contextvars
 import copy
 import dataclasses
@@ -41,10 +44,19 @@ def shared(lang: str) -> dict:
 
 
 @functools.cache
+def _episode_file(key: str, lang: str) -> dict:
+    p = HERE / f"{key}_{lang}.json"
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
+
 def episode(key: str, lang: str) -> dict:
     """The "strings" table of tools/i18n/<key>_<lang>.json ({} when the episode has no file)."""
-    p = HERE / f"{key}_{lang}.json"
-    return json.loads(p.read_text(encoding="utf-8")).get("strings", {}) if p.exists() else {}
+    return _episode_file(key, lang).get("strings", {})
+
+
+def figure_overrides(key: str, lang: str) -> dict:
+    """The optional "figures" block of tools/i18n/<key>_<lang>.json: {figure name: {English: translation}}."""
+    return _episode_file(key, lang).get("figures", {})
 
 
 def has_episode(key: str, lang: str) -> bool:
@@ -60,6 +72,9 @@ def section(lang: str, en_id: str) -> str:
 # of a label can ask label_len() so a longer translation gets room; with no Translator the answer is len(), so the
 # English drawing is the same as before.
 _DRAWING: contextvars.ContextVar = contextvars.ContextVar("i18n_drawing", default=None)
+# The name of the figure being drawn and translated right now (the kit's FIGURES key, or the site figure's "epNN-..."
+# name), so a string can have its own translation in one figure ("figures" block of epNN_<lang>.json).
+_SCOPE: contextvars.ContextVar = contextvars.ContextVar("i18n_scope", default=None)
 
 
 def label_len(name: str) -> int:
@@ -67,7 +82,7 @@ def label_len(name: str) -> int:
     tr = _DRAWING.get()
     if tr is None:
         return len(name)
-    return max(len(name), len(tr.table.get(name, name)))
+    return max(len(name), len(tr.lookup(name, name)))
 
 
 class Translator:
@@ -77,15 +92,30 @@ class Translator:
     def __init__(self, key: str, lang: str):
         self.key, self.lang = key, lang
         self.table = {**shared(lang).get("strings", {}), **episode(key, lang)}
+        self.figures = figure_overrides(key, lang)
         self.keep = set(shared(lang).get("keep", []))
         self.missing: list[str] = []
 
     def needs(self, s: str) -> bool:
         return any(w not in self.keep for w in WORD.findall(TAG.sub("", s)))
 
+    def lookup(self, s: str, default=None):
+        """The translation of s: the current figure's own entry first, then the flat table; default when neither."""
+        own = self.figures.get(_SCOPE.get()) or {}
+        return own[s] if s in own else self.table.get(s, default)
+
+    @contextlib.contextmanager
+    def scope(self, name: str | None):
+        """While inside, lookups use figure `name`'s overrides first (None: the flat table only)."""
+        token = _SCOPE.set(name)
+        try:
+            yield
+        finally:
+            _SCOPE.reset(token)
+
     def __call__(self, s: str) -> str:
-        if s in self.table:
-            return self.table[s]
+        if (t := self.lookup(s)) is not None:
+            return t
         if self.needs(s) and s not in self.missing:
             self.missing.append(s)
         return s
@@ -96,9 +126,13 @@ class Translator:
                 for s in self.missing]
 
     # ---- a drawn figure
-    def svg(self, svg: str) -> str:
+    def svg(self, svg: str, name: str | None = None) -> str:
         """The figure with its aria-label, <title> and every piece of <text> translated. Tags, attributes and numbers
-        are kept, so the drawing is the English one with other words on it."""
+        are kept, so the drawing is the English one with other words on it. name: the figure's name, for its
+        overrides (when None, the scope already set, if any)."""
+        if name is not None:
+            with self.scope(name):
+                return self.svg(svg)
         def text_run(m: re.Match) -> str:
             parts = re.split(r"(<[^>]+>)", m.group(2))
             out = [p if (i % 2 or not p.strip()) else html.escape(self(html.unescape(p)), quote=True)
@@ -109,15 +143,17 @@ class Translator:
                      svg, flags=re.DOTALL)
         return re.sub(r"(<text\b[^>]*>)(.*?)(</text>)", text_run, svg, flags=re.DOTALL)
 
-    def fn(self, fn):
-        """A figure function (uid -> svg, or (uid, stack) -> svg) whose drawing comes out translated."""
+    def fn(self, fn, name: str | None = None):
+        """A figure function (uid -> svg, or (uid, stack) -> svg) whose drawing comes out translated. name: the
+        figure's name, so its overrides apply while it is drawn and translated."""
         def drawn(*a, **k):
             token = _DRAWING.set(self)
             try:
-                svg = fn(*a, **k)
+                with self.scope(name):
+                    svg = fn(*a, **k)
+                    return self.svg(svg)
             finally:
                 _DRAWING.reset(token)
-            return self.svg(svg)
         return drawn
 
     # ---- a handout kit (tools/handout-kit/figures/epNN/handout.py)
@@ -149,7 +185,7 @@ class Translator:
             return None
         ns = SimpleNamespace(**{k: getattr(kit, k) for k in dir(kit) if not k.startswith("__")})
         ns.__file__ = kit.__file__
-        ns.FIGURES = {name: self.fn(fn) for name, fn in (getattr(kit, "FIGURES", {}) or {}).items()}
+        ns.FIGURES = {name: self.fn(fn, name) for name, fn in (getattr(kit, "FIGURES", {}) or {}).items()}
         for attr in ("WORKSHEET", "SUMMARY", "PROCEDURE", "EPISODE_MAP"):
             if getattr(kit, attr, None) is not None:
                 setattr(ns, attr, self.value(getattr(kit, attr)))

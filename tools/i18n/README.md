@@ -6,12 +6,32 @@ kit and the checks. Nothing is forked. The words live here, as data.
 | File | What it holds | Who reads it |
 |---|---|---|
 | `es.json` | Shared Spanish: handout labels (`handout`, `handout_levels`), the markdown keywords the handout builder parses (`handout_markdown`), the site's section ids (`site_sections`), the playground kit's buttons and messages (`playground_kit`), words a figure may keep (`keep`: ln, MSE, nats) | `tools/handout_render.py`, `tools/site_figures.py`, `tools/sync_playground_kit.py` |
-| `epNN_es.json` | One episode: `"strings"`, every English string its figures print (kit figures, site-only figures, kit captions, procedure, work areas) mapped to Spanish | `tools/site_figures.py` (site), `tools/handout_render.py` (PDFs), `tools/sync_playground_kit.py` (hero figure) |
+| `epNN_es.json` | One episode: `"strings"`, every English string its figures print (kit figures, site-only figures, kit captions, procedure, work areas) mapped to Spanish; optional `"figures"`, per-figure overrides (below) | `tools/site_figures.py` (site), `tools/handout_render.py` (PDFs), `tools/sync_playground_kit.py` (hero figure) |
 | `__init__.py` | `Translator`: draws the English figure, then swaps each text run, aria-label and title through the table. Geometry and numbers never change | the three tools above |
 | `extract.py` | Lists an episode's strings, with "" for each missing one | you |
 
 A string that needs a translation and has none fails the build by name, so an English label can never slip onto a
 Spanish page, and a changed English label shows up as a missing string.
+
+## One English string, two translations: per-figure overrides
+
+The flat `"strings"` table gives each English string one translation for the whole episode. When one figure needs a
+different one (Episode 1: the toy figures say "El perro corrió hacia el", while the real GPT-2 figure
+`ep01-chain-of-factors` keeps "The cat sat on the"), add a `"figures"` block next to `"strings"`:
+
+```json
+"figures": {
+  "greedy-strip": {"The": "El", "the": "el"},
+  "ep01-chain-of-factors": {"The": "The", "the": "the"}
+}
+```
+
+- The key is the figure's name: the kit's `FIGURES` key (`greedy-strip`, `chain-answer`; an answer variant is its own
+  figure) or the site figure's name (`ep01-chain-of-factors`; its phone drawing uses the same name).
+- While that figure is drawn and translated (`Translator.fn(fn, name)`, `Translator.svg(svg, name)`), its block is
+  looked up first, then the flat table. `label_len` sees the same answer.
+- To keep an English string in one figure, map it to itself in that figure's block.
+- `extract.py --missing` still reports a string with no entry in either place. English output never reads the block.
 
 ## Add an episode: checklist (example: Episode 8)
 
@@ -47,8 +67,8 @@ Read first: the canon (titles, glossary, "1 de 2" arc titles), and `es/Episodio 
 - [ ] `python3 tools/i18n/extract.py ep08 es > /tmp/ep08.json`, save its `"strings"` as `tools/i18n/ep08_es.json`, fill every
   value, repeat with `--missing` until it says 0.
 - [ ] One entry per English string: the same English string gets the same Spanish everywhere in the episode. If one
-  English word needs two translations in two places (gender, context), choose wording that works in both; if none does,
-  stop and ask (the figure code would need two different English strings, which is an English change).
+  English word needs two translations in two places (gender, context), choose wording that works in both; if none does
+  and the two places are different figures, use a per-figure override (above); inside one figure, stop and ask.
 - [ ] Labels must fit: the build checks size on a phone, not width. Look at every figure at 390 px and in the PDFs, and
   shorten the Spanish where a label runs out of its box or touches another.
 

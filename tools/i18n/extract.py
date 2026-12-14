@@ -44,9 +44,9 @@ def strings(key: str, lang: str) -> Recorder:
     new = site_figures.new_figures()
     stacked = site_figures.new_stacked()
     for name in sorted(n for n in new if n.startswith(key + "-")):
-        rec.svg(new[name](name))
+        rec.svg(new[name](name), name)
         if name in stacked:
-            rec.svg(stacked[name](name + "m"))
+            rec.svg(stacked[name](name + "m"), name)
     return rec
 
 
@@ -62,7 +62,8 @@ def main(argv: list[str]) -> int:
         print(f"{len(rec.missing)} missing of {len(rec.seen)}", file=sys.stderr)
         return 1 if rec.missing else 0
     table = {s: rec.table.get(s, "") for s in rec.seen}
-    print(json.dumps({"strings": table}, ensure_ascii=False, indent=1))
+    out = {"strings": table, **({"figures": rec.figures} if rec.figures else {})}
+    print(json.dumps(out, ensure_ascii=False, indent=1))
     return 0
 
 

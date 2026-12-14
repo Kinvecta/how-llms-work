@@ -211,7 +211,7 @@ def hero_template(ep: int, lang: str = "en") -> str:
     if lang != "en":
         import i18n
         tr = i18n.Translator(f"ep{ep:02d}", lang)
-        svg, cap = tr.svg(svg), tr(cap)
+        svg, cap = tr.svg(svg, name=hero[0]), tr(cap)
         if tr.errors():
             raise SystemExit("\n".join(tr.errors()))
     cap = html.escape(cap, quote=True)

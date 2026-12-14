@@ -1,16 +1,22 @@
 # Episodio 1 · Qué es realmente un LLM
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/bCpj4ApGjfk) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2001%20-%20transcripcion.txt)
+[![Ver en YouTube, en español](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/bCpj4ApGjfk) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/notebook.ipynb) [![Hoja de ejercicios](https://img.shields.io/badge/hoja%20de-ejercicios-2E8B57)](worksheet.md) [![Resumen](https://img.shields.io/badge/resumen-en%20una%20p%C3%A1gina-2E8B57)](summary.md) [![Playground](https://img.shields.io/badge/abrir-playground-FFC400)](https://kinvecta.github.io/how-llms-work/es/01/playground.html) [![Informe de investigación](https://img.shields.io/badge/informe%20de-investigaci%C3%B3n-blue)](research-brief.md) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2001%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/bCpj4ApGjfk](https://youtu.be/bCpj4ApGjfk) · [Versión en inglés de este episodio](https://youtu.be/ZJ4BbrnXBRo) · [Página del episodio en inglés](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/)
 
-> Esta es la versión en español (México) de la página del episodio. El video y la transcripción están en español. El notebook, las diapositivas y el informe de investigación están en inglés; los números son los mismos. Para no perderte lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> Esta es la versión en español (México) de la página del episodio. El video y la transcripción están en español, igual que esta página, la hoja de ejercicios, el resumen, el informe de investigación, el notebook y el playground. Las diapositivas están solo en inglés; los números son los mismos. Para no perderte lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 **Duración:** 14:01 · **Parte I:** Fundamentos · **Matemáticas:** una ecuación · **Código:** GPT-2 small, corre en una CPU
 
 Le di a un modelo de lenguaje pequeño cinco palabras, "The cat sat on the" ("El gato se sentó en el"), y le pregunté qué sigue. No me contestó con una palabra. Me contestó con una probabilidad para cada uno de sus 50,257 tokens, y "mat" ("tapete") quedó en el lugar 31. El episodio 1 abre la caja: qué es un LLM en tu disco, la única ecuación que calcula, el ciclo que convierte probabilidades en texto, cómo se ajustan las perillas y qué dice la evidencia sobre tres afirmaciones muy comunes.
 
-> **Un aviso sobre el inglés.** Las probabilidades de este episodio las midió GPT-2 small, que usa un tokenizador en inglés. Por eso las palabras del modelo ("floor", "bed", "mat"…) se quedan en inglés, entre comillas, con su traducción al lado. No inventamos salidas del modelo en español.
+> **Un aviso sobre el inglés.** Las probabilidades de este episodio las midió GPT-2 small, que usa un tokenizador en inglés. Por eso las palabras del modelo ("floor", "bed", "mat"…) se quedan en inglés, entre comillas, con su traducción al lado. No inventamos salidas del modelo en español. El modelo de juguete de la hoja de ejercicios y del playground es inventado, no es GPT-2, así que sus palabras sí están en español: "El perro corrió hacia el" y luego parque, portón, mercado, mar, veterinario. Sus números son exactamente los mismos que en inglés.
+
+**Práctica y repaso:** [Hoja de ejercicios](worksheet.md) (lápiz y papel, con respuestas) · [El episodio en una página](summary.md)
+
+**Juega con el playground:** [abre el playground interactivo del episodio 1](https://kinvecta.github.io/how-llms-work/es/01/playground.html): tres escenas, *La máquina*, *Escoge y repite* y *Una oración completa*. Misiones para predecir y comprobar, las matemáticas resueltas en vivo mientras arrastras, y funciona en el celular.
+
+<a href="https://kinvecta.github.io/how-llms-work/es/01/playground.html"><img src="playground.jpg" width="560" alt="El playground del episodio 1: La máquina · Escoge y repite · Una oración completa"></a>
 
 ## Antes de ver el video
 
@@ -18,28 +24,35 @@ Le di a un modelo de lenguaje pequeño cinco palabras, "The cat sat on the" ("El
 
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html) (en inglés); el enlace abre esa misión.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/es/01/playground.html); el enlace abre esa misión.
 
-- [0:00 The cat sat on the…](https://youtu.be/bCpj4ApGjfk?t=0) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
-- [1:43 ¿Qué hay en tu disco?](https://youtu.be/bCpj4ApGjfk?t=103) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=6)
+<details>
+<summary>Salta a una parte del video (20 capítulos)</summary>
+
+- [0:00 The cat sat on the…](https://youtu.be/bCpj4ApGjfk?t=0) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=1)
+- [1:43 ¿Qué hay en tu disco?](https://youtu.be/bCpj4ApGjfk?t=103) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=6)
 - [2:29 Un LLM es una función](https://youtu.be/bCpj4ApGjfk?t=149)
 - [2:55 Tokens y vocabulario](https://youtu.be/bCpj4ApGjfk?t=175)
 - [3:37 La única ecuación](https://youtu.be/bCpj4ApGjfk?t=217)
-- [4:21 Un prefijo que crece](https://youtu.be/bCpj4ApGjfk?t=261) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=4)
-- [4:48 El ciclo de generación](https://youtu.be/bCpj4ApGjfk?t=288) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=1)
-- [5:12 Sorteos al azar](https://youtu.be/bCpj4ApGjfk?t=312) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#loop&m=4)
-- [5:41 Una oración completa](https://youtu.be/bCpj4ApGjfk?t=341) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
+- [4:21 Un prefijo que crece](https://youtu.be/bCpj4ApGjfk?t=261) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=4)
+- [4:48 El ciclo de generación](https://youtu.be/bCpj4ApGjfk?t=288) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#loop&m=1)
+- [5:12 Sorteos al azar](https://youtu.be/bCpj4ApGjfk?t=312) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#loop&m=4)
+- [5:41 Una oración completa](https://youtu.be/bCpj4ApGjfk?t=341) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#sentence&m=1)
 - [6:23 Por qué predecir es difícil](https://youtu.be/bCpj4ApGjfk?t=383)
 - [7:30 Cómo se ajustan las perillas](https://youtu.be/bCpj4ApGjfk?t=450)
 - [8:04 Postentrenamiento](https://youtu.be/bCpj4ApGjfk?t=484)
 - [8:45 Razonamiento e inferencia](https://youtu.be/bCpj4ApGjfk?t=525)
-- [9:24 Tres afirmaciones, revisadas](https://youtu.be/bCpj4ApGjfk?t=564) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
+- [9:24 Tres afirmaciones, revisadas](https://youtu.be/bCpj4ApGjfk?t=564) · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=5)
 - [10:12 Othello: un tablero interno](https://youtu.be/bCpj4ApGjfk?t=612)
 - [11:01 El contraejemplo del mapa de taxis](https://youtu.be/bCpj4ApGjfk?t=661)
 - [11:38 Fluidez y comprensión](https://youtu.be/bCpj4ApGjfk?t=698)
 - [12:22 Resumen](https://youtu.be/bCpj4ApGjfk?t=742)
 - [12:53 Pausa y piensa](https://youtu.be/bCpj4ApGjfk?t=773)
 - [13:29 Siguiente: vectores](https://youtu.be/bCpj4ApGjfk?t=809)
+
+</details>
+
+<sub>Los tiempos siguen la lista de capítulos del video en español.</sub>
 
 ## Lo que vas a aprender
 
@@ -69,6 +82,10 @@ Los textos de estas animaciones están en inglés porque muestran salidas reales
 
 ## Ideas clave
 
+> **En palabras sencillas.** Imagina una máquina enorme llena de perillas. Le das el texto que llevamos hasta ahora y te regresa una lista larguísima: un número junto a cada pedazo de texto que conoce, que dice qué tan probable es que ese pedazo siga. El entrenamiento ajustó las perillas; correr el modelo solo le da vueltas a la manivela.
+
+<!--fig new:ep01-function-and-dials | El modelo completo en una imagen. Entra el texto que llevamos; sale una probabilidad para cada posible siguiente token. Adentro están las perillas θ: en Llama 2 70B son 70 mil millones de números de 2 bytes cada uno (140 GB), y los corren unas 500 líneas de C. Los 50,257 resultados son el vocabulario de GPT-2 small.-->
+
 - Un LLM es una función. Entra el texto que llevamos hasta ahora; sale una probabilidad para cada posible siguiente token. Los parámetros θ son las perillas dentro de la función: el entrenamiento las ajustó, y usar el modelo solo las lee.
 - Todo lo que el modelo "sabe" está en los números, no en el código. Llama 2 70B son unos 140 GB de parámetros y más o menos 500 líneas de C.
 - El modelo no ve palabras, ve tokens. Nuestra oración son 11 tokens de GPT-2, con el punto final incluido, tomados de un vocabulario de 50,257.
@@ -76,11 +93,19 @@ Los textos de estas animaciones están en inglés porque muestran salidas reales
 - La predicción es el objetivo; la capacidad es lo que ese objetivo recompensa. Para predecir bien un texto necesitas gramática, hechos, el hilo de una historia y la forma de las preguntas y las respuestas.
 - La evidencia apunta para los dos lados. Othello-GPT construyó un tablero que nunca le mostraron; los modelos de taxis predijeron las vueltas a la perfección a partir de un mapa que no existe. La fluidez no prueba que haya pensamiento, pero tampoco prueba que no haya nada.
 
+<details class="deeper"><summary>Para profundizar: puntuaciones, softmax y la suma de 1</summary>
+
+**De puntuaciones a probabilidades.** Primero el modelo calcula una puntuación hⱼ para cada token j de V (el notebook las llama logits) y luego aplica softmax: pⱼ = exp(hⱼ) ÷ Σₖ exp(hₖ). Cada pⱼ es positiva, y las 50,257 suman exactamente 1, que el notebook imprime como 1.0000. El [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) resuelve el softmax a mano, y el [episodio 6](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) calcula la pendiente de la sorpresa de un token respecto a cada puntuación.
+
+</details>
+
 ## Los números, medidos
 
 En este episodio no se resuelve nada a mano: todos los números, salvo la suma del tamaño del archivo, se midieron con GPT-2 small, y el notebook los vuelve a medir.
 
 **Después de "The cat sat on the"** ("El gato se sentó en el"; notebook, paso 3). Una probabilidad para cada uno de los 50,257 tokens; juntas suman 1.
+
+> **En palabras sencillas.** Pídele a la máquina que termine "The cat sat on the" y no te regresa una palabra. Te regresa una lista de probabilidades, una para cada uno de sus 50,257 tokens.
 
 | Lugar | Siguiente token | Probabilidad |
 |:--:|---|:--:|
@@ -91,7 +116,17 @@ En este episodio no se resuelve nada a mano: todos los números, salvo la suma d
 | 5 | edge (borde) | 4.8% |
 | 31 | **mat** (tapete) | **0.40%** |
 
+**Qué observar:** la lista baja con suavidad, sin picos. El favorito, floor, tiene solo 7.6%, y el quinto, edge, todavía tiene 4.8%. La palabra de nuestra oración, mat, está lejísimos de los primeros lugares: lugar 31.
+
+<details class="deeper"><summary>Para profundizar: de qué dependen estos números</summary>
+
+**De qué dependen.** Los números se midieron con GPT-2 small (Radford et al., 2019; 124M de parámetros según el conteo del paso 1, y 117M en el artículo) con su propio tokenizador, así que otro modelo, otro tokenizador u otro prompt da otros números. Un token lleva pegado su espacio inicial: " mat" y "mat" son entradas distintas de V, y el notebook busca " mat". El lugar es 1 más el número de tokens con una probabilidad mayor que la de mat, y las probabilidades se imprimen redondeadas.
+
+</details>
+
 **El prefijo crece y la distribución se calcula de nuevo** (notebook, paso 4). Los tokens se quedan en inglés.
+
+> **En palabras sencillas.** Cada vez que se agrega un token, la máquina lee el texto más largo y llena una lista de probabilidades completamente nueva. Por eso el modelo puede estar 22% seguro de la siguiente palabra en un punto de la oración y 45% seguro en otro.
 
 | Prefijo | Siguiente token en nuestra oración | Probabilidad (lugar) |
 |---|---|:--:|
@@ -100,9 +135,25 @@ En este episodio no se resuelve nada a mano: todos los números, salvo la suma d
 | The cat sat on the mat because | it | 22% (1) |
 | The cat sat on the mat because it | was | 32% (1) |
 
+**Qué observar:** la palabra de nuestra oración es la favorita del modelo en todas las filas, y aun así su probabilidad va de 22% a 45% conforme crece el prefijo. No todos los pasos son así: después de "The cat sat on the", mat es solo el lugar 31 (la tabla de arriba).
+
+<!--fig new:ep01-prefix-grows | Los mismos cuatro prefijos de la tabla, cada uno con sus tres tokens más probables. El dorado marca la palabra que usa nuestra oración después, que es el lugar 1 en todos; didn es la primera parte de didn't en GPT-2; cada prefijo tiene su propia distribución, con palabras y alturas distintas. Porcentajes enteros medidos con GPT-2 small (notebook, paso 4).-->
+
 **El ciclo, tomando siempre el token más probable** (paso 5): "The cat sat on the floor, and the cat was still asleep." En español: "El gato se sentó en el piso, y el gato seguía dormido."
 
+> **En palabras sencillas.** Escribir es un juego pequeño que se juega una y otra vez: lee el texto que llevas, saca la lista de probabilidades, escoge una entrada, anótala y vuelve a empezar. Un chatbot "escribiendo" su respuesta es ese juego corriendo muy rápido.
+
 **La oración completa, con la regla de la cadena** (paso 7): multiplica las probabilidades de los diez tokens después de "The" y obtienes alrededor de 1.5 × 10⁻¹⁷.
+
+> **En palabras sencillas.** Para medir qué tan probable es una oración completa, revísala token por token: dado todo lo que hay antes de este token, ¿qué tan probable era? Luego multiplica esas diez probabilidades en un solo número para la oración.
+
+<!--fig new:ep01-chain-of-factors | Los diez factores detrás de 1.5 × 10⁻¹⁷. Cada fila es una predicción del siguiente token: las celdas de acero son los tokens que ya se leyeron (el prefijo) y la celda dorada es el token que se predice. "The" no tiene factor porque el notebook no pone nada antes, así que 11 tokens dan 10 factores.-->
+
+<details class="deeper"><summary>Para profundizar: la regla de la cadena es exacta</summary>
+
+**Exacta, y se usa en el entrenamiento.** Para cualquier secuencia, p<sub>θ</sub>(x₁, …, x<sub>T</sub>) = p<sub>θ</sub>(x₁) · p<sub>θ</sub>(x₂ | x₁) · … · p<sub>θ</sub>(x<sub>T</sub> | x<sub>&lt;T</sub>), sin suponer independencia (el [episodio 8](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/) usa este producto como la verosimilitud). Aquí el notebook no pone ningún token de inicio, así que GPT-2 no da predicción para el primer token, y 1.5 × 10⁻¹⁷ es la probabilidad de los diez tokens después de "The", dado "The". Una sola pasada sobre los 11 tokens devuelve los diez factores a la vez. El software suma logaritmos en lugar de multiplicar, para evitar el subdesbordamiento (underflow); el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) muestra por qué el producto se encoge, y el [episodio 8](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/) muestra cómo se redondea a cero y convierte la suma en la pérdida del entrenamiento.
+
+</details>
 
 **El tamaño del archivo** (paso 1): 70 mil millones de parámetros × 2 bytes cada uno = 140 GB.
 
@@ -122,9 +173,17 @@ En este episodio no se resuelve nada a mano: todos los números, salvo la suma d
 | Postentrenamiento | Adaptar un modelo preentrenado para que siga instrucciones, por ejemplo con respuestas escritas y ordenadas por personas |
 | Inferencia | Correr el modelo ya entrenado para generar texto |
 
+<!--fig new:ep01-stages | Cómo se ajustan las perillas. El preentrenamiento, el postentrenamiento y la etapa más nueva de razonamiento cambian θ; la inferencia solo lo lee. Los números salen del informe de investigación (artículos de InstructGPT y DeepSeek-R1).-->
+
+<details class="deeper"><summary>Para profundizar: tres etapas, un mismo juego de perillas</summary>
+
+El preentrenamiento predice el siguiente token en cada posición de un corpus grande; el propio texto trae sus respuestas (episodios 7 al 19, más el 28). En la plantilla de InstructGPT (Ouyang et al., 2022), unas 40 personas escribieron respuestas para unos 13,000 prompts; luego ordenaron de 4 a 9 respuestas del modelo por prompt para entrenar un modelo de recompensa, y el modelo practicó contra él con unos 31,000 prompts más (episodio 31). La etapa más nueva de razonamiento premia respuestas que se pueden comprobar: el pass@1 de DeepSeek-R1-Zero en AIME 2024 subió de 15.6% a 71.0% solo con esa etapa (DeepSeek-AI, 2025, arXiv v1; la versión revisada reporta 77.9%), un resultado de 2025, no una receta universal. Muestreo: episodio 26 ([temario del curso, en inglés](../../course/)).
+
+</details>
+
 ## Corre el notebook
 
-El [notebook complementario](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) (en inglés) carga GPT-2 small y reproduce cada número del episodio, con un `assert` en cada uno. En Colab elige *Runtime → Run all* (si tu Colab está en español: *Entorno de ejecución → Ejecutar todo*); tarda más o menos un minuto en una CPU.
+El [notebook, o cuaderno, complementario](notebook.ipynb) carga GPT-2 small y reproduce cada número del episodio, con un `assert` en cada uno. En Colab elige *Runtime → Run all* (si tu Colab está en español: *Entorno de ejecución → Ejecutar todo*); tarda más o menos un minuto en una CPU.
 
 | Paso | Qué muestra | Coincide con el video |
 |:--:|---|---|
@@ -143,15 +202,15 @@ git clone https://github.com/Kinvecta/how-llms-work.git
 cd how-llms-work
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python tools/check_notebooks.py "Episode 01 - What an LLM Really Is/notebook.ipynb"
-# PASS  Episode 01 - What an LLM Really Is/notebook.ipynb
+python tools/check_notebooks.py "es/Episodio 01 - Qué es realmente un LLM/notebook.ipynb"
+# PASS  es/Episodio 01 - Qué es realmente un LLM/notebook.ipynb
 ```
 
 ## Inténtalo
 
 Unos 15 minutos.
 
-1. En la celda **Try your own** del notebook, cambia `my_prompt` por algo cuya respuesta conozcas ("The capital of Texas is", es decir, "La capital de Texas es"). ¿En qué lugar queda la respuesta correcta? ¿Qué te dice eso de un modelo de 2019 con 124 millones de parámetros?
+1. En la celda **Pruébalo tú** del notebook, cambia `my_prompt` por algo cuya respuesta conozcas ("The capital of Texas is", es decir, "La capital de Texas es"). ¿En qué lugar queda la respuesta correcta? ¿Qué te dice eso de un modelo de 2019 con 124 millones de parámetros?
 2. Cambia la semilla (seed) del paso 6 cinco veces. ¿Cuántas segundas palabras distintas te salen después de "The cat sat on the"?
 3. Escoge cualquier oración y corre el paso 7 con ella: cambia `sentence` en el paso 2 y vuelve a correr el paso 2 y el paso 7. Las líneas `assert` revisan la oración del video, así que el paso 2 va a terminar con un `AssertionError` debajo de los valores impresos, y el paso 7 también puede. Es lo esperado. ¿Qué token tiene la probabilidad más baja, y por qué crees que pasa eso?
 
@@ -179,13 +238,13 @@ Unos 15 minutos.
 
 Los tres errores que más detecta el playground, cada uno con la idea correcta.
 
-1. **"El modelo debería decir tapete: es la palabra de nuestra oración."** GPT-2 small califica cada token solo a partir del prefijo, y en ese punto todavía no ha visto "mat" (tapete). "Floor" (piso) saca 7.6%; "mat" saca 0.40%, lugar 31. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=1)
-2. **"Busca la oración en una lista guardada."** Si lo hiciera, "mat" saldría primero. El modelo calcula una probabilidad para cada uno de sus 50,257 tokens a partir de patrones que aprendió; no guarda oraciones para consultar. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#machine&m=5)
-3. **"Una probabilidad de 1.5 × 10⁻¹⁷ para una oración significa que algo salió mal."** No hay ningún error. Una oración es una entre un número astronómico de oraciones posibles, y sus diez factores, casi todos muy por debajo de 0.3, multiplicados dan algo diminuto. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/01/playground.html#sentence&m=1)
+1. **"El modelo debería decir tapete: es la palabra de nuestra oración."** GPT-2 small asigna una puntuación a cada token solo a partir del prefijo, y en ese punto todavía no ha visto "mat" (tapete). "Floor" (piso) saca 7.6%; "mat" saca 0.40%, lugar 31. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=1)
+2. **"Busca la oración en una lista guardada."** Si lo hiciera, "mat" saldría primero. El modelo calcula una probabilidad para cada uno de sus 50,257 tokens a partir de patrones que aprendió; no guarda oraciones para consultar. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#machine&m=5)
+3. **"Una probabilidad de 1.5 × 10⁻¹⁷ para una oración significa que algo salió mal."** No hay ningún error. Una oración es una entre un número astronómico de oraciones posibles, y sus diez factores, casi todos muy por debajo de 0.3, multiplicados dan algo diminuto. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/01/playground.html#sentence&m=1)
 
 ## Para seguir leyendo
 
-Los títulos están en inglés.
+Los títulos de las fuentes están en inglés.
 
 **Para empezar (principiante)**
 
@@ -205,7 +264,7 @@ Los títulos están en inglés.
 - Bender, Gebru, McMillan-Major y Mitchell, ["On the Dangers of Stochastic Parrots"](https://doi.org/10.1145/3442188.3445922), FAccT 2021.
 - Ouyang et al., ["Training language models to follow instructions with human feedback"](https://arxiv.org/abs/2203.02155), arXiv:2203.02155.
 
-Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md) (en inglés).
+Todas las fuentes de este episodio están en el [informe de investigación](research-brief.md).
 
 ## Para conversar
 

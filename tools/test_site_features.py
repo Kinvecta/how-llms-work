@@ -157,6 +157,17 @@ ok(tr.missing == ["Line A"] and len(tr.errors()) == 1 and "ep99_es.json" in tr.e
    "translator: a missing string is reported once, by name; MSE and numbers need no entry")
 tr.table["Line A"] = "Recta A"
 ok(tr.svg(svg).count("Recta A") == 3 and "MSE = 1/3" in tr.svg(svg), "translator: aria-label, <title> and <text> are all translated; formulas stay")
+tr2 = i18n.Translator("ep99", "es")
+tr2.table["The"] = "The"
+tr2.figures = {"toy-a": {"The": "El"}, "toy-b": {"The": "La gata"}}
+lens = []
+def fig_the(uid):
+    lens.append(i18n.label_len("The"))
+    return '<svg aria-label="The"><title>The</title><text x="1">The</text></svg>'
+a_t, b_t, c_t = tr2.fn(fig_the, "toy-a")("u"), tr2.fn(fig_the, "toy-b")("u"), tr2.fn(fig_the, "real")("u")
+ok(a_t.count(">El<") == 2 and b_t.count(">La gata<") == 2 and c_t.count(">The<") == 2 and not tr2.missing
+   and tr2("The") == "The" and tr2.svg(c_t, "toy-a").count(">El<") == 2 and lens == [3, 7, 3],
+   "translator: the same English string gets its own translation in two figures (\"figures\" block), the flat one elsewhere; label_len sees it")
 ok(i18n.section("es", "before-you-start") == "antes-de-empezar" and i18n.section("en", "before-you-start") == "before-you-start",
    "section ids: the Spanish page's heading id, the English one unchanged")
 if i18n.has_episode("ep07", "es"):

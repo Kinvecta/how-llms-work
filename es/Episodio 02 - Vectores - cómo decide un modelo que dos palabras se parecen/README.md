@@ -1,16 +1,20 @@
 # Episodio 2 · Vectores: cómo decide un modelo que dos palabras se parecen
 
-[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/-x8oTuH07MQ) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook%20en%20ingl%C3%A9s-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle%20en%20ingl%C3%A9s-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/slides.pdf) [![Informe de investigación](https://img.shields.io/badge/informe%20de%20investigaci%C3%B3n-en%20ingl%C3%A9s-blue)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2002%20-%20transcripcion.txt)
+[![Ver en YouTube](https://img.shields.io/badge/ver-YouTube%20en%20espa%C3%B1ol-red?logo=youtube&logoColor=white)](https://youtu.be/-x8oTuH07MQ) [![Abrir en Colab](https://img.shields.io/badge/abrir-Colab%20notebook-F9AB00?logo=googlecolab&logoColor=white)](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/notebook.ipynb) [![Abrir en Kaggle](https://img.shields.io/badge/abrir-Kaggle-20BEFF?logo=kaggle&logoColor=white)](https://kaggle.com/kernels/welcome?src=https://github.com/Kinvecta/how-llms-work/blob/main/es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/notebook.ipynb) [![Descargar notebook](https://img.shields.io/badge/descargar-.ipynb-lightgrey)](https://raw.githubusercontent.com/Kinvecta/how-llms-work/main/es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/notebook.ipynb) [![Hoja de ejercicios](https://img.shields.io/badge/hoja%20de-ejercicios-2E8B57)](worksheet.md) [![Resumen](https://img.shields.io/badge/resumen-en%20una%20p%C3%A1gina-2E8B57)](summary.md) [![Playground](https://img.shields.io/badge/abrir-playground-FFC400)](https://kinvecta.github.io/how-llms-work/es/02/playground.html) [![Informe de investigación](https://img.shields.io/badge/informe%20de-investigaci%C3%B3n-blue)](research-brief.md) [![Diapositivas](https://img.shields.io/badge/diapositivas-PDF%20en%20ingl%C3%A9s-8A2BE2)](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/slides.pdf) [![Transcripción](https://img.shields.io/badge/leer-transcripci%C3%B3n%20en%20espa%C3%B1ol-lightgrey)](transcripcion/Episodio%2002%20-%20transcripcion.txt)
 
 **Video en español:** [youtu.be/-x8oTuH07MQ](https://youtu.be/-x8oTuH07MQ) · [Versión en inglés de este episodio](https://youtu.be/onxRHQlY-TI) · [Página del episodio en inglés](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/)
 
-> Esta es la versión en español (México) de la página del episodio. El video y la transcripción están en español. El notebook, las diapositivas y el informe de investigación están en inglés; los números son los mismos. Para no perderte lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Un aviso sobre el inglés.** El video, esta página, la hoja de ejercicios, el resumen, el informe de investigación, el notebook y el playground están en español. Solo las diapositivas (PDF) siguen en inglés. Las palabras de juguete se tradujeron (*cat* = gato, *mat* = tapete, *tired* = cansado), y los números son exactamente los mismos. Para no perderte lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 **Duración:** 14:55 · **Parte I:** Fundamentos · **Matemáticas:** tres fórmulas · **Código:** solo NumPy, corre en cualquier lado
 
 Tres palabras: gato, tapete, cansado. ¿Cuáles dos se parecen más? Tú puedes contestarlo. Un modelo de lenguaje no lo puede buscar en ningún lado: tiene una lista de números para cada palabra y un cálculo que convierte dos listas en una sola puntuación. El episodio 2 hace ese cálculo a mano, dice exactamente qué mide y te muestra los dos lugares donde te engaña sin que te des cuenta.
 
-> **Equivalencias con el notebook.** El notebook está en inglés y usa las palabras de juguete originales: *cat* = gato, *mat* = tapete, *tired* = cansado. Los números son exactamente los mismos.
+**Práctica y repaso:** [hoja de ejercicios](worksheet.md) (lápiz y papel, con respuestas) · [El episodio en una página](summary.md)
+
+**Juega con el playground:** [abre el playground interactivo del episodio 2](https://kinvecta.github.io/how-llms-work/es/02/playground.html): tres escenas, *Gato, tapete, cansado*, *El producto punto* y *Donde el coseno se tuerce*. Misiones para predecir y comprobar, las matemáticas resueltas en vivo mientras arrastras, y funciona en el celular.
+
+<a href="https://kinvecta.github.io/how-llms-work/es/02/playground.html"><img src="playground.jpg" width="560" alt="El playground del episodio 2: Gato, tapete, cansado · El producto punto · Donde el coseno se tuerce"></a>
 
 ## Antes de ver el video
 
@@ -18,27 +22,34 @@ Tres palabras: gato, tapete, cansado. ¿Cuáles dos se parecen más? Tú puedes 
 
 ## Capítulos del video
 
-Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground interactivo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html) (en inglés); el enlace abre esa misión.
+Cada tiempo te lleva a ese momento del video en español. Los capítulos con un enlace **Pruébalo** corresponden a una misión del [playground](https://kinvecta.github.io/how-llms-work/es/02/playground.html); el enlace abre esa misión.
 
-- [0:00 Intro, y luego: gato, tapete, cansado](https://youtu.be/-x8oTuH07MQ?t=0)
-- [0:47 Cuatro partes](https://youtu.be/-x8oTuH07MQ?t=47)
-- [1:26 Un vector: una lista, un punto, una flecha](https://youtu.be/-x8oTuH07MQ?t=86)
-- [2:20 Una advertencia honesta: los vectores reales son largos](https://youtu.be/-x8oTuH07MQ?t=140)
-- [3:07 El producto punto, a mano](https://youtu.be/-x8oTuH07MQ?t=187) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=2)
-- [3:55 Qué significa el número: largo × largo × cos φ](https://youtu.be/-x8oTuH07MQ?t=235) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=6)
-- [4:38 Sombras al mediodía: la prueba del sol](https://youtu.be/-x8oTuH07MQ?t=278) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=3)
-- [5:20 La norma](https://youtu.be/-x8oTuH07MQ?t=320) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#shadow&m=1)
-- [5:55 Similitud coseno](https://youtu.be/-x8oTuH07MQ?t=355) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=1)
-- [6:48 La prueba de escala](https://youtu.be/-x8oTuH07MQ?t=408) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=3)
-- [7:50 Lo que dice el laboratorio](https://youtu.be/-x8oTuH07MQ?t=470)
-- [8:39 Contextos parecidos, vectores parecidos (Harris, 1954)](https://youtu.be/-x8oTuH07MQ?t=519)
-- [9:33 rey − hombre + mujer ≈ reina](https://youtu.be/-x8oTuH07MQ?t=573)
-- [10:19 La letra chiquita](https://youtu.be/-x8oTuH07MQ?t=619)
-- [11:06 Mito: palabras al azar, dimensiones rebeldes](https://youtu.be/-x8oTuH07MQ?t=666) · [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
-- [12:08 Resumen](https://youtu.be/-x8oTuH07MQ?t=728)
-- [12:53 Una pregunta, y la respuesta](https://youtu.be/-x8oTuH07MQ?t=773)
-- [13:49 Prueba esta semana](https://youtu.be/-x8oTuH07MQ?t=829)
-- [14:22 Siguiente: matrices como máquinas](https://youtu.be/-x8oTuH07MQ?t=862)
+<details>
+<summary>Salta a una parte del video (19 capítulos)</summary>
+
+- [0:00](https://youtu.be/-x8oTuH07MQ?t=0) Intro, y luego: gato, tapete, cansado
+- [0:47](https://youtu.be/-x8oTuH07MQ?t=47) Cuatro partes
+- [1:26](https://youtu.be/-x8oTuH07MQ?t=86) Un vector: una lista, un punto, una flecha
+- [2:20](https://youtu.be/-x8oTuH07MQ?t=140) Una advertencia honesta: los vectores reales son largos
+- [3:07](https://youtu.be/-x8oTuH07MQ?t=187) El producto punto, a mano · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#shadow&m=2)
+- [3:55](https://youtu.be/-x8oTuH07MQ?t=235) Qué significa el número: largo × largo × cos φ · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#shadow&m=6)
+- [4:38](https://youtu.be/-x8oTuH07MQ?t=278) Sombras al mediodía: la prueba del sol · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#shadow&m=3)
+- [5:20](https://youtu.be/-x8oTuH07MQ?t=320) La norma · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#shadow&m=1)
+- [5:55](https://youtu.be/-x8oTuH07MQ?t=355) Similitud coseno · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#words&m=1)
+- [6:48](https://youtu.be/-x8oTuH07MQ?t=408) La prueba de escala · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#words&m=3)
+- [7:50](https://youtu.be/-x8oTuH07MQ?t=470) Lo que dice el laboratorio
+- [8:39](https://youtu.be/-x8oTuH07MQ?t=519) Contextos parecidos, vectores parecidos (Harris, 1954)
+- [9:33](https://youtu.be/-x8oTuH07MQ?t=573) rey − hombre + mujer ≈ reina
+- [10:19](https://youtu.be/-x8oTuH07MQ?t=619) La letra chiquita
+- [11:06](https://youtu.be/-x8oTuH07MQ?t=666) Mito: palabras al azar, dimensiones rebeldes · [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#bend&m=6)
+- [12:08](https://youtu.be/-x8oTuH07MQ?t=728) Resumen
+- [12:53](https://youtu.be/-x8oTuH07MQ?t=773) Una pregunta, y la respuesta
+- [13:49](https://youtu.be/-x8oTuH07MQ?t=829) Prueba esta semana
+- [14:22](https://youtu.be/-x8oTuH07MQ?t=862) Siguiente: matrices como máquinas
+
+</details>
+
+<sub>Los tiempos siguen la lista de capítulos del video.</sub>
 
 ## Lo que vas a aprender
 
@@ -52,6 +63,10 @@ Cada tiempo te lleva a ese momento del video en español. Los capítulos con un 
 
 ## Ideas clave
 
+> **En palabras sencillas.** Piensa en cada palabra como una flecha dibujada desde un mismo punto de partida. Dos flechas que se inclinan hacia el mismo lado se parecen, y el producto punto es el cálculo que mide qué tanto se inclinan juntas. El coseno luego ignora qué tan largas son las flechas y se queda solo con hacia dónde apuntan.
+
+<!--fig new:ep02-list-point-arrow | Una lista, dos imágenes: las tres cajas, y el lugar que marcan en el plano de los ejes 1 y 2, con una flecha hasta ahí de √2 ≈ 1.41 de largo.-->
+
 - Un vector es una lista ordenada de números. La misma lista es un punto (dónde vive la palabra) y una flecha desde el origen (hacia dónde apunta).
 - El producto punto multiplica las entradas que se corresponden y suma. Geométricamente es la sombra que una flecha proyecta sobre la otra, por el largo de esa flecha: positivo cuando se inclinan hacia el mismo lado, cero cuando son perpendiculares, negativo cuando se oponen.
 - La norma es el largo de un vector, y el producto punto te la da gratis: ‖a‖ = √(a · a).
@@ -59,9 +74,21 @@ Cada tiempo te lleva a ese momento del video en español. Los capítulos con un 
 - Los contextos parecidos tienden a producir vectores parecidos. De ahí sale el resultado de la analogía, y es un patrón, no una ley.
 - El coseno es una aproximación con fallas conocidas. En la última capa de GPT-2, unas cuantas dimensiones rebeldes lo dominan, y dos palabras al azar salen casi idénticas. Toma una puntuación alta como una pista, no como un veredicto.
 
+<details class="deeper"><summary>Para profundizar: de dónde salen los vectores reales</summary>
+
+**De dónde salen los vectores reales.** Los valores de juguete de aquí están escritos a mano; los reales se aprenden de texto. La meta del artículo de word2vec era obtener "continuous vector representations of words from very large data sets" (es decir, representaciones vectoriales continuas de palabras a partir de conjuntos de datos muy grandes), y probó tamaños de 20 a 1,000 dimensiones (Mikolov, Chen, Corrado y Dean, 2013); los modelos BERT, RoBERTa, GPT-2 y XLNet que estudian Timkey y van Schijndel (2021) usan 768. La idea que guía todo, en las palabras de Turney y Pantel (§2.2), es que "words that occur in similar contexts tend to have similar meanings" (es decir, las palabras que aparecen en contextos parecidos tienden a tener significados parecidos), y ellos se la atribuyen a Harris (1954). Nadie nombra los ejes de antemano, así que ningún modelo tiene una columna que diga "ser vivo". El episodio 15 construye la tabla de embeddings que los guarda.
+
+</details>
+
 ## Resuelto a mano
 
 **Los vectores de juguete.** gato = (1, 1, 0), tapete = (1, 0, 0), cansado = (0, 0, 1). Armados a mano para el episodio (ejes nombrados por el narrador: 1 = cosa concreta, 2 = ser vivo, 3 = sentimiento o estado). Son valores didácticos, no aprendidos.
+
+<sub>Mira esta parte: [3:07 El producto punto, a mano](https://youtu.be/-x8oTuH07MQ?t=187) · [5:20 La norma](https://youtu.be/-x8oTuH07MQ?t=320) · [5:55 Similitud coseno](https://youtu.be/-x8oTuH07MQ?t=355) · [6:48 La prueba de escala](https://youtu.be/-x8oTuH07MQ?t=408)</sub>
+
+> **En palabras sencillas.** Cada palabra es una lista corta de números: para comparar dos palabras, alinea las listas, multiplica las entradas que están en el mismo lugar y suma. Solo suman algo los lugares donde las dos listas tienen un número distinto de cero, así que un par que no tiene ninguno de esos lugares saca exactamente cero. Luego divide entre el largo de cada flecha, y tienes el coseno del ángulo entre ellas.
+
+<!--fig new:ep02-match-and-add | Multiplica las entradas que se corresponden y luego suma. gato · tapete tiene un solo producto distinto de cero, así que da 1; gato · cansado no tiene ninguno, así que da 0; gato · gato da 2, y su raíz cuadrada, √2 ≈ 1.41, es la norma de gato.-->
 
 | Paso | Cuenta | Resultado |
 |---|---|---|
@@ -72,6 +99,16 @@ Cada tiempo te lleva a ese momento del video en español. Los capítulos con un 
 | Coseno, gato y cansado | 0 ÷ (√2 × 1) | **0**, así que φ = 90° |
 | Prueba de escala, gato′ = (3, 3, 0) | gato′ · tapete = 3·1 + 3·0 + 0·0 = 3; cos φ = 3 ÷ (3√2 × 1) | producto punto **3**, coseno todavía **≈ 0.71** |
 
+**Qué observar:** todas las filas empiezan con el mismo movimiento, multiplicar las entradas que se corresponden y sumar; las filas de la norma sacan después una raíz cuadrada, y las filas del coseno dividen entre las normas. Cansado saca 0 con gato porque ningún eje tiene un número distinto de cero en los dos.
+
+<!--fig new:ep02-shadow-plane | Los dos sentidos, en el plano de gato y tapete. La luz del sol cae derecho desde la punta de gato (línea punteada) y llega a 1 sobre la recta de tapete: ese tramo desde el origen es la sombra de gato sobre tapete, así que gato · tapete = 1 × ‖tapete‖ = 1. Ahora deja caer la punta de tapete sobre la recta de gato: la sombra de tapete sobre gato es 0.71, y 0.71 × ‖gato‖ (1.41) da otra vez ≈ 1 (exactamente 1 antes de redondear).-->
+
+<details class="deeper"><summary>Para profundizar: la sombra, con exactitud</summary>
+
+**La sombra, con exactitud.** La sombra de b sobre a es (a · b) ÷ ‖a‖, con un signo más o menos según hacia dónde caiga, y el producto punto es esa sombra por ‖a‖ (3Blue1Brown, "Dot products and duality"; la imagen del sol es de esta serie). Necesita a ≠ 0. La sombra de gato sobre tapete es 1 ÷ 1 = 1. La sombra de tapete sobre gato es 1 ÷ 1.41 = 0.71, y 0.71 × ‖gato‖ = 0.71 × 1.41 ≈ 1 otra vez (exactamente 1 antes de redondear): deja caer cualquiera de las dos flechas sobre la otra y el producto punto es el mismo.
+
+</details>
+
 **Todo en una tabla.**
 
 | Palabra | Vector | ‖·‖ | · tapete | coseno con tapete |
@@ -80,6 +117,14 @@ Cada tiempo te lleva a ese momento del video en español. Los capítulos con un 
 | tapete | (1, 0, 0) | 1 | 1 | 1 |
 | cansado | (0, 0, 1) | 1 | 0 | 0 (90°) |
 | gato′ | (3, 3, 0) | 3√2 ≈ 4.24 | 3 | 0.71 (sin cambio) |
+
+**Qué observar:** gato y gato′ solo se distinguen en las dos columnas que llevan el largo, ‖·‖ y · tapete; la columna del coseno ya dividió el largo, así que dice 0.71 en las dos.
+
+<details class="deeper"><summary>Para profundizar: ángulos sin dibujo</summary>
+
+**Ángulos sin dibujo.** En tres dimensiones puedes dibujar φ; en 768 no puedes dibujar el espacio, pero la fórmula cos φ = a · b ÷ (‖a‖ ‖b‖) todavía da el ángulo en el plano que abarcan las dos flechas, y la forma geométrica a · b = ‖a‖ ‖b‖ cos φ es la misma ecuación reordenada (Wyss-Gallifent, §11.3). El valor va de −1 a 1 y no está definido si alguno de los dos vectores es todo ceros, porque eso divide entre 0. El coseno es la forma más popular de comparar dos vectores de frecuencias (Turney y Pantel, §4.4), y word2vec encuentra las palabras más cercanas con él. El [episodio 3](../Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/) reutiliza el producto punto: cada entrada del resultado de multiplicar una matriz por un vector es el producto punto de una fila con ese vector.
+
+</details>
 
 ## Términos clave
 
@@ -97,18 +142,26 @@ Cada tiempo te lleva a ese momento del video en español. Los capítulos con un 
 | Desplazamiento vectorial (vector offset) | El método de la analogía: mujer − hombre + rey, y luego la palabra con el coseno más alto |
 | Dimensiones rebeldes | Unas cuantas coordenadas tan grandes que dominan la similitud coseno (Timkey y van Schijndel, 2021) |
 
+<details class="deeper"><summary>Para profundizar: la prueba de la analogía y sus críticas</summary>
+
+**La prueba de la analogía.** Para completar "hombre es a mujer como rey es a ___", calcula mujer − hombre + rey y devuelve la palabra cuyo vector tiene el coseno más alto con el resultado (Mikolov, Yih y Zweig, 2013). Ellos reportan que rey − hombre + mujer da "a vector very close to queen" (es decir, un vector muy cercano a reina), y aun así su modelo de 2013 basado en RNN contestó bien "almost 40%" (casi el 40%) de 8,000 preguntas sintácticas. Linzen (2016) sostiene que la prueba basada en el coseno también premia la simple cercanía con los vecinos de la respuesta, una estructura de vecindario que él llama "largely irrelevant" (en gran parte irrelevante) para la analogía. Rogers, Drozd y Li (2017) reportan que el método del desplazamiento "suffers from dependence on vector similarity" (es decir, sufre por depender de la similitud de los vectores). Así que toma un acierto como un patrón, no como una ley.
+
+</details>
+
 ## Corre el notebook
 
-El [notebook complementario](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) (en inglés) arma los vectores de juguete en NumPy y reproduce cada número del episodio, con un `assert` en cada uno. No necesita descargar ningún modelo y corre en unos segundos. En Colab elige *Runtime → Run all* (en español: *Entorno de ejecución → Ejecutar todo*).
+El [notebook, o cuaderno, complementario](notebook.ipynb) arma los vectores de juguete en NumPy y reproduce cada número del episodio, con un `assert` en cada uno. No necesita descargar ningún modelo y corre en unos segundos. En Colab elige *Runtime → Run all* (en español: *Entorno de ejecución → Ejecutar todo*).
 
 | Paso | Qué muestra | Coincide con el video |
 |:--:|---|---|
-| 1 | Productos punto | cat · mat = 1, cat · tired = 0 (gato · tapete, gato · cansado) |
-| 2 | Normas | ‖cat‖ = √2 ≈ 1.41, ‖mat‖ = ‖tired‖ = 1 |
+| 1 | Productos punto | gato · tapete = 1, gato · cansado = 0 |
+| 2 | Normas | ‖gato‖ = √2 ≈ 1.41, ‖tapete‖ = ‖cansado‖ = 1 |
 | 3 | Cosenos y ángulos | 0.71 y 45°; 0 y 90° |
-| 4 | La prueba de escala | cat′ · mat = 3; cos φ se queda en 0.71 |
+| 4 | La prueba de escala | gato′ · tapete = 3; cos φ se queda en 0.71 |
 | 5 | Pregunta de comprobación | la respuesta, calculada |
 | 6 | Pruébalo tú | escribe tres vectores cualesquiera |
+
+En el código, las variables conservan sus nombres en inglés: `cat` es gato, `mat` es tapete y `tired` es cansado.
 
 O córrelo en tu computadora:
 
@@ -117,8 +170,8 @@ git clone https://github.com/Kinvecta/how-llms-work.git
 cd how-llms-work
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebook.ipynb"
-# PASS  Episode 02 - Numbers as Geometry Vectors/notebook.ipynb
+python tools/check_notebooks.py "es/Episodio 02 - Vectores - cómo decide un modelo que dos palabras se parecen/notebook.ipynb"
+# PASS  es/Episodio 02 - Vectores - cómo decide un modelo que dos palabras se parecen/notebook.ipynb
 ```
 
 ## Inténtalo
@@ -126,7 +179,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 Unos 15 minutos.
 
 1. Haz en papel los tres productos punto del episodio, sin calculadora, y luego compáralos con el paso 1.
-2. En el notebook, cambia un eje de gato (por ejemplo, cat = (1, 0, 0.5)). ¿Qué números se mueven y cuáles no? Las líneas `assert` revisan los números del video, así que después de un cambio algunas celdas se detienen con un `AssertionError`. Es lo esperado: corre las celdas una por una, y los valores impresos arriba del error son tus números nuevos.
+2. En el notebook, cambia un eje de gato (por ejemplo, `cat = (1, 0, 0.5)`). ¿Qué números se mueven y cuáles no? Las líneas `assert` revisan los números del video, así que después de un cambio algunas celdas se detienen con un `AssertionError`. Es lo esperado: corre las celdas una por una, y los valores impresos arriba del error son tus números nuevos.
 3. Busca dos palabras que dirías que no tienen relación y dales vectores que aun así saquen un coseno alto. Es más fácil de lo que debería, y esa es la lección del mito del episodio.
 
 ## Pon a prueba lo aprendido
@@ -153,9 +206,9 @@ Unos 15 minutos.
 
 Los tres errores que más detecta el playground, cada uno con la idea correcta.
 
-1. **"Gato y cansado se sienten relacionados, así que su ángulo es de 0°."** Un ángulo de 0° necesita flechas que apunten hacia el mismo lado. gato = (1, 1, 0) y cansado = (0, 0, 1) no comparten ningún eje, así que gato · cansado = 0 y el ángulo es de 90°. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=2)
-2. **"Si el gato se alarga, se parece más a tapete."** Solo cambia el producto punto: con gato′ = (3, 3, 0) pasa de 1 a 3. El coseno conserva solo la dirección y se queda en alrededor de 0.71. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#words&m=4)
-3. **"Un coseno de 0.9996 significa que dos palabras quieren decir casi lo mismo."** Un coseno se acerca a 1 siempre que una coordenada enorme aplasta a las demás: x = (100, 1, −1) y y = (100, −1, 1) dan 9,998 ÷ 10,002. Una puntuación alta es una pista por revisar, no una prueba. [Pruébalo](https://kinvecta.github.io/how-llms-work/episodes/02/playground.html#bend&m=6)
+1. **"Gato y cansado se sienten relacionados, así que su ángulo es de 0°."** Un ángulo de 0° necesita flechas que apunten hacia el mismo lado. gato = (1, 1, 0) y cansado = (0, 0, 1) no comparten ningún eje, así que gato · cansado = 0 y el ángulo es de 90°. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#words&m=2)
+2. **"Si el gato se alarga, se parece más a tapete."** Solo cambia el producto punto: con gato′ = (3, 3, 0) pasa de 1 a 3. El coseno conserva solo la dirección y se queda en alrededor de 0.71. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#words&m=4)
+3. **"Un coseno de 0.9996 significa que dos palabras quieren decir casi lo mismo."** Un coseno se acerca a 1 siempre que una coordenada enorme aplasta a las demás: x = (100, 1, −1) e y = (100, −1, 1) dan 9,998 ÷ 10,002. Una puntuación alta es una pista por revisar, no una prueba. [Pruébalo](https://kinvecta.github.io/how-llms-work/es/02/playground.html#bend&m=6)
 
 ## Para seguir leyendo
 
@@ -178,7 +231,7 @@ Los títulos están en inglés.
 - Ethayarajh, ["How Contextual are Contextualized Word Representations?"](https://arxiv.org/abs/1909.00512), arXiv:1909.00512.
 - Timkey y van Schijndel, ["All Bark and No Bite: Rogue Dimensions in Transformer Language Models Obscure Representational Quality"](https://arxiv.org/abs/2109.04404), arXiv:2109.04404.
 
-Todas las fuentes de este episodio están en el [informe de investigación](../../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md) (en inglés).
+Todas las fuentes de este episodio están en el [informe de investigación](research-brief.md).
 
 ## Para conversar
 

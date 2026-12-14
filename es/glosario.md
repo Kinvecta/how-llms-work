@@ -102,7 +102,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 1
 
-**[Qué es realmente un LLM](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/)** · Parte I: Fundamentos · [video](https://youtu.be/bCpj4ApGjfk) · [informe de investigación, en inglés](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/research-brief.md)
+**[Qué es realmente un LLM](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/)** · Parte I: Fundamentos · [video](https://youtu.be/bCpj4ApGjfk) · [informe de investigación](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/research-brief.md)
 
 | Término | Significado |
 |---|---|
@@ -128,7 +128,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 2
 
-**[Vectores: cómo decide un modelo que dos palabras se parecen](Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/)** · Parte I: Fundamentos · [video](https://youtu.be/-x8oTuH07MQ) · [informe de investigación, en inglés](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/research-brief.md)
+**[Vectores: cómo decide un modelo que dos palabras se parecen](Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/)** · Parte I: Fundamentos · [video](https://youtu.be/-x8oTuH07MQ) · [informe de investigación](Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/research-brief.md)
 
 | Término | Significado |
 |---|---|
@@ -146,7 +146,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 3
 
-**[Matrices como máquinas](Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/)** · Parte I: Fundamentos · [video](https://youtu.be/xzxNgb1iA9s) · [informe de investigación, en inglés](../Episode%2003%20-%20Matrices%20as%20Machines/research-brief.md)
+**[Matrices como máquinas](Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/)** · Parte I: Fundamentos · [video](https://youtu.be/xzxNgb1iA9s) · [informe de investigación](Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/research-brief.md)
 
 | Término | Significado |
 |---|---|

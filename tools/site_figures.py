@@ -476,7 +476,7 @@ def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], st
                               f"{', '.join(sorted(figs)) or '(nothing yet)'}")
                 return ""
             ident, kit_key, fn, is_answer = ("new", name), None, figs[name], bool(ANSWER_NAME.search(name))
-            fn = tr.fn(fn) if tr else fn
+            fn = tr.fn(fn, name) if tr else fn
             shown = name
         elif (g := KIT_SPEC.match(spec)):
             kit_key, name, flag = g.group(1), g.group(2), bool(g.group(3))
@@ -504,7 +504,7 @@ def inline_figures(key: str, body: str, labels: dict, inline: Callable[[str], st
         attrs = f' data-inline="{"answer" if is_answer else ("new" if kit_key is None else "kit")}"'
         stacked = new_stacked().get(name) if kit_key is None else None
         out = figure(pg, kits.get(kit_key), shown, caption, "inline", fn=fn, attrs=attrs,
-                     stacked=tr.fn(stacked) if tr and stacked else stacked)
+                     stacked=tr.fn(stacked, name) if tr and stacked else stacked)
         if out:
             stats["inline"] += 1
             if kit_key == key:

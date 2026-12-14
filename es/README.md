@@ -3,7 +3,7 @@
 **Edición en español (México)** · un curso gratuito en video de Kinvecta · [English README](../README.md)
 
 > [!NOTE]
-> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 13 ya tienen su edición en español (página, notebook, hoja de ejercicios, resumen, informe de investigación y playground); sus videos en español llegan pronto, y mientras tanto la tabla enlaza los videos en inglés. Los notebooks y los informes de investigación de los episodios 1 al 6, y las diapositivas de todos los episodios, están en inglés; las páginas y las transcripciones de los episodios 1 al 13 y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Ya hay videos en español del tráiler y de los episodios 1 al 6.** Los episodios 7 al 13 ya tienen su edición en español (página, notebook, hoja de ejercicios, resumen, informe de investigación y playground); sus videos en español llegan pronto, y mientras tanto la tabla enlaza los videos en inglés. Los notebooks y los informes de investigación de los episodios 4 al 6, y las diapositivas de todos los episodios, están en inglés; las páginas y las transcripciones de los episodios 1 al 13 y el [glosario](glosario.md) sí están en español. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 ## ¿Qué es este curso?
 
@@ -29,9 +29,9 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 | # | Episodio | Duración | Video | Página del episodio | Notebook |
 |:--:|---|:--:|---|---|---|
 | 0 | Tráiler de la serie animada | 3:55 | [Ver en YouTube](https://youtu.be/k53jY7kW7eA) | | |
-| 1 | Qué es realmente un LLM | 14:01 | [Ver en YouTube](https://youtu.be/bCpj4ApGjfk) | [Página](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) · [archivo](../Episode%2001%20-%20What%20an%20LLM%20Really%20Is/notebook.ipynb) |
-| 2 | Vectores: cómo decide un modelo que dos palabras se parecen | 14:55 | [Ver en YouTube](https://youtu.be/-x8oTuH07MQ) | [Página](Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) · [archivo](../Episode%2002%20-%20Numbers%20as%20Geometry%20Vectors/notebook.ipynb) |
-| 3 | Matrices como máquinas | 18:21 | [Ver en YouTube](https://youtu.be/xzxNgb1iA9s) | [Página](Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) · [archivo](../Episode%2003%20-%20Matrices%20as%20Machines/notebook.ipynb) |
+| 1 | Qué es realmente un LLM | 14:01 | [Ver en YouTube](https://youtu.be/bCpj4ApGjfk) | [Página](Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/notebook.ipynb) |
+| 2 | Vectores: cómo decide un modelo que dos palabras se parecen | 14:55 | [Ver en YouTube](https://youtu.be/-x8oTuH07MQ) | [Página](Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/notebook.ipynb) |
+| 3 | Matrices como máquinas | 18:21 | [Ver en YouTube](https://youtu.be/xzxNgb1iA9s) | [Página](Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/notebook.ipynb) |
 | 4 | Probabilidad, entropía y perplejidad, resueltas a mano | 21:44 | [Ver en YouTube](https://youtu.be/eG2uJ_21SJU) | [Página](Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) · [archivo](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/notebook.ipynb) |
 | 5 | Derivadas y la regla de la cadena, a mano | 14:43 | [Ver en YouTube](https://youtu.be/_1gPsO11-Ek) | [Página](Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) · [archivo](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/notebook.ipynb) |
 | 6 | El gradiente y el paso, a mano | 13:31 | [Ver en YouTube](https://youtu.be/SQzDj2jtptc) | [Página](Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) | [Colab](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) · [archivo](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/notebook.ipynb) |
@@ -69,7 +69,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 
 `check_notebooks.py` corre cada notebook de arriba abajo. Cada número que aparece en un episodio se comprueba con un `assert`, así que un PASS significa que el código sigue reproduciendo el video.
 
-**Los notebooks de los episodios 1 al 6 siguen en inglés** (los del 7 al 13 ya están en español). Sus comentarios y textos usan las palabras de juguete originales, pero los números son exactamente los mismos que en los videos en español. Esta es la equivalencia:
+**Los notebooks de los episodios 4 al 6 siguen en inglés** (los del 1 al 3 y los del 7 al 13 ya están en español). Sus comentarios y textos usan las palabras de juguete originales, pero los números son exactamente los mismos que en los videos en español. Esta es la equivalencia:
 
 | En el video | En el notebook |
 |---|---|
@@ -80,7 +80,7 @@ python tools/check_notebooks.py "Episode 02 - Numbers as Geometry Vectors/notebo
 | sofá | sofa |
 | otro | other |
 
-Los notebooks, las hojas de ejercicios, los resúmenes y los informes de investigación de los episodios 7 al 13 ya están en español; los de los episodios 1 al 6 vienen en camino. Las diapositivas siguen en inglés.
+Los notebooks, las hojas de ejercicios, los resúmenes y los informes de investigación de los episodios 1 al 3 y del 7 al 13 ya están en español; los de los episodios 4 al 6 vienen en camino. Las diapositivas siguen en inglés.
 
 ## Glosario
 
