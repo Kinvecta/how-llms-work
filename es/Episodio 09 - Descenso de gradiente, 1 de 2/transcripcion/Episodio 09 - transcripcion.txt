@@ -1,0 +1,104 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 9: Descenso de gradiente, 1 de 2: la tasa de aprendizaje, a mano
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/9H0EDfR4wFo
+Los tiempos son los del video en inglés.
+
+[0:00] Intro, y luego: tres excursionistas, una sola pendiente
+Había una vez tres excursionistas en la cima de la misma colina cubierta de niebla. La niebla era tan espesa que ninguno podía ver el valle. Lo único que sentían era la pendiente bajo sus botas. Así que cada uno hizo lo más sensato: sentir hacia dónde es cuesta abajo y dar un paso en esa dirección. La primera excursionista dio pasos pequeños y cuidadosos. Cuando se puso el sol, todavía estaba cerca de la cima. El segundo excursionista dio saltos gigantes. Pasó volando sobre el fondo del valle y aterrizó muy arriba, del otro lado. La tercera excursionista dio pasos justo del tamaño correcto. Cinco pasos, y ya estaba parada en el fondo.
+
+[0:44] El tamaño de la zancada lo decide todo
+Aquí es donde se pone interesante la historia. Los tres sintieron la misma pendiente. Los tres caminaron en la misma dirección. Lo único distinto fue el tamaño de la zancada. Y la zancada lo decidió todo. Cuando un modelo de lenguaje aprende, camina cuesta abajo sobre su pérdida, igual que estos excursionistas. Y esa zancada tiene nombre. Se llama la tasa de aprendizaje.
+
+[1:06] Un paso, y luego miles
+En el episodio 6 dimos un paso cuesta abajo en un tazón. Empezamos a una altura de tres. Un paso de tamaño 0.1 nos bajó a 1.36. Un paso de tamaño uno nos lanzó hasta diecinueve. Pero el entrenamiento nunca da un solo paso. Da miles, y cada uno sigue la misma regla. Así que la pregunta de hoy es fácil de plantear: ¿qué pasa cuando das ese paso otra vez, y otra, y otra? ¿Y de qué tamaño debe ser?
+
+[1:32] Tres partes
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 9: descenso de gradiente, 1 de 2: la tasa de aprendizaje. Vamos en tres partes. Primero, la regla de actualización, leída despacio, una pieza a la vez. Segundo, un valle con una sola perilla, donde resolveremos cada paso a mano, hasta que podamos predecir qué tamaños de paso funcionan. Y tercero, el tazón del episodio 6, donde descubriremos quién pone de verdad el límite de velocidad. Además, un mito sobre ir a la segura. Cada número está en el notebook complementario; el enlace está en la descripción.
+
+[2:05] Un recordatorio rápido: qué es un gradiente
+Antes de la regla, un recordatorio rápido, por si los gradientes son nuevos para ti. El gradiente es una lista de pendientes, una por cada perilla. Cada pendiente dice: si muevo un poquito esta perilla hacia arriba, ¿qué tan rápido sube la pérdida? Juntas, apuntan en la dirección en la que se sube más rápido. Y entre más grande es, más empinado es el terreno. Entonces, si el gradiente apunta cuesta arriba, ¿hacia dónde queremos ir? Hacia el lado contrario.
+
+[2:31] La regla de actualización, una pieza a la vez
+Primera parte: la regla. Aquí está. Theta se reemplaza por theta, menos eta, por el gradiente de la pérdida. Vamos a leerla pieza por pieza. Theta son todas las perillas. El gradiente es la lista de pendientes. El signo menos nos hace dar la vuelta, para caminar cuesta abajo y no cuesta arriba. Y eta, la letra griega que parece una n pequeña, es la tasa de aprendizaje: qué tan lejos ir. Goodfellow, Bengio y Courville la describen como "a positive scalar determining the size of the step", es decir, un escalar positivo que determina el tamaño del paso.
+
+[3:01] Otra vez y otra vez: los pasos se achican solos
+Luego lo haces otra vez. Y otra. Te detienes cuando el gradiente es cero, o muy cercano a cero. Y aquí hay algo muy bonito. El paso es eta por la pendiente. Así que, cerca del fondo, donde el terreno se aplana, la pendiente se achica, y tus pasos se achican con ella, solos. Aun con la misma eta, la excursionista va frenando de forma natural a medida que llega.
+
+[3:24] Dos formas de fallar
+Entonces, ¿por qué eta necesita algún cuidado? Porque puede fallar de dos formas opuestas. El resumen de Ruder sobre el descenso de gradiente nombra las dos. Demasiado chica lleva a una "painfully slow convergence", es decir, una convergencia dolorosamente lenta. Demasiado grande puede hacer que la pérdida fluctúe, "or even to diverge", o incluso que diverja. Divergir significa que los números se escapan y crecen sin fin. 3Blue1Brown lo describe como pasarse y oscilar. Vamos a ver las dos fallas, a mano, con números reales.
+
+[3:52] El valle más sencillo: f(z) = κz²
+Segunda parte: un valle con una perilla. Aquí está el valle más sencillo que existe. F de z es igual a kappa por z al cuadrado. Z es nuestra única perilla. El fondo del valle está en z igual a cero. Y kappa, un número positivo, dice qué tan empinadas son las paredes. Kappa igual a uno es un valle suave. Kappa igual a tres tiene paredes tres veces más empinadas. La pendiente de este valle es dos kappa z. Eso sale directo del episodio 5: la pendiente de z al cuadrado es dos z, y kappa simplemente se queda de acompañante.
+
+[4:23] Un paso, despacio: el factor 1 − 2ηκ
+Ahora demos un paso, despacio. La nueva z es la z de antes, menos eta, por la pendiente. La pendiente es dos kappa z. Entonces la nueva z es z, menos eta por dos kappa z. Los dos términos tienen una z, así que sácala como factor común al frente. La nueva z es igual a uno menos dos eta kappa, por la z de antes. Ese paréntesis, uno menos dos eta kappa, es el número más importante de este episodio. Le vamos a llamar el factor.
+
+[4:53] Qué significa el factor
+¿Qué significa el factor? Recuerda, el fondo está en cero, así que z es simplemente tu distancia al fondo. Si el factor es 0.8, cada paso conserva el ochenta por ciento de tu distancia y quita el veinte por ciento. Y como cada paso usa el mismo factor, después de dos pasos multiplicas por él dos veces. Después de k pasos, k veces. Así que, después de k pasos, z es igual al factor elevado a la k, por el punto de donde empezaste.
+
+[5:21] η = 0.1 a mano: despacio
+Vamos a correrlo. Kappa igual a uno. Empieza en z igual a uno. Y prueba con eta igual a 0.1. El factor es uno menos dos por 0.1, que es 0.8. Paso uno: uno por 0.8 es 0.8. Paso dos: 0.8 por 0.8 es 0.64. Paso tres: 0.64 por 0.8 es 0.512. Cada paso, más cerca. Pero despacio. Esta es nuestra primera excursionista, la cuidadosa.
+
+[5:52] η = 0.25: a la mitad
+Ahora un paso más grande: eta igual a 0.25. El factor es uno menos dos por 0.25. Eso es uno menos 0.5, o sea 0.5. Paso uno: 0.5. Paso dos: 0.25. Paso tres: 0.125. Cada paso corta la distancia a la mitad. Mucho más rápido que antes.
+
+[6:16] η = 0.5: un paso
+Más grande todavía: eta igual a 0.5. El factor es uno menos dos por 0.5. Uno menos uno. Cero. Cero por cualquier cosa es cero. Así que, después de un solo paso, z es exactamente cero. Llegas al fondo de un solo movimiento. ¿Por qué? La pendiente en z igual a uno es dos. La mitad de dos es uno. Y uno es justo la distancia al fondo. Esta es nuestra tercera excursionista, la que lo hizo justo bien.
+
+[6:44] η = 0.75: salta y se achica
+Ahora atrevámonos: eta igual a 0.75. El factor es uno menos 1.5: menos 0.5. Un factor negativo. ¿Qué significa eso? Significa que z cambia de signo en cada paso. Te pasas del fondo y caes del otro lado. Menos 0.5. Luego 0.25. Luego menos 0.125. Saltas de un lado al otro, pero cada salto es más chico. Todavía llegas. Solo que con un poquito de baile.
+
+[7:13] η = 1: rebota para siempre
+Eta igual a uno. El factor es uno menos dos: menos uno. Así que z va de uno, a menos uno, a uno, a menos uno. Para siempre. Imagina una pelota rodando en un valle sin fricción, que llega exactamente a la misma altura de cada lado y nunca se detiene. Nunca te acercas y nunca te alejas. Te quedas rebotando.
+
+[7:34] η = 1.25: se dispara
+Y eta igual a 1.25. El factor es uno menos 2.5: menos 1.5. Paso uno: menos 1.5. Paso dos: 2.25. Paso tres: menos 3.375. En cada paso estás más lejos del fondo que antes. Eso es divergencia. Este es nuestro segundo excursionista, lanzado una y otra vez del otro lado del valle, cada vez más arriba.
+
+[7:59] Toda la historia: una recta numérica para η
+Pongamos todo eso en una sola recta numérica. De cero a un medio sobre kappa, te deslizas hacia el fondo desde un lado. Justo en un medio sobre kappa, llegas en un paso. Entre ese punto y uno sobre kappa, saltas y te achicas. En uno sobre kappa, rebotas para siempre. Por encima, te disparas. Así que el descenso de gradiente converge exactamente cuando eta está entre cero y uno sobre kappa. Si con esa recta numérica ya te cayó el veinte de lo que es la tasa de aprendizaje, este es el momento de suscribirte o seguirme donde sea que estés viendo esto.
+
+[8:29] ¿Qué tan lento es ir a la segura? Contando pasos
+Entonces, lo chico es seguro. Pero ¿qué tan lento es ir a la segura? Contemos los pasos hasta quedar a menos de 0.01 del fondo, empezando desde uno. Con eta igual a 0.01, se necesitan doscientos veintiocho pasos. Con 0.25, siete pasos. Con 0.5, un paso. Para eta chica, la cuenta es más o menos 2.3 entre eta. Así que si haces el paso diez veces más chico, la caminata dura unas diez veces más.
+
+[8:55] El tazón: dos perillas, dos inclinaciones
+Tercera parte: el tazón del episodio 6. F es igual a z uno al cuadrado, más dos z dos al cuadrado. Ahora hay dos perillas. Empezamos en el punto uno, uno, a una altura de tres. Fíjate en el dos que está delante de z dos al cuadrado. Esa dirección es más empinada: sus paredes son el doble de empinadas que las de la dirección de z uno. El gradiente es dos z uno, y cuatro z dos. Una pendiente por cada perilla.
+
+[9:23] Cada perilla, su propio factor: 1.36
+Aquí viene lo bonito. Cada perilla solo se fija en su propia pendiente. Así que cada una tiene su propio factor, igual que en nuestro valle de una perilla. Z uno se multiplica por uno menos dos eta. Z dos se multiplica por uno menos cuatro eta. Con eta igual a 0.1, esos factores son 0.8 y 0.6. Entonces, después de un paso, la altura es 0.8 al cuadrado, que es 0.64, más dos por 0.6 al cuadrado, que es dos por 0.36, o sea 0.72. Súmalos: 1.36. Exactamente el paso del episodio 6.
+
+[10:02] La dirección más empinada pone el límite
+Para que la caminata converja, los dos factores tienen que mantenerse más chicos que uno en tamaño. El factor de z uno necesita eta menor que uno. El factor de z dos necesita eta menor que 0.5. Así que el límite es 0.5, puesto por la dirección más empinada. La dirección más empinada pone el límite de velocidad para todos. Con eta igual a 0.5, z dos solo salta entre menos uno y uno, y la altura se queda atorada en dos. Con eta igual a uno, las alturas van tres, diecinueve, ciento sesenta y tres, mil cuatrocientos cincuenta y nueve.
+
+[10:36] Un buen paso no basta
+Ahora bien, el episodio 6 nos dijo algo que suena distinto. Un paso baja con cualquier eta menor que 0.556, y el mejor paso individual es de más o menos 0.278. Eso sigue siendo cierto, para un paso. Pero repite el paso, y el límite baja a 0.5. Prueba eta igual a 0.52. Las alturas van tres, luego 2.334, que es bajar, y luego 2.721, que es volver a subir. El primer paso se veía de maravilla. El segundo lo devolvió.
+
+[11:09] El mejor paso para repetir: η = 1/3
+Entonces, ¿cuál es el mejor paso si lo vas a repetir? Haz que los dos factores tengan el mismo tamaño. Uno menos dos eta es igual a menos, uno menos cuatro eta. Resuélvelo, y eta es igual a un tercio. Los dos factores se vuelven un tercio. En cada paso, la altura se divide entre nueve: 0.333, 0.037, 0.004. ¿Y el mejor paso individual del episodio 6, 0.278? Arranca más rápido: 0.222 después de un paso. Pero en el paso dos ya va atrás, y en el paso tres está al doble de altura: 0.008 contra 0.004. Cinco pasos con un tercio, y las dos perillas quedan a menos de 0.01 del fondo.
+
+[11:54] Los tazones alargados son lentos
+Nuestro tazón estaba alargado solo dos a uno. ¿Y si lo alargamos cincuenta a uno: z uno al cuadrado, más cincuenta z dos al cuadrado? Ahora el mejor factor posible es 0.961, y se necesitan ciento dieciséis pasos. Y esto no es un extremo inventado. La pérdida del episodio 7 para los tres puntos también es un tazón alargado, de más o menos cuarenta y seis a uno. Mejor factor, 0.958, alrededor de ciento siete pasos. Goodfellow y sus colegas dicen que este tipo de mal condicionamiento puede dejar al descenso de gradiente estocástico (SGD) "stuck", es decir, atorado.
+
+[12:25] Un patinador en una media tubería
+Aquí tienes una imagen para eso. Piensa en un patinador en una media tubería larga que baja suavemente. Las paredes son empinadas. El piso es suave. La pendiente a lo ancho de la media tubería es grande, así que incluso una tasa de aprendizaje moderada la manda volando de una pared a la otra. Para evitarlo, tienes que acortar la zancada, y entonces apenas avanza arrastrándose por el piso. Eso es un tazón alargado. Las paredes empinadas ponen el límite de velocidad, y el piso suave paga por ello.
+
+[12:50] No toda pérdida es un tazón
+Pero no toda pérdida es un tazón. ¿Te acuerdas de la sorpresa de tapete del episodio 5? Su pendiente respecto a la puntuación de tapete era menos 0.70. Así que cada paso sube la puntuación en 0.70 por eta. Con eta igual a 0.1, la probabilidad de tapete pasa de 0.30 a 0.315. Con eta igual a uno, a 0.463. Con eta igual a cinco, a 0.934, en un solo paso. Aquí, más grande fue más rápido en todas las corridas que revisamos. No hay un fondo del que pasarse: la pérdida sigue bajando hacia cero, pero nunca lo alcanza. Así que el tazón es el caso difícil.
+
+[13:33] Mito: una tasa de aprendizaje más chica siempre es más segura
+Ahora, el mito. "Una tasa de aprendizaje más chica siempre es más segura." Algo de cierto tiene. Cualquier valor entre cero y uno sobre kappa converge, y uno demasiado grande puede dispararse. Pero mira las cuentas: doscientos veintiocho pasos con 0.01, contra siete con 0.25. Donde el terreno es casi plano, la pendiente ya es diminuta, así que una eta diminuta se arrastra. Y en nuestro tazón, el mejor paso fue un tercio, no el paso más chico. Los entrenamientos reales tienen un presupuesto. Si es demasiado chica, el presupuesto se acaba antes de que llegues.
+
+[14:08] Resumen
+Juntemos todo. El descenso de gradiente repite una sola regla: theta, menos eta, por el gradiente. En un valle kappa z al cuadrado, cada paso multiplica tu distancia al fondo por el mismo factor, uno menos dos eta kappa. Así que eta tiene que quedarse por debajo de uno sobre kappa, y exactamente la mitad de eso llega en un paso. En un tazón con varias direcciones, la más empinada pone el límite. Y cuando un tazón está alargado, toda eta es lenta.
+
+[14:37] Tu turno
+Tu turno. Toma f de z igual a tres z al cuadrado. Pregunta uno: ¿para qué eta converge el descenso de gradiente? Pregunta dos: partiendo de z igual a uno, con eta igual a 0.1, ¿cuánto valen z y f después de un paso? Pregunta tres: ¿qué eta llega exactamente al fondo en un solo paso? Ponle pausa aquí, toma un lápiz y resuélvelo.
+
+[15:03] La respuesta
+Aquí está la respuesta. Kappa es tres, así que eta tiene que estar entre cero y un tercio. Con eta igual a 0.1, el factor es uno menos dos por 0.1 por tres. Eso es uno menos 0.6, que es 0.4. Así que z es 0.4, y f es tres por 0.4 al cuadrado: tres por 0.16, que es 0.48. Antes valía tres. Y el aterrizaje en un paso es la mitad de un tercio: eta igual a un sexto. Si acertaste las tres, ya puedes predecir una buena tasa de aprendizaje antes de darle a correr.
+
+[15:41] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: elige tu propia kappa, encuentra la eta que llega en un paso y compruébalo con un lápiz. Dos: en el notebook, mueve eta alrededor de uno sobre kappa y mira cómo los pasos pasan de converger a dispararse. Tres: en el tazón, corre cinco pasos con 0.278 y cinco pasos con un tercio, y mira cuál gana. El error que debes evitar: juzgar una tasa de aprendizaje por un solo paso. Un paso puede bajar mientras los siguientes diez suben.
+
+[16:13] Siguiente: la media contra la suma, y los minilotes (en inglés, mini-batch)
+La próxima vez, episodio 10: descenso de gradiente, 2 de 2. Por qué la misma eta puede estar tranquila con un promedio y explotar con una suma. Y los minilotes: por qué el entrenamiento real nunca usa todos sus datos en un solo paso, y por qué eso resulta ser una virtud, no un defecto. Así que cuéntame en los comentarios: ¿qué excursionista eres tú? ¿Pasos diminutos, saltos gigantes o justo del tamaño correcto? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 10, y nos vemos ahí.

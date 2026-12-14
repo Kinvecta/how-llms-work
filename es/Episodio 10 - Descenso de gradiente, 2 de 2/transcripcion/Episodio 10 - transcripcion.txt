@@ -1,0 +1,118 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 10: Descenso de gradiente, 2 de 2: la media contra la suma, y los minilotes
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/775cpR2pelw
+Nota de la transcripción: la promesa del final, el momentum en el episodio 11, cambió después de grabar el video, y una nota entre corchetes la sigue. Las palabras habladas no cambian. Los tiempos son los del video en inglés.
+
+[0:00] Intro, y luego: un experimento. Haz tu apuesta
+Vamos a hacer un experimento. Toma los tres puntos y la recta A del episodio 7, y da un paso de descenso de gradiente con un tamaño de paso de 0.1. La pérdida baja, de un tercio a más o menos 0.133. Un paso bonito y tranquilo. Ahora voy a cambiar una palabra en cómo se escribe la pérdida. En lugar de promediar las tres penalizaciones, las sumamos. Los mismos puntos. La misma recta. El mismo tamaño de paso. Antes de enseñártelo: ¿qué crees que pasa? ¿La recta mejora, se queda más o menos igual o empeora? Haz tu apuesta.
+[En pantalla: los tres puntos y la recta A, y luego una tarjeta de "tu apuesta" con una cuenta regresiva.]
+
+[0:45] Una palabra, y la pérdida explota
+Empeora. Midiendo la puntuación igual que antes, un paso lleva la pérdida a 1.2. Otro paso: 5.95. Otro: 31.7. Una palabra convirtió una caminata tranquila en una explosión. Si apostaste que mejoraba, estás en buena compañía. Al final de este episodio vas a poder predecir esa explosión antes de que pase.
+
+[1:08] Segundo acertijo: una chef probando un guiso
+Y hay un segundo acertijo. Un modelo de lenguaje real aprende de miles de millones de palabras. Y sin embargo, nunca las mira todas antes de dar un paso. Toma un puñado pequeño, da un paso, toma otro puñado, da otro paso. Es como una chef probando un guiso con trozos. No se come toda la olla para revisar la sazón. Toma una cucharada. Una cucharada puede ser casi puro caldo, y la siguiente casi pura papa. Pero cucharada tras cucharada, va conociendo la olla. Hoy vamos a ver por qué eso funciona, y qué cuesta.
+
+[1:39] Dos partes hoy
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 10: descenso de gradiente, 2 de 2, la media contra la suma, y los minilotes. Dos partes hoy. Primera parte, la explosión: por qué sumar en lugar de promediar cambia qué tamaños de paso son seguros. Segunda parte, la cucharada: por qué basta un puñado pequeño de datos, resuelto a mano. Y esta vez voy a parar y dejarte probar cosas antes de enseñarte la respuesta, así que ten un lápiz a la mano. Cada número está en el notebook, o cuaderno, complementario; el enlace está en la descripción.
+
+[2:11] Recordatorio: mientras más empinado el valle, más chico el paso seguro
+Un recordatorio del episodio 9, porque lo vamos a necesitar. Imagina un valle: kappa por z al cuadrado. z es qué tan lejos estás del fondo. Kappa es qué tan empinadas son las paredes. Y eta es el tamaño de paso, también llamado tasa de aprendizaje. Cada paso multiplica tu distancia al fondo por uno menos dos eta kappa. Si ese número es menor que uno en tamaño, te encoges hacia el fondo. Si es mayor que uno, sales disparado. Por eso eta tiene que quedarse debajo de uno entre kappa. En palabras sencillas: mientras más empinado el valle, más chico el paso seguro. Guarda esa frase.
+
+[2:46] Primera parte: la pendiente de un promedio
+Primera parte: media contra suma. Media es solo otra palabra para promedio. Recuerda cómo construyó la pérdida el episodio 7. Cada punto da una penalización: su error, elevado al cuadrado. Con N puntos, la pérdida es el promedio de esas N penalizaciones. Y aquí está el hecho que hace fácil el día de hoy. Mueve W un poquito. Cada penalización cambia según su propia pendiente. Así que su promedio cambia según el promedio de esas pendientes. La pendiente de un promedio es el promedio de las pendientes. Eso quiere decir que podemos encontrar el gradiente un punto a la vez, y luego combinar.
+
+[3:20] La pendiente de un punto, pieza por pieza
+Entonces, ¿cuál es la pendiente de un punto? Primero, el error. Error quiere decir la altura del punto menos la altura de la recta. Toma el tercer punto de la recta A. La recta dice seis. El punto está en cinco. Cinco menos seis: menos uno. Negativo quiere decir que la recta queda demasiado alta. Ahora la pendiente respecto a W, es decir: si muevo W un poquito, ¿qué tan rápido cambia la penalización de este punto? Es menos dos, por la entrada, por el error. El dos viene del cuadrado, como el dos del valle del episodio 9. La entrada está ahí porque W se multiplica por la entrada. Y el menos, porque subir W levanta la recta, lo que empuja el error hacia abajo.
+
+[3:59] El punto 3 a mano: 6 para W, 2 para β
+Vamos a usarla. El tercer punto tiene entrada tres y error menos uno. Para W: menos dos, por tres, por menos uno. Seis. Para beta es lo mismo sin la entrada: menos dos, por menos uno. Dos. Así que el gradiente del tercer punto es seis para W y dos para beta. El gradiente es solo ese par de pendientes, una por cada perilla. ¿Tiene sentido el seis positivo? Dice que subir W empeora las cosas. Y sí: la recta A ya queda demasiado alta en el punto tres.
+
+[4:32] Tu turno: el punto 1
+Ahora tú haz el punto uno. La recta A pasa exactamente por él. Entonces, ¿cuál es su error? ¿Y qué pendientes resultan? Inténtalo.
+
+[4:44] Un gradiente por punto
+El error es cero, así que las dos pendientes son cero. Cualquier cosa por cero es cero. Con el punto dos pasa lo mismo. Un punto que la recta ya toca no jala para nada. Así que los tres gradientes son: cero y cero. Cero y cero. Y seis y dos. Dos puntos están contentos. Solo el tercero está jalando.
+
+[5:06] Media contra suma: la misma dirección, 3 veces más largo
+Ahora combínalos, de las dos formas. Promedia las pendientes de W: cero, más cero, más seis, entre tres, es dos. Promedia las pendientes de beta: cero, más cero, más dos, entre tres, es dos tercios. Así que el gradiente de la media es dos para W y dos tercios para beta. Súmalos en lugar de promediarlos, y te salen seis para W y dos para beta. Ese es el gradiente de la suma. La misma dirección. Exactamente tres veces más largo. Tres, porque hay tres puntos.
+
+[5:37] Un paso con la media: un paso tranquilo
+Da un paso con la media. Eta es 0.1. La W nueva es dos, menos 0.1 por dos: 1.8. La beta nueva es cero, menos 0.1 por dos tercios: más o menos menos 0.07. ¿Esa recta es mejor? Sus tres errores están en pantalla. Elévalos al cuadrado, promédialos, y la pérdida es más o menos 0.133. Abajo de un tercio. Un paso tranquilo.
+
+[6:03] Tu turno: el paso con la suma
+Ahora el mismo paso con la suma, y este es tuyo. El gradiente es seis para W y dos para beta. Eta sigue siendo 0.1. ¿Cuáles son la W nueva y la beta nueva? Y antes de calcular: ¿esperas que esta recta sea mejor o peor? Resuélvelo.
+
+[6:23] El paso con la suma a mano: volamos por encima del valle
+W es dos, menos 0.1 por seis: 1.4. Beta es cero, menos 0.1 por dos: menos 0.2. Ahora revisa esa recta. Sus errores son 0.8, 1.4 y uno. Todos positivos ahora, así que la recta queda demasiado baja en todos lados. Elévalos al cuadrado: 0.64, 1.96 y uno. Eso suma 3.6. Para comparar de forma justa con antes, divide entre tres: 1.2. De un tercio, a 1.2. No caímos en el valle. Volamos justo por encima de él.
+
+[6:59] Por qué explotó: un valle N veces más empinado
+Entonces, ¿por qué pasó eso? Sumar en lugar de promediar multiplica cada pendiente por N. Y una pérdida con N veces la pendiente es un valle N veces más empinado. Ahora usa la frase del episodio 9: mientras más empinado el valle, más chico el paso seguro. Para nuestros tres puntos, el notebook calcula el límite seguro de la media: más o menos 0.18. Así que dime tú el límite de la suma. Tres veces más empinado, así que divide entre tres. Más o menos 0.06. Y nuestro paso, 0.1, queda justo entre los dos. Seguro para uno. Explosivo para el otro.
+
+[7:36] La regla: η en la suma = N × η en la media
+Aquí va otra forma de decir lo mismo. Un tamaño de paso en la suma actúa como N veces ese tamaño de paso en la media. Así que 0.1 en la suma de tres puntos actúa como 0.3 en la media. Y 0.3 está muy por encima del límite de 0.18. Esa es toda la explosión, en una línea. Si a ti también acaba de caerte el veinte, este es el momento de suscribirte o seguirme donde sea que estés viendo esto.
+
+[8:01] Una maestra y el promedio del grupo
+Aquí va una imagen para recordarlo. Una maestra ajusta la clase de mañana según el examen de hoy. Si mira el promedio del grupo, un mal día significa una corrección pequeña. Si mira el total de los puntos que fallaron los treinta alumnos, ese mismo día se ve treinta veces peor, y ella reacciona de más. El total no está mal. Solo que ella tendría que reaccionar treinta veces más suave, y volver a cambiar eso cada vez que cambie el tamaño del grupo. El promedio se lo ahorra. Y esa es la verdadera razón de que la media sea lo usual: el mismo tamaño de paso sigue funcionando cuando cambia la cantidad de datos.
+
+[8:35] En el código de verdad, y el error común
+Esto lo vas a ver en código de verdad. PyTorch, un conjunto de herramientas muy popular, promedia su pérdida de entropía cruzada, la pérdida del episodio 8, a menos que le pidas que no lo haga. Pero no todo el código lo hace. Así que aquí está el error común: copiar una tasa de aprendizaje de la configuración de alguien más sin revisar si su pérdida es una media o una suma. El mismo número, un paso completamente distinto.
+
+[8:58] Pon a prueba lo aprendido 1: cuatro copias de un valle
+Una comprobación rápida de la primera parte. El valle del episodio 9 era f de z igual a tres z al cuadrado, y un tamaño de paso de 0.1 se asentaba ahí muy bien. Ahora supón que la pérdida es la suma de cuatro copias de ese valle. Uno: ¿cuál es el valle nuevo? Dos: ¿cuál es el nuevo límite seguro? Tres: ¿qué pasa con 0.1? Las preguntas están en pantalla. Haz una pausa aquí e inténtalas.
+
+[9:25] Pon a prueba lo aprendido 1: la respuesta
+Aquí está la respuesta. Cuatro copias de tres z al cuadrado suman doce z al cuadrado. Así que kappa es doce, y el límite seguro es uno entre doce, más o menos 0.083. Con 0.1: dos, por 0.1, por doce, es 2.4. Uno menos 2.4 es menos 1.4. Mayor que uno en tamaño. Cada paso cae del otro lado, 1.4 veces más lejos. El mismo paso que se asentaba con una copia explota con la suma de cuatro.
+
+[9:59] Segunda parte: miles de millones de términos
+Segunda parte: la cucharada. Aquí está el problema. Para un modelo de lenguaje, N no es tres. Son miles de millones. Para dar un solo paso honesto, tendrías que calcular una pendiente para cada término. Mil millones de términos para un paso. Y otros mil millones para el siguiente. La revisión de Ruder sobre el descenso de gradiente señala que esto puede ser muy lento, e imposible cuando los datos no caben en la memoria. Entonces, ¿qué hacemos en su lugar?
+
+[10:25] Revolver, una cucharada, un paso: el minilote
+Hacemos lo que hace la chef. Revolver la olla: barajar los datos. Tomar una cucharada: agarrar un puñado pequeño al azar, promediar solo esas pendientes y dar un paso. Luego tomar la siguiente cucharada. Ese puñado se llama minilote (en inglés, mini-batch). Los N términos juntos son el lote completo. Y cuando escuches descenso de gradiente estocástico, estocástico solo quiere decir aleatorio: cada paso usa un minilote al azar. Ruder dice que este suele ser "the algorithm of choice", es decir, el algoritmo preferido.
+
+[10:54] ¿Dirección equivocada? Pasos rápidos, inclinándose cuesta abajo
+Pero espera. Si solo miramos unos cuantos ejemplos, ¿no estará equivocada nuestra dirección? En cada paso, un poquito, sí. 3Blue1Brown tiene una imagen preciosa para esto. Este no es uno de los excursionistas del episodio 9; aquellos diferían en la zancada. Este difiere en qué tanto cuida su puntería. En lugar de calcular la dirección exacta cuesta abajo antes de cada paso lento, tropieza un poco a la izquierda y a la derecha, pero siempre inclinándose cuesta abajo, y rápido. Y como cada paso le cuesta un puñado de ejemplos en lugar de miles de millones, da miles de pasos en el tiempo que el excursionista cuidadoso da uno.
+
+[11:28] Un minilote de uno, a mano
+Vamos a comprobar ese "inclinándose cuesta abajo" a mano. De vuelta a la recta A, y solo las pendientes de W: cero, cero y seis. El gradiente completo, el verdadero, es su promedio: dos. Ahora toma el minilote más chico que existe: un punto, escogido al azar. Te saldrá cero, o cero, o seis. Nunca dos. Entonces, una pregunta para ti. Si hicieras esto muchísimas veces y promediaras todas tus extracciones, ¿en qué número caerías?
+
+[12:00] 60 extracciones: el promedio se asienta en 2
+Dos. Cada punto sale una tercera parte de las veces. Así que el promedio a la larga es cero, más cero, más seis, entre tres. Exactamente el gradiente completo. Mira cómo se van apilando las extracciones. El promedio corrido se tambalea, y luego se asienta justo en dos.
+
+[12:16] Insesgado, y por qué la chef tiene que revolver
+Eso no es suerte. Cada punto tiene la misma probabilidad de salir, así que el promedio de todas las elecciones es el promedio de todos los puntos. Y ese es el gradiente completo. La palabra para esto es insesgado: casi siempre se equivoca en una extracción, pero acierta en promedio. Fíjate, eso sí, en lo que necesita. Las elecciones tienen que ser al azar. Si la cuchara siempre se hunde en la misma esquina de la olla, el sabor sale mal. La chef tiene que revolver.
+
+[12:42] El costo: la varianza, a mano
+Ahora el costo: el ruido. Una sola extracción nunca es dos. Es cero o seis. Vamos a medir qué tan dispersa es. La medida usual se llama varianza: la distancia promedio al cuadrado a la media. Al cuadrado, para que las fallas hacia arriba y hacia abajo no se puedan cancelar. La media es dos. Cero está a dos de distancia, y dos al cuadrado es cuatro. Eso pasa dos veces. Seis está a cuatro de distancia, y cuatro al cuadrado es dieciséis. Cuatro, más cuatro, más dieciséis, es veinticuatro. Divide entre tres. La varianza es ocho.
+
+[13:15] Tu turno: dos puntos por lote
+Ahora usa dos puntos por minilote. Una regla: después de la primera elección, regresa el punto, para que el mismo punto pueda salir dos veces. Tres opciones, y otra vez tres opciones: nueve pares igual de probables. Promedia cada par. Tu turno: ¿qué promedios puede dar un par, y cuántos pares dan cada uno?
+
+[13:37] Nueve pares: la mitad de la varianza
+Las dos elecciones en cero: dos formas, por dos formas. Cuatro pares, y el promedio es cero. Las dos elecciones en seis: solo un par, promedio seis. Los otros cuatro pares mezclan un cero y un seis, y promedian tres. La media sigue siendo dos. Ahora la varianza. Cero está a dos de distancia: al cuadrado, cuatro. Eso pasa cuatro veces: dieciséis. Tres está a uno de distancia: al cuadrado, uno. Cuatro veces: cuatro. Seis está a cuatro de distancia: dieciséis, una vez. Dieciséis, más cuatro, más dieciséis, es treinta y seis. Entre nueve. Cuatro. El doble de puntos, la mitad de la varianza.
+
+[14:16] La falla típica se encoge despacio
+Con ocho puntos por lote, la varianza es uno. Así que la varianza baja como uno entre el tamaño del lote. Pero la varianza está en unidades al cuadrado. Para la falla típica, saca la raíz cuadrada. Más o menos 2.8 con un punto. Dos, con dos puntos. Uno, con ocho puntos. Ocho veces los datos, y la falla ni siquiera bajó a una tercera parte.
+
+[14:39] 100 veces el trabajo por 10 veces la precisión
+Goodfellow, Bengio y Courville dicen lo mismo con números más grandes: cien veces más ejemplos solo reducen ese error típico por un factor de diez. Cien veces el trabajo, para un paso que solo es diez veces más preciso. Es mejor gastar ese trabajo en cien pasos rápidos. Por eso gana la cucharada.
+
+[14:59] Pon a prueba lo aprendido 2: otra vez tu turno
+Otra vez tu turno. Tres ejemplos tienen pendientes cero, tres y nueve. Uno: ¿cuál es el gradiente completo, su promedio? Dos: ¿cuál es la varianza de un minilote de uno? Tres: con dos por lote, ¿el paso es el doble de preciso? Haz una pausa aquí y resuélvelo.
+
+[15:21] Pon a prueba lo aprendido 2: la respuesta
+Aquí está la respuesta. Cero, más tres, más nueve, es doce. Entre tres: cuatro. Las distancias a cuatro son cuatro, uno y cinco. Al cuadrado: dieciséis, uno y veinticinco. Eso es cuarenta y dos. Entre tres: catorce. Dos por lote reduce la varianza a la mitad, a siete. ¿Pero el doble de preciso? No. La falla típica solo baja de más o menos 3.7 a más o menos 2.6. Si acertaste en esa última, ya entendiste el costo real del ruido.
+
+[15:53] Una sorpresa en el fondo: el temblor nunca se detiene
+Una sorpresa más. Ve a la mejor recta, la recta B, donde el gradiente completo es exactamente cero. Estamos en el fondo. Nada debería moverse. Pero mira los puntos de uno en uno. Sus pendientes de W son un tercio, menos cuatro tercios y uno. Súmalas. Cero. Y sin embargo, ninguna es cero por sí sola. Así que un paso con un minilote todavía se mueve, incluso en el fondo de todo. Y un paso es eta por la pendiente. Si la pendiente de un puñado nunca llega del todo a cero, la única forma de calmar el temblor es encoger eta. Goodfellow y sus colegas señalan que este ruido no desaparece ni siquiera en un mínimo, y por eso la tasa de aprendizaje se baja con el tiempo.
+
+[16:31] Resumen
+Juntemos todo. El gradiente de un promedio es el promedio de los gradientes. Suma en lugar de promediar, y cada pendiente se vuelve N veces más grande. Eso hace el valle N veces más empinado, así que el paso seguro es N veces más chico. Un minilote promedia un puñado al azar. Casi siempre se equivoca en una extracción, pero acierta en promedio. Y su falla típica se encoge despacio, como uno entre la raíz cuadrada del tamaño del lote, así que muchos pasos rápidos le ganan a unos cuantos perfectos.
+
+[16:58] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: en el notebook, corre la recta A con la media y con la suma, y mira cómo una se asienta y la otra explota. Dos: saca minilotes de uno, dos y ocho, y comprueba que el promedio se queda en dos mientras la dispersión se encoge. Tres: inventa tres pendientes tuyas y calcula la varianza a mano. El error que debes evitar: reusar una tasa de aprendizaje sin revisar si la pérdida es una media o una suma.
+
+[17:24] Siguiente: dónde se atora el descenso de gradiente
+La próxima vez, episodio 11: dónde se atora el descenso de gradiente. Puntos silla, con forma de papa frita. Valles que no son el más profundo. Y el momentum, el truco que ayuda a una pelota que rueda a salir adelante. Así que cuéntame en los comentarios: ¿adivinaste la explosión en la apertura? Dímelo con honestidad. El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 11, y nos vemos ahí.
+[Nota: el momentum no cupo en el episodio 11. Ahora tiene su propio episodio, el episodio 12; el episodio 11 es donde se atora el descenso de gradiente.]

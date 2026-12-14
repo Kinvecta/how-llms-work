@@ -33,4 +33,4 @@ Pérdida, L(θ) · entrenamiento e inferencia · error cuadrático medio (MSE) �
 
 ## A dónde ir después
 
-[Episodio 8: Máxima verosimilitud (en inglés)](../../Episode%2008%20-%20Maximum%20Likelihood/). ¿Por qué estas dos pérdidas? Las dos salen de una misma idea.
+[Episodio 8: Máxima verosimilitud](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/). ¿Por qué estas dos pérdidas? Las dos salen de una misma idea.

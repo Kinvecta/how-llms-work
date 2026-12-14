@@ -125,7 +125,7 @@ La recta B falla todos los puntos, y su pérdida es seis veces más chica que la
 
 <details class="deeper"><summary>Para profundizar: ¿cuadrados o valores absolutos?</summary>
 
-**¿Cuadrados o valores absolutos?** Tomar el valor absoluto de cada error también evitaría que un error hacia arriba y uno hacia abajo se cancelen. Elevar al cuadrado hace algo más: un error grande cuenta más que en proporción, así que un error de 1 cuesta 36 veces lo que uno de 1/6, no 6 veces. Con estos puntos, el error absoluto medio de la recta A es 1/3 y el de la recta B, 2/9: solo 1.5 veces peor; al cuadrado, es 1/3 contra 1/18, seis veces peor. Con valores absolutos gana la recta C (error absoluto medio de 1/6, contra 2/9 de la recta B), así que la pérdida que elijas decide cuál recta es la mejor. Goodfellow, Bengio y Courville escriben el error cuadrático medio sobre el conjunto de entrenamiento como la ec. 5.66 (§5.5.1). El [episodio 8](../../Episode%2008%20-%20Maximum%20Likelihood/) (en inglés) explica de dónde sale el cuadrado.
+**¿Cuadrados o valores absolutos?** Tomar el valor absoluto de cada error también evitaría que un error hacia arriba y uno hacia abajo se cancelen. Elevar al cuadrado hace algo más: un error grande cuenta más que en proporción, así que un error de 1 cuesta 36 veces lo que uno de 1/6, no 6 veces. Con estos puntos, el error absoluto medio de la recta A es 1/3 y el de la recta B, 2/9: solo 1.5 veces peor; al cuadrado, es 1/3 contra 1/18, seis veces peor. Con valores absolutos gana la recta C (error absoluto medio de 1/6, contra 2/9 de la recta B), así que la pérdida que elijas decide cuál recta es la mejor. Goodfellow, Bengio y Courville escriben el error cuadrático medio sobre el conjunto de entrenamiento como la ec. 5.66 (§5.5.1). El [episodio 8](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/) explica de dónde sale el cuadrado.
 
 </details>
 
@@ -313,6 +313,6 @@ Todas las fuentes de este episodio están en el [informe de investigación](rese
 
 **Anterior:** [Episodio 6, El gradiente y el paso, a mano](https://youtu.be/SQzDj2jtptc) · [página del episodio](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/)
 
-**Siguiente:** [Episodio 8, Máxima verosimilitud](https://youtu.be/u1bSbpKfF6g) (por ahora solo en inglés) · [página del episodio, en inglés](../../Episode%2008%20-%20Maximum%20Likelihood/). ¿Por qué estas dos pérdidas, y no otras? Multiplica 0.30 por 0.60, saca un logaritmo y sale algo sorprendente.
+**Siguiente:** [Episodio 8, Máxima verosimilitud](https://youtu.be/u1bSbpKfF6g) (video en inglés) · [página del episodio](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/). ¿Por qué estas dos pérdidas, y no otras? Multiplica 0.30 por 0.60, saca un logaritmo y sale algo sorprendente.
 
 [← Volver al inicio en español](../README.md) · [Back to the course (English)](../../README.md) · [Glosario](../glosario.md)

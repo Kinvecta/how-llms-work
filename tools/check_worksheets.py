@@ -427,6 +427,8 @@ def numbers_in(path, links=True):
     s = path.read_text(encoding="utf-8").replace("\u2212", "-").replace("**", "")
     if not links:
         s = re.sub(r"\]\([^)\s]*\)", "]", s)
+    if "/es/" in path.as_posix():   # a two-episode topic is "…, 1 de 2" in Spanish where English says "…, Part 1"
+        s = re.sub(r"(?<=, )([12]) de 2\b", r"\1", s)
     s = re.sub(r"(\d+(?:\.\d+)?) × 10([⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+)", lambda m: m.group(1) + "e" + m.group(2).translate(SUP), s)
     s = re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
     out = []

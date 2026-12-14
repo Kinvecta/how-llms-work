@@ -1,0 +1,74 @@
+Cómo funcionan los modelos de lenguaje grandes, episodio 8: Qué significa aprender, 2 de 2: máxima verosimilitud, a mano
+Traducción al español de la transcripción del video en inglés. No son subtítulos de un video en español: el video en español todavía no existe.
+Narrado por Mark (clon de IA de su propia voz), en inglés.
+Video (en inglés): https://youtu.be/u1bSbpKfF6g
+Nota de la transcripción: un número de episodio dicho abajo cambió desde que se grabó el video. El número actual va después, entre corchetes, marcado con "ahora". Las palabras habladas no cambian. Los tiempos son los del video en inglés.
+
+[0:00] Intro, y luego: dos caminos, un número
+Toma dos probabilidades del episodio anterior: 0.30 y 0.60. Multiplícalas. 0.18. Saca menos el logaritmo: 1.715. Divide entre dos. 0.857. Esa es exactamente la pérdida que calculamos la vez pasada, al promediar sorpresas. Pero esta vez empezamos multiplicando probabilidades. El mismo número, por dos caminos completamente distintos. No es casualidad. Es la razón por la que existe la pérdida.
+
+[0:38] Dos pérdidas, una idea
+En el episodio anterior conocimos dos pérdidas. El error al cuadrado para números. La entropía cruzada para palabras. Y la verdad es que parecían dos decisiones separadas. ¿Por qué elevar las diferencias al cuadrado? ¿Por qué sacar un logaritmo? Hoy vamos a ver que son una sola idea, con dos disfraces. La idea se llama máxima verosimilitud.
+
+[0:57] Tres partes
+Esto es Cómo funcionan los modelos de lenguaje grandes, de las matemáticas a los transformers. Soy Mark, y este es el episodio 8: qué significa aprender, 2 de 2: máxima verosimilitud. Tres partes. La verosimilitud, y por qué multiplicar se convierte en promediar. La curva de campana, y de dónde sale el cuadrado del error al cuadrado. Y la letra chica: los supuestos que hay detrás de todo, además de un mito sobre la pérdida baja. Cada número está en el notebook complementario; el enlace está en la descripción.
+
+[1:23] La verosimilitud: ¿qué tan probable era lo que pasó?
+Primera parte: la verosimilitud. Esta es la pregunta que hace. De todo lo que pudo haber pasado, los datos son lo que de verdad pasó. ¿Cuánta probabilidad le dio el modelo a eso? Los datos se quedan fijos. Nosotros giramos las perillas, theta, y vemos cambiar esa probabilidad. Un buen modelo le da a los datos reales mucha probabilidad.
+
+[1:43] La regla de la cadena hace el trabajo: 0.18
+Para texto, la regla de la cadena del episodio 4 hace el trabajo. La probabilidad de una secuencia entera es exactamente el producto de la probabilidad de cada palabra dadas las palabras anteriores. Sin atajos, sin necesitar independencia entre las palabras. Así que la verosimilitud es un producto de las mismas probabilidades que hemos estado usando. Para nuestras dos palabras: 0.30 por 0.60. 0.18.
+
+[2:05] Un segundo modelo: mayor verosimilitud, menor pérdida
+Ahora compara un segundo modelo. Les da a las mismas dos palabras 0.40 y 0.50. Multiplica: 0.20. Es más grande que 0.18, así que el modelo dos explica mejor los datos. Ahora su pérdida, de la pregunta de comprobación del episodio pasado: 0.805, por debajo de la del modelo uno, 0.857. Mayor verosimilitud, menor pérdida. Siempre. Veamos por qué.
+
+[2:30] Los productos se encogen, los logaritmos suman
+Primer problema: los productos de probabilidades se encogen rápido. Un medio por un medio, mil veces, es más o menos diez a la menos trescientos uno. Sigue hasta mil setenta y cinco mitades, y una computadora normal simplemente lo redondea a cero. El logaritmo lo arregla. Convierte un producto en una suma. El logaritmo de 0.3 por 0.6 es el logaritmo de 0.3 más el logaritmo de 0.6. Menos 1.204, más menos 0.511. Menos 1.715.
+
+[3:02] El logaritmo conserva al ganador
+¿El logaritmo cambia quién gana? No. El logaritmo solo sube. Entrada más grande, salida más grande. 0.20 le gana a 0.18, y su logaritmo, menos 1.609, le gana a menos 1.715. Goodfellow, Bengio y Courville lo dicen directamente: sacar el logaritmo no cambia el arg max. Cualquier theta que tuviera la mayor verosimilitud sigue teniendo la mayor log-verosimilitud.
+
+[3:28] Divide entre N, cambia el signo: 0.857
+Dos movimientos más. Divide entre N, el número de términos. Eso es solo cambiar la escala, así que el ganador sigue sin cambiar. Menos 1.715 entre dos es menos 0.857. Ahora cambia el signo, para que lo grande se vuelva chico. Más 0.857. Esa es la pérdida. La sorpresa media. Así que maximizar la verosimilitud es exactamente lo mismo que minimizar la pérdida. Los dos caminos de la apertura son un solo camino.
+
+[3:56] La log-verosimilitud negativa es la entropía cruzada
+Esa es la clave. Goodfellow y sus colegas llaman al costo "the negative log-likelihood, equivalently described as the cross-entropy", es decir, la log-verosimilitud negativa, que también se describe como la entropía cruzada. La entropía cruzada no fue una elección arbitraria. Es lo que obtienes cuando preguntas: ¿qué perillas hacen más probable el texto real? Si con esto ya te cayó el veinte, este es el momento de suscribirte, o de seguirme donde sea que estés viendo esto.
+
+[4:17] Números: el supuesto del ruido gaussiano
+Segunda parte: números. ¿De dónde sale el cuadrado? Este es el supuesto. La etiqueta y es la predicción y gorro, más algo de ruido. Y el ruido sigue una curva de campana, una gaussiana, con una dispersión fija. A esa dispersión le vamos a llamar tau. Goodfellow escribe sigma, pero en esta serie sigma se reserva para la sigmoide.
+
+[4:38] Dónde se esconde el cuadrado en la curva de campana
+La densidad de la curva de campana en y es: uno entre la raíz cuadrada de dos pi tau al cuadrado, por e a la menos y menos y gorro al cuadrado, entre dos tau al cuadrado. Saca menos el logaritmo, y la exponencial desaparece. Quedan dos piezas. Una constante, un medio del logaritmo de dos pi tau al cuadrado. Más el error al cuadrado, entre dos tau al cuadrado. Ahí está. El cuadrado estaba escondido dentro de la curva de campana.
+
+[5:06] τ = 1 a mano: 0.919 y 1.419
+Hagámoslo a mano con tau igual a uno. La constante: un medio del logaritmo de dos pi. Dos pi es más o menos 6.283, su logaritmo es más o menos 1.838, y la mitad de eso es 0.919. El error de uno de la recta A: 0.919, más uno al cuadrado entre dos, un medio. 1.419. Un acierto perfecto paga solo la constante, 0.919.
+
+[5:33] Los tres puntos: 3.257 contra 2.840
+Ahora los tres puntos. Recta A: tres constantes, 2.757, más la mitad de sus errores al cuadrado, la mitad de uno. Total, 3.257. Recta B: los mismos 2.757, más la mitad de un sexto, 0.083. Total, 2.840. La constante es idéntica para las dos rectas. La única parte que cambia es la mitad de la suma de los errores al cuadrado. Así que, con tau fija, la recta con la mayor verosimilitud es exactamente la recta de mínimos cuadrados.
+
+[6:06] Un principio, dos pérdidas
+Junta las dos. ¿Predices un número real? Supón ruido gaussiano, y la máxima verosimilitud te da el error cuadrático medio. ¿Predices una palabra de un vocabulario? La salida del softmax del modelo es una distribución categórica, y la máxima verosimilitud te da la entropía cruzada. Goodfellow señala que una salida lineal "is often used to produce the mean of a conditional Gaussian distribution", es decir, se usa con frecuencia para producir la media de una distribución gaussiana condicional. Bishop llama a la log-verosimilitud negativa "an error function", es decir, una función de error. Un principio. Solo cambia la distribución supuesta.
+
+[6:38] La letra chica: cuatro supuestos
+Tercera parte: la letra chica. Esta equivalencia se apoya en cuatro supuestos. Uno: las secuencias de entrenamiento se toman de forma independiente. Las palabras dentro de una secuencia no tienen por qué serlo, gracias a la regla de la cadena. Dos: una familia fija de modelos. Si la verdad queda fuera de ella, lo mejor que consigues es el miembro más cercano, medido en entropía cruzada, no la verdad. Tres: el ajuste se hace con la muestra de entrenamiento. Y cuatro, para el error cuadrático: tau se queda fija. Si aprendes también tau, la pérdida deja de ser error cuadrático simple.
+
+[7:14] Mito: una pérdida de entrenamiento baja significa un buen modelo
+Ahora el mito. "Una pérdida de entrenamiento baja significa un buen modelo". Es tentador, porque una pérdida baja significa una verosimilitud alta. Pero fíjate sobre qué se promedia la pérdida: los datos de entrenamiento. Un modelo puede memorizarlos y aun así tropezar con un texto que nunca ha visto. Si generaliza o no es otra pregunta, y tiene su propio episodio: el episodio 10 [ahora episodio 13].
+
+[7:37] Por qué dividir entre N importa para el gradiente
+Un detalle más que importa pronto. Dividir entre N no cambia cuál theta gana, pero sí cambia el tamaño de la pérdida, y por lo tanto el tamaño de su gradiente. Nuestra suma de dos palabras, 1.715, tiene un gradiente del doble que la media, 0.857. Con millones de palabras, la suma sería millones de veces más grande. Por eso el tamaño de paso, eta, se fija con la media. El próximo episodio le llama la tasa de aprendizaje.
+
+[8:05] Resumen
+Juntemos todo. La verosimilitud es la probabilidad que el modelo le da a los datos que de verdad pasaron. Saca su logaritmo, divide entre N, cambia el signo, y obtienes la pérdida media. Así que maximizar la verosimilitud es minimizar la pérdida. Para palabras, esa pérdida es la entropía cruzada. Para números con ruido gaussiano fijo, es el error cuadrático medio. Y se apoya en muestras independientes, una familia de modelos fija, los datos de entrenamiento y una tau fija.
+
+[8:33] Tu turno
+Tu turno. Un lote tiene tres palabras, y el modelo les da a las palabras observadas probabilidades de 0.5, 0.25 y 0.8. Uno: ¿cuál es la verosimilitud? Dos: ¿cuál es la pérdida media, L? Tres: con tau igual a uno, ¿cuánto paga, en log-verosimilitud negativa, una predicción que falla por dos? Ponle pausa aquí y resuélvelo.
+
+[8:58] La respuesta
+Aquí está la respuesta. La verosimilitud: 0.5 por 0.25 es 0.125, por 0.8, 0.1. La pérdida: menos el logaritmo de 0.1 es 2.303, entre tres términos, 0.768 nats. Y el error de dos: la constante, 0.919, más dos al cuadrado entre dos, que es dos. 2.919. Si acertaste las tres, puedes convertir las probabilidades de cualquier modelo en una verosimilitud y una pérdida.
+
+[9:33] Inténtalo esta semana
+Esto es lo que puedes intentar esta semana. Uno: multiplica tres probabilidades, luego suma sus logaritmos, y comprueba que obtienes la misma respuesta de las dos formas. Dos: en el notebook, corre la búsqueda en cuadrícula y mira cómo la pérdida más baja y la mayor verosimilitud caen en la misma recta. Tres: calcula la log-verosimilitud negativa gaussiana de la recta C del episodio pasado, W 1.5 y beta un medio. El error que debes evitar: tratar una pérdida de entrenamiento baja como prueba de que el modelo es bueno. Solo dice que el modelo se ajusta a lo que ya vio.
+
+[10:07] Siguiente: descenso de gradiente
+La próxima vez, episodio 9: descenso de gradiente, bajar la cuesta de verdad. Tenemos una pérdida. Tenemos un gradiente. Ahora dejamos que el modelo dé miles de pasos, y conocemos la tasa de aprendizaje, la única perilla que decide si el modelo se asienta o se dispara. Así que cuéntame en los comentarios: ¿te imaginabas que multiplicar probabilidades y promediar sorpresas son el mismo camino? El notebook y todas las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 9, y nos vemos ahí.
