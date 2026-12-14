@@ -27,7 +27,7 @@ Probémosla en el tramo plano. Pendiente una milésima, eta 0.1, gamma 0.9. El e
 
 [4:02] ¿v se estabiliza? Adivina
 Los pasos fueron uno, luego 1.9, luego 2.71. Primero v ganó 0.9. Luego ganó 0.81. Los pasos crecen, pero las ganancias se achican. ¿v sigue creciendo para siempre, o se estabiliza? Y si se estabiliza, ¿dónde? ¿En el doble del paso del caminante? ¿Diez veces? ¿Cien veces? Adivina.
-[En pantalla: tarjeta de adivinanza: ¿2×, 10× o 100×?]
+[En pantalla: tarjeta de predicción: ¿2×, 10× o 100×?]
 
 [4:29] Se estabiliza en diez veces
 Se estabiliza en diez veces el paso del caminante. En cada paso le pasan dos cosas a v. Pierde una décima parte, porque solo conservamos nueve décimos. Y suma el empujón, que es uno. Mientras v es chica, una décima de ella es menos que uno, así que v gana más de lo que pierde. Deja de crecer cuando las dos cosas se equilibran: cuando una décima de v es igual al empujón. Una décima de v es uno, así que v es diez. Comprobación: nueve décimos de diez es nueve, más uno es diez. Se arrastra hacia diez y nunca lo pasa. Y diez diezmilésimas es una milésima.
@@ -70,14 +70,14 @@ Ahora la perilla suave recibe el mismo tratamiento. La pendiente de z uno al cua
 
 [11:49] Adivina: ¿cuántos pasos necesita la pelota?
 Entonces, en la dirección empinada, el vaivén se apaga. En la dirección suave, la velocidad se acumula. El mejor caso del caminante eran ciento dieciséis pasos para dejar las dos perillas a menos de una centésima. ¿Cuántos necesita esta pelota? ¿Unos cien? ¿Unos cincuenta? ¿Unos diez? Adivina.
-[En pantalla: tarjeta de adivinanza: ¿unos 100, unos 50 o unos 10 pasos?]
+[En pantalla: tarjeta de predicción: ¿unos 100, unos 50 o unos 10 pasos?]
 
 [12:09] 51 pasos, y dos notas honestas
 La pelota necesita cincuenta y un pasos, menos de la mitad del mejor caso del caminante. Esa cuenta es la del notebook. El artículo de Ruder pone las dos perillas en una sola oración. Usa el nombre corto SGD, de descenso de gradiente estocástico, el descenso con minilotes (en inglés, mini-batch) del episodio 10. El momentum, escribe, "helps accelerate SGD in the relevant direction and dampens oscillations" (es decir, "ayuda a acelerar el SGD en la dirección relevante y amortigua las oscilaciones"). Amortiguar las oscilaciones quiere decir calmar el vaivén. Dos notas honestas. Comparé con el mejor caso del caminante, porque con nuestra eta el caminante nunca se asienta. Y gamma 0.9, la elección común, le va peor que un medio en este tazón: unos noventa pasos para asentarse. Vamos a comprobar las partes dos y tres juntas, después de los dos valles.
 
 [12:52] Tercera parte: otra vez el punto silla. Adivina
 La tercera parte regresa a los dos acertijos del episodio pasado. Primero, el punto silla. La pérdida es z uno al cuadrado menos z dos al cuadrado: un valle en una dirección, una cuesta en la otra. Eta es un cuarto. Empezamos con z dos en una milésima, casi sobre la cresta. El caminante multiplicaba z dos por uno y medio en cada paso. Tardó dieciocho pasos en que z dos pasara de uno. Ahora la pelota, con gamma 0.9. ¿Cuántos pasos esta vez? ¿Unos quince? ¿Unos diez? ¿Unos dos? Adivina.
-[En pantalla: tarjeta de adivinanza: ¿unos 15, unos 10 o unos 2 pasos?]
+[En pantalla: tarjeta de predicción: ¿unos 15, unos 10 o unos 2 pasos?]
 
 [13:25] 11 pasos en lugar de 18
 La pelota necesita once pasos, donde el caminante necesitó dieciocho. Cuenta z dos en milésimas, así que empieza en uno. La pendiente es menos dos z dos, y un cuarto de eso es menos la mitad de z dos. Ese es el empujón. Paso uno. Nada que conservar, así que v es el empujón: menos un medio. La línea dos dice resta v. Restar un negativo suma, así que z dos va de uno a uno y medio. Hasta aquí, es exactamente el paso del caminante.
@@ -116,4 +116,4 @@ Juntemos todo. La pelota guarda una velocidad, v. En cada paso: conserva gamma p
 Esto es lo que puedes intentar esta semana. Uno: en el notebook, corre el tramo plano con gamma 0.5, luego 0.9 y luego 0.99, y predice primero cada velocidad máxima. Dos: en el tazón alargado, prueba gamma 0.7 y cuenta los pasos. Tres: a mano, da los primeros tres pasos de la pelota en el valle z al cuadrado con gamma 0.9, y compáralos con los de hoy. El error que debes evitar: subir gamma porque más suena a más rápido.
 
 [19:24] Siguiente: generalización
-Una pista antes de irnos, hacia un método llamado Adam. El artículo de Ruder dice que Adam "computes adaptive learning rates for each parameter" (es decir, "calcula tasas de aprendizaje adaptativas para cada parámetro"). Parámetro es la palabra formal para una perilla. En palabras sencillas: cada perilla tiene su propio tamaño de paso, y se ajusta a medida que avanza el entrenamiento. Adam también guarda una memoria corrida de las pendientes pasadas, muy parecida a la v de hoy. Eso viene más adelante en la serie. La próxima vez, episodio 13: generalización. Por qué una pérdida de entrenamiento baja, por sí sola, prueba muy poco. Así que cuéntame en los comentarios: en la apertura, ¿cuál fue tu adivinanza? ¿Cinco mil, mil o cien? El notebook y las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 13, y nos vemos ahí.
+Una pista antes de irnos, hacia un método llamado Adam. El artículo de Ruder dice que Adam "computes adaptive learning rates for each parameter" (es decir, "calcula tasas de aprendizaje adaptativas para cada parámetro"). Parámetro es la palabra formal para una perilla. En palabras sencillas: cada perilla tiene su propio tamaño de paso, y se ajusta a medida que avanza el entrenamiento. Adam también guarda una memoria corrida de las pendientes pasadas, muy parecida a la v de hoy. Eso viene más adelante en la serie. La próxima vez, episodio 13: generalización. Por qué una pérdida de entrenamiento baja, por sí sola, prueba muy poco. Así que cuéntame en los comentarios: en la apertura, ¿cuál fue tu predicción? ¿Cinco mil, mil o cien? El notebook y las fuentes están en la descripción. Suscríbete o sígueme para que no te pierdas el episodio 13, y nos vemos ahí.

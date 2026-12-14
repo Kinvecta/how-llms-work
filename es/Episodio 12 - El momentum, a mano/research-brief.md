@@ -6,7 +6,7 @@
 
 > **Nota.** El momentum, o impulso, se planeó primero como la última parte del episodio 11. Resuelto a mano necesitaba espacio, así que tiene su propio episodio. Recorre a propósito el mismo terreno de los episodios 9 y 11: el tramo plano, el tazón alargado, el punto silla y los dos valles regresan con los mismos números, así que lo único nuevo es la regla. El curso tiene 35 episodios; este episodio no renumera ninguno.
 >
-> **Formato.** Predecir y luego revelar, como en los episodios 10 y 11: ocho preguntas terminan cada una con unos segundos de silencio antes de la respuesta (siete adivinanzas y un paso de "tu turno"), y dos momentos de Pon a prueba lo aprendido, más largos, le piden a quien ve el video que lo pause (un tramo plano nuevo; tres afirmaciones de verdadero o falso).
+> **Formato.** Predecir y luego revelar, como en los episodios 10 y 11: ocho preguntas terminan cada una con unos segundos de silencio antes de la respuesta (siete predicciones y un paso de "tu turno"), y dos momentos de Pon a prueba lo aprendido, más largos, le piden a quien ve el video que lo pause (un tramo plano nuevo; tres afirmaciones de verdadero o falso).
 
 ---
 
@@ -55,7 +55,7 @@ Se reutiliza: la regla del paso, z nueva = z vieja − η × pendiente (episodio
 
 ## Sección 1: Apertura
 
-El tramo plano del episodio 11: pendiente 0.001 en todos lados, η = 0.1. El empujón es 0.1 × 0.001 = 0.0001, una diezmilésima, así que el caminante necesita 10,000 pasos para una distancia de 1 [derivado, episodio 11]. Con una línea más en la regla y γ = 0.9, la misma distancia toma 1,009 pasos: "unos mil, una décima parte del arrastre" [derivado]. Las adivinanzas que se ofrecen en pantalla: unos 5,000, unos 1,000, unos 100. "La línea extra es memoria."
+El tramo plano del episodio 11: pendiente 0.001 en todos lados, η = 0.1. El empujón es 0.1 × 0.001 = 0.0001, una diezmilésima, así que el caminante necesita 10,000 pasos para una distancia de 1 [derivado, episodio 11]. Con una línea más en la regla y γ = 0.9, la misma distancia toma 1,009 pasos: "unos mil, una décima parte del arrastre" [derivado]. Las predicciones que se ofrecen en pantalla: unos 5,000, unos 1,000, unos 100. "La línea extra es memoria."
 
 ## Sección 2: La regla (primera parte)
 
@@ -75,7 +75,7 @@ Pendiente 0.001, η = 0.1, γ = 0.9. Contando en diezmilésimas, el empujón es 
 | 2 | 0.9 × 1 = 0.9; + 1 | 1.9 | 0.00019 |
 | 3 | 0.9 × 1.9 = 1.71; + 1 | 2.71 | 0.000271 |
 
-- Las ganancias: +0.9 y luego +0.81. Crece, pero cada vez menos. Las adivinanzas que se ofrecen en pantalla para dónde se estabiliza: 2×, 10×, 100×.
+- Las ganancias: +0.9 y luego +0.81. Crece, pero cada vez menos. Las predicciones que se ofrecen en pantalla para dónde se estabiliza: 2×, 10×, 100×.
 - **Estabilizarse.** En cada paso se pierde una décima parte de v y se suma 1. Las dos cosas se equilibran cuando v ÷ 10 = 1, así que v = 10 (comprobación: 0.9 × 10 + 1 = 10). En decimales: v = 0.9v + 0.0001, así que 0.1v = 0.0001, así que v = 0.001, diez veces el paso del caminante [derivado].
 - **Velocidad máxima = empujón ÷ (1 − γ).** 1 ÷ (1 − 0.9) = 10 [derivado]. La fórmula es nuestra, sale del equilibrio de arriba; Ruder no la enuncia.
 - **La cuenta.** A velocidad máxima una distancia de 1 toma 1,000 pasos; otros 9 se van en agarrar velocidad: 1,009, contra 10,000 [derivado].
@@ -142,7 +142,7 @@ Perilla suave, empujón = 0.02 × 2 z₁ = 0.04 z₁ [derivado]:
 
 El empujón sigue apuntando hacia el mismo lado, así que la velocidad crece.
 
-**La cuenta.** Las adivinanzas que se ofrecen en pantalla: unos 100, unos 50, unos 10. La pelota necesita 51 pasos (la cuenta del notebook), contra los 116 del mejor caso del caminante [derivado].
+**La cuenta.** Las predicciones que se ofrecen en pantalla: unos 100, unos 50, unos 10. La pelota necesita 51 pasos (la cuenta del notebook), contra los 116 del mejor caso del caminante [derivado].
 
 **La fuente.** Ruder: el momentum "helps accelerate SGD in the relevant direction and dampens oscillations" (es decir, "ayuda a acelerar el SGD en la dirección relevante y amortigua las oscilaciones") [S58, §4.1]. El episodio explica SGD como descenso de gradiente estocástico (el descenso con minilotes del episodio 10) y "dampens" como calma.
 
@@ -153,7 +153,7 @@ El empujón sigue apuntando hacia el mismo lado, así que la velocidad crece.
 
 ## Sección 6: El punto silla (tercera parte)
 
-Pérdida z₁² − z₂², η = 0.25, inicio en (1, 0.001). El caminante multiplica z₂ por 1.5 en cada paso, y z₂ pasa de 1 en el paso 18 [derivado, episodio 11]. La pelota, con γ = 0.9, necesita 11 pasos [derivado]. Las adivinanzas que se ofrecen en pantalla: unos 15, unos 10, unos 2.
+Pérdida z₁² − z₂², η = 0.25, inicio en (1, 0.001). El caminante multiplica z₂ por 1.5 en cada paso, y z₂ pasa de 1 en el paso 18 [derivado, episodio 11]. La pelota, con γ = 0.9, necesita 11 pasos [derivado]. Las predicciones que se ofrecen en pantalla: unos 15, unos 10, unos 2.
 
 A mano, con z₂ contada en milésimas. La pendiente es −2z₂, así que el empujón es ¼ × (−2z₂) = −½ z₂ [derivado]:
 

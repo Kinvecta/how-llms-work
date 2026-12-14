@@ -39,7 +39,7 @@ Los mismos métodos del video, con números nuevos. Los problemas empiezan fáci
 
 Compruébalo en vivo: [Misión 1, "Las primeras tres velocidades"](https://kinvecta.github.io/how-llms-work/es/12/playground.html#flat-stretch&m=1), [Misión 4, "Pon a prueba lo aprendido 1: un camino más empinado"](https://kinvecta.github.io/how-llms-work/es/12/playground.html#flat-stretch&m=4). En código: [notebook, paso 3](https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2012%20-%20El%20momentum%2C%20a%20mano/notebook.ipynb).
 
-**2. Predice primero.** El mismo tipo de tramo plano, pero ahora la pendiente es 0.005, η = 0.02 y γ = 0.8, así que el empujón es 0.0001 (una diezmilésima). Antes de calcular, adivina: a velocidad máxima, ¿la pelota avanzará 2 veces, 5 veces u 8 veces el paso del caminante? Anota tu adivinanza. Luego encuentra v para los pasos 1 a 4 (en diezmilésimas) y la velocidad máxima, y comprueba tu adivinanza.
+**2. Predice primero.** El mismo tipo de tramo plano, pero ahora la pendiente es 0.005, η = 0.02 y γ = 0.8, así que el empujón es 0.0001 (una diezmilésima). Antes de calcular, adivina: a velocidad máxima, ¿la pelota avanzará 2 veces, 5 veces u 8 veces el paso del caminante? Anota tu predicción. Luego encuentra v para los pasos 1 a 4 (en diezmilésimas) y la velocidad máxima, y comprueba tu predicción.
 
 > **Pista.** Adivina primero. A velocidad máxima, la parte conservada más el empujón le devuelve v. Luego calcula v para los pasos 1 a 4 y compárala con empujón ÷ (1 − γ).
 
@@ -126,7 +126,7 @@ El empujón es 1 diezmilésima, γ = 0.8.
 - Paso 3: 0.8 × 1.8 + 1 = 1.44 + 1 = **2.44**.
 - Paso 4: 0.8 × 2.44 + 1 = 1.952 + 1 = **2.952**.
 
-Sigue creciendo, pero cada vez menos. La velocidad máxima es empujón ÷ (1 − γ) = 1 ÷ 0.2 = **5**, así que la respuesta a la adivinanza es 5 veces el paso del caminante. **Adivinanza equivocada común:** 2 veces. **La creencia detrás:** una pelota que recuerda el 80% de su último paso solo le suma un poco al paso del caminante. Pero la memoria se acumula en cada paso, no una sola vez, así que la velocidad sigue creciendo hasta que el 80% conservado y el empujón se equilibran. Comprobación: 0.8 × 5 + 1 = 5. Con v = 5, se pierde una quinta parte de v (1) y el empujón (1) la repone.
+Sigue creciendo, pero cada vez menos. La velocidad máxima es empujón ÷ (1 − γ) = 1 ÷ 0.2 = **5**, así que la respuesta es 5 veces el paso del caminante. **Predicción equivocada común:** 2 veces. **La creencia detrás:** una pelota que recuerda el 80% de su último paso solo le suma un poco al paso del caminante. Pero la memoria se acumula en cada paso, no una sola vez, así que la velocidad sigue creciendo hasta que el 80% conservado y el empujón se equilibran. Comprobación: 0.8 × 5 + 1 = 5. Con v = 5, se pierde una quinta parte de v (1) y el empujón (1) la repone.
 
 **3. ¿Cuántos pasos?**
 A velocidad máxima la pelota avanza 5 diezmilésimas = 0.0005 por paso. Una distancia de 1 toma 1 ÷ 0.0005 = **2,000** pasos, más o menos una quinta parte de los 10,000 del caminante. La cuenta exacta, 2,004, es un poco más grande porque la pelota empieza con v = 0 y gasta los primeros pasos por debajo de la velocidad máxima, así que se atrasa un poco. (Con γ = 0.9, el número del video es 1,009 contra 1,000 por la misma razón.)

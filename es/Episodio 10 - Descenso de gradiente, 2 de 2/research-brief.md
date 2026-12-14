@@ -8,7 +8,7 @@
 >
 > **Numeración.** Por las dos divisiones, cada tema posterior al descenso de gradiente tiene un número más alto que en el plan original. El orden actual, que el informe del episodio 9 también enumera: 11 dónde se atora el descenso de gradiente, 12 momentum, 13 generalización, 14 ejemplos de entrenamiento, 15 tokens y embeddings, 16 la neurona, 17 retropropagación, 18 el entrenamiento de principio a fin (Adam), 19 representaciones, 20 contar palabras. (Actualizado cuando salió el episodio 11: el momentum pasó a ser el episodio 12, lo que subió un número más todos los siguientes.) Las referencias anteriores no cambian: episodio 5 (derivadas), episodio 6 (el gradiente), episodio 7 (la pérdida, tres puntos), episodio 8 (máxima verosimilitud, entropía cruzada), episodio 9 (la tasa de aprendizaje).
 >
-> **Formato.** Nuevo en este episodio: predecir y luego revelar. Cinco preguntas cortas terminan cada una con unos segundos de silencio antes de la respuesta (la apuesta de la apertura, las pendientes del punto 1, el paso sobre la suma, el promedio a la larga de las extracciones, los nueve pares), y dos comprobaciones más largas le piden a quien ve el video que haga una pausa (la suma de cuatro copias de 3z²; las pendientes 0, 3, 9).
+> **Formato.** Nuevo en este episodio: predecir y luego revelar. Cinco preguntas cortas terminan cada una con unos segundos de silencio antes de la respuesta (la apuesta de la apertura, las pendientes del punto 1, el paso sobre la suma, el promedio a la larga de las extracciones, los nueve pares), y dos momentos de Pon a prueba lo aprendido, más largos, le piden a quien ve el video que haga una pausa (la suma de cuatro copias de 3z²; las pendientes 0, 3, 9).
 
 ---
 
@@ -93,7 +93,7 @@ La pérdida de la suma es N veces la pérdida de la media, así que cada pendien
 
 **En el código de verdad.** `torch.nn.CrossEntropyLoss` de PyTorch trae `reduction='mean'` como valor por defecto [S62]. **Error común:** copiar una tasa de aprendizaje sin revisar si la pérdida es una media o una suma. La afirmación "la media es lo usual porque el mismo tamaño de paso sigue funcionando cuando cambia la cantidad de datos" es una explicación nuestra, que el notebook muestra (tres puntos contra treinta: el límite de la media no se mueve, el de la suma baja diez veces) [deducido], no una cita de una fuente.
 
-## Comprobación 1
+## Pon a prueba lo aprendido 1
 
 f(z) = 3z² (episodio 9: η = 0.1 da el factor 0.4 y se asienta). La suma de cuatro copias es 12z², así que κ = 12 y el límite seguro es 1/12 ≈ 0.083. Con η = 0.1: 2 × 0.1 × 12 = 2.4; 1 − 2.4 = −1.4. Cada paso cae del otro lado, 1.4 veces más lejos [deducido]. Es el inciso (c) de la comprobación del archivo de investigación.
 
@@ -125,7 +125,7 @@ La varianza es (varianza de una extracción)/(tamaño del lote); la falla típic
 
 Goodfellow et al. comparan un gradiente estimado con 100 ejemplos contra uno con 10,000: 100 veces más cómputo, con el error estándar reducido solo por un factor de 10 [S59, §8.1.3]. Con nuestras pendientes: √(8/100) = 0.2828 contra √(8/10,000) = 0.0283.
 
-## Comprobación 2
+## Pon a prueba lo aprendido 2
 
 Pendientes 0, 3, 9. Promedio (0 + 3 + 9)/3 = 4. Distancias 4, 1, 5; cuadrados 16, 1, 25; total 42; varianza 14. Dos por lote: 7. Falla típica √14 ≈ 3.74 → √7 ≈ 2.65 (el video dice más o menos 3.7 y más o menos 2.6): un factor de √2, no de 2 [deducido].
 
@@ -184,7 +184,7 @@ Colores: dorado = la media, el foco, lo correcto; coral = la suma, la explosión
 | Barrido de η | se asienta / diverge | media 0.18 / 0.19; suma 0.06 / 0.065 |
 | La regla | η en la suma = N·η en la media | 0.1 → 0.3 (más allá de 0.18); trayectorias idénticas |
 | Más datos | treinta puntos (diez copias) | el límite de la media no cambia, 0.1803; límite de la suma 0.0060 |
-| Comprobación 1 | 4 × 3z²; 1/12; 1 − 2 × 0.1 × 12 | 12z²; 0.083; 2.4; −1.4 (una copia: 0.4) |
+| Pon a prueba lo aprendido 1 | 4 × 3z²; 1/12; 1 − 2 × 0.1 × 12 | 12z²; 0.083; 2.4; −1.4 (una copia: 0.4) |
 | Extracciones de 0, 0, 6 | promedio a la larga | 2; con semilla: 2.6 tras 60 extracciones, 1.997 tras 60,000 |
 | Varianza, lote de 1 | (4 + 4 + 16)/3 | 8; falla típica 2.83 |
 | Varianza, lote de 2 (regresando) | 9 pares: 0 ×4, 3 ×4, 6 ×1; 36/9 | 4; falla típica 2 |
@@ -194,7 +194,7 @@ Colores: dorado = la media, el foco, lo correcto; coral = la suma, la explosión
 | 100 contra 10,000 ejemplos | √(8/100), √(8/10,000) | 0.2828, 0.0283: 10 veces más chico con 100 veces el trabajo |
 | Recta B | errores; pendientes de W por punto; pendientes de β | −1/6, 1/3, −1/6; 1/3, −4/3, 1 (suma 0); 1/3, −2/3, 1/3 (suma 0); MSE 1/18 |
 | Temblor en la recta B (con semilla) | 3,000 pasos, lote de uno | η fija: 0.085 y luego 0.077; η que se encoge: 0.027 y luego 0.014 |
-| Comprobación 2 | pendientes 0, 3, 9 | promedio 4; cuadrados 16, 1, 25; total 42; varianza 14; pares 7; √14 ≈ 3.74, √7 ≈ 2.65 |
+| Pon a prueba lo aprendido 2 | pendientes 0, 3, 9 | promedio 4; cuadrados 16, 1, 25; total 42; varianza 14; pares 7; √14 ≈ 3.74, √7 ≈ 2.65 |
 
 ## Fuentes (en inglés)
 
@@ -207,7 +207,7 @@ Los ID de las fuentes son los mismos en todo el curso: cada ID corresponde a la 
 | S60 | 3Blue1Brown, "Backpropagation, intuitively" (the YouTube title is "What is backpropagation really doing?"), *Neural networks*, Chapter 4 (Nov 3, 2017). https://www.3blue1brown.com/lessons/backpropagation | The stochastic gradient descent section: quick, stumbling steps downhill against carefully calculated slow ones. Idea only; paraphrased |
 | S62 | PyTorch documentation (version 2.15), `torch.nn.CrossEntropyLoss`. https://docs.pytorch.org/docs/2.15/generated/torch.nn.CrossEntropyLoss.html | The default is `reduction='mean'`. Read at the version-2.15 page, matching requirements.txt |
 
-Referencias a episodios: episodio 5 (derivadas; la regla de la potencia), episodio 6 (el gradiente), episodio 7 (la pérdida; los tres puntos, las rectas A y B, el error cuadrático medio), episodio 8 (entropía cruzada; la media, no la suma, fija la escala del gradiente), episodio 9 (el valle κz², el factor 1 − 2ηκ, η < 1/κ; f = 3z² con factor 0.4; el κ = 5.546 de los tres puntos). Las fuentes de los puntos silla, las regiones planas y los mínimos locales están en el informe del episodio 11 (en inglés).
+Referencias a episodios: episodio 5 (derivadas; la regla de la potencia), episodio 6 (el gradiente), episodio 7 (la pérdida; los tres puntos, las rectas A y B, el error cuadrático medio), episodio 8 (entropía cruzada; la media, no la suma, fija la escala del gradiente), episodio 9 (el valle κz², el factor 1 − 2ηκ, η < 1/κ; f = 3z² con factor 0.4; el κ = 5.546 de los tres puntos). Las fuentes de los puntos silla, las regiones planas y los mínimos locales están en el [informe del episodio 11](../Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/research-brief.md).
 
 ## Puntos pendientes
 

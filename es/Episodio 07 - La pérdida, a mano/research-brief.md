@@ -115,4 +115,4 @@ Los ID de las fuentes son los mismos en todo el curso: cada ID corresponde a la 
 | S51 | 3Blue1Brown, "Gradient descent, how neural networks learn," *Neural networks*, Chapter 2 (Oct 16, 2017). https://www.3blue1brown.com/lessons/gradient-descent | Cost of one example; average over examples. The series name (Neural networks, Chapter 2) is printed on the lesson page |
 | S53 | Jurafsky and Martin, *Speech and Language Processing*, 3rd ed. draft, ch. 7, §§7.6–7.8, eqs. 7.53–7.58. https://web.stanford.edu/~jurafsky/slp3/7.pdf | Training, decoding, inference; average cross-entropy; perplexity. A draft edition; pages inferred from headers |
 
-Las fuentes de la máxima verosimilitud, el caso gaussiano y la tabla de las dos pérdidas (Goodfellow §5.5 y §6.2.1, Bishop) están en el informe del episodio 8 (en inglés).
+Las fuentes de la máxima verosimilitud, el caso gaussiano y la tabla de las dos pérdidas (Goodfellow §5.5 y §6.2.1, Bishop) están en el [informe del episodio 8](../Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/research-brief.md).

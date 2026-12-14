@@ -92,7 +92,7 @@ Goodfellow señala que una capa de salida lineal "is often used to produce the m
 
 **Paso 6, la escala.** Dividir entre N cambia la escala de la pérdida. No cambia el minimizador, pero sí el tamaño del gradiente [S47, §5.5, p. 129]. La suma de las dos palabras, 1.715, tiene un gradiente del doble que la media, 0.857 (N = 2); con millones de palabras, millones de veces más grande. Así que el tamaño de paso η se fija con la media: la tasa de aprendizaje del episodio 9, y la media contra la suma del episodio 10 [deducido; comprobado con un `assert` en el notebook].
 
-## Sección 6: Verificación del mito: "una pérdida de entrenamiento baja significa un buen modelo"
+## Sección 6: Mito: "una pérdida de entrenamiento baja significa un buen modelo"
 
 **A favor.** Una pérdida baja significa una verosimilitud alta [paso 3].
 

@@ -2,7 +2,7 @@
 
 Los términos y símbolos clave de los episodios 1 al 6, en palabras sencillas. Cada término aparece una sola vez, bajo el episodio donde se introduce, con un enlace a la página de ese episodio. La redacción sigue la sección "Términos clave" de cada página de episodio y la terminología de los videos en español, para que coincida con lo que enseñan. La serie fija cada símbolo una sola vez y lo conserva: una letra que se introduce en el episodio 1 significa lo mismo en el episodio 35 (la tabla de notación señala las dos letras, z y h, que toman un segundo significado).
 
-Este glosario cubre solo los episodios que ya tienen video en español. Los episodios 7 al 13 (por ahora solo en inglés) están en el [glosario en inglés](../docs/glossary.md). Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
+Este glosario cubre solo los episodios que ya tienen video en español. Los términos de los episodios 7 al 13 (todavía sin video en español) están en el [glosario en inglés](../docs/glossary.md). Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
 
 [Volver al inicio en español](README.md) · [Back to the English README](../README.md)
 
@@ -165,7 +165,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 4
 
-**[Probabilidad, entropía y perplejidad, resueltas a mano](Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/eG2uJ_21SJU) · [informe de investigación, en inglés](../Episode%2004%20-%20Probability%20Entropy%20and%20Perplexity/research-brief.md)
+**[Probabilidad, entropía y perplejidad, resueltas a mano](Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/eG2uJ_21SJU) · [informe de investigación](Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/research-brief.md)
 
 | Término | Significado |
 |---|---|
@@ -183,7 +183,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 5
 
-**[Derivadas y la regla de la cadena, a mano](Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/_1gPsO11-Ek) · [informe de investigación, en inglés](../Episode%2005%20-%20Derivatives%20and%20the%20Chain%20Rule/research-brief.md)
+**[Derivadas y la regla de la cadena, a mano](Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/_1gPsO11-Ek) · [informe de investigación](Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/research-brief.md)
 
 | Término | Significado |
 |---|---|
@@ -199,7 +199,7 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 
 ### Episodio 6
 
-**[El gradiente y el paso, a mano](Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/SQzDj2jtptc) · [informe de investigación, en inglés](../Episode%2006%20-%20The%20Gradient%20and%20the%20Step/research-brief.md)
+**[El gradiente y el paso, a mano](Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/)** · Parte I: Fundamentos · [video](https://youtu.be/SQzDj2jtptc) · [informe de investigación](Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/research-brief.md)
 
 | Término | Significado |
 |---|---|

@@ -5,8 +5,9 @@
 
 It draws every figure of the episode's handout kit (tools/handout-kit/figures/epNN/handout.py) and every site-only figure
 named epNN-... (tools/site_figures_new*.py, both the wide and the phone drawing), and reads the kit's captions,
-procedure and work areas: the same strings the site and the handouts look up. Paste the output into
-tools/i18n/epNN_<lang>.json as its "strings" and fill in the empty values. Words in the language's "keep" list
+procedure and work areas: the same strings the site and the handouts look up. It also reads the caption of the
+episode's playground hero figure (FIGS in tools/sync_playground_kit.py), which sync translates on a translated page.
+Paste the output into tools/i18n/epNN_<lang>.json as its "strings" and fill in the empty values. Words in the language's "keep" list
 (tools/i18n/<lang>.json) need no entry.
 """
 from __future__ import annotations
@@ -18,6 +19,7 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(TOOLS))
 import site_figures
+import sync_playground_kit
 
 import i18n
 
@@ -47,6 +49,9 @@ def strings(key: str, lang: str) -> Recorder:
         rec.svg(new[name](name), name)
         if name in stacked:
             rec.svg(stacked[name](name + "m"), name)
+    figs = sync_playground_kit.FIGS.get(int(key[2:])) if key[2:].isdigit() else None
+    if figs and figs["hero"]:   # the playground hero's caption: sync_playground_kit.hero_template translates it
+        rec(figs["caption"])
     return rec
 
 
