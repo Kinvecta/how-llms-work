@@ -1,5 +1,5 @@
 """Unit checks for the episode-page features (inline figures, the leak check, plain words, deeper, notice, notebook cards,
-the phone versions of the two-panel figures). Needs only what tools/build_site.py needs (requirements-site.txt) and runs in
+the phone versions of the two-panel figures) and the pairing of translated docs pages and hub pages (hreflang, language switch, nav). Needs only what tools/build_site.py needs (requirements-site.txt) and runs in
 well under a second; it reads no README and writes nothing. Run: python3 tools/test_site_features.py
 Not part of CI."""
 import re
@@ -174,6 +174,80 @@ if i18n.has_episode("ep07", "es"):
     import subprocess
     r = subprocess.run([sys.executable, str(REPO / "tools/i18n/extract.py"), "ep07", "es", "--missing"], capture_output=True, text=True, check=False)
     ok(r.returncode == 0, "ep07 (es): every figure string has a translation (" + r.stderr.strip() + ")")
+
+# ---------------------------------------------------------------- translated docs pages (tools/i18n/es.json "docs_pages")
+docs = B.Site.docs_pages("es")
+ok(docs.get("es/empieza-donde-estas.md") == "docs/start-where-you-are.md" and docs.get("es/curso.md") == "course/README.md"
+   and docs.get("es/glosario.md") == "docs/glossary.md", "docs pages: the Spanish files name the English pages they translate")
+S = B.Site("/", "https://example.org/", REPO / "_never_written")
+S.add(B.Page("README.md", "", "home"))
+S.add(B.Page("es/README.md", "es/", "es", "es"))
+for es_src, en_src in docs.items():
+    en_url = "course/" if en_src == "course/README.md" else f"{B.slugify(Path(en_src).stem)}/"
+    S.add(B.Page(en_src, en_url, "course" if en_url == "course/" else "doc"))
+    review = Path(en_src).stem.startswith("review-part-")     # as discover_es does
+    S.add(B.Page(es_src, f"es/{B.slugify(Path(es_src).stem)}/", "course" if en_url == "course/" else "es", "es",
+                 sub="worksheet" if review else "", kit=Path(en_src).stem if review else ""))
+for lang, url in (("en", "episodes/01/"), ("es", "es/01/")):
+    ov = S.add(B.Page(f"{lang}/01/README.md", url, "episode" if lang == "en" else "es", lang, 1, "", title="Episode 1 · Toy"))
+    ws = S.add(B.Page(f"{lang}/01/worksheet.md", url + "worksheet/", ov.kind, lang, 1, "worksheet"))
+    S.series[lang][1] = {"": ov, "worksheet": ws}
+S.pair_languages()
+pairs = [("course/", "es/curso/"), ("start-where-you-are/", "es/empieza-donde-estas/"), ("review-part-1/", "es/repaso-parte-1/"),
+         ("sources/", "es/fuentes/"), ("community/", "es/comunidad/"), ("glossary/", "es/glosario/"), ("practice/", "es/practica/")]
+ok(all(S.alternates.get(en) == (en, es) == S.alternates.get(es) for en, es in pairs),
+   "docs pages: each Spanish docs page and the Practice index are paired with their English page (hreflang)")
+start_es = S.page_at("es/empieza-donde-estas/")
+ok(S.switch_target(start_es) == "start-where-you-are/" and S.switch_target(S.page_at("start-where-you-are/")) == "es/empieza-donde-estas/",
+   "docs pages: the language switch goes to the same page in the other language")
+nav_es = S.nav_html(start_es)
+ok('href="/es/curso/#episodios">Episodios' in nav_es and 'href="/es/empieza-donde-estas/" aria-current="page">Empieza aquí' in nav_es
+   and 'href="/es/practica/">Práctica' in nav_es and 'href="/start-where-you-are/" hreflang="en"' in nav_es,
+   "docs pages: the Spanish nav goes to the Spanish syllabus, start page and practice index")
+nav_en = S.nav_html(S.page_at("start-where-you-are/"))
+ok('href="/course/#episodes">Episodes' in nav_en and 'href="/practice/">Practice' in nav_en and "/es/curso/" not in nav_en
+   and 'href="/es/empieza-donde-estas/" hreflang="es-MX"' in nav_en, "docs pages: the English nav is unchanged but for the language switch")
+rev = S.page_at("es/repaso-parte-1/")
+ok('href="/es/practica/" aria-current="page"' in S.nav_html(rev) and SF.kit_key(rev) == "review-part-1",
+   "docs pages: a Spanish review sheet sits under Práctica and draws the English sheet's figure kit")
+pr = S.practice_page("es")
+ok(pr.url == "es/practica/" and pr.lang == "es" and "<h1>Práctica</h1>" in pr.html and "Hoja de ejercicios" in pr.html
+   and "Episodio 1" in pr.html and "Worksheet" not in pr.html, "practice: the Spanish index lists the Spanish worksheets, in Spanish")
+pr_en = S.practice_page("en")
+ok(pr_en.url == "practice/" and "<h1>Practice</h1>" in pr_en.html and ">Worksheet</a>" in pr_en.html, "practice: the English index is unchanged")
+
+# ---------------------------------------------------------------- translated hub pages (tools/i18n/es.json "hub_pages")
+import sync_playground_kit as SK
+
+hub = B.Site.hub_pages("es")
+ok(hub.get("docs/interactive/index.html") == "es/interactivo/index.html" and len(hub) == 4
+   and all((REPO / en).exists() and (REPO / t).exists() for en, t in hub.items()), "hub pages: the four Spanish hub pages exist and name their English page")
+H = B.Site("/", "https://example.org/", REPO / "_never_written")
+H.add(B.Page("README.md", "", "home"))
+H.add(B.Page("es/README.md", "es/", "es", "es"))
+H.has_interactive = True
+for en, t in hub.items():          # as discover() and discover_es() copy them
+    H.file_map[en], H.file_map[t] = "interactive/" + Path(en).name, t
+H.pair_languages()
+ok(H.html_alternates.get("es/interactivo/repaso.html") == ("interactive/review.html", "es/interactivo/repaso.html")
+   and H.html_alternates.get("interactive/index.html") == ("interactive/index.html", "es/interactivo/index.html"), "hub pages: each Spanish hub page is paired with its English page")
+ok(H.hub_url("es") == "es/interactivo/" and H.hub_url("en") == "interactive/"
+   and 'href="/es/interactivo/">Playgrounds' in H.nav_html(H.page_at("es/")) and 'href="/interactive/">Playgrounds' in H.nav_html(H.page_at("")),
+   "hub pages: the Spanish nav's Playgrounds goes to the Spanish hub, the English one is unchanged")
+head = '<html lang="{}"><head><title>x</title>\n<link rel="canonical" href="https://example.org/{}">\n</head><body>{}</body></html>'
+en_hub = H.pair_html(head.format("en", "interactive/", '<nav class="pg-links" aria-label="Links"><a class="pg-chip" href="../">Home</a></nav>'), "interactive/index.html", "en")
+ok(en_hub.count('rel="alternate"') == 3 and '<link rel="alternate" hreflang="es-MX" href="https://example.org/es/interactivo/">' in en_hub
+   and '<a class="pg-chip" href="../">Home</a><a class="pg-chip" href="../es/interactivo/" hreflang="es-MX" lang="es-MX">Español</a></nav>' in en_hub
+   and "<script>" not in en_hub, "hub pages: an English hub page gets three hreflang lines and an Español chip in its own header")
+es_ch = H.pair_html(head.format("es-MX", "es/interactivo/reto-parte-1.html", "<script>PG.start()</script>"), "es/interactivo/reto-parte-1.html", "es")
+ok('hreflang="en" href="https://example.org/interactive/part-1-challenge.html"' in es_ch and "insertAdjacentHTML" in es_ch
+   and "../../interactive/part-1-challenge.html" in es_ch and ">English<" in es_ch and es_ch.index("insertAdjacentHTML") > es_ch.index("PG.start()"),
+   "hub pages: a page whose header the kit builds (the challenge) gets the English chip from a script after the page's own")
+ok({"es/interactivo/", "es/interactivo/repaso.html", "interactive/", "interactive/review.html"} <= set(H.interactive_urls())
+   and H.is_app_page("es/interactivo/reto-parte-1.html"), "hub pages: the Spanish hub pages are in the sitemap and checked as playground routes")
+ok(SK.is_hub_index(REPO / "es/interactivo/index.html") and SK.is_hub_index(REPO / "docs/interactive/index.html")
+   and not SK.is_hub_index(REPO / "es/interactivo/repaso.html") and REPO / "es/interactivo/certificado.html" in SK.pages(REPO, []),
+   "hub pages: the kit sync covers the Spanish hub pages and draws the covers on the Spanish hub")
 
 print("\nunit checks done:", "ALL PASS" if not FAILS else f"{len(FAILS)} FAILED")
 sys.exit(1 if FAILS else 0)

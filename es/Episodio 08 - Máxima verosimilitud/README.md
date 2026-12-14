@@ -18,7 +18,7 @@ Toma dos probabilidades del episodio 7, 0.30 y 0.60. Multiplícalas: 0.18. Saca 
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (las dos pérdidas y los números 0.30 y 0.60) y el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (la regla de la cadena para probabilidades). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (las dos pérdidas y los números 0.30 y 0.60) y el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (la regla de la cadena para probabilidades). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

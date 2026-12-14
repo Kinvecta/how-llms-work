@@ -4,7 +4,7 @@ The key terms and symbols of Episodes 1 to 13, in plain language. Each term is l
 
 It covers the episodes released so far. Each episode page also has its own "Key terms" table, next to the worked examples that use them.
 
-[Back to the README](../README.md) · [syllabus](../course/) · [glosario en español, episodios 1 a 6](../es/glosario.md)
+[Back to the README](../README.md) · [syllabus](../course/) · [glosario en español, episodios 1 a 13](../es/glosario.md)
 
 **Jump to:** [notation](#notation) · [A to Z index](#a-to-z-index) · terms by episode: [1](#episode-1) · [2](#episode-2) · [3](#episode-3) · [4](#episode-4) · [5](#episode-5) · [6](#episode-6) · [7](#episode-7) · [8](#episode-8) · [9](#episode-9) · [10](#episode-10) · [11](#episode-11) · [12](#episode-12) · [13](#episode-13)
 

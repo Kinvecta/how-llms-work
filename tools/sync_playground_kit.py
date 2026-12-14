@@ -19,6 +19,8 @@ Translated playgrounds (es/Episodio NN - .../playground.html, <html lang="es">) 
 <script id="pg-i18n"> right before it: window.PG_I18N, the kit's interface text in the page's language, from
 tools/i18n/<lang>.json "playground_kit" (kit.js looks every label up there, keyed on <html lang>). Their hero figure,
 if FIGS gives the episode one, is drawn with its words translated (tools/i18n/epNN_<lang>.json).
+Translated hub pages (tools/i18n/<lang>.json "hub_pages", e.g. es/interactivo/index.html, repaso.html, reto-parte-1.html,
+certificado.html) are synced the same way; the translated hub's card covers are drawn with the episode's words translated.
 
 The playgrounds are predict-first, so a figure on the page or on the episode's hub card must never show a mission's
 answer. tools/sync_playground_kit.py only places figures that were audited against the missions (see FIGS); the audit
@@ -218,8 +220,31 @@ def hero_template(ep: int, lang: str = "en") -> str:
     h = f' data-h="{hero[3]}"' if hero[3] else ""
     return f'<template id="pg-hero-fig" data-caption="{cap}"{h}>{svg}</template>'
 
-def cover(ep: int) -> str:
-    return f'<!--pg-cover--><span class="cfig">{figure_svg(ep, f"cv{ep}", "cover", label="")}</span><!--/pg-cover-->'
+def cover(ep: int, lang: str = "en") -> str:
+    """The figure on episode `ep`'s hub card; on a translated hub, with its words in `lang` (a missing string stops the sync)."""
+    svg = figure_svg(ep, f"cv{ep}", "cover", label="")
+    if lang != "en":
+        import i18n
+        tr = i18n.Translator(f"ep{ep:02d}", lang)
+        svg = tr.svg(svg, name=FIGS[ep]["cover"][0])
+        if tr.errors():
+            raise SystemExit("\n".join(tr.errors()))
+    return f'<!--pg-cover--><span class="cfig">{svg}</span><!--/pg-cover-->'
+
+
+def translated_hubs() -> dict[str, str]:
+    """{repo path of a translated hub page: its language}, from tools/i18n/<lang>.json "hub_pages"."""
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+    import i18n
+    return {t: lang for lang in sorted(p.stem for p in (TOOLS / "i18n").glob("??.json"))
+            for t in i18n.shared(lang).get("hub_pages", {}).values()}
+
+
+def is_hub_index(path: Path) -> bool:
+    """The page that lists the episode cards: docs/interactive/index.html or its translation."""
+    names = ["docs/interactive/index.html"] + [t for t in translated_hubs() if t.endswith("/index.html")]
+    return path.as_posix().endswith(tuple(names))
 
 I18N_TAG = re.compile(r'<script id="pg-i18n">.*?</script>\n?', re.DOTALL)
 
@@ -262,8 +287,8 @@ def refresh(path: Path, text: str, css: str, js: str) -> tuple[str, list[str]]:
         if n != out:
             what.append("hero figure")
         out = n
-    if path.name == "index.html" and path.parent.name == "interactive":
-        n = CARD.sub(lambda g: g.group(1) + cover(int(g.group(2))), out)
+    if is_hub_index(path):
+        n = CARD.sub(lambda g: g.group(1) + cover(int(g.group(2)), lang), out)
         if n != out:
             what.append("card covers")
         out = n
@@ -271,7 +296,7 @@ def refresh(path: Path, text: str, css: str, js: str) -> tuple[str, list[str]]:
 
 def pages(src: Path, only: list[str]) -> list[Path]:
     found = (sorted(src.glob("Episode */playground.html")) + sorted(src.glob("es/Episodio */playground.html"))
-             + sorted(src.glob("docs/interactive/*.html")))
+             + sorted(src.glob("docs/interactive/*.html")) + [src / t for t in sorted(translated_hubs()) if (src / t).exists()])
     if only:   # --only PATH [PATH ...]: refresh just these pages
         want = {(src / a).resolve() for a in only}
         found = [p for p in found if p.resolve() in want]

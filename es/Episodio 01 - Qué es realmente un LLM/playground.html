@@ -1637,7 +1637,7 @@ PG.start({
   id: 'ep01', episode: 1, episodeLabel: 'Episodio 1', episodeTitle: 'Qué es realmente un LLM',
   title: 'La <em>máquina</em> del siguiente token',
   lead: 'Un LLM es una función: entra texto y sale una probabilidad para cada posible siguiente token. Abre la caja con los números reales de GPT-2 small para “The cat sat on the”, escoge un token y multiplica una oración completa.',
-  page: BASE + 'es/01/', video: 'https://youtu.be/bCpj4ApGjfk', hub: BASE + 'interactive/',
+  page: BASE + 'es/01/', video: 'https://youtu.be/bCpj4ApGjfk', hub: BASE + 'es/interactivo/',
   notebook: 'https://colab.research.google.com/github/Kinvecta/how-llms-work/blob/main/es/Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/notebook.ipynb',
   scenes: [
     { id: 'machine', label: '1 · La máquina', intro: 'Todos los números de aquí son reales: GPT-2 small, medido en el notebook del episodio 1. Elige un prefijo y luego mueve k para sumar las k primeras probabilidades. El notebook imprime solo los ocho primeros tokens (y “mat”), así que “tokens fuera de la lista” es simplemente 100% menos lo que se muestra.', build: machine },

@@ -7,6 +7,9 @@ Checks, with no network needed:
     transcripts, the glossary, ...) exists in docs/sources.md;
   * every entry in docs/sources.md is cited somewhere, and its "Cited in" column names exactly
     the episodes whose research brief mentions it;
+  * a translated copy of the registry (es/fuentes.md, named in tools/i18n/es.json "docs_pages") lists exactly the same
+    IDs, in the same order, with the same source text and link cells, and the same retired IDs; only the prose, the
+    headings and the "Kind and note" and "Cited in" columns are translated. Its IDs do not count as citations;
   * every research brief (and its Spanish edition, es/Episodio NN - .../research-brief.md, whose table sits under
     "## Fuentes (en inglés)" and stays in English) has a Sources table in the one course format
     (| ID | Citation and link | Used for |), each row's link is the registry link for that ID,
@@ -24,6 +27,7 @@ Exit code: 0 if every check passes, 1 otherwise. Standard library only.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import sys
 import urllib.error
@@ -33,6 +37,31 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "docs" / "sources.md"
+REGISTRY_REL = "docs/sources.md"
+
+
+def translated_registries() -> list[Path]:
+    """The translations of docs/sources.md, from tools/i18n/<lang>.json "docs_pages" (es/fuentes.md)."""
+    out = []
+    for f in sorted((ROOT / "tools" / "i18n").glob("*.json")):
+        if "_" in f.stem:            # epNN_es.json, review-part-1_es.json: figure strings
+            continue
+        target = json.loads(f.read_text(encoding="utf-8")).get("docs_pages", {}).get(REGISTRY_REL)
+        if target and (ROOT / target).exists():
+            out.append(ROOT / target)
+    return out
+
+
+def all_tables(lines: list[str]) -> list[list[str]]:
+    """Each markdown table of a file, as its lines, in order."""
+    tables, cur = [], []
+    for x in lines + [""]:
+        if x.startswith("|"):
+            cur.append(x)
+        elif cur:
+            tables.append(cur)
+            cur = []
+    return tables
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", ".ipynb_checkpoints", ".cache"}
 ID_RE = re.compile(r"\bS(\d{1,3})\b")
 BRIEF_HEADER = ["ID", "Citation and link", "Used for"]
@@ -99,7 +128,7 @@ def markdown_files() -> list[Path]:
     files = []
     for p in ROOT.rglob("*.md"):
         rel = p.relative_to(ROOT)
-        if SKIP_DIRS.intersection(rel.parts[:-1]) or p == REGISTRY:
+        if SKIP_DIRS.intersection(rel.parts[:-1]) or p == REGISTRY or p in translated_registries():
             continue
         files.append(p)
     return sorted(files)
@@ -161,6 +190,28 @@ def main() -> int:
     retired = {c[0] for c in retired_rows if c and re.fullmatch(r"S\d{1,3}", c[0])}
     for sid in sorted(retired & set(registry)):
         errors.append(f"docs/sources.md: {sid} is both retired and in the registry")
+
+    # ---- a translated copy of the registry: same IDs, citations and links, in the same order ----
+    en_rows = {c[0]: c for c in rows if len(c) == len(want)}
+    for copy in translated_registries():
+        rel = copy.relative_to(ROOT)
+        tables = [table_rows(t) for t in all_tables(copy.read_text(encoding="utf-8").splitlines())]
+        if len(tables) < 2:
+            errors.append(f"{rel}: expected the sources table and the retired-IDs table")
+            continue
+        (_th, trows), (_rh, rrows) = tables[0], tables[1]
+        if [c[0] for c in trows] != [c[0] for c in rows]:
+            errors.append(f"{rel}: its IDs are not the IDs of docs/sources.md, in the same order")
+        for c in trows:
+            en = en_rows.get(c[0])
+            if en is None or len(c) != len(want):
+                continue
+            if c[1] != en[1] or c[2] != en[2]:
+                errors.append(f"{rel}: {c[0]}: the source and link cells must be exactly those of docs/sources.md")
+            if sorted(int(n) for n in re.findall(r"\d+", c[4])) != sorted(registry[c[0]]["eps"]):
+                errors.append(f"{rel}: {c[0]}: 'Cited in' names other episodes than docs/sources.md")
+        if {c[0] for c in rrows if c} != retired:
+            errors.append(f"{rel}: its retired IDs are not those of docs/sources.md")
 
     # ---- every file that cites an ID ----
     used_in_brief: dict[str, set[int]] = {}

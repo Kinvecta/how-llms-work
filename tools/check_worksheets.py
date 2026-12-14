@@ -8,11 +8,13 @@ Two checks run on every number:
 Tags name the sheet: "e7 p3" is Episode 7's worksheet, "e7 sum ..." (second word "sum") its summary.md, "r1"/"r2" the
 review sheets docs/review-part-1.md and docs/review-part-2.md.
 
-A Spanish edition (es/Episodio NN - .../worksheet.md, summary.md) is checked the same way: every stated value must
+A Spanish edition (es/Episodio NN - .../worksheet.md, summary.md, and the review sheets named in tools/i18n/es.json
+"docs_pages", es/repaso-parte-N.md) is checked the same way: every stated value must
 appear in it too (MISSING ... (es)), and the numbers it prints must be the numbers the English sheet prints (NUMBERS).
 
 Run from the repository root:  python3 tools/check_worksheets.py   (exit 1 on any MISMATCH, MISSING or NUMBERS)
 Check a copy instead:           python3 tools/check_worksheets.py --root /path/to/copy"""
+import json
 import math
 import re
 import sys
@@ -414,10 +416,13 @@ def sheet(tag):
     return folder / ("summary.md" if tag.split()[1] == "sum" else "worksheet.md")
 
 def es_sheet(path):
-    """The Spanish edition of an English episode sheet (es/Episodio NN - .../same name), or None."""
+    """The Spanish edition of an English episode sheet (es/Episodio NN - .../same name) or review sheet
+    (tools/i18n/es.json "docs_pages"), or None."""
     m = re.match(r"Episode (\d+) - ", path.parent.name)
     if not m:
-        return None
+        pages = json.loads((ROOT / "tools" / "i18n" / "es.json").read_text(encoding="utf-8")).get("docs_pages", {})
+        es = pages.get(path.relative_to(ROOT).as_posix())
+        return ROOT / es if es and (ROOT / es).exists() else None
     folder = next(iter(sorted((ROOT / "es").glob(f"Episodio {m.group(1)} - *"))), None)
     return folder / path.name if folder and (folder / path.name).exists() else None
 
@@ -467,7 +472,7 @@ print(f"{linked} stated values looked up in {len(cache)} sheets ({lookups} looku
 
 # ---------- a Spanish sheet prints exactly the numbers its English sheet prints ----------
 diffs = []
-for en in sorted({sheet(t) for t, _ in stated_values if t not in SKIP and not t.startswith("r")}):
+for en in sorted({sheet(t) for t, _ in stated_values if t not in SKIP}):
     es = es_sheet(en)
     if es is None: continue
     a, b = (Counter(round(v, 9) for v, _, _ in numbers_in(x, links=False)) for x in (en, es))

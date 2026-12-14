@@ -156,7 +156,8 @@ def workspace_figs(kit) -> dict[int, list]:
 
 
 def kit_key(page) -> str:
-    return f"ep{page.ep:02d}" if page.ep is not None else Path(page.src).stem
+    """"ep05"; a review sheet: its file name ("review-part-1"), or for a translation the English sheet's (page.kit)."""
+    return f"ep{page.ep:02d}" if page.ep is not None else (getattr(page, "kit", "") or Path(page.src).stem)
 
 
 def kit_errors(key: str, kit) -> list[str]:

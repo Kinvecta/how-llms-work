@@ -1,12 +1,12 @@
-# Glosario y notación (episodios 1 al 6)
+# Glosario y notación (episodios 1 al 13)
 
-Los términos y símbolos clave de los episodios 1 al 6, en palabras sencillas. Cada término aparece una sola vez, bajo el episodio donde se introduce, con un enlace a la página de ese episodio. La redacción sigue la sección "Términos clave" de cada página de episodio y la terminología de los videos en español, para que coincida con lo que enseñan. La serie fija cada símbolo una sola vez y lo conserva: una letra que se introduce en el episodio 1 significa lo mismo en el episodio 35 (la tabla de notación señala las dos letras, z y h, que toman un segundo significado).
+Los términos y símbolos clave de los episodios 1 al 13, en palabras sencillas. Cada término aparece una sola vez, bajo el episodio donde se introduce, con un enlace a la página de ese episodio. La redacción sigue la sección "Términos clave" de cada página de episodio y la terminología de los videos en español, para que coincida con lo que enseñan. La serie fija cada símbolo una sola vez y lo conserva: una letra que se introduce en el episodio 1 significa lo mismo en el episodio 35 (la tabla de notación señala las dos letras, z y h, que toman un segundo significado).
 
-Este glosario cubre solo los episodios que ya tienen video en español. Los términos de los episodios 7 al 13 (todavía sin video en español) están en el [glosario en inglés](../docs/glossary.md). Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
+Los episodios 7 al 13 todavía no tienen video en español; sus términos siguen las páginas de episodio en español. El [glosario en inglés](../docs/glossary.md) tiene la misma lista. Cada página de episodio también tiene su propia tabla de "Términos clave", junto a los ejemplos que los usan.
 
 [Volver al inicio en español](README.md) · [Back to the English README](../README.md)
 
-**Ir a:** [notación](#notación) · [índice de la A a la Z](#índice-de-la-a-a-la-z) · términos por episodio: [1](#episodio-1) · [2](#episodio-2) · [3](#episodio-3) · [4](#episodio-4) · [5](#episodio-5) · [6](#episodio-6)
+**Ir a:** [notación](#notación) · [índice de la A a la Z](#índice-de-la-a-a-la-z) · términos por episodio: [1](#episodio-1) · [2](#episodio-2) · [3](#episodio-3) · [4](#episodio-4) · [5](#episodio-5) · [6](#episodio-6) · [7](#episodio-7) · [8](#episodio-8) · [9](#episodio-9) · [10](#episodio-10) · [11](#episodio-11) · [12](#episodio-12) · [13](#episodio-13)
 
 ## Notación
 
@@ -56,45 +56,67 @@ Los símbolos en el orden en que aparecen por primera vez. "Primer uso" enlaza c
 | ∇f | "el gradiente de efe" | Gradiente: el vector de todas las derivadas parciales | [Ep. 6](#episodio-6) |
 | D_a f | "la pendiente de efe en la dirección a" | Derivada direccional: la pendiente de f en la dirección unitaria a | [Ep. 6](#episodio-6) |
 | η | "eta" | Tamaño del paso: cuánto se mueve cada paso en contra del gradiente. El episodio 9 lo llama tasa de aprendizaje | [Ep. 6](#episodio-6) |
+| N | "ene" | Número de términos de la pérdida. La media se divide entre N. Un término por cada token predicho, o por cada ejemplo | [Ep. 7](#episodio-7) |
+| L(θ) | "ele de theta" | La pérdida: la media de las pérdidas de cada término, como función de los parámetros θ | [Ep. 7](#episodio-7) |
+| y | "ye" | Etiqueta: la respuesta correcta de un ejemplo | [Ep. 7](#episodio-7) |
+| ŷ | "ye con gorrito" | Predicción de un ejemplo: ŷ = Wu + β | [Ep. 7](#episodio-7) |
+| Lik(θ) | "la verosimilitud de theta" | La verosimilitud: la probabilidad que el modelo le da a los datos que de verdad pasaron, como función de θ | [Ep. 8](#episodio-8) |
+| τ | "tau" | Dispersión (desviación estándar) de la curva de campana. Esta serie reserva σ para la sigmoide | [Ep. 8](#episodio-8) |
+| ∇_θ L(θ) | "el gradiente de la pérdida" | Gradiente de la pérdida con respecto a todas las perillas | [Ep. 9](#episodio-9) |
+| ← | "pasa a ser" | Una actualización: el valor nuevo de la izquierda se calcula con los valores viejos de la derecha, como en θ ← θ − η ∇_θ L(θ) | [Ep. 9](#episodio-9) |
+| κ | "kappa" | Inclinación del valle f(z) = κz²; κ > 0 | [Ep. 9](#episodio-9) |
+| 1 − 2ηκ | "el factor" | Por lo que un paso multiplica a z, la distancia al fondo | [Ep. 9](#episodio-9) |
+| c_max | "ce máx" | La mayor curvatura de la pérdida. El límite seguro para el paso es η < 2 ÷ c_max. Solo en el notebook | [Ep. 10](#episodio-10) |
+| v | "ve" | Velocidad: el paso que la pelota de verdad da. Empieza en 0 | [Ep. 12](#episodio-12) |
+| γ | "gamma" | Un número entre cero y uno que dice cuánta velocidad conserva la pelota | [Ep. 12](#episodio-12) |
+| λ | "lambda" | Qué tan fuerte es el cargo: el cargo sobre una perilla z es λz². Un hiperparámetro, que se elige con el conjunto de validación | [Ep. 13](#episodio-13) |
 
-Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros del modelo y φ siempre es un ángulo; β es el vector de sesgo, mientras que b es un vector cualquiera; y "la regla de la cadena" significa la regla de la cadena de la probabilidad en los episodios 1 y 4, y la regla de la cadena del cálculo desde el episodio 5.
+Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros del modelo y φ siempre es un ángulo; β es el vector de sesgo, mientras que b es un vector cualquiera; y "la regla de la cadena" significa la regla de la cadena de la probabilidad en los episodios 1 y 4, y la regla de la cadena del cálculo desde el episodio 5. Y λ es solo el cargo del episodio 13: la mayor curvatura del episodio 10 es c_max, no λ.
 
 ## Índice de la A a la Z
 
 <details>
 <summary><b>Todos los términos, en orden alfabético, con el episodio que los introduce</b></summary>
 
-**A** · [Afín](#episodio-3) (3) · [Ángulo, φ](#episodio-2) (2) · [Aprendizaje por refuerzo para razonamiento](#episodio-1) (1) · Autorregresiva: véase [Generación (autorregresiva)](#episodio-1) (1)
+**A** · [Afín](#episodio-3) (3) · [Ajuste de mínimos cuadrados](#episodio-7) (7) · [Amortigua las oscilaciones](#episodio-12) (12) · [Ángulo, φ](#episodio-2) (2) · [Aprendizaje por refuerzo para razonamiento](#episodio-1) (1) · [Arg max](#episodio-8) (8) · Autorregresiva: véase [Generación (autorregresiva)](#episodio-1) (1)
 
 **B** · Bias: véase [Sesgo (bias), β](#episodio-3) (3) · Bit: véase [Nat, bit](#episodio-4) (4)
 
-**C** · [Capa en lote](#episodio-3) (3) · [Capa lineal](#episodio-3) (3) · [Componente (entrada), aᵢ](#episodio-2) (2) · [Composición](#episodio-3) (3) · [Curva de nivel](#episodio-6) (6) · [Curvatura](#episodio-6) (6)
+**C** · [El caminante](#episodio-12) (12) · [Capa en lote](#episodio-3) (3) · [Capa lineal](#episodio-3) (3) · [El cargo, λz²](#episodio-13) (13) · [c_max, la mayor curvatura](#episodio-10) (10) · [Componente (entrada), aᵢ](#episodio-2) (2) · [Composición](#episodio-3) (3) · [Conjunto de entrenamiento, pérdida de entrenamiento](#episodio-13) (13) · [Conjunto de prueba](#episodio-13) (13) · [Conjunto de validación](#episodio-13) (13) · [Converger (en inglés, settle)](#episodio-9) (9) · [Convexa](#episodio-11) (11) · [Costo](#episodio-11) (11) · [Cresta](#episodio-11) (11) · Curva de campana: véase [Gaussiana (curva de campana)](#episodio-8) (8) · [Curva de nivel](#episodio-6) (6) · [Curvatura](#episodio-6) (6)
 
-**D** · [Decodificación voraz (greedy)](#episodio-1) (1) · [Derivada direccional, D_a f](#episodio-6) (6) · [Derivada, f′(z)](#episodio-5) (5) · [Derivada parcial, ∂f/∂z₁](#episodio-6) (6) · [Descenso de gradiente](#episodio-6) (6) · [Desplazamiento vectorial (vector offset)](#episodio-2) (2) · [Dimensión, d](#episodio-2) (2) · [Dimensiones rebeldes](#episodio-2) (2) · [Distribución de probabilidad](#episodio-4) (4) · [Divergencia KL, D_KL(q ‖ p)](#episodio-4) (4)
+**D** · [Decaimiento de pesos](#episodio-13) (13) · [Decodificación voraz (greedy)](#episodio-1) (1) · [Derivada direccional, D_a f](#episodio-6) (6) · [Derivada, f′(z)](#episodio-5) (5) · [Derivada parcial, ∂f/∂z₁](#episodio-6) (6) · [Descenso de gradiente](#episodio-6) (6) · [Descenso de gradiente estocástico (SGD)](#episodio-10) (10) · [Desplazamiento vectorial (vector offset)](#episodio-2) (2) · Desviación estándar: véase [Falla típica](#episodio-10) (10) · [Dimensión, d](#episodio-2) (2) · [Dimensiones rebeldes](#episodio-2) (2) · [Dispersión, τ (tau)](#episodio-8) (8) · [Distribución categórica](#episodio-8) (8) · [Distribución de probabilidad](#episodio-4) (4) · [Divergencia KL, D_KL(q ‖ p)](#episodio-4) (4) · [Divergir](#episodio-9) (9)
 
-**E** · Entrada: véase [Componente (entrada), aᵢ](#episodio-2) (2) · [Entropía cruzada, H(q, p)](#episodio-4) (4) · [Entropía, H(p)](#episodio-4) (4) · Eta, η: véase [Tamaño del paso, η](#episodio-6) (6)
+**E** · ECM: véase [Error cuadrático medio (ECM, en inglés MSE)](#episodio-7) (7) · [El empujón](#episodio-12) (12) · Entrada: véase [Componente (entrada), aᵢ](#episodio-2) (2) · [Entrenamiento](#episodio-7) (7) · [Entropía cruzada, H(q, p)](#episodio-4) (4) · [Entropía, H(p)](#episodio-4) (4) · [Error](#episodio-10) (10) · [Error cuadrático medio (ECM, en inglés MSE)](#episodio-7) (7) · Error de generalización: véase [Error de prueba, error de generalización](#episodio-13) (13) · [Error de prueba, error de generalización](#episodio-13) (13) · Eta, η: véase [Tasa de aprendizaje, η (eta)](#episodio-9) (9) · [Etiqueta, y](#episodio-7) (7)
 
-**G** · [Generación (autorregresiva)](#episodio-1) (1) · [Gradiente, ∇f](#episodio-6) (6) · Greedy: véase [Decodificación voraz (greedy)](#episodio-1) (1)
+**F** · [El factor, 1 − 2ηκ](#episodio-9) (9) · [Falla típica](#episodio-10) (10)
 
-**H** · [Hipótesis distribucional](#episodio-2) (2)
+**G** · [Gaussiana (curva de campana)](#episodio-8) (8) · [Generación (autorregresiva)](#episodio-1) (1) · [Generalización](#episodio-13) (8, 13) · [Gradiente, ∇f](#episodio-6) (6) · Greedy: véase [Decodificación voraz (greedy)](#episodio-1) (1) · [γ (gamma)](#episodio-12) (12)
 
-**I** · [Imagen de las columnas](#episodio-3) (3) · [Inferencia](#episodio-1) (1)
+**H** · [Hiperparámetro](#episodio-13) (13) · [Hipótesis distribucional](#episodio-2) (2)
 
-**L** · Largo (longitud): véase [Norma, ‖a‖](#episodio-2) (2) · [Loro estocástico](#episodio-1) (1)
+**I** · [Imagen de las columnas](#episodio-3) (3) · Impulso: véase [Momentum (o impulso)](#episodio-12) (12) · [Inclinación, κ (kappa)](#episodio-9) (9) · [Inferencia](#episodio-1) (1) · [Insesgado](#episodio-10) (10)
 
-**M** · Mapa lineal: véase [Transformación lineal](#episodio-3) (3) · [Matriz](#episodio-3) (3) · [Matriz de pesos, W](#episodio-3) (3) · [Memorización](#episodio-1) (1) · [Modelo de lenguaje grande (LLM)](#episodio-1) (1) · [Modelo de recompensa](#episodio-1) (1) · [Modelo del mundo](#episodio-1) (1) · [Muestreo](#episodio-1) (1)
+**K** · Kappa, κ: véase [Inclinación, κ (kappa)](#episodio-9) (9)
 
-**N** · [Nat, bit](#episodio-4) (4) · [Norma, ‖a‖](#episodio-2) (2)
+**L** · Lambda, λ: véase [El cargo, λz²](#episodio-13) (13) · Largo (longitud): véase [Norma, ‖a‖](#episodio-2) (2) · [Log-verosimilitud](#episodio-8) (8) · [Log-verosimilitud negativa (NLL, por sus siglas en inglés)](#episodio-8) (8) · [Loro estocástico](#episodio-1) (1) · [Lote completo](#episodio-10) (10)
 
-**P** · [Parámetros (pesos), θ](#episodio-1) (1) · [Paso de gradiente](#episodio-6) (6) · [Pendiente](#episodio-5) (5) · [Pendiente de la sorpresa](#episodio-5) (5) · [Pendiente del softmax, p(1 − p)](#episodio-5) (5) · [Pendiente secante](#episodio-5) (5) · Perillas: véase [Parámetros (pesos), θ](#episodio-1) (1) · [Perplejidad](#episodio-4) (4) · Pesos: véase [Parámetros (pesos), θ](#episodio-1) (1) · [Postentrenamiento](#episodio-1) (1) · [Predicción del siguiente token](#episodio-1) (1) · [Preentrenamiento](#episodio-1) (1) · [Prefijo, x<ₜ](#episodio-1) (1) · [Probabilidad condicional, p(xₜ \| x<ₜ)](#episodio-4) (4) · Probe: véase [Sonda (probe)](#episodio-1) (1) · [Producto de matrices, AB](#episodio-3) (3) · [Producto punto, a · b](#episodio-2) (2) · [Proyección](#episodio-2) (2)
+**M** · Mal condicionado: véase [Tazón alargado (mal condicionado)](#episodio-9) (9) · Mapa lineal: véase [Transformación lineal](#episodio-3) (3) · [Matriz](#episodio-3) (3) · [Matriz de pesos, W](#episodio-3) (3) · [Máxima verosimilitud](#episodio-8) (8) · [Media](#episodio-10) (10) · [Memorización](#episodio-1) (1) · Mini-batch: véase [Minilote (en inglés, mini-batch)](#episodio-10) (10) · [Minilote (en inglés, mini-batch)](#episodio-10) (10) · [Mínimo global](#episodio-11) (11) · [Mínimo local](#episodio-11) (11) · [Modelo de lenguaje grande (LLM)](#episodio-1) (1) · [Modelo de recompensa](#episodio-1) (1) · [Modelo del mundo](#episodio-1) (1) · [Momentum (o impulso)](#episodio-12) (12) · MSE: véase [Error cuadrático medio (ECM, en inglés MSE)](#episodio-7) (7) · [Muestreo](#episodio-1) (1)
 
-**R** · [Regla de la cadena de la probabilidad](#episodio-1) (1) · [Regla de la cadena del cálculo](#episodio-5) (5) · [Regla de la potencia](#episodio-5) (5) · [Regla de las formas](#episodio-3) (3) · [Regla del cambio pequeño](#episodio-5) (5) · [Regla del cociente](#episodio-5) (5)
+**N** · [Nat, bit](#episodio-4) (4) · NLL: véase [Log-verosimilitud negativa (NLL, por sus siglas en inglés)](#episodio-8) (8) · [Norma, ‖a‖](#episodio-2) (2)
 
-**S** · [Sesgo (bias), β](#episodio-3) (3) · [Similitud coseno, cos φ](#episodio-2) (2) · [Softmax](#episodio-4) (4) · [Softmax estable](#episodio-4) (4) · [Sonda (probe)](#episodio-1) (1) · [Sorpresa (surprisal)](#episodio-4) (4) · Sorteo: véase [Muestreo](#episodio-1) (1) · Surprisal: véase [Sorpresa (surprisal)](#episodio-4) (4)
+**O** · [Objetivo one-hot, q](#episodio-7) (7)
 
-**T** · [Tamaño del paso, η](#episodio-6) (6) · Tasa de aprendizaje: véase [Tamaño del paso, η](#episodio-6) (6) · [Token](#episodio-1) (1) · [Transformación lineal](#episodio-3) (3) · [Transpuesta, Aᵀ](#episodio-3) (3)
+**P** · [Parada temprana](#episodio-13) (13) · [Parámetros (pesos), θ](#episodio-1) (1) · [Paso de gradiente](#episodio-6) (6) · [La pelota](#episodio-12) (12) · [Pendiente](#episodio-5) (5) · [Pendiente de la sorpresa](#episodio-5) (5) · [Pendiente del softmax, p(1 − p)](#episodio-5) (5) · [Pendiente secante](#episodio-5) (5) · [Pérdida, L(θ)](#episodio-7) (7) · Perillas: véase [Parámetros (pesos), θ](#episodio-1) (1) · [Perplejidad](#episodio-4) (4) · Pesos: véase [Parámetros (pesos), θ](#episodio-1) (1) · [Postentrenamiento](#episodio-1) (1) · [Predicción del siguiente token](#episodio-1) (1) · [Predicción, ŷ](#episodio-7) (7) · [Preentrenamiento](#episodio-1) (1) · [Prefijo, x<ₜ](#episodio-1) (1) · [Probabilidad condicional, p(xₜ \| x<ₜ)](#episodio-4) (4) · Probe: véase [Sonda (probe)](#episodio-1) (1) · [Producto de matrices, AB](#episodio-3) (3) · [Producto punto, a · b](#episodio-2) (2) · [Proyección](#episodio-2) (2) · [Punto silla](#episodio-11) (11)
 
-**V** · [Vector, a](#episodio-2) (2) · [Vector de puntuaciones, h](#episodio-4) (4) · Vector offset: véase [Desplazamiento vectorial (vector offset)](#episodio-2) (2) · [Vocabulario, V](#episodio-1) (1)
+**R** · [Regla de la cadena de la probabilidad](#episodio-1) (1) · [Regla de la cadena del cálculo](#episodio-5) (5) · [Regla de la potencia](#episodio-5) (5) · [Regla de las formas](#episodio-3) (3) · [Regla del cambio pequeño](#episodio-5) (5) · [Regla del cociente](#episodio-5) (5) · [Regularización](#episodio-13) (13) · [Reservado, pérdida reservada](#episodio-13) (13)
+
+**S** · [Sesgo (bias), β](#episodio-3) (3) · Settle: véase [Converger (en inglés, settle)](#episodio-9) (9) · SGD: véase [Descenso de gradiente estocástico (SGD)](#episodio-10) (10) · [Similitud coseno, cos φ](#episodio-2) (2) · [Sobreajuste](#episodio-13) (13) · [Softmax](#episodio-4) (4) · [Softmax estable](#episodio-4) (4) · [Sonda (probe)](#episodio-1) (1) · [Sorpresa (surprisal)](#episodio-4) (4) · Sorteo: véase [Muestreo](#episodio-1) (1) · [Subajuste](#episodio-13) (13) · [Subdesbordamiento (underflow)](#episodio-8) (8) · Surprisal: véase [Sorpresa (surprisal)](#episodio-4) (4)
+
+**T** · [Tamaño del lote](#episodio-10) (10) · [Tamaño del paso, η](#episodio-6) (6) · [Tasa de aprendizaje, η (eta)](#episodio-9) (9) · Tau, τ: véase [Dispersión, τ (tau)](#episodio-8) (8) · [Tazón alargado (mal condicionado)](#episodio-9) (9) · [Token](#episodio-1) (1) · [Tramo plano](#episodio-11) (11) · [Transformación lineal](#episodio-3) (3) · [Transpuesta, Aᵀ](#episodio-3) (3)
+
+**U** · Underflow: véase [Subdesbordamiento (underflow)](#episodio-8) (8)
+
+**V** · [Varianza](#episodio-10) (10) · [Vector, a](#episodio-2) (2) · [Vector de puntuaciones, h](#episodio-4) (4) · Vector offset: véase [Desplazamiento vectorial (vector offset)](#episodio-2) (2) · [Velocidad máxima](#episodio-12) (12) · [Velocidad, v](#episodio-12) (12) · [Verosimilitud, Lik(θ)](#episodio-8) (8) · [Vocabulario, V](#episodio-1) (1)
 
 </details>
 
@@ -211,6 +233,117 @@ Tres que se parecen y hay que mantener separadas: θ siempre son los parámetros
 | Tamaño del paso, η | Cuánto se mueve cada paso en contra del gradiente; el episodio 9 lo llama tasa de aprendizaje |
 | Curvatura | Qué tan rápido cambia la propia pendiente; es lo que hace que los pasos grandes vayan cuesta arriba |
 | Descenso de gradiente | Dar pasos de gradiente una y otra vez. El episodio 9 escribe la regla como θ ← θ − η ∇_θ L(θ), repetida hasta que el gradiente sea cero o casi cero |
+
+### Episodio 7
+
+**[La pérdida, a mano](Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/ia7aFhn_20k)) · [informe de investigación](Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Entrenamiento | Cambiar θ para que la pérdida sea chica |
+| Etiqueta, y | La respuesta correcta de un ejemplo |
+| Predicción, ŷ | Lo que da el modelo: ŷ = Wu + β |
+| Pérdida, L(θ) | Un solo número, la media de N castigos (uno por término), que el entrenamiento empuja hacia abajo. En palabras sencillas: qué tan mal está el modelo. Imagínala como tu altura en un terreno (episodio 11) |
+| Error cuadrático medio (ECM, en inglés MSE) | La pérdida para números: (1/N) Σ (yᵢ − ŷᵢ)² |
+| Ajuste de mínimos cuadrados | Los W y β con el ECM más chico |
+| Objetivo one-hot, q | 1 para la palabra observada, 0 para todas las demás |
+
+### Episodio 8
+
+**[Máxima verosimilitud](Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/u1bSbpKfF6g)) · [informe de investigación](Episodio%2008%20-%20M%C3%A1xima%20verosimilitud/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Verosimilitud, Lik(θ) | La probabilidad que el modelo le da a los datos que de verdad pasaron, como función de las perillas θ |
+| Máxima verosimilitud | Elegir la θ que hace más probables los datos reales |
+| Log-verosimilitud | ln Lik(θ): la suma de los logaritmos de las probabilidades |
+| Log-verosimilitud negativa (NLL, por sus siglas en inglés) | −ln Lik(θ); dividida entre N, es la pérdida |
+| Subdesbordamiento (underflow) | Un producto tan chico que la computadora lo redondea a cero (0.5¹⁰⁷⁵ en float64) |
+| Arg max | La θ que da el valor más grande; el logaritmo no la cambia |
+| Gaussiana (curva de campana) | La distribución de ruido que hay detrás del error cuadrático |
+| Dispersión, τ (tau) | Qué tan ancha es la curva de campana. Esta serie reserva σ para la sigmoide |
+| Distribución categórica | Una probabilidad para cada palabra del vocabulario: la salida del softmax |
+| Generalización | Hacerlo bien con datos que el modelo nunca ha visto. A fondo: [episodio 13](#episodio-13) |
+
+### Episodio 9
+
+**[Descenso de gradiente, 1 de 2](Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/9H0EDfR4wFo)) · [informe de investigación](Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Tasa de aprendizaje, η (eta) | El tamaño del paso: qué tan lejos llega cada paso |
+| Inclinación, κ (kappa) | Qué tan empinado es el valle f(z) = κz²; κ > 0 |
+| El factor, 1 − 2ηκ | Por lo que cada paso multiplica la distancia al fondo |
+| Converger (en inglés, settle) | Los pasos se acercan al fondo: el factor es menor que 1 en tamaño |
+| Divergir | Los números se escapan y crecen sin fin: el factor es mayor que 1 en tamaño |
+| Tazón alargado (mal condicionado) | Un tazón mucho más empinado en una dirección que en otra; la dirección empinada pone el límite y la suave paga por ello |
+
+### Episodio 10
+
+**[Descenso de gradiente, 2 de 2](Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/775cpR2pelw)) · [informe de investigación](Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Media | Otra palabra para promedio. La pérdida como media: el promedio de las N penalizaciones |
+| Error | La altura del punto menos la altura de la recta, y − ŷ. Negativo quiere decir que la recta queda demasiado alta |
+| Lote completo | Los N términos de la pérdida, usados juntos para un paso |
+| Minilote (en inglés, mini-batch) | Un puñado pequeño y al azar de los términos, usado para un paso |
+| Tamaño del lote | Cuántos términos tiene un minilote |
+| Descenso de gradiente estocástico (SGD) | Descenso de gradiente donde cada paso usa un minilote al azar. Estocástico solo quiere decir aleatorio |
+| Insesgado | Casi siempre se equivoca en una extracción, pero acierta en promedio |
+| Varianza | La distancia promedio al cuadrado a la media. Al cuadrado, para que las fallas hacia arriba y hacia abajo no se cancelen |
+| Falla típica | La raíz cuadrada de la varianza (la desviación estándar; para un promedio de extracciones, también se llama error estándar) |
+| c_max | La mayor curvatura de la pérdida (el mayor valor propio de su matriz de curvatura). El límite seguro es η < 2 ÷ c_max. Solo en el notebook. No es λ: esa letra es solo el cargo del episodio 13 |
+
+### Episodio 11
+
+**[Dónde se atora el descenso de gradiente](Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/eEh0VeqEbX4)) · [informe de investigación](Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Punto silla | Terreno que se curva hacia arriba en una dirección y hacia abajo en otra, como una papa frita. Plano en el centro, pero no es un valle |
+| Cresta | La línea a lo largo de lo alto de la colina del punto silla (z₂ = 0) |
+| Tramo plano | Un tramo largo de terreno con una pendiente diminuta, donde cada paso es diminuto |
+| Mínimo global | El punto más bajo de todos |
+| Mínimo local | Un valle que solo es el más bajo de su propio vecindario |
+| Convexa | La palabra matemática para un solo tazón, sin otras hondonadas |
+| Costo | Otra palabra para pérdida (la palabra de Goodfellow, Bengio y Courville) |
+
+### Episodio 12
+
+**[El momentum, a mano](Episodio%2012%20-%20El%20momentum%2C%20a%20mano/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/NdmZ15SWEsU)) · [informe de investigación](Episodio%2012%20-%20El%20momentum%2C%20a%20mano/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| El caminante | El descenso de gradiente simple: se detiene, siente la pendiente, da un paso y se olvida (el nombre viene del episodio 11) |
+| La pelota | El caminante con memoria: lleva su velocidad de un paso al siguiente |
+| El empujón | η × pendiente, el paso completo del caminante |
+| Velocidad, v | Rapidez con dirección: el paso que la pelota de verdad da. Empieza en 0 |
+| γ (gamma) | Un número entre cero y uno que dice cuánta velocidad conservamos |
+| Momentum (o impulso) | El nombre de la regla de la pelota: v ← γ·v + η × pendiente, y luego z ← z − v |
+| Velocidad máxima | Donde v se estabiliza con un empujón constante: el empujón ÷ (1 − γ) |
+| Amortigua las oscilaciones (en inglés, dampens oscillations) | Calma el vaivén |
+
+### Episodio 13
+
+**[Generalización](Episodio%2013%20-%20Generalizaci%C3%B3n/)** · Parte II: Cómo aprenden las máquinas · video en español: próximamente (mientras tanto, [la versión en inglés](https://youtu.be/PQ_nZeg30SM)) · [informe de investigación](Episodio%2013%20-%20Generalizaci%C3%B3n/research-brief.md)
+
+| Término | Significado |
+|---|---|
+| Generalización | Rendir bien con datos que el modelo nunca ha visto: "the ability to perform well on previously unobserved inputs" (es decir, la capacidad de rendir bien con entradas que no se habían observado antes), según Goodfellow, Bengio y Courville. Se nombró por primera vez en el episodio 8 |
+| Conjunto de entrenamiento, pérdida de entrenamiento | Los ejemplos que se usan para girar las perillas, y la pérdida con ellos. La tarea |
+| Reservado, pérdida reservada | Ejemplos que se apartan, y la misma pérdida calculada con ellos. Nunca se da un paso con ellos; sirven solo para medir |
+| Conjunto de validación | Datos reservados que se usan para tomar decisiones: qué modelo, qué tasa de aprendizaje, cuándo parar. El examen de práctica |
+| Conjunto de prueba | Datos reservados que se leen una sola vez, hasta el final, para una calificación final justa. El examen final. Nunca se usa para tomar una decisión |
+| Hiperparámetro | Un ajuste que el entrenamiento mismo no aprende: qué modelo, la tasa de aprendizaje, cuándo parar, λ. Se elige con el conjunto de validación |
+| Subajuste | El modelo ni siquiera puede ajustarse a lo que entrena: su pérdida de entrenamiento se queda alta (la recta plana) |
+| Sobreajuste | Una brecha demasiado grande entre el error de entrenamiento y el error con datos nuevos (la curva: 0 en los puntos que vio, 9 en uno nuevo) |
+| Error de prueba, error de generalización | El error con datos nuevos |
+| Parada temprana | Revisa la pérdida de validación cada cierto tiempo, guarda una copia de las perillas en cada nuevo mínimo y entrega la mejor copia, no la última |
+| Regularización | Cualquier cambio en cómo aprende un modelo que busca bajar su error con datos nuevos, pero no su error de entrenamiento. La parada temprana y el cargo son dos tipos |
+| El cargo, λz² | Un término extra en la pérdida que crece con el tamaño de una perilla. A menudo se le llama penalización, pero solo mira la perilla, nunca un ejemplo |
+| λ (lambda) | Qué tan fuerte es el cargo. Una λ demasiado grande hace que el modelo se subajuste |
+| Decaimiento de pesos | El cargo durante el entrenamiento: encoge un poco las perillas antes de cada paso de siempre |
 
 ---
 

@@ -5,7 +5,8 @@ kit and the checks. Nothing is forked. The words live here, as data.
 
 | File | What it holds | Who reads it |
 |---|---|---|
-| `es.json` | Shared Spanish: handout labels (`handout`, `handout_levels`), the markdown keywords the handout builder parses (`handout_markdown`), the site's section ids (`site_sections`), the playground kit's buttons and messages (`playground_kit`), words a figure may keep (`keep`: ln, MSE, nats) | `tools/handout_render.py`, `tools/site_figures.py`, `tools/sync_playground_kit.py` |
+| `es.json` | Shared Spanish: the translated docs pages (`docs_pages`, below), handout labels (`handout`, `handout_levels`), the markdown keywords the handout builder parses (`handout_markdown`), the site's section ids (`site_sections`), the playground kit's buttons and messages (`playground_kit`), words a figure may keep (`keep`: ln, MSE, nats) | `tools/handout_render.py`, `tools/site_figures.py`, `tools/sync_playground_kit.py` |
+| `review-part-N_es.json` | One review sheet: the strings of its figures (`tools/handout-kit/figures/review-part-N/`), as for an episode | `tools/site_figures.py`, `tools/handout_render.py` |
 | `epNN_es.json` | One episode: `"strings"`, every English string its figures print (kit figures, site-only figures, kit captions, procedure, work areas) mapped to Spanish; optional `"figures"`, per-figure overrides (below) | `tools/site_figures.py` (site), `tools/handout_render.py` (PDFs), `tools/sync_playground_kit.py` (hero figure) |
 | `__init__.py` | `Translator`: draws the English figure, then swaps each text run, aria-label and title through the table. Geometry and numbers never change | the three tools above |
 | `extract.py` | Lists an episode's strings, with "" for each missing one | you |
@@ -107,5 +108,53 @@ the Spanish sheets' numbers with the English), `check_notebooks.py`, `test_site_
 They already have Spanish videos. Keep their Spanish video links, their chapters with Spanish timestamps, and their
 existing Spanish transcripts (`transcripcion/`); drop the "Video en español: próximamente" line and the "(video en inglés)"
 notes. Everything else (badges, worksheet, summary, brief, notebook, playground, figures) follows the checklist above.
+
+## Translated docs pages (syllabus, start page, review sheets, sources, community)
+
+`es.json` `"docs_pages"` maps each English page to its Spanish file: `course/README.md` → `es/curso.md`,
+`docs/start-where-you-are.md` → `es/empieza-donde-estas.md`, `docs/review-part-N.md` → `es/repaso-parte-N.md`,
+`docs/sources.md` → `es/fuentes.md`, `docs/community.md` → `es/comunidad.md`, `docs/glossary.md` → `es/glosario.md`.
+The build maps `es/<name>.md` to `es/<name>/` as before; the table only adds:
+
+- **Pairing.** The two pages link to each other (`hreflang`, and the English/Español switch goes to the same page).
+  On an English page this adds the three `<link rel="alternate">` lines and changes the switch's target; nothing else.
+- **Role.** The Spanish syllabus is a syllabus (kind `course`: episode sidebar). A Spanish review sheet is a worksheet:
+  hints and answers become reveals, and it draws the English sheet's figures (`Page.kit`, e.g. `review-part-1`) with the
+  words of `review-part-N_es.json` (`python3 tools/i18n/extract.py review-part-1 es --missing` must say 0). Its PDF:
+  `python3 tools/build_handouts.py --lang es review` writes `es/repaso-parte-N.pdf` (title line `# Repaso de la parte I: ...`,
+  "unos N minutos" in the lead, `> **Pista.**`, `## Problemas`, `## Respuestas`).
+- **Nav.** On Spanish pages, "Episodios" goes to `es/curso/#episodios` (the syllabus' `## Episodios` heading), "Empieza aquí"
+  to the Spanish start page and "Práctica" to `es/practica/`, a generated index of the Spanish worksheets and summaries
+  (the Spanish twin of `practice/`, paired with it). Each item appears only when its Spanish page exists.
+- **Checks.** `check_sources.py` reads `es/fuentes.md` as a copy of the registry: same IDs in the same order, the same
+  source and link cells byte for byte, the same retired IDs; only prose, headings and the "Kind and note" and "Cited in"
+  columns are translated. `check_worksheets.py` checks the Spanish review sheets like the episode sheets (every stated value,
+  and exactly the English numbers).
+
+To add a page: write the Spanish file under `es/`, add the pair to `"docs_pages"`, and link to it from the Spanish pages
+in place of the English one (drop the "(en inglés)"). Not translated, on purpose: `docs/community-threads.md` (opening
+posts for GitHub Discussions) and `docs/releases/` (release notes); Spanish pages link them with "(en inglés)".
+
+## Translated playground hub (hub, review, Part I challenge, completion page)
+
+`es.json` `"hub_pages"` maps each English hub page to its Spanish file: `docs/interactive/index.html` → `es/interactivo/index.html`,
+`review.html` → `repaso.html`, `part-1-challenge.html` → `reto-parte-1.html`, `certificate.html` → `certificado.html`.
+The Spanish pages are copies of the English ones with every visible string in Spanish; ids, scene ids, `#roundN&m=K` hashes,
+numbers and the localStorage store (`kinvecta.pg.v2`, shared by both languages) are unchanged. They link the Spanish
+playgrounds (`../NN/playground.html`), and the Spanish playgrounds' `hub:` points at `es/interactivo/`.
+
+- **Build.** `tools/build_site.py` copies `es/interactivo/` to the same path on the site, adds the pages to the sitemap,
+  and pairs each page with its English page: three `<link rel="alternate">` lines after the canonical link, and an
+  English/Español chip at the end of the page's own header (`.pg-links`); the challenge, whose header the kit builds,
+  gets the chip from one line of script before `</body>`. On the English pages nothing else changes. The Spanish nav's
+  "Playgrounds" goes to `es/interactivo/`. The Spanish hub gets a Spanish `CollectionPage` JSON-LD.
+- **Kit.** `tools/sync_playground_kit.py` syncs the Spanish hub pages like the playgrounds (kit, `window.PG_I18N`) and draws
+  the Spanish hub's card covers with the episode's Spanish words (`epNN_es.json`; a missing string stops the sync).
+- **Changing an English hub page.** Make the same change in the Spanish page, then `python3 tools/sync_playground_kit.py`.
+- **Math panel.** The challenge shows a rule as a sentence when it has three plain words in a row, else as a formula. A
+  Spanish formula label that would read as a sentence ("regla de la potencia: ...") has a no-break space between "de" and
+  "la", so it keeps the formula style of the English line.
+- **Review cards** keep the words of the page that saved them: a mission answered in English shows an English card on the
+  Spanish review page, and the other way round.
 
 A new language: add `<lang>.json` with the same keys as `es.json`. The site build knows one translated folder today (`es/`, `LABELS["es"]` in `tools/build_site.py`); a second one needs those two added.

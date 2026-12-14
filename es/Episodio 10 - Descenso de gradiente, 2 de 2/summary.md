@@ -29,7 +29,7 @@ Reusar una tasa de aprendizaje sin revisar si la pérdida es media o suma. Copia
 
 ## Términos clave
 
-Minilote · insesgado · varianza. Definiciones: [glosario, episodio 10 (en inglés)](../../docs/glossary.md#episode-10).
+Minilote · insesgado · varianza. Definiciones: [glosario, episodio 10](../glosario.md#episodio-10).
 
 ## A dónde ir después
 

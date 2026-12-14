@@ -20,7 +20,7 @@ Le di a un modelo de lenguaje pequeño cinco palabras, "The cat sat on the" ("El
 
 ## Antes de ver el video
 
-> **Necesitas:** nada. El episodio 1 parte de cero; si sabes sumar y multiplicar, ya puedes empezar. Los episodios siguientes se apoyan unos en otros, así que si entras a la mitad del curso, haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** nada. El episodio 1 parte de cero; si sabes sumar y multiplicar, ya puedes empezar. Los episodios siguientes se apoyan unos en otros, así que si entras a la mitad del curso, haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 
@@ -177,7 +177,7 @@ En este episodio no se resuelve nada a mano: todos los números, salvo la suma d
 
 <details class="deeper"><summary>Para profundizar: tres etapas, un mismo juego de perillas</summary>
 
-El preentrenamiento predice el siguiente token en cada posición de un corpus grande; el propio texto trae sus respuestas (episodios 7 al 19, más el 28). En la plantilla de InstructGPT (Ouyang et al., 2022), unas 40 personas escribieron respuestas para unos 13,000 prompts; luego ordenaron de 4 a 9 respuestas del modelo por prompt para entrenar un modelo de recompensa, y el modelo practicó contra él con unos 31,000 prompts más (episodio 31). La etapa más nueva de razonamiento premia respuestas que se pueden comprobar: el pass@1 de DeepSeek-R1-Zero en AIME 2024 subió de 15.6% a 71.0% solo con esa etapa (DeepSeek-AI, 2025, arXiv v1; la versión revisada reporta 77.9%), un resultado de 2025, no una receta universal. Muestreo: episodio 26 ([temario del curso, en inglés](../../course/)).
+El preentrenamiento predice el siguiente token en cada posición de un corpus grande; el propio texto trae sus respuestas (episodios 7 al 19, más el 28). En la plantilla de InstructGPT (Ouyang et al., 2022), unas 40 personas escribieron respuestas para unos 13,000 prompts; luego ordenaron de 4 a 9 respuestas del modelo por prompt para entrenar un modelo de recompensa, y el modelo practicó contra él con unos 31,000 prompts más (episodio 31). La etapa más nueva de razonamiento premia respuestas que se pueden comprobar: el pass@1 de DeepSeek-R1-Zero en AIME 2024 subió de 15.6% a 71.0% solo con esa etapa (DeepSeek-AI, 2025, arXiv v1; la versión revisada reporta 77.9%), un resultado de 2025, no una receta universal. Muestreo: episodio 26 ([temario del curso](../curso.md)).
 
 </details>
 

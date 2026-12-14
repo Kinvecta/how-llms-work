@@ -1,6 +1,21 @@
 {
- "_about": "Shared Spanish (es-MX) strings. See tools/i18n/README.md. keep: words a figure may print as they are. strings: figure text shared by every episode. site_sections: English heading id -> the Spanish page's heading id. handout*: tools/handout_render.py. playground_kit: tools/playground-kit/kit.js.",
+ "_about": "Shared Spanish (es-MX) strings. See tools/i18n/README.md. keep: words a figure may print as they are. strings: figure text shared by every episode. site_sections: English heading id -> the Spanish page's heading id. handout*: tools/handout_render.py. playground_kit: tools/playground-kit/kit.js. docs_pages: English docs page -> its Spanish file (tools/build_site.py pairs them; tools/check_sources.py and tools/check_worksheets.py check them). hub_pages: English playground hub page -> its Spanish page (tools/build_site.py copies and pairs them; tools/sync_playground_kit.py keeps their kit and card covers in sync).",
  "keep": ["ln", "MSE", "nats"],
+ "docs_pages": {
+  "course/README.md": "es/curso.md",
+  "docs/start-where-you-are.md": "es/empieza-donde-estas.md",
+  "docs/glossary.md": "es/glosario.md",
+  "docs/review-part-1.md": "es/repaso-parte-1.md",
+  "docs/review-part-2.md": "es/repaso-parte-2.md",
+  "docs/sources.md": "es/fuentes.md",
+  "docs/community.md": "es/comunidad.md"
+ },
+ "hub_pages": {
+  "docs/interactive/index.html": "es/interactivo/index.html",
+  "docs/interactive/review.html": "es/interactivo/repaso.html",
+  "docs/interactive/part-1-challenge.html": "es/interactivo/reto-parte-1.html",
+  "docs/interactive/certificate.html": "es/interactivo/certificado.html"
+ },
  "strings": {
   "work": "cálculos"
  },

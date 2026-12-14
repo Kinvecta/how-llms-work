@@ -28,7 +28,7 @@ Creer que una pérdida de entrenamiento baja prueba que el modelo es bueno. Solo
 
 ## Términos clave
 
-Verosimilitud · máxima verosimilitud · log-verosimilitud negativa · dispersión (τ). Definiciones: [glosario, episodio 8 (en inglés)](../../docs/glossary.md#episode-8).
+Verosimilitud · máxima verosimilitud · log-verosimilitud negativa · dispersión (τ). Definiciones: [glosario, episodio 8](../glosario.md#episodio-8).
 
 ## A dónde ir después
 

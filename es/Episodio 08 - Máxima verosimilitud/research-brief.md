@@ -135,7 +135,7 @@ Goodfellow señala que una capa de salida lineal "is often used to produce the m
 
 ## Fuentes (en inglés)
 
-Los ID de las fuentes son los mismos en todo el curso: cada ID corresponde a la misma fuente en todos los episodios. El [registro de fuentes](../../docs/sources.md) (en inglés) tiene la entrada completa y un enlace estable para cada ID. La tabla se queda en su idioma original.
+Los ID de las fuentes son los mismos en todo el curso: cada ID corresponde a la misma fuente en todos los episodios. El [registro de fuentes](../fuentes.md) tiene la entrada completa y un enlace estable para cada ID. La tabla se queda en su idioma original.
 
 | ID | Citation and link | Used for |
 |---|---|---|

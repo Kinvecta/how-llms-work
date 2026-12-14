@@ -29,7 +29,7 @@ Subir γ porque más suena a más rápido. En el valle z², γ = 0.9 da z = 0.5,
 
 ## Términos clave
 
-El caminante y la pelota · el empujón · velocidad (v) · γ (gamma) · velocidad máxima. Definiciones: [glosario, episodio 12 (en inglés)](../../docs/glossary.md#episode-12).
+El caminante y la pelota · el empujón · velocidad (v) · γ (gamma) · velocidad máxima. Definiciones: [glosario, episodio 12](../glosario.md#episodio-12).
 
 ## A dónde ir después
 

@@ -29,7 +29,7 @@ Decidir algo con el conjunto de prueba: una puntuación usada para elegir favore
 
 ## Términos clave
 
-Generalización · hiperparámetro · subajuste y sobreajuste · decaimiento de pesos. Definiciones: [glosario, episodio 13 (en inglés)](../../docs/glossary.md#episode-13).
+Generalización · hiperparámetro · subajuste y sobreajuste · decaimiento de pesos. Definiciones: [glosario, episodio 13](../glosario.md#episodio-13).
 
 ## A dónde ir después
 

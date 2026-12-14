@@ -638,7 +638,8 @@ def title_parts(title: str, kind: str, ctx: Ctx) -> tuple[str, str, str]:
         return badge, "", t
     m = re.match(KW["title_review"], title)
     if m:
-        return KW["part_badge"].format(n=m.group(1)) + L["review"], "", m.group(2)
+        t = m.group(2)   # a standalone title starts with a capital ("episodios 1 al 6" after a colon in Spanish)
+        return KW["part_badge"].format(n=m.group(1)) + L["review"], "", t[:1].upper() + t[1:]
     return kind.title(), "", title
 
 
@@ -844,7 +845,7 @@ def font_env() -> dict:
 # ------------------------------------------------------------------ print
 def make_ctx(site: build_site.Site, page: build_site.Page) -> Ctx:
     text = (build_site.ROOT / page.src).read_text(encoding="utf-8")
-    key = f"ep{page.ep:02d}" if page.ep is not None else Path(page.src).stem
+    key = f"ep{page.ep:02d}" if page.ep is not None else (page.kit or Path(page.src).stem)   # page.kit: a translated review sheet
     colab = {unquote(x) for x in re.findall(r"colab\.research\.google\.com/github/" + re.escape(build_site.REPO)
                                              + r"/blob/[^/]+/([^\s)\"'#]+\.ipynb)", text)}
     kit = load_kit(key)

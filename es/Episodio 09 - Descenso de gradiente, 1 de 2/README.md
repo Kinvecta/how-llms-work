@@ -18,7 +18,7 @@ Tres excursionistas están en la cima de la misma colina con niebla. Los tres si
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 5](../Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/) (la pendiente de z²), el [episodio 6](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) (el gradiente y un paso cuesta abajo por un tazón) y el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (la pérdida). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 5](../Episodio%2005%20-%20Derivadas%20y%20la%20regla%20de%20la%20cadena%2C%20a%20mano/) (la pendiente de z²), el [episodio 6](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) (el gradiente y un paso cuesta abajo por un tazón) y el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (la pérdida). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

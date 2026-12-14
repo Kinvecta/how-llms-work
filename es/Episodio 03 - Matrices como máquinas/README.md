@@ -18,7 +18,7 @@ Cuatro números, acomodados en un cuadro, mueven todos los puntos del plano a la
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 2](../Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/) (el producto punto: multiplicar las entradas que se corresponden y sumar). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 2](../Episodio%2002%20-%20Vectores%20-%20c%C3%B3mo%20decide%20un%20modelo%20que%20dos%20palabras%20se%20parecen/) (el producto punto: multiplicar las entradas que se corresponden y sumar). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

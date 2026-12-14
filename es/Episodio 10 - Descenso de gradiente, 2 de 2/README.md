@@ -20,7 +20,7 @@ Toma los tres puntos y la recta A del episodio 7, y da un paso de descenso de gr
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 9](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/) (la tasa de aprendizaje y el valle κz²) y el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (la pérdida con tres puntos, y por qué es una media). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 9](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/) (la tasa de aprendizaje y el valle κz²) y el [episodio 7](../Episodio%2007%20-%20La%20p%C3%A9rdida%2C%20a%20mano/) (la pérdida con tres puntos, y por qué es una media). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

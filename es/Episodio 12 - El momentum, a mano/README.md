@@ -20,7 +20,7 @@ El episodio pasado dejó a un caminante en un tramo largo y casi plano. La pendi
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 9](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/) (el tazón alargado) y el [episodio 11](../Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/) (el tramo plano, el punto silla y los dos valles). El [episodio 10](../Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/) ayuda para la mención de los minilotes (en inglés, mini-batch). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 9](../Episodio%2009%20-%20Descenso%20de%20gradiente%2C%201%20de%202/) (el tazón alargado) y el [episodio 11](../Episodio%2011%20-%20D%C3%B3nde%20se%20atora%20el%20descenso%20de%20gradiente/) (el tramo plano, el punto silla y los dos valles). El [episodio 10](../Episodio%2010%20-%20Descenso%20de%20gradiente%2C%202%20de%202/) ayuda para la mención de los minilotes (en inglés, mini-batch). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

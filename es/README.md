@@ -3,7 +3,7 @@
 **Edición en español (México)** · un curso gratuito en video de Kinvecta · [English README](../README.md)
 
 > [!NOTE]
-> **Los episodios 1 al 13 ya están en español:** página, hoja de ejercicios, resumen, informe de investigación, notebook y playground. También la transcripción: la de los episodios 1 al 6 sale de los videos en español, y la de los episodios 7 al 13 es una traducción de los videos en inglés. Ya hay videos en español del tráiler y de los episodios 1 al 6. Los de los episodios 7 al 13 llegan próximamente; mientras tanto, la tabla enlaza los videos en inglés. Las diapositivas siguen en inglés. El [glosario](glosario.md) en español cubre los episodios 1 al 6. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
+> **Los episodios 1 al 13 ya están en español:** página, hoja de ejercicios, resumen, informe de investigación, notebook y playground. También la transcripción: la de los episodios 1 al 6 sale de los videos en español, y la de los episodios 7 al 13 es una traducción de los videos en inglés. Ya hay videos en español del tráiler y de los episodios 1 al 6. Los de los episodios 7 al 13 llegan próximamente; mientras tanto, la tabla enlaza los videos en inglés. Las diapositivas siguen en inglés. El [glosario](glosario.md) en español cubre los episodios 1 al 13. Para enterarte de lo que sigue, suscríbete o síguenos en YouTube: [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug).
 
 ## ¿Qué es este curso?
 
@@ -45,7 +45,7 @@ Para cualquier persona que quiera entender los LLM más allá de las palabras de
 
 Todos están en el mismo canal de Kinvecta, en la [lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug). Cada página de episodio trae también la transcripción y el informe de investigación en español, y un enlace a las diapositivas, que están en inglés.
 
-Del episodio 14 en adelante todavía no hay videos. Los notebooks de los episodios 14 al 20 ya están en la carpeta [notebooks](../notebooks/), en inglés. El plan completo del curso está en el [programa (en inglés)](../course/).
+Del episodio 14 en adelante todavía no hay videos. Los notebooks de los episodios 14 al 20 ya están en la carpeta [notebooks](../notebooks/), en inglés. El plan completo del curso está en el [programa](curso.md).
 
 ## Cómo correr un notebook
 
@@ -73,13 +73,13 @@ Los notebooks de los episodios 1 al 13 están en español y usan las mismas pala
 
 ## Glosario
 
-El [glosario en español](glosario.md) reúne los términos y los símbolos de los episodios 1 al 6, cada uno con el episodio donde aparece por primera vez. El [glosario en inglés](../docs/glossary.md) cubre los episodios 1 al 13.
+El [glosario en español](glosario.md) reúne los términos y los símbolos de los episodios 1 al 13, cada uno con el episodio donde aparece por primera vez. También hay un [glosario en inglés](../docs/glossary.md).
 
 ## Algunas aclaraciones
 
 - **La voz y la música.** En los episodios, la narración usa un clon de IA de la voz de Mark, creado con ElevenLabs; los visuales y los efectos de sonido de las animaciones se hicieron con código, y la música de la entrada viene de la canción del tráiler, generada con IA (Suno). En el tráiler, la canción se generó con Suno a partir de una letra original y la narración usa voces generadas con IA (ElevenLabs).
 - **Ejemplos del modelo, en inglés.** Lo que dice o calcula GPT-2 small (por ejemplo, "floor", "bed", "mat" en el episodio 1) se deja en inglés, porque es la salida real de un modelo con tokenizador en inglés. Nunca inventamos salidas del modelo en español.
-- **Números de episodios.** Los videos en español se grabaron cuando el plan del curso tenía otra numeración, así que algunas menciones a episodios futuros usan los números viejos. Las páginas de este repositorio ya usan la numeración actual del [programa](../course/) (35 episodios). Si un video y una página no coinciden, vale la página:
+- **Números de episodios.** Los videos en español se grabaron cuando el plan del curso tenía otra numeración, así que algunas menciones a episodios futuros usan los números viejos. Las páginas de este repositorio ya usan la numeración actual del [programa](curso.md) (35 episodios). Si un video y una página no coinciden, vale la página:
 
   | Video | Lo que dice el video | Numeración actual |
   |---|---|---|
@@ -96,6 +96,10 @@ El [glosario en español](glosario.md) reúne los términos y los símbolos de l
 - [README en inglés](../README.md): el curso completo, con los 35 episodios planeados
 - [Lista de reproducción en español](https://www.youtube.com/playlist?list=PLOXBTvfhZ8Ug)
 - [Glosario en español](glosario.md)
+- [Programa del curso](curso.md) y [Empieza donde estás](empieza-donde-estas.md): trece pruebas cortas para saber en qué episodio empezar
+- Repasos mezclados de la [parte I](repaso-parte-1.md) y de la [parte II](repaso-parte-2.md), con pistas y respuestas
+- [Playgrounds](https://kinvecta.github.io/how-llms-work/es/interactivo/): uno por episodio, con tu avance, tarjetas de repaso y el [reto final de la parte I](interactivo/reto-parte-1.html)
+- [Comunidad](comunidad.md): dónde publicar tu trabajo y cómo reportar un error · [Fuentes](fuentes.md) del curso
 - [Cómo contribuir](../CONTRIBUTING.md) (en inglés)
 
 Si el curso te sirve, suscríbete o síguenos en YouTube.

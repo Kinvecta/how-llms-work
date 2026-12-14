@@ -29,7 +29,7 @@ Leer una curva de pérdida plana como terminada. Revisa si las perillas todavía
 
 ## Términos clave
 
-Punto silla · cresta · tramo plano · mínimo global y local. Definiciones: [glosario (en inglés)](../../docs/glossary.md#episode-11).
+Punto silla · cresta · tramo plano · mínimo global y local. Definiciones: [glosario](../glosario.md#episodio-11).
 
 ## A dónde ir después
 

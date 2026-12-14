@@ -18,7 +18,7 @@ Tres puntos en una cuadrícula. Dos rectas que pasan entre ellos. Una recta fall
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 3](../Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/) (la capa lineal ŷ = Wu + β), el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (la sorpresa y la perplejidad) y el [episodio 6](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) (dar un paso cuesta abajo). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 3](../Episodio%2003%20-%20Matrices%20como%20m%C3%A1quinas/) (la capa lineal ŷ = Wu + β), el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (la sorpresa y la perplejidad) y el [episodio 6](../Episodio%2006%20-%20El%20gradiente%20y%20el%20paso%2C%20a%20mano/) (dar un paso cuesta abajo). ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

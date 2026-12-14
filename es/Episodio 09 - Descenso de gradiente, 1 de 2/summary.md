@@ -28,7 +28,7 @@ Juzgar una tasa de aprendizaje por un solo paso. Un paso puede bajar mientras lo
 
 ## Términos clave
 
-Tasa de aprendizaje (η) · el factor, 1 − 2ηκ · converger y divergir · tazón alargado. Definiciones: [glosario, episodio 9 (en inglés)](../../docs/glossary.md#episode-9).
+Tasa de aprendizaje (η) · el factor, 1 − 2ηκ · converger y divergir · tazón alargado. Definiciones: [glosario, episodio 9](../glosario.md#episodio-9).
 
 ## A dónde ir después
 

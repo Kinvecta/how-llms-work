@@ -18,7 +18,7 @@ Tres palabras: gato, tapete, cansado. ¿Cuáles dos se parecen más? Tú puedes 
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 1](../Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) (qué entrega un modelo en cada paso) y aritmética de la escuela: cuadrados y raíces cuadradas. ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 1](../Episodio%2001%20-%20Qu%C3%A9%20es%20realmente%20un%20LLM/) (qué entrega un modelo en cada paso) y aritmética de la escuela: cuadrados y raíces cuadradas. ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

@@ -29,7 +29,7 @@ Leer la pérdida como un conteo de respuestas equivocadas. Un modelo cuya primer
 
 ## Términos clave
 
-Pérdida, L(θ) · entrenamiento e inferencia · error cuadrático medio (MSE) · objetivo one-hot. Definiciones: [glosario, episodio 7 (en inglés)](../../docs/glossary.md#episode-7).
+Pérdida, L(θ) · entrenamiento e inferencia · error cuadrático medio (MSE) · objetivo one-hot. Definiciones: [glosario, episodio 7](../glosario.md#episodio-7).
 
 ## A dónde ir después
 

@@ -18,12 +18,18 @@ What it builds (everything is found at build time; a missing file is simply skip
       thumbnail.png, slides.pdf, worksheet.pdf, summary.pdf, transcript/ are copied beside them
       playground.html (the episode's interactive playground) and playground.jpg -> episodes/NN/
     es/README.md, es/glosario.md   -> es/, es/glosario/      (Spanish edition, lang="es-MX")
+    es/<name>.md                   -> es/<name>/             a translated docs page (es/curso.md, es/empieza-donde-estas.md ...):
+      tools/i18n/es.json "docs_pages" names the English page it translates, so the two link to each other (hreflang,
+      language switch) and the Spanish one gets the same role (syllabus with the sidebar, review sheet as a worksheet)
     es/Episodio NN - .../README.md -> es/NN/                 (with hreflang links to episodes/NN/)
       worksheet.md, summary.md, research-brief.md, playground.html, PDFs, transcripcion/ -> as for English, under es/NN/;
       an episode with a string table in tools/i18n/ gets the English figures with Spanish words
     docs/assets/                   -> assets/
     docs/interactive/              -> interactive/           (the playground hub and redirects from old links)
-    plus practice/ (an index of worksheets and summaries), sitemap.xml, robots.txt, 404.html.
+    es/interactivo/                -> es/interactivo/        the Spanish hub, review, Part I challenge and completion page:
+      tools/i18n/es.json "hub_pages" names the English page each one translates, so the two link to each other
+      (hreflang, and an English/Español chip in the page's own header), and the Spanish nav's Playgrounds goes there
+    plus practice/ and es/practica/ (an index of worksheets and summaries), sitemap.xml, robots.txt, 404.html.
 
 Links between markdown files are rewritten to the generated URLs, and links to the public site itself
 (https://kinvecta.github.io/how-llms-work/...) become site-relative so they are checked too. A link to a
@@ -88,6 +94,7 @@ GITHUB = f"https://github.com/{REPO}"
 SITE_URL = "https://kinvecta.github.io/how-llms-work/"
 COURSE = "How Large Language Models Work"
 COURSE_FULL = "How Large Language Models Work: From Math to Transformers"
+COURSE_FULL_ES = "Cómo funcionan los modelos de lenguaje grandes: de las matemáticas a los transformers"
 SITE_NAME = {"en": COURSE, "es": "Cómo funcionan los LLM"}   # header, footer, <title> suffix and og:site_name
 BRAND_BY = {"en": "by Kinvecta", "es": "de Kinvecta"}
 HOME_TITLE = "How LLMs Work: a free course from math to transformers | Kinvecta"
@@ -137,6 +144,12 @@ LABELS = {
            "how_it_works": "How it works", "fig_ref": "Use the figure with Problem {n}, above.",
            "mermaid": "Diagram source (Mermaid). GitHub draws this diagram; this site shows it as text.",
            "deeper": "Going deeper", "deeper_tag": "for experienced readers",
+           "practice_url": "practice/", "episode": "Episode",
+           "practice_pdf": "the PDFs are ready to print on US Letter, with the answers on a separate page",
+           "practice_print": "the pages have a print layout with the answers on a separate page",
+           "practice_intro": "Every episode comes with a worksheet to work by hand and a one-page summary. "
+                             "Open one here, or print it: {printing}.",
+           "practice_desc": "Worksheets and one-page summaries for every episode, to work on screen or print.",
            "desc": f"{COURSE}: a free video course that builds a large language model up from the math, "
                    "one idea at a time."},
     "es": {"Episodes": "Episodios", "Glossary": "Glosario", "Practice": "Práctica", "Playgrounds": "Playgrounds",
@@ -152,6 +165,12 @@ LABELS = {
            "how_it_works": "Cómo funciona", "fig_ref": "Usa la figura del problema {n}, arriba.",
            "mermaid": "Código del diagrama (Mermaid). GitHub dibuja este diagrama; este sitio lo muestra como texto.",
            "deeper": "Para profundizar", "deeper_tag": "para lectores con experiencia",
+           "practice_url": "es/practica/", "episode": "Episodio",
+           "practice_pdf": "los PDF están listos para imprimir en tamaño carta, con las respuestas en una hoja aparte",
+           "practice_print": "las páginas tienen un formato de impresión con las respuestas en una hoja aparte",
+           "practice_intro": "Cada episodio trae una hoja de ejercicios para resolver a mano y un resumen de una página. "
+                             "Ábrelos aquí o imprímelos: {printing}.",
+           "practice_desc": "Hojas de ejercicios y resúmenes de una página de cada episodio, para resolver en pantalla o imprimir.",
            "desc": "Cómo funcionan los modelos de lenguaje grandes: un curso gratuito en video que construye un "
                    "modelo de lenguaje desde las matemáticas, una idea a la vez."},
 }
@@ -171,6 +190,7 @@ class Page:
     noindex: bool = False
     yt: str = ""               # YouTube video id of an episode
     duration: int = 0          # video length in seconds
+    kit: str = ""              # a translated review sheet: the English sheet's figure kit ("review-part-1")
 
 
 def slugify(text: str) -> str:
@@ -761,6 +781,7 @@ class Site:
         self.dir_map: dict[str, str] = {}     # repo path of a folder -> page url or folder in _site
         self.series: dict[str, dict[int, dict[str, Page]]] = {"en": {}, "es": {}}
         self.alternates: dict[str, tuple[str, str]] = {}   # page url -> (english url, spanish url)
+        self.html_alternates: dict[str, tuple[str, str]] = {}   # copied hub page (path in _site) -> (english, spanish)
         self.errors: list[str] = []
         self.copied = 0
         self.has_interactive = False
@@ -823,28 +844,68 @@ class Site:
             if f.is_file() and (media or rf == "playground.html"):   # playground.html: the episode's playground
                 self.copy_file(f, url + rf, ep if rf == "playground.html" and lang == "en" else None)
 
+    @staticmethod
+    def docs_pages(lang: str) -> dict[str, str]:
+        """Translated docs pages: {repo path of the translation: repo path of the English page} (tools/i18n/<lang>.json)."""
+        return {t: en for en, t in i18n.shared(lang).get("docs_pages", {}).items()}
+
     def discover_es(self, es: Path) -> None:
-        """Spanish edition: es/README.md, es/*.md and one folder per translated episode."""
+        """Spanish edition: es/README.md, es/*.md and one folder per translated episode. A translated docs page takes the
+        role of its English page: the syllabus is kind "course" (sidebar), a review sheet is a worksheet with its kit."""
         for d in sorted(es.iterdir()):
             m = ES_EPISODE_DIR.match(d.name)
             if d.is_dir() and m:
                 self.discover_episode(d, int(m.group(1)), "es", f"es/{int(m.group(1)):02d}/")
+        of = self.docs_pages("es")
         for f in sorted(es.iterdir()):
             if f.is_file() and f.suffix == ".md" and not f.name.startswith((".", "_")):
                 url = "es/" if f.name == "README.md" else f"es/{slugify(f.stem)}/"
-                self.add(Page(f.relative_to(ROOT).as_posix(), url, "es", "es"))
+                rel = f.relative_to(ROOT).as_posix()
+                en = of.get(rel, "")
+                review = Path(en).stem.startswith("review-part-")
+                self.add(Page(rel, url, "course" if en == "course/README.md" else "es", "es",
+                              sub="worksheet" if review else "", kit=Path(en).stem if review else ""))
         if self.page_at("es/"):
             self.dir_map["es"] = "es/"
+        # translated hub pages (tools/i18n/es.json "hub_pages"): their folder is copied as it is, at the same path
+        for d in sorted({posixpath.dirname(t) for t in self.hub_pages("es").values()}):
+            if (ROOT / d).is_dir():
+                self.dir_map[d] = d + "/"
+                self.copy_tree(ROOT / d, d)
+
+    @staticmethod
+    def hub_pages(lang: str) -> dict[str, str]:
+        """Translated playground hub pages: {repo path of the English page: repo path of the translation}."""
+        return i18n.shared(lang).get("hub_pages", {})
+
+    @staticmethod
+    def asset_url(out_rel: str) -> str:
+        """The address of a copied HTML file: its folder for an index.html, else the file itself."""
+        return out_rel[:-len("index.html")] if out_rel.endswith("/index.html") else out_rel
+
+    def hub_url(self, lang: str) -> str:
+        """The playground hub in `lang`: the translated hub when it was copied, else the English one."""
+        t = self.hub_pages(lang).get("docs/interactive/index.html") if lang != "en" else None
+        return self.asset_url(self.file_map[t]) if t in self.file_map else "interactive/"
 
     def pair_languages(self) -> None:
         """English and Spanish versions of the same page link to each other (hreflang, language switch): the episode
         page and each of its worksheet, summary and brief that exists in both languages."""
-        pairs = [("", "es/"), ("glossary/", "es/glosario/")]
+        pairs = [("", "es/")]
+        pairs += [(self.url_map[en], self.url_map[es]) for es, en in self.docs_pages("es").items()
+                  if en in self.url_map and es in self.url_map]
+        if self.has_practice("en") and self.has_practice("es"):
+            pairs.append((LABELS["en"]["practice_url"], LABELS["es"]["practice_url"]))
         pairs += [(en[sub].url, self.series["es"][n][sub].url) for n, en in self.series["en"].items()
                   if n in self.series["es"] for sub in en if sub in self.series["es"][n]]
+        practice = {LABELS[lang]["practice_url"] for lang in LABELS}
         for en, es in pairs:
-            if self.page_at(en) and self.page_at(es):
+            if {en, es} <= practice or (self.page_at(en) and self.page_at(es)):
                 self.alternates[en] = self.alternates[es] = (en, es)
+        for en, es in self.hub_pages("es").items():   # the hub pages: copied HTML, paired in complete_html_assets
+            if en in self.file_map and es in self.file_map:
+                pair = (self.file_map[en], self.file_map[es])
+                self.html_alternates[pair[0]] = self.html_alternates[pair[1]] = pair
 
     def copy_file(self, src: Path, out_rel: str, ep: int | None = None) -> None:
         dest = self.out / out_rel
@@ -1028,7 +1089,7 @@ class Site:
         body = FIGURE_MARK.sub(repl, body)
         # The handout figures (tools/site_figures.py): worksheets and review sheets, summaries and episode overviews.
         # A Spanish episode gets them when tools/i18n has its string table (the same drawings, with Spanish words).
-        translated = (page.lang != "en" and page.kind == "es" and page.ep is not None
+        translated = (page.lang != "en" and page.kind == "es" and (page.ep is not None or page.kit != "")
                       and i18n.has_episode(site_figures.kit_key(page), page.lang))
         if page.src and ((page.lang == "en" and (page.kind == "episode" or (page.kind == "doc" and page.sub == "worksheet")))
                          or translated):
@@ -1070,12 +1131,18 @@ class Site:
             if self.has_practice():
                 items.append((L["Practice"], "practice/", page.url == "practice/" or (in_handout and page.kind != "episode")))   # the review sheets belong to Practice
         else:
-            first = self.first_ep_url("es")
-            items = [(L["Episodes"], first, page.ep is not None)] if first else []
+            # the Spanish counterparts of the English items, when they exist (tools/i18n/es.json "docs_pages")
+            course, start = self.translation("course/", page.lang), self.translation("start-where-you-are/", page.lang)
+            first = f"{course}#episodios" if course else self.first_ep_url(page.lang)
+            items = [(L["Episodes"], first, page.ep is not None or (bool(course) and page.url == course))] if first else []
+            if start:
+                items.append((L["Start"], start, page.url == start))
             if self.page_at("es/glosario/"):
                 items.append((L["Glossary"], "es/glosario/", page.url == "es/glosario/"))
+            if self.has_practice(page.lang):
+                items.append((L["Practice"], L["practice_url"], page.url == L["practice_url"] or (in_handout and page.ep is None)))
         if self.has_interactive:
-            items.append((L["Playgrounds"], "interactive/", False))
+            items.append((L["Playgrounds"], self.hub_url(page.lang), False))
         if self.page_at("es/"):
             lang = "es" if page.lang == "en" else "en"
             items.append((L["switch"], self.switch_target(page), False, lang))
@@ -1090,12 +1157,17 @@ class Site:
         out.append(f'<a href="{GITHUB}">GitHub</a>')
         return "".join(out)
 
+    def translation(self, en_url: str, lang: str) -> str:
+        """The url of the page in `lang` that translates the English page at en_url, or "" when there is none."""
+        pair = self.alternates.get(en_url)
+        return pair[1] if pair and pair[0] == en_url and lang == "es" else ""
+
     def first_ep_url(self, lang: str) -> str:
         eps = self.series[lang]
         return eps[min(eps)][""].url if eps else ""
 
-    def has_practice(self) -> bool:
-        return any(p.sub in HANDOUTS for p in self.pages if p.lang == "en")
+    def has_practice(self, lang: str = "en") -> bool:
+        return any(p.sub in HANDOUTS for p in self.pages if p.lang == lang)
 
     def eplist_html(self, page: Page) -> str:
         L = LABELS[page.lang]
@@ -1176,7 +1248,8 @@ class Site:
         eplist = self.eplist_html(page) if has_side else ""
         L = LABELS[page.lang]
         cls = [f"page-{page.kind}"] + (["page-home"] if page.url == "es/" else []) + (["has-sidebar"] if eplist else []) + ([f"page-{page.sub}"] if page.sub else [])
-        cls += {"glossary/": ["page-glossary"], "es/glosario/": ["page-glossary"], "practice/": ["page-practice"]}.get(page.url, [])
+        cls += {"glossary/": ["page-glossary"], "es/glosario/": ["page-glossary"], "practice/": ["page-practice"],
+                "es/practica/": ["page-practice"]}.get(page.url, [])
         canonical = self.site_url + page.url
         is404 = page.kind == "404"
         values = {
@@ -1277,8 +1350,8 @@ class Site:
             title = html.unescape(re.sub(r"<[^>]+>", "", (re.search(r"<title>(.*?)</title>", head, re.DOTALL) or [None, COURSE])[1])).strip()
             lang = "es" if re.search(r'<html\b[^>]*\blang="es', head) else "en"   # a Spanish playground: es_MX, no JSON-LD
             desc = re.search(r'<meta name="description" content="([^"]*)"', head)
-            desc = html.unescape(desc.group(1)) if desc else LABELS["en"]["desc"]
-            url = self.site_url + ("interactive/" if out_rel == "interactive/index.html" else out_rel)
+            desc = html.unescape(desc.group(1)) if desc else LABELS[lang]["desc"]
+            url = self.site_url + self.asset_url(out_rel)
             folder = posixpath.dirname(out_rel)
             image = (f"{folder}/playground.jpg" if ep is not None and (self.out / folder / "playground.jpg").exists()
                      else self.file_map.get("docs/assets/social-preview.png", "assets/social-preview.png"))
@@ -1301,31 +1374,61 @@ class Site:
             elif out_rel == "interactive/index.html":
                 data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title.split(" | ")[0],
                         "description": desc, "url": url, "inLanguage": "en", "isPartOf": self.course_ref(), "publisher": self.org()}
+            elif lang != "en" and self.asset_url(out_rel) == self.hub_url(lang):
+                data = {"@context": "https://schema.org", "@type": "CollectionPage", "name": title.split(" | ")[0],
+                        "description": desc, "url": url, "inLanguage": LANG_TAG[lang], "publisher": self.org(),
+                        "isPartOf": {"@type": "Course", "name": COURSE_FULL_ES, "url": self.site_url + self.home_of(lang)}}
             block = "\n" + "\n".join(tags) + "\n" + self.jsonld_tag(data)
-            f.write_text(text.replace("</title>", "</title>" + block.rstrip("\n"), 1), encoding="utf-8")
+            text = text.replace("</title>", "</title>" + block.rstrip("\n"), 1)
+            if out_rel in self.html_alternates:
+                text = self.pair_html(text, out_rel, lang)
+            f.write_text(text, encoding="utf-8")
+
+    def pair_html(self, text: str, out_rel: str, lang: str) -> str:
+        """A hub page and its translation link to each other: three <link rel="alternate"> lines after the canonical
+        link, and a chip in the page header (.pg-links) that goes to the other language. A header written in the HTML
+        gets the chip in place; a page whose header the playground kit builds (the Part I challenge) gets one line of
+        script before </body> that adds it."""
+        en, es = (self.asset_url(u) for u in self.html_alternates[out_rel])
+        other = "es" if lang == "en" else "en"
+        target = posixpath.relpath(es if lang == "en" else en, posixpath.dirname(out_rel))
+        target += "/" if target != "." and (es if lang == "en" else en).endswith("/") else ""
+        target = "./" if target == "." else target
+        canon = re.search(r'<link rel="canonical" href="[^"]*">', text)
+        links = (f'\n<link rel="alternate" hreflang="en" href="{self.site_url}{en}">'
+                 f'\n<link rel="alternate" hreflang="es-MX" href="{self.site_url}{es}">'
+                 f'\n<link rel="alternate" hreflang="x-default" href="{self.site_url}{en}">')
+        text = text[:canon.end()] + links + text[canon.end():]
+        chip = f'<a class="pg-chip" href="{html.escape(target)}" hreflang="{LANG_TAG[other]}" lang="{LANG_TAG[other]}">{LABELS[lang]["switch"]}</a>'
+        nav = re.search(r'<nav class="pg-links"[^>]*>.*?(</nav>)', text, re.DOTALL)
+        if nav:
+            return text[:nav.start(1)] + chip + text[nav.start(1):]
+        script = ("<script>(function () { var n = document.querySelector('.pg-links'); if (n) n.insertAdjacentHTML('beforeend', "
+                  + json.dumps(chip).replace("</", "<\\/") + "); })();</script>\n")
+        i = text.rindex("</body>")
+        return text[:i] + script + text[i:]
 
     # ---- generated pages
-    def practice_page(self) -> Page:
-        has_pdf = any(self.pdf_url(p) for p in self.pages if p.sub in HANDOUTS)
-        printing = ("the PDFs are ready to print on US Letter, with the answers on a separate page" if has_pdf else
-                    "the pages have a print layout with the answers on a separate page")
-        rows = ["<h1>Practice</h1>",
-                ("<p>Every episode comes with a worksheet to work by hand and a one-page summary. "
-                 f"Open one here, or print it: {printing}.</p>"), '<ul class="cards">']
-        for n in sorted(self.series["en"]):
-            subs = self.series["en"][n]
+    def practice_page(self, lang: str = "en") -> Page:
+        L = LABELS[lang]
+        has_pdf = any(self.pdf_url(p) for p in self.pages if p.sub in HANDOUTS and p.lang == lang)
+        printing = L["practice_pdf"] if has_pdf else L["practice_print"]
+        rows = [f"<h1>{L['Practice']}</h1>",
+                f"<p>{L['practice_intro'].format(printing=printing)}</p>", '<ul class="cards">']
+        for n in sorted(self.series[lang]):
+            subs = self.series[lang][n]
             links = []
-            for key, label in (("worksheet", "Worksheet"), ("summary", "Summary")):
+            for key, label in (("worksheet", L["worksheet"]), ("summary", L["summary"])):
                 if key in subs:
                     pdf = self.pdf_url(subs[key])
                     extra = f' <a class="pdf" href="{self.href(pdf)}">PDF</a>' if pdf else ""
                     links.append(f'<span><a href="{self.href(subs[key].url)}">{label}</a>{extra}</span>')
             if links:
-                rows.append(f'<li><span class="ep">Episode {n}</span><strong><a href="{self.href(subs[""].url)}">'
+                rows.append(f'<li><span class="ep">{L["episode"]} {n}</span><strong><a href="{self.href(subs[""].url)}">'
                             f'{html.escape(self.ep_title(subs[""]))}</a></strong><span class="links">{" ".join(links)}</span></li>')
         rows.append("</ul>")
-        p = Page(None, "practice/", "generated", title="Practice", html="\n".join(rows))
-        p.description = "Worksheets and one-page summaries for every episode, to work on screen or print."
+        p = Page(None, L["practice_url"], "generated", lang, title=L["Practice"], html="\n".join(rows))
+        p.description = L["practice_desc"]
         return p
 
     def not_found_page(self) -> Page:
@@ -1339,10 +1442,16 @@ class Site:
         nf.description = "Page not found."
         return nf
 
+    def hub_dirs(self) -> tuple[str, ...]:
+        """The folders in _site that hold hub pages: interactive/ and each translated hub's folder."""
+        return ("interactive/",) + tuple(sorted({posixpath.dirname(v) + "/" for k, v in self.file_map.items()
+                                                 if k in set(self.hub_pages("es").values())}))
+
     def interactive_urls(self) -> list[str]:
+        dirs = self.hub_dirs()
         files = sorted(v for v in self.file_map.values()
-                       if (v.startswith("interactive/") and v.endswith(".html")) or v.endswith("/playground.html"))
-        return [("interactive/" if f == "interactive/index.html" else f) for f in files]
+                       if (v.startswith(dirs) and v.endswith(".html")) or v.endswith("/playground.html"))
+        return [self.asset_url(f) if f.startswith(dirs) else f for f in files]
 
     def build(self) -> None:
         if self.out.exists():
@@ -1351,8 +1460,9 @@ class Site:
         self.discover()
         for page in [p for p in self.pages if p.src]:
             self.render_page(page)
-        if self.has_practice():
-            self.pages.append(self.practice_page())
+        for lang in LABELS:
+            if self.has_practice(lang):
+                self.pages.append(self.practice_page(lang))
         self.complete_html_assets()
         static = self.out / "static"
         static.mkdir(exist_ok=True)
@@ -1399,9 +1509,8 @@ class Site:
                     errors.append(f"{where}: {problem}")
         return errors
 
-    @staticmethod
-    def is_app_page(rel: str) -> bool:
-        return rel.endswith("/playground.html") or (rel.startswith("interactive/") and rel.endswith(".html"))
+    def is_app_page(self, rel: str) -> bool:
+        return rel.endswith("/playground.html") or (rel.startswith(self.hub_dirs()) and rel.endswith(".html"))
 
     def check_link(self, link: str, page_file: Path, load) -> str | None:
         if link.startswith(("data:", "//")) or SCHEME.match(link):

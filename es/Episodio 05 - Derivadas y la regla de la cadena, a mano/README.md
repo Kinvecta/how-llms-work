@@ -18,7 +18,7 @@ Una excursionista está en la ladera de una montaña, en una neblina espesa. No 
 
 ## Antes de ver el video
 
-> **Necesitas:** el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (softmax y sorpresa, −ln p) y álgebra de la escuela: desarrollar (z + h)². ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../../docs/start-where-you-are.md) (en inglés).
+> **Necesitas:** el [episodio 4](../Episodio%2004%20-%20Probabilidad%2C%20entrop%C3%ADa%20y%20perplejidad%2C%20resueltas%20a%20mano/) (softmax y sorpresa, −ln p) y álgebra de la escuela: desarrollar (z + h)². ¿Tienes dudas? Haz la prueba de diez minutos de [Empieza donde estás](../empieza-donde-estas.md).
 
 ## Capítulos del video
 

@@ -4,7 +4,7 @@
 
 **Regresa a:** la [página del episodio](README.md) · [mira el video](https://youtu.be/SQzDj2jtptc) · [el episodio en una página](summary.md)
 
-Los mismos métodos del video, con números nuevos. Los problemas empiezan fáciles y se van poniendo más difíciles. Anota tu respuesta antes de revisar las respuestas al final de la página. Cuando termines el episodio 6, el [repaso de la Parte I](../../docs/review-part-1.md) (en inglés) mezcla los episodios 1 a 6. Lee primero el problema 0: está resuelto completo. El problema 1 está resuelto a la mitad, así que tú lo terminas. ¿Te atoraste? Cada problema tiene una pista abajo.
+Los mismos métodos del video, con números nuevos. Los problemas empiezan fáciles y se van poniendo más difíciles. Anota tu respuesta antes de revisar las respuestas al final de la página. Cuando termines el episodio 6, el [repaso de la Parte I](../repaso-parte-1.md) mezcla los episodios 1 a 6. Lee primero el problema 0: está resuelto completo. El problema 1 está resuelto a la mitad, así que tú lo terminas. ¿Te atoraste? Cada problema tiene una pista abajo.
 
 ## Antes de empezar
 
