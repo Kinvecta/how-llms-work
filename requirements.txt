@@ -8,7 +8,7 @@ transformers==5.27.0
 huggingface_hub==2.5.0
 safetensors==0.8.0
 tiktoken==0.14.0
-scikit-learn==1.9.1
+scikit-learn==1.10.0
 # Used only by the Episode 20 get-ahead notebook (it reads the WikiText data file)
 pandas==3.1.2
 pyarrow==26.0.1
